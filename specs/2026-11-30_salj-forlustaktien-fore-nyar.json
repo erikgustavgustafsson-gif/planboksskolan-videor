@@ -1,0 +1,74 @@
+{
+  "slug": "2026-11-30_salj-forlustaktien-fore-nyar",
+  "title": "Vinst på aktier i år? Sänk skatten före nyår",
+  "caption": "Har du sålt aktier eller fonder med vinst i år på en vanlig depå? En förlust som säljs samma år kvittas mot vinsten – så du skattar bara på mellanskillnaden 📉📈 Sista chansen för 2026 är 31 december. Gäller inte ISK.\n\nHar du en aktie som ligger back i år? 👇\n\n#aktier #skatt #deklaration #privatekonomi #plånboksskolan",
+  "pinned_comment": "Skatteverket: säljer du marknadsnoterade värdepapper med vinst och samma år med förlust kvittas förlusten mot vinsten. Skatten på överskott i kapital är 30 %. Räkneexempel: vinst 20 000 kr = 6 000 kr skatt. Med 8 000 kr förlust samma år: skatt på 12 000 kr = 3 600 kr. Gäller inte ISK – där redovisar du ingen vinst eller förlust. Inget köp- eller säljråd.",
+  "sources": [
+    "https://www.skatteverket.se/privat/skatter/vardepapper/kvittningochkvotering.4.7be5268414bea0646945a21.html (full kvittning för marknadsnoterade värdepapper samma år, 70 % kvotering av resten, 30 % skatt på överskott, skattereduktion 30 %/21 %)",
+    "https://skatteverket.se/privat/etjansterochblanketter/svarpavanligafragor/vardepapper/privatvardepapperfaq/kanjagkvittavinstmotforlustnarjagharsaltvardepapper.5.2b543913a42158acf800015357.html (vinst och förlust samma år kvittas)",
+    "https://skatteverket.se/privat/etjansterochblanketter/svarpavanligafragor/investeringssparkonto/investeringssparkonto/behoverjagredovisanagonkapitalvinstellerkapitalforlustnarjagsaljerminatillgangarsomfinnspainvesteringssparkontot.5.71004e4c133e23bf6db80001313.html (ISK: ingen kapitalvinst/förlust redovisas)",
+    "Eget räkneexempel: 20 000 × 30 % = 6 000 kr; (20 000 − 8 000) × 30 % = 3 600 kr; skillnad 2 400 kr"
+  ],
+  "cover": {
+    "title": [
+      "VINST PÅ AKTIER",
+      "I ÅR?"
+    ],
+    "pill": "Sista dag 31 december",
+    "label": "Du kan spara",
+    "big": "2 400 kr",
+    "big_color": "green"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Sålt aktier med vinst i år? Du har en månad kvar att sänka skatten.",
+      "kicker": "VINST PÅ AKTIER I ÅR?",
+      "big": "SÄNK SKATTEN",
+      "sub": "före 31 december",
+      "punch": [
+        "en månad",
+        "kvar"
+      ]
+    },
+    {
+      "type": "number",
+      "say": "Tjugotusen i vinst ger sextusen i skatt.",
+      "top": "Vinst: 20 000 kr",
+      "value": 6000,
+      "suffix": " kr",
+      "color": "red",
+      "sub": "i skatt (30 %)"
+    },
+    {
+      "type": "statement",
+      "say": "Sälj en aktie som ligger back samma år, så kvittas förlusten mot vinsten.",
+      "title": "LIGGER NÅGON BACK?",
+      "lines": [
+        "Sälj samma år"
+      ],
+      "highlight": "KVITTAS MOT VINSTEN",
+      "chip": "marknadsnoterat"
+    },
+    {
+      "type": "number",
+      "say": "Åttatusen back? Då sparar du tvåtusen fyrahundra kronor.",
+      "top": "Förlust: 8 000 kr",
+      "value": 3600,
+      "suffix": " kr",
+      "color": "yellow",
+      "sub": "i stället för 6 000",
+      "value2": 2400,
+      "suffix2": " kr",
+      "color2": "green",
+      "sub2": "sparat"
+    },
+    {
+      "type": "cta",
+      "say": "Gäller vanlig depå, inte ISK. Och följ Plånboksskolan.",
+      "line1": "Gäller vanlig depå",
+      "big": "INTE ISK.",
+      "line2": "Följ Plånboksskolan"
+    }
+  ]
+}
