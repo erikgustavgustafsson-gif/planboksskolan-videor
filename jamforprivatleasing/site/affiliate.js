@@ -26,8 +26,20 @@ function affMall(url) {
   return "";
 }
 function arAff(url) { return !!affMall(url); }
+// Vanliga länkar till handlare och märken märks med var besökaren kom ifrån (syns i deras egen statistik, t.ex. Google Analytics).
+// Taggen läggs bara till om länken inte redan har en egen utm_source.
+function utmTagg(url) {
+  try {
+    const u = new URL(url);
+    if (!/^https?:$/.test(u.protocol) || u.searchParams.has("utm_source")) return url;
+    u.searchParams.set("utm_source", "jamforprivatleasing");
+    u.searchParams.set("utm_medium", "jamforelse");
+    u.searchParams.set("utm_campaign", "privatleasing");
+    return u.href;
+  } catch (e) { return url; }
+}
 function ut(url) {
   const mall = affMall(url);
-  return mall ? mall.replace("{url}", encodeURIComponent(url)) : url;
+  return mall ? mall.replace("{url}", encodeURIComponent(url)) : utmTagg(url);
 }
 function rel(url) { return arAff(url) ? "sponsored noopener" : "noopener"; }
