@@ -1,0 +1,80 @@
+{
+  "slug": "2026-12-02_gamla-sedlar-30-juni-2027",
+  "title": "Gamla sedlar hemma? Snart är de bara papper",
+  "caption": "3,9 miljarder kronor i gamla sedlar har aldrig lösts in 💸 Riksbanken löser in ogiltiga sedlar till och med 30 juni 2027 – sedan är det för sent för de flesta. Avgift 300 kr, ansök med BankID och skicka sedlarna med posten.\n\nHar du gamla sedlar i byrålådan? 👇\n\n#sedlar #kontanter #riksbanken #privatekonomi #plånboksskolan",
+  "pinned_comment": "Riksbanken: ogiltiga sedlar kan lösas in till och med 30 juni 2027. Från 1 juli 2027 löses sedlar som varit ogiltiga i mer än tio år inte längre in. Gamla 20-, 50- och 1000-lappar blev ogiltiga efter 30 juni 2016, 100- och 500-lappar efter 30 juni 2017. Avgift 300 kr (dras från beloppet). Ansök med BankID på riksbank.se eller med blankett, skicka sedlarna till Sveriges riksbank, Inlösen, 103 37 Stockholm. Banken löser inte in dem.",
+  "sources": [
+    "https://www.riksbank.se/sv/press-och-publicerat/nyheter-och-pressmeddelanden/pressmeddelanden/2026/mojligheten-att-losa-in-ogiltiga-sedlar-upphor-1-juli-2027/ (pressmeddelande 8 okt 2026: inlösen upphör 1 juli 2027 för sedlar ogiltiga >10 år, ansökan senast 30 juni 2027, ca 3,9 miljarder kr ej inlösta, avgift 300 kr)",
+    "https://www.riksbank.se/sv/betalningar--kontanter/sedlar--mynt/sedlar/att-losa-in-ogiltiga-sedlar/ (alla ogiltiga sedlar till och med 30 juni 2027, avgift 300 kr dras från beloppet, BankID/blankett, skickas med post)",
+    "https://www.riksbank.se/sv/betalningar--kontanter/sedlar--mynt/sedlar/ogiltiga-sedlar/ (20, 50, 1000 kr ogiltiga efter 30 juni 2016; 100, 500 kr efter 30 juni 2017; bankerna löser inte in)"
+  ],
+  "cover": {
+    "title": [
+      "GAMLA SEDLAR",
+      "HEMMA?"
+    ],
+    "pill": "Sista dag 30 juni 2027",
+    "label": "Aldrig inlöst:",
+    "big": "3,9 mdr kr",
+    "big_color": "yellow"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Tre komma nio miljarder i gamla sedlar har aldrig lösts in. Har du några?",
+      "kicker": "ALDRIG INLÖSTA SEDLAR",
+      "big": "3,9 MILJARDER",
+      "sub": "kronor",
+      "punch": [
+        "Har du",
+        "några?"
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "Efter trettionde juni nästa år är de bara papper.",
+      "title": "SISTA CHANSEN",
+      "lines": [
+        "Riksbanken löser in"
+      ],
+      "highlight": "T.O.M. 30 JUNI 2027",
+      "chip": "sen är det papper"
+    },
+    {
+      "type": "cards",
+      "say": "Gamla tjugo, femtio, hundra, femhundra och tusenlappar.",
+      "title": "GAMLA SEDLAR",
+      "cards": [
+        [
+          "20, 50, 1 000 kr",
+          "ogiltiga sedan 2016"
+        ],
+        [
+          "100, 500 kr",
+          "ogiltiga sedan 2017"
+        ],
+        [
+          "Banken",
+          "löser inte in dem"
+        ]
+      ],
+      "last_red": true
+    },
+    {
+      "type": "number",
+      "say": "Inlösen kostar trehundra kronor. Ansök med BankID.",
+      "top": "Avgift",
+      "value": 300,
+      "suffix": " kr",
+      "color": "yellow",
+      "sub": "dras från beloppet"
+    },
+    {
+      "type": "cta",
+      "say": "Kolla byrålådan i jul, och följ Plånboksskolan.",
+      "line1": "Kolla byrålådan",
+      "big": "I JUL.",
+      "line2": "Följ Plånboksskolan"
+    }
+  ]
+}
