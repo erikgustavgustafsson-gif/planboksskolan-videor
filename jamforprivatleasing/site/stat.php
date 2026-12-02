@@ -33,7 +33,7 @@ $kod = substr(hash('sha256', $salt . '|' . ($_SERVER['REMOTE_ADDR'] ?? '') . '|'
 $antal = ($data['besokare'][$dag][$kod] ?? 0) + 1;
 if ($antal > 400) { flock($fp, LOCK_UN); fclose($fp); http_response_code(204); exit; }   // orimligt många händelser från samma besökare = ett program
 $data['besokare'][$dag][$kod] = $antal;
-if ($handelse === 'utlank' || $handelse === 'kontakt-annons') $data['klickare'][$dag][$kod] = 1;
+if ($handelse === 'utlank' || $handelse === 'kontakt-annons') { $data['klickare'][$dag][$kod] = 1; if ($saljare !== '') $data['saljklick'][$saljare][$dag][$kod] = 1; }
 $data['dagar'][$dag][$handelse] = ($data['dagar'][$dag][$handelse] ?? 0) + 1;
 if ($handelse === 'visa') $data['sidor'][$sida] = ($data['sidor'][$sida] ?? 0) + 1;
 if ($bil !== '' && $handelse !== 'visa') $data['bilar'][$handelse][$bil] = ($data['bilar'][$handelse][$bil] ?? 0) + 1;
