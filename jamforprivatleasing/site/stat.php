@@ -1,9 +1,11 @@
 <?php
 // Jämföra Privatleasing – enkel besöksräknare utan kakor.
-// Sparar bara antal per dag, sida och händelse. Ingen IP-adress, inga kakor, inga personuppgifter.
+// Sparar antal per dag, sida och händelse, och en dygnskod per besökare för att räkna unika. IP-adressen sparas aldrig, inga kakor.
 header('Cache-Control: no-store');
 $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
-if ($ua === '' || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless/i', $ua)) { http_response_code(204); exit; }
+// Sökrobotar, testverktyg och skript räknas inte. Riktiga webbläsare skickar alltid språkinställning.
+if ($ua === '' || empty($_SERVER['HTTP_ACCEPT_LANGUAGE'])
+    || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless|lighthouse|pagespeed|inspectiontool|googleother|gtmetrix|facebookexternalhit|semrush|ahrefs|dataforseo|bytespider|gptbot|claude|chatgpt|perplexity|phantom|selenium|puppeteer|playwright|scrapy|httpclient|axios|node-fetch|go-http|java\//i', $ua)) { http_response_code(204); exit; }
 
 $handelse = $_POST['t'] ?? $_GET['t'] ?? 'visa';
 $TILLATNA = ['visa', 'konf', 'bestall', 'utlank', 'kontaktruta', 'kontakt-ring', 'kontakt-sms', 'kontakt-mejl', 'kontakt-annons', 'kontakt-skickat', 'sparad'];
@@ -22,6 +24,16 @@ if (!$fp) { http_response_code(204); exit; }
 flock($fp, LOCK_EX);
 $data = json_decode(stream_get_contents($fp) ?: '{}', true) ?: [];
 $dag = date('Y-m-d');
+// Unika besökare utan kakor: IP-adress och webbläsare blandas med ett slumpat salt som byts varje dygn och sedan raderas.
+// Bara en kort kod sparas – aldrig IP-adressen – och efter dygnet går koden inte att koppla till någon.
+$saltfil = $mapp . '/salt-' . $dag;
+$salt = @file_get_contents($saltfil);
+if (!$salt) { $salt = bin2hex(random_bytes(16)); @file_put_contents($saltfil, $salt); foreach (glob($mapp . '/salt-*') ?: [] as $g) if ($g !== $saltfil) @unlink($g); }
+$kod = substr(hash('sha256', $salt . '|' . ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . $ua), 0, 12);
+$antal = ($data['besokare'][$dag][$kod] ?? 0) + 1;
+if ($antal > 400) { flock($fp, LOCK_UN); fclose($fp); http_response_code(204); exit; }   // orimligt många händelser från samma besökare = ett program
+$data['besokare'][$dag][$kod] = $antal;
+if ($handelse === 'utlank' || $handelse === 'kontakt-annons') $data['klickare'][$dag][$kod] = 1;
 $data['dagar'][$dag][$handelse] = ($data['dagar'][$dag][$handelse] ?? 0) + 1;
 if ($handelse === 'visa') $data['sidor'][$sida] = ($data['sidor'][$sida] ?? 0) + 1;
 if ($bil !== '' && $handelse !== 'visa') $data['bilar'][$handelse][$bil] = ($data['bilar'][$handelse][$bil] ?? 0) + 1;

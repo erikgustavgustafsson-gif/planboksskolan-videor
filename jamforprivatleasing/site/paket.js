@@ -95,7 +95,8 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     function stat(t, bil) {
       try {
         if (!/^https?:$/.test(location.protocol) || /claude|localhost|127\.0\.0\.1/.test(location.hostname)) return;
-        if (localStorage.getItem("jp_intern") === "1") return;   // ägarens egna besök räknas inte (sätts med ?intern=1)
+        if (localStorage.getItem("jp_intern") === "1") return;
+        if (navigator.webdriver) return;   // automatiserade webbläsare (testverktyg, robotar) räknas inte   // ägarens egna besök räknas inte (sätts med ?intern=1)
         const d = new URLSearchParams({ t, p: location.pathname });
         if (bil) { d.set("b", bil.marke + " " + bil.modell); if (bil.kalla) d.set("s", bil.kalla.replace(/ \(via Bilweb\)$/, "").split(/ \(|,/)[0]); }
         navigator.sendBeacon ? navigator.sendBeacon("stat.php", d) : fetch("stat.php", { method: "POST", body: d, keepalive: true });
