@@ -21,6 +21,8 @@ foreach ($dagar as $v) foreach ($sum as $k => $_) $sum[$k] += $v[$k] ?? 0;
 $idag = $dagar[date('Y-m-d')] ?? [];
 $bes = array_map('count', $d['besokare'] ?? []); $klk = array_map('count', $d['klickare'] ?? []);
 $besSum = array_sum($bes); $klkSum = array_sum($klk);
+$kallor = $d['kallor'] ?? []; $kallPers = []; foreach (($d['kallpers'] ?? []) as $kn => $dg) $kallPers[$kn] = array_sum(array_map('count', $dg));
+uksort($kallor, fn($a, $b) => ($kallPers[$b] ?? 0) <=> ($kallPers[$a] ?? 0) ?: $kallor[$b] <=> $kallor[$a]);
 $saljUnika = []; foreach (($d['saljklick'] ?? []) as $sn => $dg) $saljUnika[$sn] = array_sum(array_map('count', $dg));
 $sidor = $d['sidor'] ?? []; arsort($sidor);
 $bilar = [];
@@ -52,6 +54,8 @@ h2{font-size:18px;margin:22px 0 4px}nav a{margin-right:10px;color:#0E2A47}@media
 <h2>Handlare som besökarna klickat till</h2><p style="margin:0 0 6px;color:#5B6478;font-size:13px">Det här kan du visa för en handlare. "Personer" räknar varje besökare en gång per dag.</p>
 <div style="overflow-x:auto"><table><tr><th>Säljare</th><th class="r">Personer</th><th class="r">Klick</th><th class="r">Öppnade kontakt</th><th class="r">Ringde</th><th class="r">Mejl/sms</th><th class="r">Förfrågan</th></tr>
 <?php foreach (array_slice($salj, 0, 60, true) as $s => $v): ?><tr><td><?= $h($s) ?></td><td class="r"><?= isset($saljUnika[$s]) ? $n($saljUnika[$s]) : '–' ?></td><td class="r"><?= $n(($v['utlank'] ?? 0) + ($v['kontakt-annons'] ?? 0)) ?></td><td class="r"><?= $n($v['kontaktruta'] ?? 0) ?></td><td class="r"><?= $n($v['kontakt-ring'] ?? 0) ?></td><td class="r"><?= $n(($v['kontakt-mejl'] ?? 0) + ($v['kontakt-sms'] ?? 0)) ?></td><td class="r"><?= $n($v['kontakt-skickat'] ?? 0) ?></td></tr><?php endforeach; if (!$salj) echo '<tr><td colspan="7">Inga ännu.</td></tr>'; ?></table></div>
+<h2>Varifrån besökarna kommer</h2><p style="margin:0 0 6px;color:#5B6478;font-size:13px">Räknas när ett besök börjar. "Direkt" betyder att adressen skrevs in, kom från ett bokmärke eller från en app som inte visar varifrån länken kom (t.ex. Snapchat eller Messenger). Räknas från 2 december 2026.</p>
+<table><tr><th>Källa</th><th class="r">Personer</th><th class="r">Besök</th></tr><?php foreach (array_slice($kallor, 0, 25, true) as $kn => $x): ?><tr><td><?= $h($kn) ?></td><td class="r"><?= $n($kallPers[$kn] ?? 0) ?></td><td class="r"><?= $n($x) ?></td></tr><?php endforeach; if (!$kallor) echo '<tr><td colspan="3">Inget räknat ännu.</td></tr>'; ?></table>
 <h2>Per dag</h2>
 <div style="overflow-x:auto"><table><tr><th>Dag</th><th class="r">Besökare</th><th class="r">Visningar</th><th class="r">Klick</th><th class="r">Kontakt</th></tr>
 <?php foreach ($dagar as $dag => $v): $vis = $v['visa'] ?? 0; ?><tr><td><?= $h($dag) ?></td><td class="r"><?= isset($bes[$dag]) ? $n($bes[$dag]) : '–' ?></td><td class="r"><?= $n($vis) ?><span class="stapel" style="width:<?= round(60 * $vis / $max) ?>px"></span></td><td class="r"><?= $n(($v['utlank'] ?? 0) + ($v['kontakt-annons'] ?? 0)) ?></td><td class="r"><?= $n(($v['kontakt-ring'] ?? 0) + ($v['kontakt-sms'] ?? 0) + ($v['kontakt-mejl'] ?? 0) + ($v['kontakt-skickat'] ?? 0)) ?></td></tr><?php endforeach; if (!$dagar) echo '<tr><td colspan="4">Inget räknat den här månaden ännu.</td></tr>'; ?></table></div>

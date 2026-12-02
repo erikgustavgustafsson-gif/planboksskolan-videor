@@ -35,6 +35,20 @@ if ($antal > 400) { flock($fp, LOCK_UN); fclose($fp); http_response_code(204); e
 $data['besokare'][$dag][$kod] = $antal;
 if ($handelse === 'utlank' || $handelse === 'kontakt-annons') { $data['klickare'][$dag][$kod] = 1; if ($saljare !== '') $data['saljklick'][$saljare][$dag][$kod] = 1; }
 $data['dagar'][$dag][$handelse] = ($data['dagar'][$dag][$handelse] ?? 0) + 1;
+// Varifrån besökaren kom (bara när besöket börjar): domänen på sidan innan, grupperad. Hela adressen sparas aldrig.
+if ($handelse === 'visa' && ($_POST['in'] ?? '') === '1') {
+  $ref = strtolower(preg_replace('/[^a-z0-9.\-]/i', '', substr($_POST['r'] ?? '', 0, 80)));
+  $utm = strtolower(preg_replace('/[^a-z0-9_.\-]/i', '', substr($_POST['u'] ?? '', 0, 40)));
+  $GRUPP = [['/(^|\.)gemini\.google\./', 'Gemini'], ['/(^|\.)google\./', 'Google'], ['/(^|\.)bing\.com$/', 'Bing'], ['/duckduckgo/', 'DuckDuckGo'],
+    ['/chatgpt\.com$|openai\.com$/', 'ChatGPT'], ['/perplexity/', 'Perplexity'], ['/copilot|microsoft/', 'Copilot'], ['/claude\.ai$|anthropic/', 'Claude'],
+    ['/facebook|fb\.com|fb\.me/', 'Facebook'], ['/instagram/', 'Instagram'], ['/tiktok/', 'TikTok'], ['/youtube|youtu\.be/', 'YouTube'],
+    ['/reddit/', 'Reddit'], ['/flashback/', 'Flashback'], ['/(^|\.)t\.co$|twitter|x\.com$/', 'X/Twitter'], ['/linkedin/', 'LinkedIn'], ['/mail\.|outlook|gmail/', 'E-post']];
+  $kalla = $ref === '' ? 'Direkt (adress, bokmärke eller app)' : preg_replace('/^www\./', '', $ref);
+  foreach ($GRUPP as [$re, $namn]) if ($ref !== '' && preg_match($re, $ref)) { $kalla = $namn; break; }
+  if ($utm !== '') $kalla = 'Kampanjlänk: ' . $utm;
+  $data['kallor'][$kalla] = ($data['kallor'][$kalla] ?? 0) + 1;
+  $data['kallpers'][$kalla][$dag][$kod] = 1;
+}
 if ($handelse === 'visa') $data['sidor'][$sida] = ($data['sidor'][$sida] ?? 0) + 1;
 if ($bil !== '' && $handelse !== 'visa') $data['bilar'][$handelse][$bil] = ($data['bilar'][$handelse][$bil] ?? 0) + 1;
 // Per säljare: klick till annonsen, öppnad kontaktruta, ring/sms/mejl och skickade förfrågningar

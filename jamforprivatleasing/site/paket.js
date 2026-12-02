@@ -110,6 +110,13 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         if (localStorage.getItem("jp_intern") === "1") return;
         if (navigator.webdriver) return;   // automatiserade webbläsare (testverktyg, robotar) räknas inte   // ägarens egna besök räknas inte (sätts med ?intern=1)
         const d = new URLSearchParams({ t, p: location.pathname });
+        if (t === "visa") {   // varifrån besökaren kom: bara domänen på sidan innan (t.ex. google.com), aldrig hela adressen
+          let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+          if (ref !== location.hostname) {
+            d.set("in", "1"); d.set("r", ref);
+            const us = new URLSearchParams(location.search).get("utm_source"); if (us) d.set("u", us.slice(0, 40));
+          }
+        }
         if (bil) { d.set("b", bil.marke + " " + bil.modell); if (bil.kalla) d.set("s", bil.kalla.replace(/ \(via Bilweb\)$/, "").split(/ \(|,/)[0]); }
         navigator.sendBeacon ? navigator.sendBeacon("stat.php", d) : fetch("stat.php", { method: "POST", body: d, keepalive: true });
       } catch (e) {}
