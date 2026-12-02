@@ -162,6 +162,28 @@ if ($a === 'installning') {
     . '<p style="font-size:14px;color:#9FB0C3">Nycklarna sparas i den stängda data-mappen på servern, inte i GitHub. Knapparna på Mina sidor visas automatiskt för det som är påslaget.</p>');
 }
 
+// ---------- Test: skickar en exempelförfrågan till vår egen adress (aldrig till en säljare) ----------
+if ($a === 'testmejl') {
+  preg_match("/NYCKEL\s*=\s*'([A-Za-z0-9]+)'/", (string)@file_get_contents(__DIR__ . '/statistik.php'), $m);
+  $nyckel = $m[1] ?? '';
+  if ($nyckel === '' || !hash_equals($nyckel, (string)($_GET['nyckel'] ?? ''))) { http_response_code(404); exit('Sidan finns inte.'); }
+  $js = (string)@file_get_contents(__DIR__ . '/saljare.js');
+  $lista = json_decode(rtrim(trim(substr($js, (int)strpos($js, '{'))), ';'), true) ?: [];
+  $medEpost = count(array_filter($lista, fn($v) => !empty($v['epost'])));
+  $c = inl(); $google = !empty($c['google']['id']) && !empty($c['google']['hemlig']);
+  $tid = date('Y-m-d H:i');
+  $text = "Hej! Jag är intresserad av att privatleasa Volkswagen ID.3 Life i er annons. Går det att boka en provkörning nästa vecka?\n\n(DET HÄR ÄR ETT TEST $tid – skickat till vår egen adress, inte till någon säljare.)"
+        . "\n\n---\nKontaktuppgifter\nNamn: Testkund\nE-post: " . FRAN . "\nTelefon: 070-000 00 00"
+        . "\n\nFörfrågan skickades av Testkund via Jämföra Privatleasing (" . SAJT . "), en jämförelsesida för privatleasing. Svara direkt på det här mejlet så går svaret till Testkund. Vi tar inte del av svaret.";
+  $ok = mejl(FRAN, 'TEST – Förfrågan om privatleasing: Volkswagen ID.3 Life', $text, 'Testkund via Jämföra Privatleasing', FRAN);
+  sida('Test av förfrågningar',
+    '<p style="font-size:18px">' . ($ok ? '✅ Servern tog emot mejlet och skickade iväg det.' : '❌ Servern kunde inte skicka mejlet.') . '</p>'
+    . '<p>Kolla nu inkorgen för <b>' . FRAN . '</b> i Stratos webbmejl – titta även i skräpposten. Ämnet börjar med "TEST", skickat ' . $tid . '.</p>'
+    . '<p>Kommer mejlet fram ser det ut precis så hos säljaren när en kund skickar en förfrågan.</p>'
+    . '<h2 style="font-size:19px;margin:22px 0 6px">Läget</h2><p>Inloggning med Google: ' . ($google ? '✅ påslagen' : '⬜ inte påslagen – kunder kan inte skicka förfrågningar förrän den är på') . '</p>'
+    . '<p>Säljare med e-postadress: ' . $medEpost . ' av ' . count($lista) . '</p>');
+}
+
 // ---------- Logga in med Google/Facebook: skicka iväg ----------
 if ($a === 'med' && $metod === 'GET') {
   $p = $_GET['p'] ?? ''; $c = inl();
