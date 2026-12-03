@@ -45,9 +45,15 @@ if ($handelse === 'visa' && ($_POST['in'] ?? '') === '1') {
     ['/reddit/', 'Reddit'], ['/flashback/', 'Flashback'], ['/(^|\.)t\.co$|twitter|x\.com$/', 'X/Twitter'], ['/linkedin/', 'LinkedIn'], ['/mail\.|outlook|gmail/', 'E-post']];
   $kalla = $ref === '' ? 'Direkt (adress, bokmärke eller app)' : preg_replace('/^www\./', '', $ref);
   foreach ($GRUPP as [$re, $namn]) if ($ref !== '' && preg_match($re, $ref)) { $kalla = $namn; break; }
-  if ($utm !== '') $kalla = 'Kampanjlänk: ' . $utm;
+  if ($utm !== '') {   // AI-tjänster m.fl. lägger till egen utm_source – visa dem med rätt namn
+    $kalla = 'Kampanjlänk: ' . $utm;
+    foreach ($GRUPP as [$re, $namn]) if (preg_match($re, $utm) || preg_match('/' . preg_quote(strtolower($namn), '/') . '/', $utm)) { $kalla = $namn; break; }
+  }
   $data['kallor'][$kalla] = ($data['kallor'][$kalla] ?? 0) + 1;
   $data['kallpers'][$kalla][$dag][$kod] = 1;
+  // Vilken sida besöket började på, per källa (sidans adress på vår egen sajt)
+  $land = substr(preg_replace('/[^a-z0-9\-_.\/]/i', '', $_POST['p'] ?? ''), 0, 80);
+  if ($land !== '') $data['landning'][$kalla][$land] = ($data['landning'][$kalla][$land] ?? 0) + 1;
 }
 if ($handelse === 'visa') $data['sidor'][$sida] = ($data['sidor'][$sida] ?? 0) + 1;
 if ($bil !== '' && $handelse !== 'visa') $data['bilar'][$handelse][$bil] = ($data['bilar'][$handelse][$bil] ?? 0) + 1;
