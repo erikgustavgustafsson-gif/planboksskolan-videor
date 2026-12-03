@@ -50,9 +50,15 @@ function rel(url) { return arAff(url) ? "sponsored noopener" : "noopener"; }
 const FORSAKRING = { namn: "", lank: "" };
 function visaForsakring() {
   if (!FORSAKRING.lank) return;
+  const ren = t => String(t || "").replace(/[<>&"]/g, "");
   document.querySelectorAll("[data-forsakring]").forEach(el => {
+    if (el.dataset.klar) return; el.dataset.klar = "1";
     const bil = el.dataset.forsakring;
-    el.innerHTML = '<p class="forsknapp"><a class="cta" href="' + FORSAKRING.lank + '" target="_blank" rel="sponsored noopener">Jämför bilförsäkring' + (bil ? " för " + bil.replace(/[<>&"]/g, "") : "") + ' ↗</a><small>Annons' + (FORSAKRING.namn ? " – " + FORSAKRING.namn.replace(/[<>&"]/g, "") : "") + '</small></p>';
+    el.innerHTML = '<p class="forsknapp"><a class="cta" href="' + FORSAKRING.lank + '" target="_blank" rel="sponsored noopener">Jämför bilförsäkring' + (bil ? " för " + ren(bil) : "") + ' ↗</a><small>Annons' + (FORSAKRING.namn ? " – " + ren(FORSAKRING.namn) : "") + '</small></p>';
+  });
+  document.querySelectorAll("[data-forsakring-lank]").forEach(el => {
+    if (el.dataset.klar) return; el.dataset.klar = "1";
+    el.innerHTML = ' · <a href="' + FORSAKRING.lank + '" target="_blank" rel="sponsored noopener">Jämför bilförsäkring ↗</a> <small>(Annons)</small>';
   });
 }
 document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", visaForsakring) : visaForsakring();

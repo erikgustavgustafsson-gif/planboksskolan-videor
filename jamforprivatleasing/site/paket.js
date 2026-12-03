@@ -63,9 +63,15 @@ function rel(url) { return arAff(url) ? "sponsored noopener" : "noopener"; }
 const FORSAKRING = { namn: "", lank: "" };
 function visaForsakring() {
   if (!FORSAKRING.lank) return;
+  const ren = t => String(t || "").replace(/[<>&"]/g, "");
   document.querySelectorAll("[data-forsakring]").forEach(el => {
+    if (el.dataset.klar) return; el.dataset.klar = "1";
     const bil = el.dataset.forsakring;
-    el.innerHTML = '<p class="forsknapp"><a class="cta" href="' + FORSAKRING.lank + '" target="_blank" rel="sponsored noopener">Jämför bilförsäkring' + (bil ? " för " + bil.replace(/[<>&"]/g, "") : "") + ' ↗</a><small>Annons' + (FORSAKRING.namn ? " – " + FORSAKRING.namn.replace(/[<>&"]/g, "") : "") + '</small></p>';
+    el.innerHTML = '<p class="forsknapp"><a class="cta" href="' + FORSAKRING.lank + '" target="_blank" rel="sponsored noopener">Jämför bilförsäkring' + (bil ? " för " + ren(bil) : "") + ' ↗</a><small>Annons' + (FORSAKRING.namn ? " – " + ren(FORSAKRING.namn) : "") + '</small></p>';
+  });
+  document.querySelectorAll("[data-forsakring-lank]").forEach(el => {
+    if (el.dataset.klar) return; el.dataset.klar = "1";
+    el.innerHTML = ' · <a href="' + FORSAKRING.lank + '" target="_blank" rel="sponsored noopener">Jämför bilförsäkring ↗</a> <small>(Annons)</small>';
   });
 }
 document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", visaForsakring) : visaForsakring();
@@ -4560,7 +4566,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           ${lankn.length > 1 ? `<div class="jmfregion"><span>Region:</span><button type="button" data-lan="Alla" class="${jmfRegion === "Alla" ? "vald" : ""}">Alla</button>${lankn.map(l => `<button type="button" data-lan="${esc(l)}" class="${jmfRegion === l ? "vald" : ""}">${esc(l)} <i>${lan[l]}</i></button>`).join("")}</div>` : ""}
         </div>
         ${jmfRegion !== "Alla" && jmfRegion !== "Hela Sverige" && rader.some(r => r.lan[0] === "Hela Sverige") ? `<p class="jmfnot">Erbjudanden som gäller i hela Sverige visas också – de hämtas hos närmaste märkeshandlare.</p>` : ""}
-        <div class="jmflista">${rader.slice(0, jmfVisa).map(r => {
+        <div class="jmflista">${rader.slice(0, jmfVisa).map((r, ri) => {
           const billigast = lagst != null && r.eff === lagst && !r.milokand, handlare = esc(r.kalla.split(/ \(|,/)[0]);
           const plats = !r.lokal ? "Hela Sverige – hämtas hos närmaste märkeshandlare" : r.orter ? r.orter.slice(0, 3).join(", ") + (r.orter.length > 3 ? " m.fl." : "") + (r.lan.length === 1 && !r.orter.includes(r.lan[0]) ? ", " + r.lan[0] : "") : "Lokal handlare – fråga var bilen hämtas";
           const extra = r.forhojd || r.start || r.adm || r.forsakring || (jmfFors && r.total != null);
@@ -4601,15 +4607,17 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               </table>
               ${r.mer && !r.milokand && !r.milharledd ? `<p>Fler mil: ${Object.entries(r.mer).map(([k, v]) => `${milTxt(Number(k))} +${kr(v)}/mån`).join(" · ")}</p>` : ""}
               ${r.not ? `<p><b>Obs:</b> ${r.not}</p>` : ""}
-              <p class="jmftillk">Tillkommer normalt: ${r.forsakring ? "" : "helförsäkring, "}vinterhjul, fordonsskatt (om inget annat står), drivmedel/el och eventuella övermil. Kontrollera alltid hos säljaren.</p>
+              ${r.forsakring ? "" : `<p class="jmfforsrad"><b>Försäkring ingår inte</b> – <a href="bilforsakring-privatleasing.html">vad behöver jag?</a><span data-forsakring-lank="${esc(r.marke + " " + r.mnamn)}"></span></p>`}
+              <p class="jmftillk">Tillkommer normalt: ${r.forsakring ? "" : "bilförsäkring, "}vinterhjul, fordonsskatt (om inget annat står), drivmedel/el och eventuella övermil. Kontrollera alltid hos säljaren.</p>
               ${r.nypris && r.total != null ? `<p><a href="rakna.html?pris=${r.nypris}&leasing=${r.m}&start=${r.start + r.forhojd}&bil=${encodeURIComponent(r.marke + " " + r.mnamn)}#kopa">Räkna: leasa eller köpa den här bilen? →</a></p>` : ""}
             </details>
-          </article>`;
+          </article>` + (ri === 2 && rader.length > 4 ? `<aside class="forsinline"><p><b>Glöm inte försäkringen.</b> Den ingår oftast inte i månadspriset. Nya bilar har oftast vagnskadegaranti, så en halvförsäkring räcker ofta. <a href="bilforsakring-privatleasing.html">Så fungerar det →</a></p><div data-forsakring="${esc(b0.marke + " " + b0.mnamn)}"></div></aside>` : "");
         }).join("") || "<p>Inga erbjudanden i den regionen.</p>"}</div>
         ${rader.length > jmfVisa ? `<button type="button" class="visamer" id="jmfmer">Visa fler erbjudanden (${rader.length - jmfVisa} till)</button>` : ""}
         <p class="jmffot">${rader.some(r => r.milokand) ? "Står körsträckan inte i handlarens annons visar vi den inte och räknar inget pris per mil – fråga handlaren. Sådana erbjudanden kan inte bli märkta Billigast. " : ""}Priserna gäller 36 månader. Avi- och uppläggningsavgifter är inräknade i totalkostnad och kr/mil. Kontrollerat ${KONTROLL}.</p>
         ${histHtml(mk)}
         <div class="jmfverktyg"><button type="button" class="sparaknapp ${arSparad(mk) ? "vald" : ""}" data-spara="${mk}" aria-pressed="${arSparad(mk)}">${arSparad(mk) ? "♥ Sparad på Mina sidor" : "♡ Spara bilen"}</button><button type="button" class="jmfval ${JMF.har(mk) ? "vald" : ""}" data-jmf="${mk}" aria-pressed="${JMF.har(mk)}">${JMF.har(mk) ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen"}</button><a href="rakna.html${bast ? `?leasing=${bast.m}&start=${bast.start + bast.forhojd}&ingar=${bast.ingar}&bil=${encodeURIComponent(b0.marke + " " + b0.mnamn)}` : ""}">Räkna på hela kostnaden →</a></div>`;
+      if (typeof visaForsakring === "function") visaForsakring();   // försäkringsknapp/länk om en affiliatelänk finns
       document.getElementById("jmfsort").value = s;
     }
     if (jamfor) {

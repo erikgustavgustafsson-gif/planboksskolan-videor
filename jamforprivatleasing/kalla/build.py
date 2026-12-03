@@ -811,7 +811,6 @@ for key, lst in sorted(MOD.items()):
     <section id="jamfor"><h2 class="jmfrub">{erb} på {html.escape(namn)}</h2><ol class="jmfstatisk">{statisk}</ol></section>
     <p class="jmfmer"><a href="{mfil}">Alla {html.escape(marke)}-erbjudanden →</a> · <a href="alla-bilar.html">Jämför alla bilar →</a> · <a href="sa-jamfor-vi.html">Så jämför vi →</a></p>
     {CHECKLISTA}
-    <section class="info alla forsruta"><h2>Glöm inte försäkringen</h2><p>Försäkringen ingår oftast inte i privatleasingen – och när den gör det står det på erbjudandet. Nya bilar har oftast tre års vagnskadegaranti, och då räcker en halvförsäkring för ett skydd som motsvarar en helförsäkring. Kolla alltid vad ditt leasingavtal kräver.</p><p><a href="bilforsakring-privatleasing.html">Så fungerar bilförsäkring vid privatleasing →</a></p><div data-forsakring="{html.escape(marke + ' ' + namn)}"></div></section>
     {faqhtml}
     {VILLKOR}
   </main>""" + relaterat,
