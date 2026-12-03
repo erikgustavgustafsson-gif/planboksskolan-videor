@@ -153,6 +153,8 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       }
     } catch (e) {}
     stat("visa");
+    // Puls för "just nu"-räkningen i statistiken: en gång i minuten medan sidan är öppen och synlig, högst 30 minuter
+    (() => { let n = 0; const tid = setInterval(() => { if (++n > 30) return clearInterval(tid); if (document.visibilityState === "visible") stat("puls"); }, 60000); })();
     // Vilket erbjudande en utlänk går till – så att statistiken kan räknas per säljare
     let _utlankKarta = null;
     function utlankBil(href) {

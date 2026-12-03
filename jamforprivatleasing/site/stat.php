@@ -8,7 +8,7 @@ if ($ua === '' || empty($_SERVER['HTTP_ACCEPT_LANGUAGE'])
     || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless|lighthouse|pagespeed|inspectiontool|googleother|gtmetrix|facebookexternalhit|semrush|ahrefs|dataforseo|bytespider|gptbot|claude|chatgpt|perplexity|phantom|selenium|puppeteer|playwright|scrapy|httpclient|axios|node-fetch|go-http|java\//i', $ua)) { http_response_code(204); exit; }
 
 $handelse = $_POST['t'] ?? $_GET['t'] ?? 'visa';
-$TILLATNA = ['visa', 'konf', 'bestall', 'utlank', 'kontaktruta', 'kontakt-ring', 'kontakt-sms', 'kontakt-mejl', 'kontakt-annons', 'kontakt-skickat', 'sparad'];
+$TILLATNA = ['visa', 'konf', 'bestall', 'utlank', 'kontaktruta', 'kontakt-ring', 'kontakt-sms', 'kontakt-mejl', 'kontakt-annons', 'kontakt-skickat', 'sparad', 'puls'];
 if (!in_array($handelse, $TILLATNA, true)) { http_response_code(204); exit; }
 $sida = $_POST['p'] ?? $_GET['p'] ?? '/';
 $sida = preg_replace('/[^a-z0-9\-\/\.]/', '', strtolower(substr($sida, 0, 80)));
@@ -18,11 +18,6 @@ $saljare = trim(preg_replace('/[^\p{L}\p{N} \-\.&\/]/u', '', $_POST['s'] ?? ''))
 
 $mapp = __DIR__ . '/data';
 if (!is_dir($mapp)) { @mkdir($mapp, 0750, true); @file_put_contents($mapp . '/.htaccess', "Require all denied\nDeny from all\n"); }
-$fil = $mapp . '/stat-' . date('Y-m') . '.json';
-$fp = @fopen($fil, 'c+');
-if (!$fp) { http_response_code(204); exit; }
-flock($fp, LOCK_EX);
-$data = json_decode(stream_get_contents($fp) ?: '{}', true) ?: [];
 $dag = date('Y-m-d');
 // Unika besökare utan kakor: IP-adress och webbläsare blandas med ett slumpat salt som byts varje dygn och sedan raderas.
 // Bara en kort kod sparas – aldrig IP-adressen – och efter dygnet går koden inte att koppla till någon.
@@ -30,13 +25,10 @@ $saltfil = $mapp . '/salt-' . $dag;
 $salt = @file_get_contents($saltfil);
 if (!$salt) { $salt = bin2hex(random_bytes(16)); @file_put_contents($saltfil, $salt); foreach (glob($mapp . '/salt-*') ?: [] as $g) if ($g !== $saltfil) @unlink($g); }
 $kod = substr(hash('sha256', $salt . '|' . ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . $ua), 0, 12);
-$antal = ($data['besokare'][$dag][$kod] ?? 0) + 1;
-if ($antal > 400) { flock($fp, LOCK_UN); fclose($fp); http_response_code(204); exit; }   // orimligt många händelser från samma besökare = ett program
-$data['besokare'][$dag][$kod] = $antal;
-if ($handelse === 'utlank' || $handelse === 'kontakt-annons') { $data['klickare'][$dag][$kod] = 1; if ($saljare !== '') $data['saljklick'][$saljare][$dag][$kod] = 1; }
-$data['dagar'][$dag][$handelse] = ($data['dagar'][$dag][$handelse] ?? 0) + 1;
-// Varifrån besökaren kom (bara när besöket börjar): domänen på sidan innan, grupperad. Hela adressen sparas aldrig.
-if ($handelse === 'visa' && ($_POST['in'] ?? '') === '1') {
+// ---- Live: vilka som är på sajten just nu (senaste minuterna). Egen liten fil som rensas hela tiden. ----
+$arIn = $handelse === 'visa' && ($_POST['in'] ?? '') === '1';
+$kalla = '';
+if ($arIn) {
   $ref = strtolower(preg_replace('/[^a-z0-9.\-]/i', '', substr($_POST['r'] ?? '', 0, 80)));
   $utm = strtolower(preg_replace('/[^a-z0-9_.\-]/i', '', substr($_POST['u'] ?? '', 0, 40)));
   $GRUPP = [['/(^|\.)gemini\.google\./', 'Gemini'], ['/(^|\.)google\./', 'Google'], ['/(^|\.)bing\.com$/', 'Bing'], ['/duckduckgo/', 'DuckDuckGo'],
@@ -49,6 +41,30 @@ if ($handelse === 'visa' && ($_POST['in'] ?? '') === '1') {
     $kalla = 'Kampanjlänk: ' . $utm;
     foreach ($GRUPP as [$re, $namn]) if (preg_match($re, $utm) || preg_match('/' . preg_quote(strtolower($namn), '/') . '/', $utm)) { $kalla = $namn; break; }
   }
+}
+$lf = @fopen($mapp . '/live.json', 'c+');
+if ($lf) {
+  flock($lf, LOCK_EX);
+  $live = json_decode(stream_get_contents($lf) ?: '{}', true) ?: [];
+  $nu = time();
+  foreach ($live as $k => $v) if ($nu - ($v['t'] ?? 0) > 300) unset($live[$k]);
+  if (count($live) < 2000) $live[$kod] = ['t' => $nu, 'p' => $handelse === 'puls' ? ($live[$kod]['p'] ?? $sida) : $sida, 'k' => $kalla !== '' ? $kalla : ($live[$kod]['k'] ?? '')];
+  ftruncate($lf, 0); rewind($lf); fwrite($lf, json_encode($live, JSON_UNESCAPED_UNICODE)); fflush($lf); flock($lf, LOCK_UN); fclose($lf);
+}
+if ($handelse === 'puls') { http_response_code(204); exit; }   // pulsen räknas bara live, inte i månadsstatistiken
+
+$fil = $mapp . '/stat-' . date('Y-m') . '.json';
+$fp = @fopen($fil, 'c+');
+if (!$fp) { http_response_code(204); exit; }
+flock($fp, LOCK_EX);
+$data = json_decode(stream_get_contents($fp) ?: '{}', true) ?: [];
+$antal = ($data['besokare'][$dag][$kod] ?? 0) + 1;
+if ($antal > 400) { flock($fp, LOCK_UN); fclose($fp); http_response_code(204); exit; }   // orimligt många händelser från samma besökare = ett program
+$data['besokare'][$dag][$kod] = $antal;
+if ($handelse === 'utlank' || $handelse === 'kontakt-annons') { $data['klickare'][$dag][$kod] = 1; if ($saljare !== '') $data['saljklick'][$saljare][$dag][$kod] = 1; }
+$data['dagar'][$dag][$handelse] = ($data['dagar'][$dag][$handelse] ?? 0) + 1;
+// Varifrån besökaren kom (bara när besöket börjar): domänen på sidan innan, grupperad. Hela adressen sparas aldrig.
+if ($arIn) {
   $data['kallor'][$kalla] = ($data['kallor'][$kalla] ?? 0) + 1;
   $data['kallpers'][$kalla][$dag][$kod] = 1;
   // Vilken sida besöket började på, per källa (sidans adress på vår egen sajt)

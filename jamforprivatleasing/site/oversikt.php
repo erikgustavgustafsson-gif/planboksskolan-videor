@@ -9,6 +9,14 @@ $nyckel = (string)($_GET['nyckel'] ?? '');
 preg_match("/NYCKEL\s*=\s*'([A-Za-z0-9]+)'/", (string)@file_get_contents(__DIR__ . '/statistik.php'), $_m);
 $ok = $nyckel !== '' && (hash_equals(NYCKEL_SHA256, hash('sha256', $nyckel)) || (!empty($_m[1]) && hash_equals($_m[1], $nyckel)));
 if (!$ok) { http_response_code(404); exit('Sidan finns inte.'); }
+if (isset($_GET['live'])) {   // "Just nu": besökare med aktivitet de senaste 3 minuterna
+  header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
+  $live = json_decode((string)@file_get_contents(__DIR__ . '/data/live.json'), true) ?: [];
+  $sidor = []; $kall = []; $antal = 0;
+  foreach ($live as $v) { if (time() - ($v['t'] ?? 0) > 180) continue; $antal++; $sidor[$v['p'] ?? '/'] = ($sidor[$v['p'] ?? '/'] ?? 0) + 1; if (!empty($v['k'])) $kall[$v['k']] = ($kall[$v['k']] ?? 0) + 1; }
+  arsort($sidor); arsort($kall);
+  exit(json_encode(['antal' => $antal, 'sidor' => $sidor, 'kallor' => $kall], JSON_UNESCAPED_UNICODE));
+}
 
 $manad = preg_match('/^\d{4}-\d{2}$/', $_GET['m'] ?? '') ? $_GET['m'] : date('Y-m');
 $fil = __DIR__ . '/data/stat-' . $manad . '.json';
@@ -59,6 +67,22 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;ove
 h2{font-size:18px;margin:22px 0 4px}nav a{margin-right:10px;color:#0E2A47}@media(max-width:600px){.k{grid-template-columns:1fr 1fr}}</style></head><body>
 <header><b>JÄMFÖRA</b> PRIVATLEASING · statistik <?= $h($manad) ?></header><main>
 <nav><?php foreach ($filer as $f) { $m = substr(basename($f), 5, 7); echo '<a href="' . $q . '&m=' . $h($m) . '">' . $h($m) . '</a>'; } ?></nav>
+<div id="live" style="margin-top:12px;padding:14px 16px;border-radius:14px;background:#0E2A47;color:#fff"><b style="font-size:15px"><span id="liveprick" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2EC4B6;margin-right:8px"></span>Just nu på sajten: <span id="liveantal" style="font-size:22px">…</span></b><div id="livemer" style="font-size:13px;margin-top:6px;opacity:.85"></div></div>
+<script>
+(function () {
+  const url = location.pathname + location.search + "&live=1";
+  async function hamta() {
+    try {
+      const r = await fetch(url, { cache: "no-store" }); const d = await r.json();
+      document.getElementById("liveantal").textContent = d.antal;
+      const s = Object.entries(d.sidor).slice(0, 5).map(([p, n]) => p.replace(/^\//, "").replace(".html", "") + (n > 1 ? " (" + n + ")" : "")).join(", ");
+      const k = Object.entries(d.kallor).map(([p, n]) => p + " " + n).join(", ");
+      document.getElementById("livemer").textContent = d.antal ? ("Sidor: " + s + (k ? " · Kom från: " + k : "")) : "Ingen just nu. Uppdateras var 15:e sekund.";
+    } catch (e) {}
+  }
+  hamta(); setInterval(hamta, 15000);
+})();
+</script>
 <div class="k" style="margin-top:12px">
 <div><small>Besökare</small><b><?= $n($besSum) ?></b><i>i dag <?= $n($bes[date('Y-m-d')] ?? 0) ?></i></div>
 <div><small>Besökare som klickat vidare</small><b><?= $n($klkSum) ?></b><i>i dag <?= $n($klk[date('Y-m-d')] ?? 0) ?></i></div>
