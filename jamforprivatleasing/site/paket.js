@@ -57,6 +57,19 @@ function ut(url) {
 }
 function rel(url) { return arAff(url) ? "sponsored noopener" : "noopener"; }
 
+// ---- Bilförsäkring ----
+// När du blivit godkänd i ett försäkringsprogram: klistra in spårningslänken och namnet nedan.
+// Då visas knappen "Jämför bilförsäkring" (märkt Annons) på modellsidorna och på guiden. Tomt = ingen knapp.
+const FORSAKRING = { namn: "", lank: "" };
+function visaForsakring() {
+  if (!FORSAKRING.lank) return;
+  document.querySelectorAll("[data-forsakring]").forEach(el => {
+    const bil = el.dataset.forsakring;
+    el.innerHTML = '<p class="forsknapp"><a class="cta" href="' + FORSAKRING.lank + '" target="_blank" rel="sponsored noopener">Jämför bilförsäkring' + (bil ? " för " + bil.replace(/[<>&"]/g, "") : "") + ' ↗</a><small>Annons' + (FORSAKRING.namn ? " – " + FORSAKRING.namn.replace(/[<>&"]/g, "") : "") + '</small></p>';
+  });
+}
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", visaForsakring) : visaForsakring();
+
 ;
 // Bildkälla för bilarna.
 //

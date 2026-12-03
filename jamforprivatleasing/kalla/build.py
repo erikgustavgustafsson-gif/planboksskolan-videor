@@ -149,7 +149,7 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
   <footer class="sidfot">
     <div class="wrap fotrad">
       <div><a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
-      <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a></div>
+      <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a></div>
       <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="rakna.html">Räkna på kostnaden</a></div>
       <div><b>Företag</b><span id="fotforetag"></span></div>
     </div>
@@ -600,6 +600,38 @@ sidor["rakna.html"] = sida(
   </main>""",
     aktiv="rakna.html", sida_typ="rakna", ld=[brod_ld(("rakna.html", "Räkna"))])
 
+# ---------- Bilförsäkring vid privatleasing ----------
+FORS_FR = [
+    ("Ingår försäkring i privatleasing?", "Ibland, men oftast inte. Det skiljer sig mellan erbjudanden, så kontrollera alltid vad som står i ditt leasingavtal. När försäkring ingår i ett erbjudande här på sajten står det på erbjudandet."),
+    ("Behöver jag helförsäkring när jag privatleasar?", "En helförsäkring består av halvförsäkring och vagnskadeförsäkring. De flesta nya bilar har tre års vagnskadegaranti, och då räcker det normalt med en halvförsäkring för att få ett skydd som motsvarar en helförsäkring. Leasingavtalet avgör vad som krävs."),
+    ("Vad är trafikförsäkring, halvförsäkring och helförsäkring?", "Trafikförsäkringen är obligatorisk och ersätter personskador och skador på annans egendom. Halvförsäkringen lägger till bland annat stöld, brand, glas, rättsskydd och maskinskada. Helförsäkringen lägger till vagnskada, alltså skador på din egen bil vid till exempel en krock."),
+    ("Vem äger bilen när jag privatleasar?", "Leasingbolaget äger bilen och du står som brukare. Det är du som tecknar och betalar försäkringen, om den inte ingår i avtalet."),
+    ("Måste jag ta märkesförsäkringen som handlaren erbjuder?", "Nej. Handlaren erbjuder ofta en märkesförsäkring, men du kan jämföra med andra försäkringsbolag. Kontrollera att försäkringen uppfyller kraven i leasingavtalet."),
+    ("Behöver jag leasingskydd eller självriskförsäkring?", "Det är frivilliga tilläggsförsäkringar som du inte måste ha för att privatleasa. De kan ersätta till exempel självrisk eller kostnader vid återlämning. Läs villkoren och jämför priset med vad du faktiskt får."),
+]
+sidor["bilforsakring-privatleasing.html"] = sida(
+    "bilforsakring-privatleasing.html",
+    "Bilförsäkring vid privatleasing – vad krävs och vad ingår?",
+    "Ingår försäkring i privatleasing? Behöver du helförsäkring? Så fungerar trafik-, halv- och helförsäkring, vagnskadegaranti och märkesförsäkring när du leasar en ny bil.",
+    sidhuvud("Bilförsäkring vid privatleasing", "Försäkringen ingår oftast inte i månadspriset. Här är det du behöver veta innan du skriver på.", brod((None, "Bilförsäkring vid privatleasing")))
+    + """
+  <main class="wrap textsida" style="padding: 0 16px;">
+    <h2>Det viktigaste i korthet</h2>
+    <ul>
+      <li><b>Försäkringen ingår oftast inte</b> i privatleasingen. Kolla alltid vad ditt avtal säger.</li>
+      <li><b>Nya bilar har oftast tre års vagnskadegaranti.</b> Då räcker normalt en halvförsäkring för ett skydd som motsvarar en helförsäkring.</li>
+      <li><b>Du behöver inte ta handlarens märkesförsäkring.</b> Jämför med andra bolag, men se till att avtalets krav uppfylls.</li>
+      <li><b>Räkna med försäkringen</b> när du jämför. På varje modellsida kan du lägga till din försäkringskostnad, så räknas priserna om.</li>
+    </ul>
+    <div data-forsakring=""></div>
+    <h2>Frågor och svar</h2>
+""" + "".join(f"    <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>\n" for q, a in FORS_FR) + """
+    <p style="color:var(--t-dampad);font-size:14px">Källor: Konsumenternas Försäkringsbyrå (konsumenternas.se) om bilförsäkringar och försäkring vid leasing. Det är alltid ditt leasingavtal och försäkringsvillkoren som gäller.</p>
+  </main>""",
+    sida_typ="guide",
+    ld=[brod_ld(("bilforsakring-privatleasing.html", "Bilförsäkring vid privatleasing")),
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FORS_FR]}])
+
 # ---------- Så jämför vi ----------
 sidor["sa-jamfor-vi.html"] = sida(
     "sa-jamfor-vi.html",
@@ -779,6 +811,7 @@ for key, lst in sorted(MOD.items()):
     <section id="jamfor"><h2 class="jmfrub">{erb} på {html.escape(namn)}</h2><ol class="jmfstatisk">{statisk}</ol></section>
     <p class="jmfmer"><a href="{mfil}">Alla {html.escape(marke)}-erbjudanden →</a> · <a href="alla-bilar.html">Jämför alla bilar →</a> · <a href="sa-jamfor-vi.html">Så jämför vi →</a></p>
     {CHECKLISTA}
+    <section class="info alla forsruta"><h2>Glöm inte försäkringen</h2><p>Försäkringen ingår oftast inte i privatleasingen – och när den gör det står det på erbjudandet. Nya bilar har oftast tre års vagnskadegaranti, och då räcker en halvförsäkring för ett skydd som motsvarar en helförsäkring. Kolla alltid vad ditt leasingavtal kräver.</p><p><a href="bilforsakring-privatleasing.html">Så fungerar bilförsäkring vid privatleasing →</a></p><div data-forsakring="{html.escape(marke + ' ' + namn)}"></div></section>
     {faqhtml}
     {VILLKOR}
   </main>""" + relaterat,

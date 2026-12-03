@@ -1545,3 +1545,7 @@ html[data-tema="mork"] .jmfmerinfo a, html[data-tema="mork"] .jmfkort p a:not(.c
 .jmfversion .jmfvrub { margin: 0; font-weight: 700; color: var(--textljus); }
 html[data-tema="ljus"] .jmfversion { background: var(--t-yta); border-color: var(--t-linje); }
 html[data-tema="ljus"] .jmfversion .jmfvrub { color: var(--t-text); }
+/* Försäkringsruta (3 dec) */
+.forsruta { margin: 18px 0; }
+.forsknapp { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.forsknapp small { color: var(--t-dampad, #5B6478); font-size: 13px; }
