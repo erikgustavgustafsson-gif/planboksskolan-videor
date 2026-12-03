@@ -27,7 +27,9 @@ $H = ['visa' => 'Sidvisningar', 'utlank' => 'Klick till erbjudanden', 'kontakt-a
 $sum = array_fill_keys(array_keys($H), 0);
 foreach ($dagar as $v) foreach ($sum as $k => $_) $sum[$k] += $v[$k] ?? 0;
 $idag = $dagar[date('Y-m-d')] ?? [];
-$bes = array_map('count', $d['besokare'] ?? []); $klk = array_map('count', $d['klickare'] ?? []);
+$bes = array_map('count', $d['besokare'] ?? []);
+// Från 4 dec 2026 räknas bara besökare som scrollat, tryckt eller stannat 10 sekunder (robotar som bara hämtar sidan räknas bort)
+if (!empty($d['manniskor'])) { $forsta = min(array_keys($d['manniskor'])); foreach ($bes as $dg => $_) if ($dg >= $forsta) $bes[$dg] = count($d['manniskor'][$dg] ?? []); } $klk = array_map('count', $d['klickare'] ?? []);
 $besSum = array_sum($bes); $klkSum = array_sum($klk);
 // Äldre rader där ChatGPT räknades som "Kampanjlänk: chatgpt.com" slås ihop med ChatGPT
 foreach (['kallor', 'kallpers', 'landning'] as $_f) if (isset($d[$_f]['Kampanjlänk: chatgpt.com'])) {
@@ -111,4 +113,4 @@ foreach (array_slice($land, 0, 6, true) as $kn => $sidorK): arsort($sidorK); ?>
 <table><tr><th>Sida</th><th class="r">Visningar</th></tr><?php foreach (array_slice($sidor, 0, 25, true) as $s => $x): ?><tr><td><?= $h($s) ?></td><td class="r"><?= $n($x) ?></td></tr><?php endforeach; if (!$sidor) echo '<tr><td colspan="2">–</td></tr>'; ?></table>
 <h2>Bilar som fått klick</h2>
 <table><tr><th>Bil</th><th class="r">Klick och kontakter</th></tr><?php foreach (array_slice($bilar, 0, 25, true) as $b => $x): ?><tr><td><?= $h($b) ?></td><td class="r"><?= $n($x) ?></td></tr><?php endforeach; if (!$bilar) echo '<tr><td colspan="2">–</td></tr>'; ?></table>
-<p style="color:#5B6478;font-size:13px">Räknas av sajten själv, utan kakor. IP-adresser sparas aldrig – besökare räknas med en kod som byts varje dygn. Sökrobotar och testprogram räknas inte, och "Besökare" räknas från 2 december 2026. Ett besök över flera dagar räknas en gång per dag. Google Analytics räknar bara besökare som godkänt kakor, så siffrorna där blir lägre.</p></main></body></html>
+<p style="color:#5B6478;font-size:13px">Räknas av sajten själv, utan kakor. IP-adresser sparas aldrig – besökare räknas med en kod som byts varje dygn. Sökrobotar och testprogram räknas inte, och "Besökare" räknas från 2 december 2026. Från 4 december 2026 räknas bara besökare som scrollat, tryckt eller haft sidan öppen i 10 sekunder – program och AI-tjänster som bara hämtar sidan räknas bort (de syns fortfarande som sidvisningar). Ett besök över flera dagar räknas en gång per dag. Google Analytics räknar bara besökare som godkänt kakor, så siffrorna där blir lägre.</p></main></body></html>

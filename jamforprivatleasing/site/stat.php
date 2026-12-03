@@ -8,7 +8,7 @@ if ($ua === '' || empty($_SERVER['HTTP_ACCEPT_LANGUAGE'])
     || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless|lighthouse|pagespeed|inspectiontool|googleother|gtmetrix|facebookexternalhit|semrush|ahrefs|dataforseo|bytespider|gptbot|claude|chatgpt|perplexity|phantom|selenium|puppeteer|playwright|scrapy|httpclient|axios|node-fetch|go-http|java\//i', $ua)) { http_response_code(204); exit; }
 
 $handelse = $_POST['t'] ?? $_GET['t'] ?? 'visa';
-$TILLATNA = ['visa', 'konf', 'bestall', 'utlank', 'kontaktruta', 'kontakt-ring', 'kontakt-sms', 'kontakt-mejl', 'kontakt-annons', 'kontakt-skickat', 'sparad', 'puls'];
+$TILLATNA = ['visa', 'konf', 'bestall', 'utlank', 'kontaktruta', 'kontakt-ring', 'kontakt-sms', 'kontakt-mejl', 'kontakt-annons', 'kontakt-skickat', 'sparad', 'puls', 'aktiv'];
 if (!in_array($handelse, $TILLATNA, true)) { http_response_code(204); exit; }
 $sida = $_POST['p'] ?? $_GET['p'] ?? '/';
 $sida = preg_replace('/[^a-z0-9\-\/\.]/', '', strtolower(substr($sida, 0, 80)));
@@ -26,7 +26,7 @@ $salt = @file_get_contents($saltfil);
 if (!$salt) { $salt = bin2hex(random_bytes(16)); @file_put_contents($saltfil, $salt); foreach (glob($mapp . '/salt-*') ?: [] as $g) if ($g !== $saltfil) @unlink($g); }
 $kod = substr(hash('sha256', $salt . '|' . ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . $ua), 0, 12);
 // ---- Live: vilka som är på sajten just nu (senaste minuterna). Egen liten fil som rensas hela tiden. ----
-$arIn = $handelse === 'visa' && ($_POST['in'] ?? '') === '1';
+$arIn = $handelse === 'aktiv' && ($_POST['in'] ?? '') === '1';   // källan räknas när besökaren visat att den är en människa
 $kalla = '';
 if ($arIn) {
   $ref = strtolower(preg_replace('/[^a-z0-9.\-]/i', '', substr($_POST['r'] ?? '', 0, 80)));
@@ -48,7 +48,8 @@ if ($lf) {
   $live = json_decode(stream_get_contents($lf) ?: '{}', true) ?: [];
   $nu = time();
   foreach ($live as $k => $v) if ($nu - ($v['t'] ?? 0) > 300) unset($live[$k]);
-  if (count($live) < 2000) $live[$kod] = ['t' => $nu, 'p' => $handelse === 'puls' ? ($live[$kod]['p'] ?? $sida) : $sida, 'k' => $kalla !== '' ? $kalla : ($live[$kod]['k'] ?? '')];
+  // Live visar bara besökare som gjort något (scrollat, tryckt) – inte robotar som bara hämtar sidan
+  if (count($live) < 2000 && (isset($live[$kod]) || !in_array($handelse, ['visa', 'puls'], true))) $live[$kod] = ['t' => $nu, 'p' => $handelse === 'puls' ? ($live[$kod]['p'] ?? $sida) : $sida, 'k' => $kalla !== '' ? $kalla : ($live[$kod]['k'] ?? '')];
   ftruncate($lf, 0); rewind($lf); fwrite($lf, json_encode($live, JSON_UNESCAPED_UNICODE)); fflush($lf); flock($lf, LOCK_UN); fclose($lf);
 }
 if ($handelse === 'puls') { http_response_code(204); exit; }   // pulsen räknas bara live, inte i månadsstatistiken
@@ -61,6 +62,7 @@ $data = json_decode(stream_get_contents($fp) ?: '{}', true) ?: [];
 $antal = ($data['besokare'][$dag][$kod] ?? 0) + 1;
 if ($antal > 400) { flock($fp, LOCK_UN); fclose($fp); http_response_code(204); exit; }   // orimligt många händelser från samma besökare = ett program
 $data['besokare'][$dag][$kod] = $antal;
+if ($handelse !== 'visa') $data['manniskor'][$dag][$kod] = 1;   // har scrollat, tryckt eller klickat = riktig besökare
 if ($handelse === 'utlank' || $handelse === 'kontakt-annons') { $data['klickare'][$dag][$kod] = 1; if ($saljare !== '') $data['saljklick'][$saljare][$dag][$kod] = 1; }
 $data['dagar'][$dag][$handelse] = ($data['dagar'][$dag][$handelse] ?? 0) + 1;
 // Varifrån besökaren kom (bara när besöket börjar): domänen på sidan innan, grupperad. Hela adressen sparas aldrig.

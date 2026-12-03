@@ -129,7 +129,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         if (localStorage.getItem("jp_intern") === "1") return;
         if (navigator.webdriver) return;   // automatiserade webbläsare (testverktyg, robotar) räknas inte   // ägarens egna besök räknas inte (sätts med ?intern=1)
         const d = new URLSearchParams({ t, p: location.pathname });
-        if (t === "visa") {   // varifrån besökaren kom: bara domänen på sidan innan (t.ex. google.com), aldrig hela adressen
+        if (t === "aktiv") {   // varifrån besökaren kom: bara domänen på sidan innan (t.ex. google.com), aldrig hela adressen
           let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
           if (ref !== location.hostname) {
             d.set("in", "1"); d.set("r", ref);
@@ -153,6 +153,13 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       }
     } catch (e) {}
     stat("visa");
+    // Räkna besökaren som en människa först när den gör något: scrollar, trycker, klickar, skriver – eller har sidan synlig i 10 sekunder.
+    // Robotar och AI-tjänster som bara hämtar sidan räknas då som sidvisning men inte som besökare.
+    (() => { let klar = false, synlig = 0;
+      const aktiv = () => { if (klar) return; klar = true; ["scroll", "pointerdown", "touchstart", "keydown"].forEach(h => removeEventListener(h, aktiv, true)); clearInterval(tid); stat("aktiv"); };
+      ["scroll", "pointerdown", "touchstart", "keydown"].forEach(h => addEventListener(h, aktiv, { capture: true, passive: true }));
+      const tid = setInterval(() => { if (document.visibilityState === "visible" && (synlig += 1) >= 10) aktiv(); }, 1000);
+    })();
     // Puls för "just nu"-räkningen i statistiken: en gång i minuten medan sidan är öppen och synlig, högst 30 minuter
     (() => { let n = 0; const tid = setInterval(() => { if (++n > 30) return clearInterval(tid); if (document.visibilityState === "visible") stat("puls"); }, 60000); })();
     // Vilket erbjudande en utlänk går till – så att statistiken kan räknas per säljare
