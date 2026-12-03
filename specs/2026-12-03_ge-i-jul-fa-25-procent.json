@@ -1,0 +1,78 @@
+{
+  "slug": "2026-12-03_ge-i-jul-fa-25-procent",
+  "title": "Skänker du pengar i jul? Få 25 % tillbaka på skatten",
+  "caption": "Ger du pengar till välgörenhet i jul? Då kan du få 25 % tillbaka på skatten 🎁 Ge 12 000 kr till en godkänd mottagare = 3 000 kr i skattereduktion. Minst 2 000 kr på året, minst 200 kr per gåva – och lämna ditt personnummer.\n\nVem ger du till i år? 👇\n\n#välgörenhet #skatt #jul #privatekonomi #plånboksskolan",
+  "pinned_comment": "Skatteverket: skattereduktion med 25 % av gåvobeloppet, högst 3 000 kr per år (= gåvor på 12 000 kr). Du måste ge minst 2 000 kr under året och minst 200 kr per gåvotillfälle, till en mottagare som är godkänd av Skatteverket när du ger gåvan (listan finns på skatteverket.se). Bara pengar, inte saker. Du ska fylla 18 senast 31 december. Lämna ditt personnummer så blir beloppet förifyllt i deklarationen. Gäller gåvor du ger under året – vill du få reduktion för 2026 ska gåvan ges senast 31 december.",
+  "sources": [
+    "https://www.skatteverket.se/privat/skatter/arbeteochinkomst/skattereduktioner/skattereduktionforgavor.4.5fc8c94513259a4ba1d800064144.html (ändrad 2026-11-26: 25 %, högst 3 000 kr = 12 000 kr i gåvor, minst 2 000 kr/år, minst 200 kr per tillfälle, godkänd mottagare, förifyllt)",
+    "https://seb.se/privat/livet/ekonominyheter/tips-infor-arsskiftet (2026-11-30: gåvoskattereduktion 25 %, max 3 000 kr, inför årsskiftet)"
+  ],
+  "cover": {
+    "title": [
+      "SKÄNKER DU",
+      "PENGAR I JUL?"
+    ],
+    "pill": "Skattereduktion för gåvor",
+    "label": "Ge 12 000 kr =",
+    "big": "3 000 kr tillbaka",
+    "big_color": "green"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Skänker du pengar i jul? Då får du en fjärdedel tillbaka på skatten.",
+      "kicker": "SKÄNKER DU I JUL?",
+      "big": "25 % TILLBAKA",
+      "sub": "på skatten",
+      "punch": [
+        "Från",
+        "Skatteverket."
+      ]
+    },
+    {
+      "type": "number",
+      "say": "Ge tolvtusen kronor, få tretusen tillbaka.",
+      "top": "Gåva: 12 000 kr",
+      "value": 3000,
+      "suffix": " kr",
+      "color": "green",
+      "sub": "tillbaka på skatten"
+    },
+    {
+      "type": "cards",
+      "say": "Minst tvåtusen på året och tvåhundra per gåva. Lämna personnumret.",
+      "title": "SÅ FUNKAR DET",
+      "cards": [
+        [
+          "Minst 2 000 kr",
+          "under året"
+        ],
+        [
+          "Minst 200 kr",
+          "per gåva"
+        ],
+        [
+          "Personnummer",
+          "så blir det förifyllt"
+        ]
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "Mottagaren ska vara godkänd av Skatteverket. Ge senast nyårsafton.",
+      "title": "KOLLA FÖRST",
+      "lines": [
+        "Godkänd mottagare"
+      ],
+      "highlight": "SENAST 31 DEC",
+      "chip": "lista på skatteverket.se"
+    },
+    {
+      "type": "cta",
+      "say": "Ge smart i jul, och följ Plånboksskolan.",
+      "line1": "Ge smart",
+      "big": "I JUL.",
+      "line2": "Följ Plånboksskolan"
+    }
+  ]
+}
