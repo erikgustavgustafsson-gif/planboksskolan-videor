@@ -11,7 +11,7 @@
   ]
  },
  "Dacia": {
-  "n": 72,
+  "n": 75,
   "min": 1990,
   "mod": "Sandero",
   "driv": [
@@ -20,7 +20,7 @@
   ]
  },
  "Ford": {
-  "n": 59,
+  "n": 64,
   "min": 3495,
   "mod": "Puma Gen-E",
   "driv": [
@@ -38,7 +38,7 @@
   ]
  },
  "Hyundai": {
-  "n": 249,
+  "n": 252,
   "min": 2395,
   "mod": "i20",
   "driv": [
@@ -49,7 +49,7 @@
   ]
  },
  "Kia": {
-  "n": 389,
+  "n": 388,
   "min": 2896,
   "mod": "EV2",
   "driv": [
@@ -68,7 +68,7 @@
   ]
  },
  "MINI": {
-  "n": 25,
+  "n": 27,
   "min": 2995,
   "mod": "Cooper",
   "driv": [
@@ -99,7 +99,7 @@
   ]
  },
  "Renault": {
-  "n": 100,
+  "n": 101,
   "min": 3090,
   "mod": "4 E-Tech",
   "driv": [
@@ -107,6 +107,14 @@
    "Hybrid",
    "Bensin",
    "Laddhybrid"
+  ]
+ },
+ "Smart": {
+  "n": 1,
+  "min": 10988,
+  "mod": "#5",
+  "driv": [
+   "El"
   ]
  },
  "Subaru": {
@@ -119,7 +127,7 @@
  },
  "Audi": {
   "n": 134,
-  "min": 2695,
+  "min": 2795,
   "mod": "A3 Sportback",
   "driv": [
    "El",
@@ -130,7 +138,7 @@
   ]
  },
  "BYD": {
-  "n": 38,
+  "n": 39,
   "min": 3290,
   "mod": "Dolphin G",
   "driv": [
@@ -150,7 +158,7 @@
   ]
  },
  "Cupra": {
-  "n": 53,
+  "n": 54,
   "min": 2495,
   "mod": "Formentor",
   "driv": [
@@ -296,7 +304,7 @@
   ]
  },
  "Volvo": {
-  "n": 59,
+  "n": 65,
   "min": 3790,
   "mod": "EX30",
   "driv": [
