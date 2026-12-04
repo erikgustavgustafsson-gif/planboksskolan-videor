@@ -31,6 +31,24 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       }
     } catch (e) {}
     stat("visa");
+    // Prisbevakningen kontrolleras högst en gång per dygn på servern; första besökaren för dagen knuffar igång den
+    try { const dag = new Date().toISOString().slice(0, 10); if (/^(www\.)?jamforprivatleasing\.se$/.test(location.hostname) && localStorage.getItem("jp_bevkor") !== dag) { localStorage.setItem("jp_bevkor", dag); fetch("/bevaka.php?kor=1").catch(() => {}); } } catch (e) {}
+    // ---------- Prisbevakning (formuläret på modellsidan -> bevaka.php) ----------
+    const bevForm = document.getElementById("bevakaform");
+    if (bevForm) bevForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const svar = bevForm.querySelector(".bevsvar"), knapp = bevForm.querySelector("button");
+      const visa = (t, ok) => { svar.hidden = false; svar.textContent = t; svar.className = "bevsvar " + (ok ? "ok" : "fel"); };
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(bevForm.epost.value.trim())) return visa("Skriv en giltig e-postadress.", false);
+      if (!bevForm.samtycke.checked) return visa("Kryssa i rutan så att vi får mejla dig när priset sänks.", false);
+      knapp.disabled = true;
+      try {
+        const d = new FormData(bevForm); d.set("mkey", bevForm.dataset.mkey); d.set("namn", bevForm.dataset.namn);
+        const r = await (await fetch("/bevaka.php", { method: "POST", body: d })).json();
+        visa(r.message, r.success); if (r.success) { bevForm.epost.value = ""; bevForm.samtycke.checked = false; stat("bevakning"); }
+      } catch (err) { visa("Det gick inte att spara just nu. Försök igen om en stund.", false); }
+      knapp.disabled = false;
+    });
     // Räkna besökaren som en människa först när den gör något: scrollar, trycker, klickar, skriver – eller har sidan synlig i 10 sekunder.
     // Robotar och AI-tjänster som bara hämtar sidan räknas då som sidvisning men inte som besökare.
     (() => { let klar = false, synlig = 0;

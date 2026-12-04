@@ -91,7 +91,8 @@ h2{font-size:18px;margin:22px 0 4px}nav a{margin-right:10px;color:#0E2A47}@media
 <div><small>Sidvisningar</small><b><?= $n($sum['visa']) ?></b><i>i dag <?= $n($idag['visa'] ?? 0) ?></i></div>
 <div><small>Klick till erbjudanden</small><b><?= $n($sum['utlank'] + $sum['kontakt-annons']) ?></b><i>i dag <?= $n(($idag['utlank'] ?? 0) + ($idag['kontakt-annons'] ?? 0)) ?></i></div>
 <div><small>Kontakt med säljare</small><b><?= $n($sum['kontakt-ring'] + $sum['kontakt-sms'] + $sum['kontakt-mejl'] + $sum['kontakt-skickat']) ?></b><i>ring, sms, mejl, förfrågan</i></div>
-<div><small>Sparade bilar</small><b><?= $n($sum['sparad']) ?></b><i>i dag <?= $n($idag['sparad'] ?? 0) ?></i></div>
+<?php $bevd = json_decode((string)@file_get_contents(__DIR__ . '/data/bevakning.json'), true)['bev'] ?? []; $bevOk = count(array_filter($bevd, fn($x) => !empty($x['ok']))); ?>
+<div><small>Prisbevakningar</small><b><?= $n($bevOk) ?></b><i>bekräftade · <?= $n(count($bevd) - $bevOk) ?> väntar · i dag <?= $n($idag['bevakning'] ?? 0) ?> nya</i></div>
 <div><small>Konton totalt</small><b><?= $n($kTot) ?></b><i>aktiva senaste 30 dagarna <?= $n($kAktiva) ?></i></div>
 <div><small>Nya konton <?= $h($manad) ?></small><b><?= $n($kManad) ?></b><i>i dag <?= $n($kIdag) ?></i></div>
 </div>

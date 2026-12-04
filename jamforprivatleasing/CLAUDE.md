@@ -67,7 +67,7 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 
 ## Kakor och mätning (13 nov 2026)
 - `site/samtycke.js` innehåller kakrutan och Eriks ID:n (objektet `SPARNING`; Google Analytics `G-LX38W0PK9Q` är påslaget, övriga tomma = avstängda). **Ändra aldrig ID:na och skriv aldrig över filen.** Inget får laddas från andra företag utanför den filen – allt sådant kräver besökarens samtycke.
-- Slås fler tjänster på (Ads, Meta, TikTok, AdSense) måste integritetspolicyn uppdateras samtidigt. Prisbevakningen (bevaka.php) ligger kvar på grenen `kakor-senare`.
+- Slås fler tjänster på (Ads, Meta, TikTok, AdSense) måste integritetspolicyn uppdateras samtidigt. Prisbevakningen (`site/bevaka.php`, formuläret på modellsidorna) är live från 4 dec 2026: dubbel opt-in, adresserna i `data/bevakning.json` på servern (aldrig i repot), jämför mot `prishistorik.js` en gång per dygn. Ändra inte reglerna (bekräftelse, avslutslänk, radering efter 7 dagar/12 månader) och lägg aldrig till nyhetsbrev utan samtycke och uppdaterad integritetspolicy.
 - Nya bilbilder: se punkt 4 under Daglig körning (tillverkarnas bilder). Det gamla friläggningsflödet i `verktyg/bildflode/` används inte längre.
 
 ## Konto och kontakt med säljare (16 nov 2026)

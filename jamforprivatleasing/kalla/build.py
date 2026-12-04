@@ -755,12 +755,14 @@ for key, lst in sorted(MOD.items()):
     driv = sorted({b["drivmedel"] for b in lst})
     okanda = sum(1 for b in lst if b["milokand"])
     # Direkt svar – står i sidans HTML så att det går att läsa utan JavaScript
+    # Första meningen svarar rakt på "vad kostar billigaste privatleasingen av X just nu?" – så att AI-tjänster och Google kan citera den direkt
+    bbmil = "körsträcka enligt handlaren" if bb["milokand"] else f"""{bb["mil"]:,}""".replace(",", " ") + " mil/år"
+    svar = f'Billigaste privatleasingen av {hel} just nu: <b>{kr(st["min"])}/mån</b> hos {html.escape(SALJARE(bb))} (36 mån, {bbmil}, faktisk kostnad med insats och avgifter).'
     if st["n"] == 1:
-        svar = f'Just nu finns <b>ett erbjudande</b> på {hel}: <b>{kr(st["min"])}/mån</b> i faktisk kostnad hos {html.escape(SALJARE(bb))}.'
+        svar += ' Det är det enda erbjudandet på modellen just nu.'
     else:
-        svar = (f'Just nu finns <b>{erb}</b> på {hel} från {lista_ord(st["saljare"], "säljare", "säljare")}. '
-                f'Billigast är {html.escape(SALJARE(bb))} med <b>{kr(st["min"])}/mån</b> i faktisk kostnad. Snittet är {kr(st["snitt"])}/mån och det dyraste kostar {kr(st["max"])}/mån.')
-    svar += f' Insats och avgifter är inräknade. Kontrollerat {KONTROLL}.'
+        svar += (f' Vi jämför <b>{erb}</b> från {lista_ord(st["saljare"], "säljare", "säljare")}: snittet är {kr(st["snitt"])}/mån och det dyraste kostar {kr(st["max"])}/mån.')
+    svar += f' Kontrollerat {KONTROLL}.'
     rutor = (f'<div class="jmfstats"><div><small>Lägst</small><b>{kr(st["min"])}</b></div><div><small>Snitt</small><b>{kr(st["snitt"])}</b></div>'
              f'<div><small>Högst</small><b>{kr(st["max"])}</b></div><div><small>Säljare</small><b>{st["saljare"]}</b></div></div>') if st["n"] > 1 else ""
     statisk = "".join(
@@ -809,6 +811,16 @@ for key, lst in sorted(MOD.items()):
     <p class="direktsvar">{svar}</p>
     {rutor}
     <section id="jamfor"><h2 class="jmfrub">{erb} på {html.escape(namn)}</h2><ol class="jmfstatisk">{statisk}</ol></section>
+    <section class="bevaka" id="bevaka">
+      <h2>Bevaka priset på {hel}</h2>
+      <p>Få ett mejl när det billigaste erbjudandet blir lägre än i dag. Gratis, och du avslutar med ett klick.</p>
+      <form id="bevakaform" data-mkey="{key}" data-namn="{hel}" novalidate>
+        <input type="text" name="webbplats" tabindex="-1" autocomplete="off" class="honung" aria-hidden="true">
+        <div class="bevrad"><input type="email" name="epost" required placeholder="din@epost.se" aria-label="Din e-postadress" autocomplete="email"><button type="submit" class="cta">Bevaka priset</button></div>
+        <label class="bevkryss"><input type="checkbox" name="samtycke" value="1" required> <span>Ja, mejla mig när priset på {hel} sänks. Jag har läst <a href="integritetspolicy.html#bevakning">hur min e-postadress används</a>.</span></label>
+        <p class="bevsvar" role="status" hidden></p>
+      </form>
+    </section>
     <p class="jmfmer"><a href="{mfil}">Alla {html.escape(marke)}-erbjudanden →</a> · <a href="alla-bilar.html">Jämför alla bilar →</a> · <a href="sa-jamfor-vi.html">Så jämför vi →</a></p>
     {CHECKLISTA}
     {faqhtml}

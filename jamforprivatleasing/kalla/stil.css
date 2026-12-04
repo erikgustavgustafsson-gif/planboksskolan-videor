@@ -1558,3 +1558,17 @@ html[data-tema="ljus"] .jmfversion .jmfvrub { color: var(--t-text); }
 .jmfknappar .kontaktknapp:hover { background: rgba(14, 42, 71, .06); }
 html[data-tema] .jmfknappar .kontaktknapp { color: var(--t-text); border-color: currentColor; }
 .jmfknappar .kontaktknapp:focus-visible { outline: 3px solid var(--mint, #2EC4B6); outline-offset: 2px; }
+
+/* Prisbevakning på modellsidan (dec 2026) */
+.bevaka { margin: 22px 0; padding: 18px; border-radius: 16px; background: var(--t-yta, #EEF3F7); border: 1px solid var(--t-linje, #D9E2EA); }
+.bevaka h2 { margin: 0 0 4px; font-size: 20px; color: var(--t-text, #0E2A47); }
+.bevaka > p { margin: 0 0 12px; font-size: 14.5px; color: var(--t-text, #1A2433) !important; opacity: .85; }
+.bevrad { display: flex; gap: 8px; flex-wrap: wrap; }
+.bevrad input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--t-linje, #CBD3DE); background: #fff; color: #1A2433; }
+.bevrad .cta { flex: 0 0 auto; margin: 0; padding: 13px 18px; border-radius: 12px; font-size: 15px; white-space: nowrap; }
+.bevkryss { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: var(--t-text, #1A2433); }
+.bevkryss input { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.bevkryss a { color: var(--t-accent, #0E2A47) !important; font-weight: 700; }
+.honung { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.bevsvar { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+.bevsvar.ok { background: #DDF5EC; color: #0F5132 !important; } .bevsvar.fel { background: #FDEBD3; color: #7A3E00 !important; }
