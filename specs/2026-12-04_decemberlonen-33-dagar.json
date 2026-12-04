@@ -1,0 +1,80 @@
+{
+  "slug": "2026-12-04_decemberlonen-33-dagar",
+  "title": "Decemberlönen kommer tidigt – sen dröjer det 33 dagar",
+  "caption": "Lönen kommer redan 23 december för många – och nästa först 25 januari. 33 dagar på en lön, mitt i julhandeln 🎄 Dela lönen i två på lönedagen och flytta januaripengarna till ett eget konto.\n\nBrukar januari bli tight för dig? 👇\n\n#lön #jul #budget #privatekonomi #plånboksskolan",
+  "pinned_comment": "Många arbetsgivare betalar decemberlönen 23 december eftersom den 25:e är juldagen (t.ex. Handelsbankens lönekalender och Karolinska institutets lönedatum). Januarilönen kommer 25 januari 2027, en måndag. Kolla din egen lönedag med arbetsgivaren – den kan skilja sig. Tips: räkna ut vad du behöver till 25 januari och flytta det till ett separat konto samma dag lönen kommer.",
+  "sources": [
+    "https://www.handelsbanken.se/sv/foretag/konton-betalningar/betala/loner/bryttider (utbetalningsdag december 2026: 23 december)",
+    "https://staff.ki.se/tools-and-support/support-for-hr-staff-and-managers/schedule-primula (lönedag december 2026: 23)",
+    "Kalender: 25 december 2026 = fredag (juldagen), 25 januari 2027 = måndag; 23 dec → 25 jan = 33 dagar"
+  ],
+  "cover": {
+    "title": [
+      "DECEMBERLÖNEN",
+      "KOMMER TIDIGT"
+    ],
+    "pill": "Lön 23 dec → 25 jan",
+    "label": "Till nästa lön:",
+    "big": "33 dagar",
+    "big_color": "yellow"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Decemberlönen kommer redan den tjugotredje. Nästa lön först tjugofemte januari.",
+      "kicker": "LÖNEN KOMMER TIDIGT",
+      "big": "23 DECEMBER",
+      "sub": "nästa lön: 25 januari",
+      "punch": [
+        "Sen blir det",
+        "långt."
+      ]
+    },
+    {
+      "type": "number",
+      "say": "Trettiotre dagar på en enda lön.",
+      "top": "23 dec → 25 jan",
+      "value": 33,
+      "suffix": " dagar",
+      "color": "yellow",
+      "sub": "på en enda lön"
+    },
+    {
+      "type": "cards",
+      "say": "Mitt i julklappar, julmat och nyår.",
+      "title": "SAMTIDIGT SKA DU BETALA",
+      "cards": [
+        [
+          "Julklappar",
+          "till alla"
+        ],
+        [
+          "Julmat",
+          "och nyårsfest"
+        ],
+        [
+          "Hyra & räkningar",
+          "i januari"
+        ]
+      ],
+      "last_red": true
+    },
+    {
+      "type": "statement",
+      "say": "Dela lönen på lönedagen. Flytta januaripengarna till ett eget konto.",
+      "title": "GÖR SÅ HÄR",
+      "lines": [
+        "Dela lönen i två"
+      ],
+      "highlight": "JANUARI → EGET KONTO",
+      "chip": "samma dag lönen kommer"
+    },
+    {
+      "type": "cta",
+      "say": "Klara januari, och följ Plånboksskolan.",
+      "line1": "Klara januari",
+      "big": "PÅ EN LÖN.",
+      "line2": "Följ Plånboksskolan"
+    }
+  ]
+}
