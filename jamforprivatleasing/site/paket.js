@@ -4603,7 +4603,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               ${r.forsakring ? `<span class="ja">Försäkring ingår</span>` : ""}
             </div>` : ""}
             <div class="jmfknappar">
-              ${saljarKontakt(r) ? `<button type="button" class="cta" data-kontakt="${kontaktId(r)}">Kontakta säljaren</button><a class="annonslank" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Annonsen ↗</a>` : `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till erbjudandet ↗</a>`}${arAff(r.url) ? `<small class="annons">Annonslänk</small>` : ""}
+              ${saljarKontakt(r) ? `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till annonsen ↗</a><button type="button" class="kontaktknapp" data-kontakt="${kontaktId(r)}">Kontakta säljaren</button>` : `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till erbjudandet ↗</a>`}${arAff(r.url) ? `<small class="annons">Annonslänk</small>` : ""}
             </div>
             <details class="jmfmerinfo"><summary>Hela kostnaden och villkoren</summary>
               <table>

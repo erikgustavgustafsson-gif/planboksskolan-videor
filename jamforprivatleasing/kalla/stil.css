@@ -1552,3 +1552,9 @@ html[data-tema="ljus"] .jmfversion .jmfvrub { color: var(--t-text); }
 .forsinline { margin: 4px 0 14px; padding: 14px 16px; border-radius: 16px; background: var(--t-yta, #EEF3F7); border: 1px solid var(--t-linje, #D9E2EA); }
 .forsinline p { margin: 0 0 6px; }
 .jmfforsrad { margin: 8px 0 0; }
+
+/* Dec 2026: annonsen är huvudknappen (det besökarna väljer), kontakt är andraknappen */
+.jmfknappar .kontaktknapp { flex: 1 1 200px; background: transparent; border: 2px solid var(--navy); color: var(--navy); font: inherit; font-weight: 700; font-size: 15px; padding: 11px 16px; border-radius: 12px; cursor: pointer; }
+.jmfknappar .kontaktknapp:hover { background: rgba(14, 42, 71, .06); }
+html[data-tema] .jmfknappar .kontaktknapp { color: var(--t-text); border-color: currentColor; }
+.jmfknappar .kontaktknapp:focus-visible { outline: 3px solid var(--mint, #2EC4B6); outline-offset: 2px; }
