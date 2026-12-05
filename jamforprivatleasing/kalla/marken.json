@@ -1,6 +1,6 @@
 {
  "BMW": {
-  "n": 42,
+  "n": 40,
   "min": 2610,
   "mod": "1-serie",
   "driv": [
@@ -11,7 +11,7 @@
   ]
  },
  "Dacia": {
-  "n": 75,
+  "n": 77,
   "min": 1990,
   "mod": "Sandero",
   "driv": [
@@ -38,7 +38,7 @@
   ]
  },
  "Hyundai": {
-  "n": 257,
+  "n": 255,
   "min": 2395,
   "mod": "i20",
   "driv": [
@@ -60,7 +60,7 @@
   ]
  },
  "MG": {
-  "n": 41,
+  "n": 45,
   "min": 2995,
   "mod": "4 EV Urban",
   "driv": [
@@ -99,7 +99,7 @@
   ]
  },
  "Renault": {
-  "n": 100,
+  "n": 101,
   "min": 3090,
   "mod": "4 E-Tech",
   "driv": [
@@ -126,7 +126,7 @@
   ]
  },
  "Audi": {
-  "n": 133,
+  "n": 136,
   "min": 2795,
   "mod": "A3 Sportback",
   "driv": [
@@ -138,7 +138,7 @@
   ]
  },
  "BYD": {
-  "n": 38,
+  "n": 39,
   "min": 3290,
   "mod": "Dolphin G",
   "driv": [
@@ -195,12 +195,11 @@
   ]
  },
  "Lynk & Co": {
-  "n": 2,
+  "n": 1,
   "min": 4895,
   "mod": "01",
   "driv": [
-   "Laddhybrid",
-   "Hybrid"
+   "Laddhybrid"
   ]
  },
  "Mazda": {
@@ -235,7 +234,7 @@
   ]
  },
  "Peugeot": {
-  "n": 299,
+  "n": 298,
   "min": 2399,
   "mod": "2008",
   "driv": [
@@ -293,7 +292,7 @@
   ]
  },
  "Volkswagen": {
-  "n": 243,
+  "n": 244,
   "min": 1995,
   "mod": "Polo",
   "driv": [
