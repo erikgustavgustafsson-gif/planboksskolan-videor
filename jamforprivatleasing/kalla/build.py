@@ -96,7 +96,7 @@ HERO = """<header class="hero foto">
   </header>"""
 
 MENY = [("index.html", "Start"), ("kampanjer.html", "Mest för pengarna"), ("alla-bilar.html", "Alla bilar"),
-        ("marken.html", "Märken"), ("jamfor-bilar.html", "Jämför bilar"), ("rakna.html", "Räkna"), ("guide.html", "Guide"), ("fragor.html", "Frågor & svar"), ("mina-sidor.html", "Logga in")]
+        ("begagnad-privatleasing.html", "Begagnat"), ("marken.html", "Märken"), ("jamfor-bilar.html", "Jämför bilar"), ("rakna.html", "Räkna"), ("guide.html", "Guide"), ("fragor.html", "Frågor & svar"), ("mina-sidor.html", "Logga in")]
 
 
 def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, ogtitel=None, modell="", forval=None):
@@ -150,7 +150,7 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
     <div class="wrap fotrad">
       <div><a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
       <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a></div>
-      <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="rakna.html">Räkna på kostnaden</a></div>
+      <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a></div>
       <div><b>Företag</b><span id="fotforetag"></span></div>
     </div>
   </footer>
@@ -377,7 +377,7 @@ sidor["index.html"] = sida(
       <h2>Därför kan du lita på jämförelsen</h2>
       <ul class="litalista">
         <li><b>Hela kostnaden räknas in.</b> Insats, uppläggningsavgift och aviavgift – ett lågt annonspris kan inte gömma en dyr start.</li>
-        <li><b>Bara riktig privatleasing.</b> Inga billån, ingen företagsleasing och inga begagnade bilar.</li>
+        <li><b>Bara riktig privatleasing.</b> Inga billån och ingen företagsleasing. Begagnade bilar har en <a href="begagnad-privatleasing.html">egen lista</a> och blandas aldrig in.</li>
         <li><b>Vi gissar aldrig.</b> Saknas en uppgift hos säljaren står det "fråga handlaren".</li>
         <li><b>Ingen köper sig en plats.</b> Ordningen bestäms av priset, och annonslänkar är alltid märkta.</li>
       </ul>
@@ -649,7 +649,7 @@ sidor["sa-jamfor-vi.html"] = sida(
     <ul>
       <li><b>Företagsleasing</b> och priser utan moms.</li>
       <li><b>Billån och avbetalning</b> som annonseras som "månadskostnad".</li>
-      <li><b>Begagnade bilar</b> och korta avtal. Vi jämför nya bilar på 36 månader, så att priserna går att ställa mot varandra.</li>
+      <li><b>Begagnade bilar och korta avtal</b> i jämförelsen av nya bilar. Där jämför vi bara nya bilar på 36 månader, så att priserna går att ställa mot varandra. Begagnad privatleasing (12–36 månader) har en <a href="begagnad-privatleasing.html">egen lista</a>.</li>
       <li><b>Priser som kräver elbilspremie eller annan rabatt</b> som inte alla får.</li>
       <li><b>Samma annons flera gånger.</b> Vi visar högst två erbjudanden per säljare och modell.</li>
     </ul>
@@ -855,6 +855,62 @@ try:
 except ImportError:
     print("OBS: Pillow saknas – WebP-bilder skapades inte (pip install pillow)")
 
+# ---------- Begagnad privatleasing (egen lista – blandas aldrig med de nya bilarna) ----------
+# Data: kalla/begagnad.json, skapas av verktyg/gen_bilweb2.py varje natt. Ändra aldrig för hand.
+_BEGF = HIT / "begagnad.json"
+BEG = json.loads(_BEGF.read_text(encoding="utf-8")) if _BEGF.exists() else {"datum": "", "erbjudanden": []}
+def _beg_kort(r):
+    eff = round(r["manad"] + r["insats"] / r["manader"])
+    namn = f'{r["marke"]} {r["modell"]}'
+    bild = (f'<img src="bilder/{r["foto"]}-480.webp" alt="{html.escape(namn)}" width="480" height="360" loading="lazy" decoding="async">'
+            if r["foto"] and (UT / "bilder" / f'{r["foto"]}-480.webp').exists() else f'<span class="begnamnruta">{html.escape(namn)}</span>')
+    fakta = [f'Årsmodell {r["ar"]}' if r["ar"] else "Årsmodell: fråga handlaren",
+             f'{r["matare"]:,} mil på mätaren'.replace(",", " ") if r["matare"] is not None else "Mätarställning: fråga handlaren",
+             r["drivmedel"], f'{r["manader"]} månaders avtal',
+             f'{r["mil"]:,} mil/år ingår'.replace(",", " ") if r["mil"] else "Körsträcka: fråga handlaren"]
+    insats = f'<span class="beginsats">+ {kr(r["insats"])} i insats</span>' if r["insats"] else '<span class="beginsats">Ingen insats</span>'
+    plats = html.escape(r["saljare"]) + (f', {html.escape(r["ort"])}' if r["ort"] and r["ort"] not in r["saljare"] else "")
+    return f"""      <li class="begkort" data-manader="{r['manader']}">
+        <div class="begbild">{bild}</div>
+        <div class="beginfo">
+          <h3>{html.escape(namn)}{f" <small>{html.escape(r[chr(110)+chr(97)+chr(109)+chr(110)])}</small>" if len(r["namn"]) > 3 and r["namn"].lower() != r["modell"].lower() else ""}</h3>
+          <ul class="begfakta">{"".join(f"<li>{html.escape(x)}</li>" for x in fakta)}</ul>
+          <p class="begsaljare">{plats} · annons uppdaterad {html.escape(r["datum"])}</p>
+        </div>
+        <div class="begpris">
+          <b>{kr(r["manad"])}/mån</b>{insats}
+          <span class="begeff">Faktisk kostnad {kr(eff)}/mån i {r["manader"]} mån</span>
+          <a class="knapp" href="{html.escape(r["url"])}" target="_blank" rel="noopener nofollow">Till annonsen</a>
+        </div>
+      </li>
+"""
+_beg = BEG["erbjudanden"]
+_begn = {n: sum(1 for r in _beg if r["manader"] == n) for n in (12, 24, 36)}
+_begtid = " · ".join(f"{n} mån: {_begn[n]}" for n in (12, 24, 36) if _begn[n])
+BEG_FR = [
+    ("Vad är begagnad privatleasing?", "Du hyr en bil som redan har körts en tid, till exempel en demobil eller en bil som kommit tillbaka efter ett tidigare leasingavtal. Upplägget är detsamma som för en ny bil: du betalar en månadshyra och lämnar tillbaka bilen när avtalet är slut."),
+    ("Varför är avtalen kortare?", "Många handlare erbjuder begagnade bilar på 12 eller 24 månader. Därför står avtalstiden på varje erbjudande, och den faktiska kostnaden räknas på just den avtalstiden."),
+    ("Vad ska jag kontrollera innan jag skriver på?", "Bilens skick och mätarställning, vad som gäller för service och garantier, om vagnskadegarantin finns kvar (annars kan du behöva helförsäkring), vilken körsträcka som ingår och vad övermil kostar. Det är alltid handlarens avtal som gäller."),
+]
+sidor["begagnad-privatleasing.html"] = sida(
+    "begagnad-privatleasing.html",
+    f"Begagnad privatleasing – {len(_beg)} begagnade bilar hos handlarna ({MANAD}) | Jämföra Privatleasing",
+    f"Privatleasa en begagnad bil: {len(_beg)} erbjudanden från handlarna med avtalstid, mätarställning och årsmodell, billigast först. Kontrolleras varje dag.",
+    sidhuvud("Begagnad privatleasing", "Begagnade bilar som handlarna erbjuder med privatleasing, billigast först. De hålls helt åtskilda från jämförelsen av nya bilar.", brod((None, "Begagnad privatleasing")))
+    + f"""
+  <main class="wrap textsida begsida" style="padding: 0 16px;">
+    <p class="begsammanfattning"><b>{len(_beg)} erbjudanden</b>{f" ({_begtid})" if _begtid else ""}. Priserna kontrolleras varje dag mot handlarnas annonser. Senaste kontroll: {KONTROLL}.</p>
+    <div class="begregler">
+      <p><b>Så har vi valt ut dem:</b> bara privatleasing för privatpersoner, avtalstid 12, 24 eller 36 månader som står i annonsen, ett månadspris vi kan belägga och en annons som uppdaterats det senaste halvåret. Den faktiska kostnaden är månadshyran plus en eventuell insats utslagen på avtalstiden. Bilden visar modellen, inte den bil som säljs.</p>
+      <p>Avtal med olika längd går inte att jämföra helt rakt av: ett kort avtal kan ha högre månadshyra men binder dig kortare tid.</p>
+    </div>
+""" + (f'    <ol class="beglista">\n{"".join(_beg_kort(r) for r in _beg)}    </ol>\n' if _beg else '    <p>Just nu hittar vi inga begagnade bilar med privatleasing som uppfyller kraven. Titta gärna in igen i morgon.</p>\n') + """    <p class="begmer">Vill du hellre ha en ny bil? <a href="alla-bilar.html">Jämför alla nya bilar →</a></p>
+    <h2>Frågor och svar</h2>
+""" + "".join(f"    <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>\n" for q, a in BEG_FR) + """  </main>""",
+    aktiv="begagnad-privatleasing.html", sida_typ="begagnad",
+    ld=[brod_ld(("begagnad-privatleasing.html", "Begagnad privatleasing")),
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in BEG_FR]}])
+
 # ---------- Skriv ut ----------
 # Texter från den ursprungliga sidan som inte stämmer för en ren jämförelsesajt rättas här (gammal text -> ny text)
 TEXTFIX = {
@@ -864,8 +920,8 @@ TEXTFIX = {
     'vinterhjul om du inte väljer dem som tillval, och kostnader': 'vinterhjul (om de inte ingår), din bilförsäkring, och kostnader',
     'boka en provkörning innan du skickar din beställning. Länken': 'boka en provkörning innan du skriver på avtalet. Länken',
     'Där väljer du färg och tillval, och leasingbolaget': 'Där väljer du färg och utrustning, och leasingbolaget',
-    'Vi jämför i dag bara nya bilar. Fyll gärna i "Hittar du inte din bil?" så hör vi av oss.': 'Vi jämför i dag bara nya bilar.',
-    'Vi jämför i dag bara nya bilar. Fyll gärna i &quot;Hittar du inte din bil?&quot; så hör vi av oss.': 'Vi jämför i dag bara nya bilar.',
+    'Vi jämför i dag bara nya bilar. Fyll gärna i "Hittar du inte din bil?" så hör vi av oss.': 'Våra jämförelser gäller nya bilar, men begagnade bilar med privatleasing hos handlarna har en <a href="begagnad-privatleasing.html">egen lista</a>.',
+    'Vi jämför i dag bara nya bilar. Fyll gärna i &quot;Hittar du inte din bil?&quot; så hör vi av oss.': 'Våra jämförelser gäller nya bilar, men begagnade bilar med privatleasing hos handlarna har en <a href="begagnad-privatleasing.html">egen lista</a>.',
     '<summary>Hur räknar ni ut bästa erbjudande?</summary><p>Vi delar det du betalar till leasingbolaget under 36 månader med bilens nypris. Exempel: betalar du 100 000 kr för en bil som kostar 250 000 kr blir det 40 %. Nypriset är märkets eller handlarens ordinarie pris (inkl. moms) för samma version.</p>':
         '<summary>Hur rangordnar ni erbjudandena?</summary><p>Efter faktisk månadskostnad: allt du betalar till säljaren på 36 månader – hyra, insats eller förhöjd första hyra, uppläggningsavgift, aviavgift och obligatorisk försäkring – delat på 36. Billigast hamnar överst. Ingen kan betala för en bättre plats. För erbjudanden där vi vet bilens nypris visar vi också hur stor del av nypriset du betalar: under 40 % är mycket bra, under 45 % bra.</p>',
     'Märker du att du kör mer kan du ofta ändra körsträckan under avtalstiden – det blir oftast billigare än att betala övermil i efterhand.': 'Vissa leasingbolag låter dig ändra körsträckan under avtalstiden, andra inte – fråga innan du skriver på. Att välja rätt körsträcka från början är oftast billigare än att betala övermil i efterhand.',
@@ -903,7 +959,7 @@ shutil.copy(HIT / "stil.css", UT / "stil.css")
 shutil.copy(HIT / "app.js", UT / "app.js")
 
 ovriga = ["om-oss.html", "villkor.html", "integritetspolicy.html"]
-prio = {"index.html": "1.0", "alla-bilar.html": "0.9", "kampanjer.html": "0.9", "marken.html": "0.7", "guide.html": "0.6", "fragor.html": "0.6"}
+prio = {"index.html": "1.0", "alla-bilar.html": "0.9", "begagnad-privatleasing.html": "0.8", "kampanjer.html": "0.9", "marken.html": "0.7", "guide.html": "0.6", "fragor.html": "0.6"}
 rader = []
 for fil in [f for f in sidor if f != "mina-sidor.html"] + ovriga:
     loc = DOMAN + ("" if fil == "index.html" else fil)

@@ -1572,3 +1572,30 @@ html[data-tema] .jmfknappar .kontaktknapp { color: var(--t-text); border-color: 
 .honung { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .bevsvar { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
 .bevsvar.ok { background: #DDF5EC; color: #0F5132 !important; } .bevsvar.fel { background: #FDEBD3; color: #7A3E00 !important; }
+
+/* ---------- Begagnad privatleasing (begagnad-privatleasing.html) ---------- */
+.begsida .begsammanfattning { font-size: 17px; margin: 18px 0 10px; }
+.begsida .begregler { background: var(--t-yta, #EEF2F6); border-radius: 14px; padding: 4px 16px; margin: 0 0 22px; font-size: 14px; color: var(--t-dampad, #56677B); }
+.beglista { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 14px; }
+.begkort { display: grid; grid-template-columns: 200px 1fr auto; gap: 16px; align-items: center; background: var(--t-kort, #fff); color: var(--t-text, #0F2138); border: 1px solid var(--t-linje, #DAE2EA); border-radius: 18px; box-shadow: var(--t-skugga, none); overflow: hidden; padding: 0 18px 0 0; }
+.begbild { background: var(--t-yta, #EEF2F6); align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 140px; }
+.begbild img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.begnamnruta { padding: 12px; font-weight: 800; text-align: center; color: var(--t-dampad, #56677B); }
+.beginfo h3 { margin: 12px 0 6px; font-size: 18px; line-height: 1.25; }
+.beginfo h3 small { display: block; font-weight: 500; font-size: 14px; color: var(--t-dampad, #56677B); }
+.textsida ul.begfakta { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.textsida ul.begfakta li { background: var(--t-yta, #EEF2F6); border-radius: 999px; padding: 3px 10px; font-size: 13px; line-height: 1.5; }
+.textsida .begsaljare, .textsida .beginsats, .textsida .begeff { font-size: 13px; line-height: 1.45; }
+.begsaljare { margin: 0 0 12px; font-size: 13px; color: var(--t-dampad, #56677B); }
+.begpris { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: right; padding: 12px 0; min-width: 180px; }
+.begpris b { font-size: 22px; }
+.beginsats, .begeff { font-size: 13px; color: var(--t-dampad, #56677B); }
+.begpris .knapp { margin-top: 8px; }
+.begmer { margin: 0 0 24px; }
+@media (max-width: 720px) {
+  .begkort { grid-template-columns: 1fr; padding: 0; }
+  .begbild { min-height: 0; }
+  .beginfo, .begpris { padding: 0 14px; }
+  .begpris { align-items: stretch; text-align: left; padding-bottom: 14px; min-width: 0; }
+  .begpris .knapp { text-align: center; }
+}

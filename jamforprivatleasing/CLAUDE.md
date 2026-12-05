@@ -1,6 +1,6 @@
 # Jämföra Privatleasing (jamforprivatleasing.se) – daglig kontroll (instruktioner för Claude)
 
-Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller leasingkollen.se** – sidan heter Jämföra Privatleasing och domänen är https://jamforprivatleasing.se. Den jämför privatleasing av nya bilar i Sverige. Användaren vill att **all info är korrekt och alltid uppdaterad**.
+Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller leasingkollen.se** – sidan heter Jämföra Privatleasing och domänen är https://jamforprivatleasing.se. Den jämför privatleasing av nya bilar i Sverige (och har en separat lista med begagnad privatleasing). Användaren vill att **all info är korrekt och alltid uppdaterad**.
 
 ## Filer (flera sidor – inte en enda index.html)
 - `kalla/app.js` – **all bildata och logik**: listan `BILAR` (`B(marke, modell, foto, drivmedel, manad, mil, nypris, extra)`), `UTRUSTNING`, bildkällor i `FOTON`, `FRILAGDA`, orter i `ORTREGLER`, `const KONTROLL`, `const TOPP`, konfiguratorn.
@@ -24,7 +24,7 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
    - `rm -f bw2.json; python3 skord_bilweb2.py bw2.json` med `background:true` (ca 10 min, hämtar ALLA privatleasingannonser på Bilweb, ~2 700 st). Kör om samma kommando utan `rm` om det avbryts – det fortsätter där det slutade. Polla med `sleep` högst 55 s.
    - `python3 skord_hedin.py hedin.json` med `background:true` (ca 5 min, Hedin Automotives nya lagerbilar med privatleasingpris).
    - `python3 gen_bilweb2.py bw2.json app.js <dagens datum ÅÅÅÅ-MM-DD> slugmap.json` och sedan `python3 gen_hedin.py hedin.json app.js`. Kör `node --check app.js`.
-   - För ut de tre blocken: gzip → gråskale-PNG (4 byte längd big-endian + data, bredd 512) → `image_paths` → avkoda lokalt med PIL och sätt in blocken i kalla/app.js. (Base64 i kommandot nekas.)
+   - För ut de tre blocken **och `begagnad.json`** (skapas av gen_bilweb2.py bredvid app.js): lägg dem i ett JSON-objekt, gzip → gråskale-PNG (4 byte längd big-endian + data, bredd 512) → `image_paths` → avkoda lokalt med PIL, sätt in blocken i kalla/app.js och skriv `kalla/begagnad.json`. (Base64 i kommandot nekas.)
    - **Rimlighetskontroll före publicering:** Bilweb ska ge minst 1 000 rader och Hedin minst 500. Blir det färre har en källa ändrats – behåll då gårdagens block för den källan och skriv det i rapporten.
    - Reglerna sitter i gen-skripten och får inte mjukas upp: bara nya bilar, 36 mån, annons högst 180 dagar, priset måste vara leasingpriset (Bilwebs "Billån"-kalkyl är inte det), körsträcka gissas aldrig, samma säljare + variant + pris = ett erbjudande.
    - Nya modeller utan bild visas med namnruta. Lägg bara till bild om du har sett bilden och den visar exakt rätt modell och generation; registrera den då i `FOTON` (fotograf + licens), `MODELLNAMN`, `KAROSS` och `FOTOALIAS` i kalla/app.js.
@@ -41,6 +41,12 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 6. **Bygg och testa:** `python3 kalla/build.py`, `node --check site/app.js`, öppna `site/index.html`, `site/alla-bilar.html` och en märkessida i Playwright (desktop + mobil, inga JS-fel, öppna konfiguratorn för en bil) och titta på en skärmbild.
 7. **Publicera** ändrade filer från `site/` till artifact-sluggen ovan, commit och push till `main`.
 8. **Rapportera** kort på svenska bara vad som ändrats. Om priser ändrats: skriv att en ny zip till Strato behövs. Om inget ändrats: en rad.
+
+## Begagnad privatleasing (från 5 dec 2026, på Eriks begäran)
+- Egen sida `begagnad-privatleasing.html` (i menyn som "Begagnat"). Begagnade bilar blandas **aldrig** in i listorna, modellsidorna, prishistoriken eller rangordningen för nya bilar.
+- Data: `kalla/begagnad.json`, skapas varje natt av `verktyg/gen_bilweb2.py` av Bilweb-annonser som är äldre årsmodell eller har gått mer än 100 mil. Ändra aldrig filen för hand; build.py bygger sidan av den.
+- Regler (i gen-skriptet): avtalstid 12, 24 eller 36 mån och den måste stå uttryckligen i annonsen (annars hoppas annonsen över), verifierat leasingpris, inget billån eller företagsleasing, annons högst 180 dagar, samma säljare + variant + pris + avtalstid = ett erbjudande. Årsmodell, mätarställning och körsträcka visas som de står i annonsen – gissas aldrig. Faktisk kostnad = hyra + insats/avtalstid.
+- Rapportera antalet begagnade erbjudanden i den dagliga rapporten. Blir det 0 trots att Bilweb gav över 1 000 rader för nya bilar: behåll gårdagens begagnad.json och skriv det i rapporten.
 
 ## Ren jämförelsesajt (från 11 nov 2026)
 - Sidan tar inte emot beställningar. Alla knappar leder till handlarens eller märkets erbjudande. Konfiguratorn och bestall.php finns kvar men används inte – koppla inte in dem igen utan att användaren ber om det.
