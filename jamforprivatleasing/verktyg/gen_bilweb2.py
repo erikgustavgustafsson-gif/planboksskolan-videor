@@ -11,8 +11,11 @@ Regler (gissa aldrig):
   - oklara insatsnivåer eller saknat pris -> hoppas över
   - priset måste stå i annonsens rubrik/adress eller text (Bilwebs eget "kr/mån" kan vara en lånekalkyl) -> annars hoppas annonsen över
   - samma säljare, variant och pris räknas som ett erbjudande (inga dubbletter)
+Begagnade bilar (äldre årsmodell eller mer än 100 mil) blandas aldrig in i listan ovan. De skrivs till
+begagnad.json bredvid app.js (sidan begagnad-privatleasing.html) med samma regler, utom att avtalstiden
+får vara 12, 24 eller 36 mån – men den måste stå uttryckligen i annonsen (annars hoppas den över).
 """
-import json, re, sys, datetime, unicodedata, html
+import json, re, sys, datetime, unicodedata, html, os
 
 BW, APP, IDAG = sys.argv[1], sys.argv[2], datetime.date.fromisoformat(sys.argv[3])
 MAN = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "maj": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "okt": 10, "nov": 11, "dec": 12}
@@ -197,6 +200,36 @@ def verifierat_pris(a, block):
     if sn: return None                                   # rubriken säger ett annat pris än sidan – oklart
     return m                                             # handlarens eget angivna månadspris i en privatleasingannons
 
+def avtalstid_beg(a):
+    """Begagnade: avtalstiden måste stå uttryckligen (12, 24 eller 36 mån). En enda tid, annars None (gissa aldrig)."""
+    t = (a["titel"] + " \n " + a["besk"]).lower()
+    v = {int(x) for x in re.findall(r"(?<!\d)(\d{1,2})\s?(?:mån\b|månader|månaders|mån\.|mnd)", t)}
+    v |= {int(x) for x in re.findall(r"(?<![\d-])-?(\d{1,2})-?(?:man|manader|manaders)(?=-|$)", a["url"].rsplit("/", 1)[-1])}
+    v &= {6, 12, 18, 24, 36, 48, 60}
+    return v.pop() if len(v) == 1 and next(iter(v)) in (12, 24, 36) else None
+
+def begagnad(a, marke, mnamn, mal, d, ar, km):
+    """Returnerar en rad för begagnad.json, eller en orsak (str) till att annonsen hoppas över."""
+    if not a.get("saljare") or not a.get("manad"): return "pris"
+    aorig, a = a, {**a, "besk": finansblock(a)[1]}
+    if re.search(r"billån|choice lån|choice billån", (a["titel"] + " " + a["besk"][:600]).lower()): return "avtal"
+    n = avtalstid_beg(a)
+    if not n: return "avtal"
+    if re.search(r"premie|bidrag|förmånsvärde|tjänstebil|företag|operationell|exkl\.? moms|ex\.? moms", a["titel"] + " " + a["url"], re.I): return "pris"
+    if re.search(r"exkl\.? moms|ex\.? moms|företagsleasing", a["besk"][:400], re.I) and not re.search(r"privatleasing", a["titel"] + a["url"], re.I): return "pris"
+    vp = verifierat_pris(a, finansblock(aorig)[0])
+    if not vp: return "obelagt_pris"
+    a = {**a, "manad": vp}
+    pi = pris_och_insats(a)
+    if not pi or not pi[0] or pi[0] < 1000 or pi[0] > 25000 or pi[1] > 50000 or 0 < pi[1] < 3000: return "pris"
+    dm = driv(a)
+    if not dm: return "driv"
+    ort = a["ort"] if not re.match(r"^(\d{1,2} [A-Za-zåäö]{3,4}|Idag|Igår)$", a["ort"] or "") else ""
+    return {"marke": marke, "modell": mnamn, "namn": rensa_modell(a["titel"], marke) or mnamn, "foto": foto.get(mal),
+            "drivmedel": dm, "manad": pi[0], "insats": pi[1], "manader": n, "mil": bas_mil(a), "ar": ar, "matare": km,
+            "saljare": re.sub(r" - [Nn]ya (person)?bilar$", "", a["saljare"]).strip(), "ort": ort or LAN.get(a["lan"], ("", None))[0],
+            "url": a["url"], "datum": f"{d.day} {list(MAN)[d.month - 1]}", "kaross": KAR.get(a.get("kaross", "").lower(), "")}
+
 kanon = {norm(k): k for k in foto}
 def modellfamilj(marke, m):
     """Bilweb anger ibland motorvarianten som modell (CLA250, 120). Slå ihop till modellen."""
@@ -227,7 +260,7 @@ for a in data.values():
         k = next((m for regex, m in VARIANT[k] if re.search(regex, a["titel"].lower())), k)
     modeller.setdefault(k, []).append(a)
 
-rader, orter = [], {}
+rader, orter, beg, begstat = [], {}, [], {}
 for mal, annonser in sorted(modeller.items()):
     marke, mnamn = mal.split("|", 1)
     bra = []
@@ -236,7 +269,12 @@ for mal, annonser in sorted(modeller.items()):
         d = datum(a.get("datum", "") or next((h for h in a.get("huvud", []) if re.match(r"(idag|igår|\d{1,2} [a-zå]{3})", h.lower())), ""))
         if not d or (IDAG - d).days > 180: stat["gammal"] += 1; continue
         ar, km = tal(a.get("ar")), tal(a.get("matare"))
-        if not ar or ar < IDAG.year - 1 or (km or 0) > 100: stat["begagnad"] += 1; continue
+        if not ar or ar < IDAG.year - 1 or (km or 0) > 100:
+            stat["begagnad"] += 1
+            r = begagnad(a, marke, mnamn, mal, d, ar, km)
+            if isinstance(r, dict): beg.append(r)
+            else: begstat[r] = begstat.get(r, 0) + 1
+            continue
         if not a.get("saljare") or not a.get("manad"): stat["pris"] += 1; continue
         a = {**a, "besk": finansblock(a)[1]}
         if man(a) != 36 or ej_privatleasing(a): stat["avtal"] += 1; continue
@@ -277,5 +315,13 @@ assert "// --- BILWEB START" in app and "// --- BWORT START" in app
 app = re.sub(r"      // --- BILWEB START.*?// --- BILWEB SLUT ---", lambda m: block, app, flags=re.S)
 app = re.sub(r"    // --- BWORT START.*?// --- BWORT SLUT ---", lambda m: ortblock, app, flags=re.S)
 open(APP, "w", encoding="utf-8").write(app)
+# Begagnade: en per säljare + variant + pris + avtalstid, billigast (insats utslagen på avtalstiden) först
+sedda, begut = set(), []
+for r in sorted(beg, key=lambda r: (r["manad"] + r["insats"] / r["manader"], r["url"])):
+    k = (r["saljare"], norm(r["namn"]), r["manad"], r["manader"], r["drivmedel"])
+    if k in sedda: begstat["dubblett"] = begstat.get("dubblett", 0) + 1; continue
+    sedda.add(k); begut.append(r)
+json.dump({"datum": IDAG.isoformat(), "erbjudanden": begut}, open(os.path.join(os.path.dirname(os.path.abspath(APP)), "begagnad.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 nya = sorted({r.split('", "')[0][10:] + " " + r.split('", "')[1] for r in rader if ", null, " in r[:120]})
 print(json.dumps(stat), "|", len(rader), "erbjudanden på", len({tuple(json.loads("[" + r.strip()[3:-2] + "]")[:2]) for r in rader}), "modeller |", len(nya), "modeller utan bild")
+print("Begagnade:", len(begut), "erbjudanden i begagnad.json | bortsorterade:", json.dumps(begstat))
