@@ -1,0 +1,59 @@
+{
+  "slug": "2026-12-05_presentkort-konkurs",
+  "title": "Presentkortet du ger i jul kan bli värt 0 kr",
+  "caption": "Går butiken i konkurs slutar presentkortet oftast att gälla – och pengarna får du sällan tillbaka 🎁 Betala med kreditkort eller faktura så kan du kräva pengarna från kreditgivaren.\n\nHar du ett gammalt presentkort i lådan? 👇\n\n#presentkort #julklapp #konsument #privatekonomi #plånboksskolan",
+  "pinned_comment": "Enligt Konsumentverket slutar presentkort oftast att gälla när ett företag går i konkurs, och chansen att få pengar från konkursboet är liten. Har du betalat med kreditkort eller faktura via faktureringsbolag kan du begära pengarna tillbaka från kreditgivaren (invändningsrätt enligt konsumentkreditlagen). Står ingen giltighetstid angiven gäller kortet i tio år. Tips: använd presentkort i god tid och spara kvittot.",
+  "sources": [
+    "https://www.konsumentverket.se/konsumentratt/presentkort-och-tillgodokvitto/ (senast granskad 2026-02-16)",
+    "https://hurbra.se/presentkort-vid-konkurs/ (2026-11-09)"
+  ],
+  "cover": {
+    "title": ["PRESENTKORTET", "KAN BLI VÄRT"],
+    "pill": "Om butiken går i konkurs",
+    "label": "Värde efter konkurs:",
+    "big": "0 kr",
+    "big_color": "yellow"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Presentkortet du ger bort i jul kan bli värt noll kronor.",
+      "kicker": "INNAN DU KÖPER JULKLAPP",
+      "big": "0 KR",
+      "sub": "kan presentkortet bli värt",
+      "punch": ["Så skyddar", "du pengarna."]
+    },
+    {
+      "type": "cards",
+      "say": "Går butiken i konkurs slutar kortet oftast att gälla.",
+      "title": "OM BUTIKEN GÅR I KONKURS",
+      "cards": [["Presentkortet", "slutar oftast gälla"], ["Konkursboet", "små chanser till pengar"], ["Pengarna", "oftast borta"]],
+      "last_red": true,
+      "stamp": "0 kr"
+    },
+    {
+      "type": "statement",
+      "say": "Betala med kreditkort eller faktura. Då kan du kräva pengarna från banken.",
+      "title": "GÖR SÅ HÄR",
+      "lines": ["Betala med"],
+      "highlight": "KREDITKORT/FAKTURA",
+      "chip": "invändningsrätt"
+    },
+    {
+      "type": "number",
+      "say": "Saknas datum på kortet gäller det i tio år.",
+      "top": "Inget datum på kortet?",
+      "value": 10,
+      "suffix": " år",
+      "color": "green",
+      "sub": "gäller kortet då"
+    },
+    {
+      "type": "cta",
+      "say": "Spara kvittot, och följ Plånboksskolan.",
+      "line1": "Spara kvittot",
+      "big": "ANVÄND DET.",
+      "line2": "Följ Plånboksskolan"
+    }
+  ]
+}
