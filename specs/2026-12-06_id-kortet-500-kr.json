@@ -1,0 +1,60 @@
+{
+  "slug": "2026-12-06_id-kortet-500-kr",
+  "title": "Id-kortet blev 100 kr dyrare – och Skatteverket slutar",
+  "caption": "Sedan 1 december kostar Polisens id-kort 500 kr i stället för 400 🪪 Skatteverket avvecklar sina id-kort – men nya kortet har statens e-legitimation Sverige-id utan extra kostnad.\n\nNär går ditt id-kort ut? 👇\n\n#idkort #sverigeid #skatteverket #privatekonomi #plånboksskolan",
+  "pinned_comment": "Från 1 december 2026 kostar Polisens nationella id-kort 500 kr (förut 400 kr). Skatteverket avvecklar sin id-kortsverksamhet och uppmanar alla som kan att vända sig till Polisen. Nya kort från Polisen har Sverige-id (statlig e-legitimation) utan extra kostnad – kort utfärdade före 1 december har det inte. Ditt nuvarande id-kort gäller till sista giltighetsdag, så du behöver inte byta i förtid. Bokning hos Polisen är gratis – akta dig för sajter som tar betalt för att boka åt dig.",
+  "sources": [
+    "https://polisen.se/aktuellt/nyheter/nationell/2026/november/hojd-ansokningsavgift-for-nationellt-id-kort/ (2026-11-20)",
+    "https://www.skatteverket.se/4.76a43be412206334b89800021594.html",
+    "https://polisen.se/sverigeid",
+    "https://data.riksdagen.se/dokument/HE0310.html (prop. 2026/27:10)",
+    "https://www.dagensps.se/privatekonomi/ny-id-regel-1-december-avboka-och-betala-inte-avgiften/ (2026-11-28)"
+  ],
+  "cover": {
+    "title": ["ID-KORTET BLEV", "DYRARE"],
+    "pill": "Från 1 december",
+    "label": "Polisens id-kort:",
+    "big": "500 kr",
+    "big_color": "yellow"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Id-kortet har blivit hundra kronor dyrare. Nu kostar det femhundra.",
+      "kicker": "FRÅN 1 DECEMBER",
+      "big": "+100 KR",
+      "sub": "för id-kortet",
+      "punch": ["400 kr → 500 kr", "hos Polisen"]
+    },
+    {
+      "type": "cards",
+      "say": "Skatteverket slutar med id-kort, så vänd dig till Polisen.",
+      "title": "SKATTEVERKET SLUTAR",
+      "cards": [["Skatteverket", "avvecklar id-korten"], ["Polisen", "ansök här i stället"], ["Avgift", "500 kr (förut 400 kr)"]],
+      "last_red": false
+    },
+    {
+      "type": "statement",
+      "say": "Nya kortet har statens e-legitimation Sverige-id, utan extra kostnad.",
+      "title": "NYTT I KORTET",
+      "lines": ["Statens e-legitimation"],
+      "highlight": "SVERIGE-ID",
+      "chip": "0 kr extra"
+    },
+    {
+      "type": "statement",
+      "say": "Ditt gamla kort gäller tills det går ut.",
+      "title": "GAMLA KORTET?",
+      "lines": ["Gäller tills"],
+      "highlight": "DET GÅR UT",
+      "chip": "kolla datumet"
+    },
+    {
+      "type": "cta",
+      "say": "Byt inte i onödan, och följ Plånboksskolan.",
+      "line1": "Byt inte i onödan",
+      "big": "SPARA 500 KR",
+      "line2": "Följ Plånboksskolan"
+    }
+  ]
+}
