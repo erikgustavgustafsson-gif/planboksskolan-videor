@@ -1,0 +1,72 @@
+{
+  "slug": "2026-12-07_skatteaterbaring-8-11-dec",
+  "title": "Väntar du på skatteåterbäringen? Den kommer nu",
+  "caption": "Har du inte fått besked om din slutliga skatt än? Då betalar Skatteverket ut återbäringen 8–11 december 💸 Kolla att ditt bankkonto är anmält – och lämna aldrig kontouppgifter via sms eller mejl.\n\nVäntar du fortfarande på pengar? 👇\n\n#skatteåterbäring #skatteverket #deklaration #privatekonomi #plånboksskolan",
+  "pinned_comment": "Gäller dig som ännu inte fått besked om slutlig skatt för 2025: beskedet kommer 7–11 december och återbäringen betalas ut 8–11 december (om Skatteverket godkänt din deklaration). Anmäl bankkonto hos Skatteverket, annars kan du beställa en utbetalningsavi. Under 100 kr betalas inte ut, och har du skuld hos Kronofogden dras den först. Skatteverket efterfrågar aldrig dina kontouppgifter i sms, mejl eller telefon – bara i sina e-tjänster med e-legitimation.",
+  "sources": [
+    "https://skatteverket.se/aterbaring",
+    "https://www.skatteverket.se/privat/deklaration/datumfordeklarationen2026",
+    "https://www.skatteverket.se/omoss/kontaktaoss/mejlaoss/omduharfattbluffmejl.4.8bcb26d16a5646a148128ae.html",
+    "https://hurbra.se/?p=50913 (2026-11-16)",
+    "https://finanstid.se/december-2026-datum-ekonomi-bensinskatt-skatteaterbaring-lon"
+  ],
+  "cover": {
+    "title": [
+      "VÄNTAR DU PÅ",
+      "ÅTERBÄRINGEN?"
+    ],
+    "pill": "Skatteverket betalar ut",
+    "label": "Utbetalning:",
+    "big": "8–11 DEC",
+    "big_color": "green"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Väntar du på skatteåterbäringen? Den kommer den här veckan.",
+      "kicker": "SKATTEÅTERBÄRING",
+      "big": "8–11 DEC",
+      "sub": "betalas den ut",
+      "punch": [
+        "Den här veckan"
+      ]
+    },
+    {
+      "type": "cards",
+      "say": "Har du inte fått besked om slutlig skatt än betalas pengarna ut åttonde till elfte december.",
+      "title": "GÄLLER DIG SOM",
+      "cards": [
+        [
+          "Inte fått beskedet",
+          "om slutlig skatt 2025"
+        ],
+        [
+          "Besked",
+          "7–11 december"
+        ],
+        [
+          "Pengar",
+          "8–11 december"
+        ]
+      ],
+      "last_red": false
+    },
+    {
+      "type": "statement",
+      "say": "Kolla att bankkontot är anmält. Skuld hos Kronofogden dras först.",
+      "title": "KOLLA DETTA",
+      "lines": [
+        "Bankkonto anmält?"
+      ],
+      "highlight": "KRONOFOGDEN FÖRST",
+      "chip": "skulder dras av"
+    },
+    {
+      "type": "cta",
+      "say": "Sms som ber om ditt konto? Bluff. Och följ Plånboksskolan.",
+      "line1": "Sms som ber om kontot?",
+      "big": "BLUFF.",
+      "line2": "Följ Plånboksskolan"
+    }
+  ]
+}
