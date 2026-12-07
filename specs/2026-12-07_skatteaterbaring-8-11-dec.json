@@ -20,6 +20,7 @@
     "big": "8–11 DEC",
     "big_color": "green"
   },
+  "kategori": "myndighet-datum",
   "scenes": [
     {
       "type": "hook",

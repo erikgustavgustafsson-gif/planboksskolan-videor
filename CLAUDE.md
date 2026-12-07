@@ -8,18 +8,31 @@ TikTok-kontot **@planboksskolan** ("Skolan du aldrig fick om pengar – ny lekti
 - **Publika filer:** `https://raw.githubusercontent.com/erikgustavgustafsson-gif/planboksskolan-videor/main/<sökväg>`
 
 ## Arbetsgång för en daglig körning
+A. **Daglig analys först (varje körning, även om kön inte är tom).** Målet är fler visningar och följare – data styr ämnesvalet, även om det betyder att byta format eller genre.
+   1. Hämta statistik med Metricool `getAnalyticsDataByMetrics` (brandId 7817087, `from` 2026-10-25T00:00:00+01:00, `to` i dag 23:59):
+      - per video: `["TKPO02","TKPO03","TKPO05","TKPO06","TKPO07","TKPO08","TKPO09","TKPO10","TKPO13","TKPO15"]` (tid i UTC, url → video-id efter `/video/`, beskrivning, sek, visningar, likes, kommentarer, delningar, andel sett klart, snittittartid)
+      - konto: `["TKEV07","TKEV08"]` (följare, nya följare per dag)
+   2. Spara som `statistik/data/<YYYY-MM-DD>.json` i samma format som tidigare filer (`falt`, `rader`, `foljare`). Om `TKPO13`/`TKPO15` börjar ge värden: lägg till dem som fält och i `analys.py`.
+   3. Lägg till nya video-id:n i `statistik/kategorier.json` (titel + kategori; matcha mot `publicerat.md` och specens `kategori`). Ny typ av video = ny kategori, förklara den under `_forklaring`.
+   4. Kör `python3 statistik/analys.py statistik/data/<YYYY-MM-DD>.json` → skriver `statistik/rapport.md` och `statistik/videor.csv`.
+   5. Uppdatera `statistik/lardomar.md`: nuläget, "vad nästa video ska göra" och experimentloggen (fyll i utfall för experiment som är minst 3 dagar gamla). Skriv bara det siffrorna stöder.
+   6. Regler för att ändra inriktning: en kategori/genre vars median är ≥ 1,5 × kontots median efter minst 3 videor blir ett "utnyttja"-ämne. En kategori under 0,9 efter minst 4 videor slutar vi göra (utom som enstaka experiment). Ca 5 av 7 videor utnyttjar det som fungerar, ca 2 av 7 är experiment med nya format eller genrer.
+   7. Genrebyte inom pengar, ekonomi, bolag, konsument och karriär får göras automatiskt. Pekar data mot en genre helt utanför pengar (så att kontonamnet/bion inte längre stämmer), föreslå det för Erik i rapporten i stället för att byta själv.
+   8. Ta med 2–3 meningar om analysen i slutrapporten (vad gick bäst/sämst senaste dagarna, vad dagens video testar).
 0. **Kö först:** om `klara/ko.json` innehåller videor, publicera den första i stället för att göra en ny (hoppa direkt till steg 8 och använd dess `file`, `cover`, `title`, `caption`). Ta sedan bort den ur `ko.json`, flytta filerna till `videor/` och `omslag/`, logga i `publicerat.md`, commit och push. En video med `publish_before` som annars skulle missas går före de andra.
 1. **Läs `publicerat.md`** så att ämnet inte upprepas (inte samma ämne de senaste 30 dagarna).
-2. **Hitta dagens ämne.** Sök på webben efter vad som är aktuellt inom svensk privatekonomi just nu: nya regler och datum, räntebesked, skatter, ISK, sparkonton, bedrägerier, konsumenttips, säsong (lön den 25:e, jul, deklaration osv.). Det som fungerar bäst på svensk finans-TikTok:
-   - något som ändras/försvinner med ett datum ("Har du X? Snart …")
-   - en konkret räkneexempel-siffra
-   - "visste du"-tips, tvärtom-påståenden ("Sluta spara det som blir över")
+2. **Hitta dagens ämne utifrån `statistik/lardomar.md`.** Avgör först om dagen är "utnyttja" eller "experiment" (se experimentloggen – högst 2 experiment per 7 dagar). Sök på webben efter vad som är aktuellt inom svensk privatekonomi just nu: nya regler och datum, räntebesked, skatter, ISK, sparkonton, bedrägerier, konsumenttips, säsong (lön den 25:e, jul, deklaration osv.), börsen och kända bolag. Vad som fungerar på just det här kontot står i `statistik/lardomar.md` och går före allmänna tumregler. Tumregler att testa mot datan:
+   - ett känt namn eller en känd händelse kopplad till tittarens egna pengar ("…och din pension äger aktien")
+   - ett avslöjande med en konkret siffra ("butiken höjde priset innan rean")
+   - tvärtom-påståenden ("Sluta spara det som blir över")
+   - ren myndighetsinfo med ett datum har hittills legat under medianen – ge den en "du förlorar pengar"-vinkel eller välj något annat
 3. **Faktakolla varje siffra** mot minst en tillförlitlig källa (myndighet, bank, Riksbanken, Skatteverket, Konsumentverket, större medier). Hittar du ingen säker källa: välj ett annat ämne eller ta bort siffran. Gissa aldrig belopp, räntor eller datum. Inga köp- eller säljråd om enskilda aktier (fakta om vad som hänt går bra).
 4. **Skriv specen** `specs/<YYYY-MM-DD>_<slug>.json` enligt `mall/exempel_spec.json`:
    - 5 scener: `hook` → 2–3 av (`cards`, `statement`, `number`) → `cta`. Bakgrunden växlar automatiskt.
-   - All `say`-text tillsammans **230–290 tecken** (≈ 17–22 s). Kortare videor ses klart oftare (snittittartid ligger runt 8 s). Siffror skrivs med ord i `say` ("tiotusen kronor") men med siffror i bild.
+   - Lägg till `"kategori"` (från `statistik/kategorier.json`) och, för experiment, `"experiment": true` och `"hypotes"` (en mening: vad vi testar och varför). Lägg samtidigt till experimentet i experimentloggen i `statistik/lardomar.md`.
+   - All `say`-text tillsammans **230–290 tecken** (≈ 17–22 s). Statistiken visar att längden inte påverkar visningarna, men korta manus sparar ElevenLabs-credits. Siffror skrivs med ord i `say` ("tiotusen kronor") men med siffror i bild.
    - **Det viktigaste ska komma inom 8 sekunder** – inte sist i videon.
-   - **Lärdom (nov 2026):** videor med kända bolag/aktier kopplade till tittarens egna pengar och något som händer nu (Nvidia + din pension, tre omtalade aktier) fick 2–3 gånger fler visningar. Blanda gärna in sådana ämnen, men ge aldrig köp- eller säljråd om enskilda aktier – berätta vad som hänt och vad man ska tänka på, och skriv "Inget köp- eller säljråd" i fäst kommentar.
+   - **Lärdomar:** se `statistik/lardomar.md` (uppdateras dagligen). Hittills: kända bolag/aktier kopplade till tittarens egna pengar och något som händer nu fick ca 2 gånger fler visningar än medianen, och "butiken lurar dig"-avslöjanden med siffra kan slå igenom. Ge aldrig köp- eller säljråd om enskilda aktier – berätta vad som hänt och vad man ska tänka på, och skriv "Inget köp- eller säljråd" i fäst kommentar.
    - **Kroken** (första meningen) ska vara skarp från första ordet: ett påstående, en fråga tittaren känner igen sig i, eller en siffra. Aldrig "Om du …" eller vaga "förmodligen".
    - Texter i bild: korta (max ~22 tecken per rad i `big`/`highlight`, ~28 i `lines`).
    - Fyll i `title` (krävs av TikTok), `caption` (kort text + fråga till tittarna + högst 5 hashtags inkl. #plånboksskolan), `pinned_comment`, `sources` (URL:er) och `cover`.

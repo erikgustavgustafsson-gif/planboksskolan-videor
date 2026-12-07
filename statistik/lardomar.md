@@ -1,0 +1,25 @@
+# Lärdomar – vad ger visningar och följare
+
+Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLAUDE.md). Skriv bara slutsatser som stöds av siffrorna i `statistik/rapport.md`, och ange datum. Ta bort lärdomar som nya data motsäger.
+
+## Nuläge (uppdaterad 2026-12-07, 32 videor, 56 följare)
+
+- **Golvet är ~800 visningar.** Nästan alla videor får 750–900 visningar oavsett ämne (median 850). TikTok verkar ge varje video en första testpublik. Det som avgör tillväxten är om videon tar sig förbi golvet.
+- **Bara två typer har tagit sig förbi golvet:**
+  1. **Kända bolag/börsen kopplat till tittarens egna pengar och något som händer nu** (`aktier-din-plånbok`). Median 1 712 visningar (index 2,0). 4 av 5 videor över 1 400. Bäst: "I morgon kväll: Nvidias rapport – och du äger aktien" (3 879) och "Nvidia, Amazon eller Investor? Kolla det här först" (2 356). Den dagen kom 17 av kontots 56 följare.
+  2. **Avslöjande om att butiker/bolag lurar dig, med konkret siffra** (`konsumentfalla`). "Black Friday-fällan" fick 2 586 visningar, 102 likes och 12 delningar – klart mest engagemang av alla videor. Men presentkort (745) och reklamationsrätt (853) låg på golvet: det räcker inte med konsumenträtt, det måste vara ett "de lurar dig"-avslöjande med en siffra.
+- **Enskilda aktier utan koppling till tittaren fungerar inte.** "Aktien att hålla koll på"-serien (Mycronic, Truecaller, Yubico, Apple, Palantir) låg alla på 860–915. Det är kopplingen *du/din pension/din skatt* som gör skillnad, inte aktien i sig.
+- **Myndighetsinfo och datum ligger lägst.** Sedlar (746), gåvor/skattereduktion (300 – sämsta videon), ISK-skatt (987), köp nu betala senare (848). Sparande-basics och sketcher ligger också på golvet (765–857).
+- **Längden spelar ingen roll för visningarna.** ≤25 s: median 838, >25 s: median 850. Black Friday-fällan var 48 s. Kortare manus sparar ElevenLabs-credits, men längden ska inte styra ämnesvalet.
+- **Tittartid, andel som ser klart och trafikkällor saknas** i Metricool (fälten är tomma). Troligen krävs ett TikTok-företagskonto (gratis) för det. Utan dem kan vi bara mäta visningar, interaktioner och följare.
+
+## Vad nästa video ska göra (gäller tills data säger annat)
+
+1. **Utnyttja (ca 5 av 7 dagar):** `aktier-din-plånbok` eller `konsumentfalla`-avslöjande. Krok som kopplar ett känt namn eller en känd händelse till tittarens egna pengar ("…och du äger aktien", "din pension", "din skatt", "butiken höjde priset innan rean").
+2. **Utforska (ca 2 av 7 dagar):** prova något nytt, även en annan genre. Idéer att testa: "så tjänar [känt bolag] pengar på dig" (Spotify, Klarna, IKEA, Systembolaget), "vad kostar egentligen…" (jul, bröllop, hund, bil), kändisars/bolags rekordsiffror kopplade till tittaren, veckans börs på 20 sekunder, "fråga Plånboksskolan" (svar på kommentarer). Märk specen med `"experiment": true` och en `"hypotes"`.
+3. **Undvik tills vidare:** ren myndighetsinfo utan "de lurar dig"/"du äger"-vinkel, sparande-basics, sketcher, porträtt av enskilda aktier.
+
+## Experimentlogg
+
+| Datum | Kategori | Hypotes | Utfall (visningar efter 3 dagar, index) | Slutsats |
+|---|---|---|---|---|
