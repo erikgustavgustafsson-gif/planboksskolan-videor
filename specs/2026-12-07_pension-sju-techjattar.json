@@ -1,0 +1,59 @@
+{
+  "slug": "2026-12-07_pension-sju-techjattar",
+  "title": "Var femte krona av din pension ligger i 7 techjättar",
+  "kategori": "aktier-din-plånbok",
+  "caption": "Har du aldrig valt fond för premiepensionen hamnar pengarna i AP7 Såfa – och där ligger drygt 22 % av aktiefonden i sju amerikanska techjättar 👀 Nvidia, Apple, Microsoft, Amazon, Google, Meta och Broadcom. Inget köp- eller säljråd.\n\nVisste du vad din pension äger? 👇\n\n#pension #ap7 #nvidia #aktier #plånboksskolan",
+  "pinned_comment": "Siffrorna gäller AP7 Aktiefond per 30 september 2026 (AP7:s senaste innehavsrapport): Nvidia 5,1 %, Apple 4,7 %, Microsoft 3,5 %, Amazon 2,3 %, Alphabet/Google 3,5 % (A+C), Meta 1,5 %, Broadcom 1,5 % = drygt 22 %. Har du aldrig valt fond ligger din premiepension i AP7 Såfa, som har allt i aktiefonden fram till 55 år och sedan gradvis flyttar över till räntefonden. Du ser ditt innehav på pensionsmyndigheten.se. Inget köp- eller säljråd.",
+  "sources": [
+    "https://www.borskollen.se/fond/ap7-aktiefond (innehav 2026Q3, publicerat av AP7 2026-10-05)",
+    "https://www.ap7.se/english/ap7-safa/"
+  ],
+  "cover": {
+    "title": ["DIN PENSION ÄGER", "7 TECHJÄTTAR"],
+    "pill": "AP7 Såfa",
+    "label": "Andel av aktiefonden:",
+    "big": "22 %",
+    "big_color": "yellow"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Har du aldrig valt pensionsfond? Då ligger var femte krona i sju techjättar.",
+      "kicker": "ALDRIG VALT FOND?",
+      "big": "VAR 5:E KRONA",
+      "sub": "i sju techjättar",
+      "punch": ["Din pension", "AP7 Såfa"]
+    },
+    {
+      "type": "cards",
+      "say": "Nvidia, Apple, Microsoft, Amazon, Google, Meta och Broadcom.",
+      "title": "DIN PENSION ÄGER",
+      "cards": [["Nvidia · Apple", "5,1 % · 4,7 %"], ["Microsoft · Google", "3,5 % · 3,5 %"], ["Amazon · Meta · Broadcom", "2,3 % · 1,5 % · 1,5 %"]],
+      "last_red": false
+    },
+    {
+      "type": "number",
+      "say": "Drygt tjugotvå procent av aktiefonden.",
+      "top": "7 bolag tillsammans",
+      "value": 22,
+      "suffix": " %",
+      "color": "yellow",
+      "sub": "av AP7 Aktiefond"
+    },
+    {
+      "type": "statement",
+      "say": "Fram till femtiofem år ligger allt där.",
+      "title": "HUR MYCKET?",
+      "lines": ["Upp till 55 år:"],
+      "highlight": "100 % AKTIEFONDEN",
+      "chip": "sedan mer räntor"
+    },
+    {
+      "type": "cta",
+      "say": "Kolla din pension på Pensionsmyndigheten, och följ Plånboksskolan.",
+      "line1": "Kolla din pension",
+      "big": "VAD ÄGER DU?",
+      "line2": "Följ Plånboksskolan"
+    }
+  ]
+}
