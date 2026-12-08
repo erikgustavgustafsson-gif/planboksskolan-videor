@@ -2,7 +2,9 @@
 
 Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLAUDE.md). Skriv bara slutsatser som stöds av siffrorna i `statistik/rapport.md`, och ange datum. Ta bort lärdomar som nya data motsäger.
 
-## Nuläge (uppdaterad 2026-12-07, 32 videor, 56 följare)
+## Nuläge (uppdaterad 2026-12-08, 32 videor med statistik, 56 följare)
+
+- **2026-12-08: Metricool-statistiken har inte uppdaterats sedan 7 dec.** Exakt samma siffror som i går, och videorna från 6 och 7 dec (id-kortet, skatteåterbäringen, pensionens techjättar) är publicerade enligt Metricool men saknas ännu i analysdatan. De är kategoriserade i `kategorier.json` och kommer med när datan synkas. Inga nya slutsatser i dag.
 
 - **Golvet är ~800 visningar.** Nästan alla videor får 750–900 visningar oavsett ämne (median 850). TikTok verkar ge varje video en första testpublik. Det som avgör tillväxten är om videon tar sig förbi golvet.
 - **Bara två typer har tagit sig förbi golvet:**
@@ -23,3 +25,4 @@ Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLA
 
 | Datum | Kategori | Hypotes | Utfall (visningar efter 3 dagar, index) | Slutsats |
 |---|---|---|---|---|
+| – | – | Inga experiment körda än (8 dec: utnyttja-dag, men ElevenLabs-credits slut så en färdig video publicerades) | – | – |

@@ -1,0 +1,83 @@
+{
+  "slug": "2026-12-08_reapriser-ko-sex-miljoner",
+  "kategori": "konsumentfalla",
+  "title": "Kjell, NA-KD och Webhallen krävs på 6 miljoner för reapriser",
+  "caption": "Konsumentombudsmannen kräver Kjell & Company, NA-KD och Webhallen på 2 miljoner kronor var – för hur de visade priser i kampanjer 🏷️ Regeln: butiken måste visa lägsta priset de senaste 30 dagarna. Räkna rabatten därifrån innan du köper julklappar.\n\nHar du sett en rea som var för bra för att vara sann? 👇\n\n#rea #julklapp #konsument #privatekonomi #plånboksskolan",
+  "pinned_comment": "KO (Konsumentverket) har bett Patent- och marknadsdomstolen att döma ut 2 miljoner kr i vite var för Kjell & Company, NA-KD och Webhallen, för att de brutit mot tidigare förelägganden om prisinformation i kampanjer (bl.a. fel tidigare pris). Domstolen har inte avgjort målet. Enligt prisinformationslagen ska butiken visa lägsta priset de senaste 30 dagarna före en prissänkning. Prisjakt: ca var tionde reapris under Black Week hade höjts de senaste 60 dagarna. Tips: kolla prishistoriken minst 3 månader bakåt.",
+  "sources": [
+    "https://www.konsumentverket.se/nyhet/ko-kraver-vitesmiljoner-av-foretag-med-fel-pris-vid-kampanjer/ (2026-11-19)",
+    "https://borsvarlden.com/artiklar/kjell-company-ett-av-tre-bolag-som-kravs-pa-miljonvite-av-ko (2026-11-20)",
+    "https://hurbra.se/reapriser-hojda-black-week-2026/ (2026-11-27, Prisjakts analys)",
+    "https://www.privataaffarer.se/privatekonomi/hushallsekonomi/var-tionde-reapris-en-bluff/"
+  ],
+  "cover": {
+    "title": [
+      "KJELL, NA-KD &",
+      "WEBHALLEN KRÄVS PÅ"
+    ],
+    "pill": "För sina reapriser",
+    "label": "KO kräver totalt",
+    "big": "6 miljoner kr",
+    "big_color": "yellow"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Kjell, NA-KD och Webhallen krävs på sex miljoner för sina reapriser.",
+      "kicker": "KJELL · NA-KD · WEBHALLEN",
+      "big": "6 MILJONER",
+      "sub": "krävs de på av KO",
+      "punch": [
+        "För sina",
+        "reapriser."
+      ]
+    },
+    {
+      "type": "cards",
+      "say": "KO säger att de visat fel tidigare pris, så rabatten ser större ut.",
+      "title": "VAD KO SÄGER",
+      "cards": [
+        [
+          "Fel tidigare pris",
+          "rabatten ser större ut"
+        ],
+        [
+          "2 miljoner var",
+          "i vite – KO:s krav"
+        ],
+        [
+          "Domstolen",
+          "har inte avgjort än"
+        ]
+      ],
+      "last_red": false
+    },
+    {
+      "type": "number",
+      "say": "Var tionde reapris på Black Week hade höjts innan.",
+      "top": "Black Week 2026",
+      "value": 10,
+      "suffix": " %",
+      "color": "yellow",
+      "sub": "av reapriserna var höjda innan",
+      "note": "Källa: Prisjakt"
+    },
+    {
+      "type": "statement",
+      "say": "Butiken måste visa lägsta priset senaste trettio dagarna.",
+      "title": "REGELN",
+      "lines": [
+        "Lägsta priset"
+      ],
+      "highlight": "SENASTE 30 DAGARNA",
+      "chip": "räkna rabatten därifrån"
+    },
+    {
+      "type": "cta",
+      "say": "Kolla före julköpen, och följ Plånboksskolan.",
+      "line1": "Kolla 30-dagarspriset",
+      "big": "FÖRE KÖPET.",
+      "line2": "Följ Plånboksskolan"
+    }
+  ]
+}
