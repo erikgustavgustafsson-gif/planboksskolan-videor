@@ -4338,7 +4338,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     // Sveriges mest privatleasade bilar 2026 (VW Finans jan–maj, Carplus kv1, Mobility Sweden jan–aug)
     const TOPP = [
       { namn: "Volvo EX40", k: "volvo-ex40" }, { namn: "Volvo EX30", k: "volvo-ex30" }, { namn: "Volkswagen Tiguan", k: "volkswagen-tiguan" },
-      { namn: "Tesla Model Y", k: "tesla-model-y" }, { namn: "Volvo XC60", k: "volvo-xc60" },
+      { namn: "Kia EV3", k: "kia-ev3" }, { namn: "Volvo XC60", k: "volvo-xc60" },
     ];
     // Visar det billigaste erbjudandet (faktisk kostnad, känd körsträcka) på varje modell och hur många erbjudanden modellsidan har.
     // Beror inte på filter eller sparade val, och bilderna laddas direkt – korten ska alltid synas.
