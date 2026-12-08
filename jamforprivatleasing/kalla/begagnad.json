@@ -1,5 +1,5 @@
 {
-"datum": "2026-12-07",
+"datum": "2026-12-08",
 "erbjudanden": [
 {
 "marke": "Hyundai",
@@ -182,6 +182,24 @@
 "kaross": "SUV"
 },
 {
+"marke": "Lynk & Co",
+"modell": "01",
+"namn": "01 Core PHEV",
+"foto": null,
+"drivmedel": "Laddhybrid",
+"manad": 3595,
+"insats": 0,
+"manader": 24,
+"mil": 1500,
+"ar": 2026,
+"matare": 1740,
+"saljare": "Volvo Car Kungsängen",
+"ort": "Kungsängen",
+"url": "https://bilweb.se/stockholms-lan/lynk-co-01-core-phev-privatleasing-3595kr-man-2026-crossover-494490",
+"datum": "8 dec",
+"kaross": "SUV"
+},
+{
 "marke": "Cupra",
 "modell": "Ateca",
 "namn": "Ateca 1.5 TSI",
@@ -208,6 +226,24 @@
 "manad": 4995,
 "insats": 0,
 "manader": 24,
+"mil": null,
+"ar": 2025,
+"matare": 2210,
+"saljare": "Volvo Car Kista",
+"ort": "Sollentuna",
+"url": "https://bilweb.se/stockholms-lan/lynk-co-08-core-phev-kampanj-privatleasing-24man-2025-suv-495276",
+"datum": "8 dec",
+"kaross": "SUV"
+},
+{
+"marke": "Lynk & Co",
+"modell": "08",
+"namn": "08 Core PHEV",
+"foto": null,
+"drivmedel": "Laddhybrid",
+"manad": 4995,
+"insats": 0,
+"manader": 24,
 "mil": 1500,
 "ar": 2025,
 "matare": 2385,
@@ -215,6 +251,24 @@
 "ort": "Kungsängen",
 "url": "https://bilweb.se/stockholms-lan/lynk-co-08-core-phev-privatleasing-4995kr-man-2025-suv-484525",
 "datum": "27 nov",
+"kaross": "SUV"
+},
+{
+"marke": "Volvo",
+"modell": "XC40",
+"namn": "XC40 B3 FWD",
+"foto": null,
+"drivmedel": "Bensin",
+"manad": 4995,
+"insats": 0,
+"manader": 12,
+"mil": null,
+"ar": 2026,
+"matare": 2597,
+"saljare": "Volvo Car Kista",
+"ort": "Sollentuna",
+"url": "https://bilweb.se/stockholms-lan/volvo-xc40-b3-fwd-bensin-plus-dark-kampanj-privatleasing-2026-suv-495281",
+"datum": "8 dec",
 "kaross": "SUV"
 },
 {

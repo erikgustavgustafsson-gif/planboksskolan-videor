@@ -137,7 +137,7 @@ def ej_privatleasing(a):
     if re.search(r"billån|choice lån|choice billån|gäller endast vid finansiering via \w+ billån", t): return "billån"
     m = re.search(r"\b(\d{1,2})\s?(?:månaders|mån\.?)\s*privatleasing", t)
     if m and int(m.group(1)) != 36: return "avtalstid " + m.group(1)
-    m = re.search(r"-(\d{1,2})-(?:man|manader|manaders)(?:-|$)", a.get("url", ""))   # avtalstid som bara står i annonsens adress
+    m = re.search(r"-(\d{1,2})-?(?:man|manader|manaders)(?:-|$)", a.get("url", ""))   # avtalstid som bara står i annonsens adress ("-24-man" och "-24man")
     if m and int(m.group(1)) != 36: return "avtalstid " + m.group(1)
     return None
 
