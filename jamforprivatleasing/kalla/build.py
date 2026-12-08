@@ -149,7 +149,7 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
   <footer class="sidfot">
     <div class="wrap fotrad">
       <div><a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
-      <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a></div>
+      <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a><a href="for-handlare.html">För handlare</a></div>
       <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a></div>
       <div><b>Företag</b><span id="fotforetag"></span></div>
     </div>
@@ -662,6 +662,40 @@ sidor["sa-jamfor-vi.html"] = sida(
     <p>Kampanjer ändras ofta. Stämmer inte ett pris med säljarens sida vill vi veta det: <a href="mailto:kontakt@jamforprivatleasing.se">kontakt@jamforprivatleasing.se</a>. Det är alltid säljarens avtal som gäller.</p>
   </main>""",
     sida_typ="metod", ld=[brod_ld(("sa-jamfor-vi.html", "Så jämför vi"))])
+
+# ---------- För handlare (samarbete, pilot) ----------
+sidor["for-handlare.html"] = sida(
+    "for-handlare.html",
+    "För bilhandlare – syns där kunderna jämför privatleasing | Jämföra Privatleasing",
+    "Era privatleasingerbjudanden finns redan hos Jämföra Privatleasing. Se hur många kunder vi skickar till er och hur ni kan synas mer – utan att rangordningen påverkas.",
+    sidhuvud("För handlare", "Kunderna som jämför privatleasing här letar efter en bil att leasa nu. Era erbjudanden finns troligen redan med – gratis.", brod((None, "För handlare")))
+    + f"""
+  <main class="wrap textsida" style="padding: 0 16px;">
+    <h2>Ni finns redan med</h2>
+    <p>Vi jämför <b><span data-tal="erbjudanden">{ALLT['n']}</span> privatleasingerbjudanden</b> på <b><span data-tal="modeller">{ALLT['modeller']}</span> nya bilmodeller</b> från <b><span data-tal="saljare">{ALLT['saljare']}</span> säljare</b>, kontrollerade varje dag (senast <span data-tal="kontroll">{KONTROLL}</span>). Har ni privatleasingannonser ute på nätet finns de sannolikt här, med länk till er annons och era kontaktuppgifter.</p>
+    <p>Vi räknar varje gång en besökare klickar vidare till er annons, ringer, mejlar eller skickar sms till er. <b>Mejla oss så skickar vi er siffra</b> – kostnadsfritt.</p>
+    <h2>Tre sätt att synas</h2>
+    <h3>1. Grundlistning – gratis</h3>
+    <p>Alla era erbjudanden i jämförelsen, med länk till er annons och era kontaktuppgifter. Gäller alltid, för alla.</p>
+    <h3>2. Betalt per kund</h3>
+    <p>Ni betalar bara när en besökare klickar vidare till er eller kontaktar er. Varje månad får ni en rapport med antal kunder per bil.</p>
+    <h3>3. Partner – fast pris per månad</h3>
+    <p>Er logga och era kontaktuppgifter i en ruta märkt <b>Annons</b> på sidorna för de märken ni säljer, plus månadsrapporten.</p>
+    <h2>Pilot just nu</h2>
+    <p>Vi startar med ett fåtal handlare. Under pilotperioden sätter vi priset efter hur många kunder vi faktiskt skickar till er – ni ser siffrorna innan ni betalar något.</p>
+    <h2>Det här går inte att köpa</h2>
+    <ul>
+      <li><b>En högre plats i listan.</b> Ordningen bestäms bara av vad bilen faktiskt kostar.</li>
+      <li><b>Omärkta annonser.</b> Allt betalt märks med "Annons" eller "Annonslänk".</li>
+      <li><b>Att andra handlare tas bort</b> eller att priser ändras.</li>
+    </ul>
+    <p>Det är just därför kunderna litar på jämförelsen – och klickar vidare. Läs mer om <a href="sa-jamfor-vi.html">hur vi jämför</a>.</p>
+    <h2>Stämmer inte ett pris?</h2>
+    <p>Fel pris, körsträcka eller saknad bild rättar vi gratis. Skicka länken till er annons så uppdaterar vi.</p>
+    <h2>Kontakt</h2>
+    <p>Mejla <a href="mailto:partner@jamforprivatleasing.se">partner@jamforprivatleasing.se</a> och skriv vilka märken ni säljer och på vilka orter. Vi svarar med er statistik och ett förslag.</p>
+  </main>""",
+    sida_typ="metod", ld=[brod_ld(("for-handlare.html", "För handlare"))])
 
 # ---------- Ortssidor: privatleasing nära dig (ett län per sida, döpt efter största orten) ----------
 for oslug, ort, lan, omrade in ORTSIDOR:
