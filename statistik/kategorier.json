@@ -11,40 +11,149 @@
     "reklam": "Reklam för egen tjänst"
   },
   "videor": {
-    "7702257075216485655": {"titel": "3 spartips som faktiskt funkar", "kategori": "sparande-basics"},
-    "7702262587982957846": {"titel": "Fondavgiften kan kosta dig 240 000 kr", "kategori": "sparande-basics"},
-    "7702373018474958102": {"titel": "ISK 2026 – 300 000 kr skattefritt", "kategori": "sparande-basics"},
-    "7702402811534839062": {"titel": "Anna vs Erik", "kategori": "sparande-basics"},
-    "7703487767270984982": {"titel": "Black Friday-fällan", "kategori": "konsumentfalla"},
-    "7703559558056348930": {"titel": "Därför blir du aldrig rik på din lön", "kategori": "sparande-basics"},
-    "7704259488785648918": {"titel": "Volvo EX40: leasa eller köpa", "kategori": "rakneexempel"},
-    "7704611275027877142": {"titel": "iPhone 17: kontant eller abonnemang", "kategori": "rakneexempel"},
-    "7704974204013268246": {"titel": "Anvisat elavtal", "kategori": "vardagskostnad"},
-    "7704991860330106134": {"titel": "Nästa månad (sketch)", "kategori": "sketch"},
-    "7705353052319993110": {"titel": "20 november: nya regler för köp nu, betala senare", "kategori": "myndighet-datum"},
-    "7705724190543924502": {"titel": "ISK-skatten ser ut att höjas 2027", "kategori": "myndighet-datum"},
-    "7706831085103090966": {"titel": "Elen kan bli 12 600 kr dyrare i vinter", "kategori": "vardagskostnad"},
-    "7707208850176314646": {"titel": "1 december: bensin och diesel 3 kr dyrare", "kategori": "vardagskostnad"},
-    "7707579960164207894": {"titel": "Min lön smsade mig", "kategori": "sketch"},
-    "7707950696540294422": {"titel": "Ett års garanti? Du har 3 års reklamationsrätt", "kategori": "konsumentfalla"},
-    "7708321805483642134": {"titel": "0 % ränta – men inte gratis", "kategori": "vardagskostnad"},
-    "7708711075209907478": {"titel": "I morgon kväll: Nvidias rapport – och du äger aktien", "kategori": "aktier-din-plånbok"},
-    "7708780808718257430": {"titel": "Nvidia, Amazon eller Investor? Kolla det här först", "kategori": "aktier-din-plånbok"},
-    "7709051831258713366": {"titel": "Den här svenska aktien har dubblats i år (Yubico)", "kategori": "aktie-portratt"},
-    "7709079690270608662": {"titel": "Apple har slagit rekord 29 gånger i år", "kategori": "aktie-portratt"},
-    "7709180198448680214": {"titel": "Budgetfix", "kategori": "reklam"},
-    "7709214228745342230": {"titel": "Ikväll: 300 miljarder dollar på spel för Nvidia", "kategori": "aktier-din-plånbok"},
-    "7709430174084844822": {"titel": "Samma Volvo – 14 580 kr dyrare hos en annan handlare", "kategori": "rakneexempel"},
-    "7709430427550764291": {"titel": "Nvidia slog förväntningarna med 7 miljarder dollar", "kategori": "aktier-din-plånbok"},
-    "7709527411422924064": {"titel": "Aktien att hålla koll på #1: Mycronic", "kategori": "aktie-portratt"},
-    "7710163056457829664": {"titel": "Aktien att hålla koll på #2: Truecaller", "kategori": "aktie-portratt"},
-    "7710557428596657440": {"titel": "Bolaget som startades med pengar från CIA (Palantir)", "kategori": "aktie-portratt"},
-    "7714260022447967510": {"titel": "Vinst på aktier i år? Sänk skatten före nyår", "kategori": "aktier-din-plånbok"},
-    "7714630851086011670": {"titel": "Gamla sedlar hemma? Snart är de bara papper", "kategori": "myndighet-datum"},
-    "7715001834905259267": {"titel": "Skänker du pengar i jul? Få 25 % tillbaka", "kategori": "myndighet-datum"},
-    "7715742972029046038": {"titel": "Presentkortet du ger i jul kan bli värt 0 kr", "kategori": "konsumentfalla"},
-    "7716114439174589698": {"titel": "Id-kortet blev 100 kr dyrare – och Skatteverket slutar", "kategori": "myndighet-datum"},
-    "7716515950287146262": {"titel": "Var femte krona av din pension ligger i 7 techjättar", "kategori": "aktier-din-plånbok"},
-    "7716614970405915926": {"titel": "Väntar du på skatteåterbäringen? Den kommer nu", "kategori": "myndighet-datum"}
+    "7702257075216485655": {
+      "titel": "3 spartips som faktiskt funkar",
+      "kategori": "sparande-basics"
+    },
+    "7702262587982957846": {
+      "titel": "Fondavgiften kan kosta dig 240 000 kr",
+      "kategori": "sparande-basics"
+    },
+    "7702373018474958102": {
+      "titel": "ISK 2026 – 300 000 kr skattefritt",
+      "kategori": "sparande-basics"
+    },
+    "7702402811534839062": {
+      "titel": "Anna vs Erik",
+      "kategori": "sparande-basics"
+    },
+    "7703487767270984982": {
+      "titel": "Black Friday-fällan",
+      "kategori": "konsumentfalla"
+    },
+    "7703559558056348930": {
+      "titel": "Därför blir du aldrig rik på din lön",
+      "kategori": "sparande-basics"
+    },
+    "7704259488785648918": {
+      "titel": "Volvo EX40: leasa eller köpa",
+      "kategori": "rakneexempel"
+    },
+    "7704611275027877142": {
+      "titel": "iPhone 17: kontant eller abonnemang",
+      "kategori": "rakneexempel"
+    },
+    "7704974204013268246": {
+      "titel": "Anvisat elavtal",
+      "kategori": "vardagskostnad"
+    },
+    "7704991860330106134": {
+      "titel": "Nästa månad (sketch)",
+      "kategori": "sketch"
+    },
+    "7705353052319993110": {
+      "titel": "20 november: nya regler för köp nu, betala senare",
+      "kategori": "myndighet-datum"
+    },
+    "7705724190543924502": {
+      "titel": "ISK-skatten ser ut att höjas 2027",
+      "kategori": "myndighet-datum"
+    },
+    "7706831085103090966": {
+      "titel": "Elen kan bli 12 600 kr dyrare i vinter",
+      "kategori": "vardagskostnad"
+    },
+    "7707208850176314646": {
+      "titel": "1 december: bensin och diesel 3 kr dyrare",
+      "kategori": "vardagskostnad"
+    },
+    "7707579960164207894": {
+      "titel": "Min lön smsade mig",
+      "kategori": "sketch"
+    },
+    "7707950696540294422": {
+      "titel": "Ett års garanti? Du har 3 års reklamationsrätt",
+      "kategori": "konsumentfalla"
+    },
+    "7708321805483642134": {
+      "titel": "0 % ränta – men inte gratis",
+      "kategori": "vardagskostnad"
+    },
+    "7708711075209907478": {
+      "titel": "I morgon kväll: Nvidias rapport – och du äger aktien",
+      "kategori": "aktier-din-plånbok"
+    },
+    "7708780808718257430": {
+      "titel": "Nvidia, Amazon eller Investor? Kolla det här först",
+      "kategori": "aktier-din-plånbok"
+    },
+    "7709051831258713366": {
+      "titel": "Den här svenska aktien har dubblats i år (Yubico)",
+      "kategori": "aktie-portratt"
+    },
+    "7709079690270608662": {
+      "titel": "Apple har slagit rekord 29 gånger i år",
+      "kategori": "aktie-portratt"
+    },
+    "7709180198448680214": {
+      "titel": "Budgetfix",
+      "kategori": "reklam"
+    },
+    "7709214228745342230": {
+      "titel": "Ikväll: 300 miljarder dollar på spel för Nvidia",
+      "kategori": "aktier-din-plånbok"
+    },
+    "7709430174084844822": {
+      "titel": "Samma Volvo – 14 580 kr dyrare hos en annan handlare",
+      "kategori": "rakneexempel"
+    },
+    "7709430427550764291": {
+      "titel": "Nvidia slog förväntningarna med 7 miljarder dollar",
+      "kategori": "aktier-din-plånbok"
+    },
+    "7709527411422924064": {
+      "titel": "Aktien att hålla koll på #1: Mycronic",
+      "kategori": "aktie-portratt"
+    },
+    "7710163056457829664": {
+      "titel": "Aktien att hålla koll på #2: Truecaller",
+      "kategori": "aktie-portratt"
+    },
+    "7710557428596657440": {
+      "titel": "Bolaget som startades med pengar från CIA (Palantir)",
+      "kategori": "aktie-portratt"
+    },
+    "7714260022447967510": {
+      "titel": "Vinst på aktier i år? Sänk skatten före nyår",
+      "kategori": "aktier-din-plånbok"
+    },
+    "7714630851086011670": {
+      "titel": "Gamla sedlar hemma? Snart är de bara papper",
+      "kategori": "myndighet-datum"
+    },
+    "7715001834905259267": {
+      "titel": "Skänker du pengar i jul? Få 25 % tillbaka",
+      "kategori": "myndighet-datum"
+    },
+    "7715742972029046038": {
+      "titel": "Presentkortet du ger i jul kan bli värt 0 kr",
+      "kategori": "konsumentfalla"
+    },
+    "7716114439174589698": {
+      "titel": "Id-kortet blev 100 kr dyrare – och Skatteverket slutar",
+      "kategori": "myndighet-datum"
+    },
+    "7716515950287146262": {
+      "titel": "Var femte krona av din pension ligger i 7 techjättar",
+      "kategori": "aktier-din-plånbok"
+    },
+    "7716614970405915926": {
+      "titel": "Väntar du på skatteåterbäringen? Den kommer nu",
+      "kategori": "myndighet-datum"
+    },
+    "7716857194704145686": {
+      "titel": "Julklappen från jobbet: 601 kr = skatt på allt",
+      "kategori": "myndighet-datum"
+    }
   }
 }

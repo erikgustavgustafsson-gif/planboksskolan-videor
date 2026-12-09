@@ -2,9 +2,11 @@
 
 Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLAUDE.md). Skriv bara slutsatser som stöds av siffrorna i `statistik/rapport.md`, och ange datum. Ta bort lärdomar som nya data motsäger.
 
-## Nuläge (uppdaterad 2026-12-08, 32 videor med statistik, 56 följare)
+## Nuläge (uppdaterad 2026-12-09, 36 videor med statistik, 58 följare)
 
-- **2026-12-08: Metricool-statistiken har inte uppdaterats sedan 7 dec.** Exakt samma siffror som i går, och videorna från 6 och 7 dec (id-kortet, skatteåterbäringen, pensionens techjättar) är publicerade enligt Metricool men saknas ännu i analysdatan. De är kategoriserade i `kategorier.json` och kommer med när datan synkas. Inga nya slutsatser i dag.
+- **2026-12-09: Datan är synkad igen** (videorna 6–8 dec med). Alla sju videor 2–8 dec landade på golvet (305–836, index 0,37–1,01). Ingen december-video har tagit sig förbi golvet utom kvittningsvideon 1 dec (1 726, index 2,08 – `aktier-din-plånbok` med skattevinkel + deadline 31 dec).
+- **`myndighet-datum` har nu 7 videor med medianindex 0,93** – nära gränsen 0,9 för att sluta. Skatteåterbäring (836), id-kort (774), sedlar (751), julgåva (726) och gåvor (305) bekräftar: datum/regel-info utan "du äger"/"de lurar dig"-vinkel tar sig inte förbi golvet.
+- **Pensionens techjättar (7 dec) fick bara 784.** Första `aktier-din-plånbok`-videon på golvet. Skillnaden mot vinnarna: ingen händelse *nu* (Nvidia-rapporten, deadline 31 dec). Kategorin har ändå median 1,93 efter 6 videor = fortsatt "utnyttja", men kroken måste ha ett aktuellt skeende.
 
 - **Golvet är ~800 visningar.** Nästan alla videor får 750–900 visningar oavsett ämne (median 850). TikTok verkar ge varje video en första testpublik. Det som avgör tillväxten är om videon tar sig förbi golvet.
 - **Bara två typer har tagit sig förbi golvet:**
@@ -25,4 +27,4 @@ Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLA
 
 | Datum | Kategori | Hypotes | Utfall (visningar efter 3 dagar, index) | Slutsats |
 |---|---|---|---|---|
-| – | – | Inga experiment körda än (8 dec: utnyttja-dag, men ElevenLabs-credits slut så en färdig video publicerades) | – | – |
+| – | – | Inga experiment körda än (8–9 dec: ElevenLabs-credits slut till 30 dec, så färdiga opublicerade videor gick ut i stället) | – | – |
