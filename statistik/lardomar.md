@@ -2,7 +2,10 @@
 
 Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLAUDE.md). Skriv bara slutsatser som stöds av siffrorna i `statistik/rapport.md`, och ange datum. Ta bort lärdomar som nya data motsäger.
 
-## Nuläge (uppdaterad 2026-12-09, 36 videor med statistik, 58 följare)
+## Nuläge (uppdaterad 2026-12-10, 36 videor med statistik, 58 följare)
+
+- **2026-12-10: Ingen ny data.** Metricool har inte synkat sedan 9 dec – alla 36 videor och följarsiffran (58, senast 7 dec) är identiska. Friskvårdsvideon 9 dec (7717227839845682454) är publicerad men saknas ännu i statistiken. Slutsatserna nedan står kvar oförändrade.
+- **Dagens video (10 dec)** är den färdiga, aldrig publicerade bolånevideon från 18 nov (`vardagskostnad`, Riksbankens besked 16 dec) – ElevenLabs-credits slut till 30 dec, så ingen ny video kunde göras. Den ger ett datapunkt för "händelse inom en vecka + du betalar mer"-vinkel utanför aktiekategorin.
 
 - **2026-12-09: Datan är synkad igen** (videorna 6–8 dec med). Alla sju videor 2–8 dec landade på golvet (305–836, index 0,37–1,01). Ingen december-video har tagit sig förbi golvet utom kvittningsvideon 1 dec (1 726, index 2,08 – `aktier-din-plånbok` med skattevinkel + deadline 31 dec).
 - **`myndighet-datum` har nu 7 videor med medianindex 0,93** – nära gränsen 0,9 för att sluta. Skatteåterbäring (836), id-kort (774), sedlar (751), julgåva (726) och gåvor (305) bekräftar: datum/regel-info utan "du äger"/"de lurar dig"-vinkel tar sig inte förbi golvet.
@@ -27,4 +30,4 @@ Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLA
 
 | Datum | Kategori | Hypotes | Utfall (visningar efter 3 dagar, index) | Slutsats |
 |---|---|---|---|---|
-| – | – | Inga experiment körda än (8–9 dec: ElevenLabs-credits slut till 30 dec, så färdiga opublicerade videor gick ut i stället) | – | – |
+| – | – | Inga experiment körda än (8–10 dec: ElevenLabs-credits slut till 30 dec, så färdiga opublicerade videor gick ut i stället) | – | – |
