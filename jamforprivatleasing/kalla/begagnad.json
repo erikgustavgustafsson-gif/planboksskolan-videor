@@ -1,5 +1,5 @@
 {
-"datum": "2026-12-09",
+"datum": "2026-12-10",
 "erbjudanden": [
 {
 "marke": "Hyundai",
@@ -75,6 +75,24 @@
 },
 {
 "marke": "Skoda",
+"modell": "Fabia",
+"namn": "Fabia Selection TSI116",
+"foto": "fabia",
+"drivmedel": "Bensin",
+"manad": 2395,
+"insats": 0,
+"manader": 36,
+"mil": 1000,
+"ar": 2026,
+"matare": 1500,
+"saljare": "Din Bil / Skoda Sätra - Begagnade bilar",
+"ort": "Skärholmen",
+"url": "https://bilweb.se/stockholms-lan/skoda-fabia-selection-tsi116-dsg-privatleasing-36man-2026-halvkombi-498851",
+"datum": "10 dec",
+"kaross": "Halvkombi/sedan"
+},
+{
+"marke": "Skoda",
 "modell": "Kamiq",
 "namn": "Kamiq",
 "foto": "kamiq",
@@ -107,6 +125,24 @@
 "ort": "Upplands Väsby",
 "url": "https://bilweb.se/stockholms-lan/skoda-kamiq-selection-1-0-tsi-116-dsg-privatleasing-24-man-2026-suv-468650",
 "datum": "13 nov",
+"kaross": "SUV"
+},
+{
+"marke": "Skoda",
+"modell": "Kamiq",
+"namn": "Kamiq Selection 1,0",
+"foto": "kamiq",
+"drivmedel": "Bensin",
+"manad": 2395,
+"insats": 0,
+"manader": 24,
+"mil": 1000,
+"ar": 2026,
+"matare": 1500,
+"saljare": "Din Bil / Skoda Sätra - Begagnade bilar",
+"ort": "Skärholmen",
+"url": "https://bilweb.se/stockholms-lan/skoda-kamiq-selection-1-0-tsi-116-dsg-privatleasing-24-man-2026-suv-497698",
+"datum": "10 dec",
 "kaross": "SUV"
 },
 {
@@ -177,7 +213,7 @@
 "matare": 1740,
 "saljare": "Volvo Car Kungsängen",
 "ort": "Kungsängen",
-"url": "https://bilweb.se/stockholms-lan/lynk-co-01-core-phev-privatleasing-3595kr-man-2026-crossover-494490",
+"url": "https://bilweb.se/stockholms-lan/lynk-co-01-core-phev-1-99-ranta-privatleasing-3595kr-man-2026-crossover-494490",
 "datum": "7 dec",
 "kaross": "SUV"
 },
@@ -196,7 +232,25 @@
 "saljare": "Din Bil / Skoda Bredden - Begagnade",
 "ort": "Upplands Väsby",
 "url": "https://bilweb.se/stockholms-lan/skoda-kodiaq-selection-iv-204-dsg-drag-privatleasing-36-man-2026-suv-497314",
-"datum": "9 dec",
+"datum": "8 dec",
+"kaross": "SUV"
+},
+{
+"marke": "Skoda",
+"modell": "Kodiaq",
+"namn": "Kodiaq Selection iV",
+"foto": "kodiaq",
+"drivmedel": "Hybrid",
+"manad": 3995,
+"insats": 0,
+"manader": 36,
+"mil": 1000,
+"ar": 2026,
+"matare": 1500,
+"saljare": "Din Bil / Skoda Sätra - Begagnade bilar",
+"ort": "Skärholmen",
+"url": "https://bilweb.se/stockholms-lan/skoda-kodiaq-selection-iv-204-dsg-drag-privatleasing-36-man-2026-suv-498852",
+"datum": "10 dec",
 "kaross": "SUV"
 },
 {
@@ -236,24 +290,6 @@
 "kaross": "SUV"
 },
 {
-"marke": "Lynk & Co",
-"modell": "08",
-"namn": "08 Core PHEV",
-"foto": null,
-"drivmedel": "Laddhybrid",
-"manad": 4995,
-"insats": 0,
-"manader": 24,
-"mil": 1500,
-"ar": 2025,
-"matare": 2385,
-"saljare": "Volvo Car Kungsängen",
-"ort": "Kungsängen",
-"url": "https://bilweb.se/stockholms-lan/lynk-co-08-core-phev-privatleasing-4995kr-man-2025-suv-484525",
-"datum": "27 nov",
-"kaross": "SUV"
-},
-{
 "marke": "Volvo",
 "modell": "XC40",
 "namn": "XC40 B3 Bensin",
@@ -268,7 +304,7 @@
 "saljare": "Volvo Car Kista",
 "ort": "Sollentuna",
 "url": "https://bilweb.se/stockholms-lan/volvo-xc40-b3-bensin-plus-dark-blis-360kam-kampanj-privatleasing-2026-suv-496875",
-"datum": "9 dec",
+"datum": "8 dec",
 "kaross": "SUV"
 },
 {
