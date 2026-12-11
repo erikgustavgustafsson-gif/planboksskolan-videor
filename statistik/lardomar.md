@@ -2,7 +2,10 @@
 
 Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLAUDE.md). Skriv bara slutsatser som stöds av siffrorna i `statistik/rapport.md`, och ange datum. Ta bort lärdomar som nya data motsäger.
 
-## Nuläge (uppdaterad 2026-12-10, 36 videor med statistik, 58 följare)
+## Nuläge (uppdaterad 2026-12-11, 36 videor med statistik, 58 följare)
+
+- **2026-12-11: Fortfarande ingen ny data** (tredje körningen i rad). Metricool bekräftar att friskvårdsvideon (9 dec) och bolånevideon (10 dec, 7717598525831269654) är publicerade, men de saknas i statistiken. Slutsatserna nedan står kvar.
+- **Ingen video 11 dec:** ElevenLabs-credits slut (53 tecken kvar, nollställs 30 dec) och inga färdiga, aktuella videor kvar. Klar spec som väntar på röst: `specs/2026-12-08_reapriser-ko-sex-miljoner.json` (`konsumentfalla`, utnyttja).
 
 - **2026-12-10: Ingen ny data.** Metricool har inte synkat sedan 9 dec – alla 36 videor och följarsiffran (58, senast 7 dec) är identiska. Friskvårdsvideon 9 dec (7717227839845682454) är publicerad men saknas ännu i statistiken. Slutsatserna nedan står kvar oförändrade.
 - **Dagens video (10 dec)** är den färdiga, aldrig publicerade bolånevideon från 18 nov (`vardagskostnad`, Riksbankens besked 16 dec) – ElevenLabs-credits slut till 30 dec, så ingen ny video kunde göras. Den ger ett datapunkt för "händelse inom en vecka + du betalar mer"-vinkel utanför aktiekategorin.
