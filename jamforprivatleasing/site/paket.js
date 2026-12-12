@@ -4596,6 +4596,32 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       if (bild && b0 && b0.foto) bild.innerHTML = `<img src="${bildUrl(b0, "", 900)}" alt="${esc(b0.marke)} ${esc(b0.mnamn)}" width="960" height="600">`;
     }
 
+    // ---------- Leasinghjälp (leasinghjalp.html): kundens behov -> leasinghjalp.php ----------
+    const lhForm = document.getElementById("lhform");
+    if (lhForm) {   // testperiod: formuläret visas bara via inbjudningslänken (?inbjudan=…), som sparas för besöket
+      let kod = new URLSearchParams(location.search).get("inbjudan") || "";
+      try { if (kod) sessionStorage.setItem("lhinbjudan", kod); else kod = sessionStorage.getItem("lhinbjudan") || ""; } catch (e) {}
+      if (kod) { lhForm.elements.inbjudan.value = kod; lhForm.hidden = false; const st = document.getElementById("lhstangd"); if (st) st.hidden = true; }
+    }
+    if (lhForm) lhForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const svar = lhForm.querySelector(".bevsvar"), knapp = lhForm.querySelector("button[type=submit]");
+      const visa = (t, ok) => { svar.hidden = false; svar.textContent = t; svar.className = "bevsvar " + (ok ? "ok" : "fel"); svar.scrollIntoView({ behavior: "smooth", block: "center" }); };
+      const f = lhForm.elements;
+      if (!(Number(f.budget.value) >= 1000)) return visa("Skriv hur mycket bilen högst får kosta per månad.", false);
+      if (!f.lan.value) return visa("Välj vilket län du bor i.", false);
+      if (!f.namn.value.trim()) return visa("Skriv ditt namn.", false);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.epost.value.trim())) return visa("Skriv en giltig e-postadress.", false);
+      if (!f.samtycke.checked) return visa("Kryssa i rutan så att vi får ta fram alternativ åt dig.", false);
+      knapp.disabled = true;
+      try {
+        const r = await (await fetch("/leasinghjalp.php", { method: "POST", body: new FormData(lhForm) })).json();
+        visa(r.message, r.success);
+        if (r.success) { lhForm.querySelectorAll("fieldset").forEach(x => x.disabled = true); knapp.hidden = true; stat("leasinghjalp"); }
+      } catch (err) { visa("Det gick inte att skicka just nu. Försök igen om en stund, eller mejla kontakt@jamforprivatleasing.se.", false); }
+      knapp.disabled = false;
+    });
+
     // ---------- Min bästa leasing (min-basta-leasing.html): frågor -> personlig topplista ----------
     const mblForm = document.getElementById("mblform");
     if (mblForm) {

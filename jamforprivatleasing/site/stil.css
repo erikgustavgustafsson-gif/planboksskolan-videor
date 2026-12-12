@@ -1683,3 +1683,27 @@ html[data-tema] .herobil { display: none !important; }
 /* Avgifter som annonsen inte anger (dec 2026) */
 .jk-fakta .avgokand { background: #FDEBD3 !important; color: #7A3E00 !important; border-color: transparent !important; }
 html[data-tema="mork"] .jk-fakta .avgokand { background: rgba(245,196,49,.18) !important; color: #F5C431 !important; }
+
+/* Leasinghjälp (dec 2026) */
+.lhpaket { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: 900px; margin: 8px 0 12px; }
+.lhkort { padding: 20px 22px; border-radius: 18px; border: 1px solid var(--t-linje, #D9E2EA); background: var(--t-yta, #fff); }
+.lhkort h2 { margin: 0 0 4px; font-size: 22px; color: var(--t-text, #0E2A47); }
+.lhpremium { border: 2px solid var(--t-text, #0E2A47); }
+.lhpris { margin: 0 0 10px; font-size: 15px; color: var(--t-text, #0E2A47); }
+.lhpris s { opacity: .55; margin-right: 6px; } .lhpris b { background: #F5C431; color: #0F2138; padding: 2px 8px; border-radius: 6px; }
+.lhkort ul { margin: 0; padding-left: 20px; } .lhkort li { margin: 6px 0; line-height: 1.45; font-size: 15px; color: var(--t-text, #1A2433); }
+.lhpilot { max-width: 760px; font-size: 14px; color: var(--t-text, #1A2433); opacity: .8; margin: 0 0 18px; }
+.lhrad { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 6px; }
+.lhfalt { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--t-text, #0E2A47); }
+.lhfalt small, .lhform legend small { font-weight: 500; opacity: .7; }
+.lhform input[type=number], .lhform input[type=text], .lhform input[type=email], .lhform input[type=tel], .lhform textarea, .lhform select {
+  width: 100%; box-sizing: border-box; min-height: 46px; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--t-linje, #CBD3DE); background: #fff; color: #1A2433; }
+.lhform textarea { min-height: 90px; resize: vertical; }
+.lhform fieldset > .mblchips + .mblhjalp { margin-top: 12px; }
+.lhform input[type=text][list] { margin-top: 6px; }
+.mblhjalpruta { margin: 14px 0; padding: 14px 16px; border-radius: 14px; border: 1.5px dashed var(--t-linje, #CBD3DE); color: var(--t-text, #1A2433); font-size: 15px; }
+.mblhjalpruta a { font-weight: 700; color: var(--t-accent, #1F7A6B); }
+.lhstangd { max-width: 760px; margin: 0 0 32px; padding: 20px 22px; border-radius: 14px; background: var(--t-kort, #fff); border: 1px solid rgba(22,33,58,.12); }
+.lhstangd h2 { margin: 0 0 6px; font-size: 20px; }
+.lhstangd p { margin: 0; }
+.lhstangd[hidden], .lhform[hidden] { display: none; }

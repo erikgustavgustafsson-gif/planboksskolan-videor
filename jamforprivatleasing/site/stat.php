@@ -8,7 +8,7 @@ if ($ua === '' || empty($_SERVER['HTTP_ACCEPT_LANGUAGE'])
     || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless|lighthouse|pagespeed|inspectiontool|googleother|gtmetrix|facebookexternalhit|semrush|ahrefs|dataforseo|bytespider|gptbot|claude|chatgpt|perplexity|phantom|selenium|puppeteer|playwright|scrapy|httpclient|axios|node-fetch|go-http|java\//i', $ua)) { http_response_code(204); exit; }
 
 $handelse = $_POST['t'] ?? $_GET['t'] ?? 'visa';
-$TILLATNA = ['visa', 'konf', 'bestall', 'utlank', 'kontaktruta', 'kontakt-ring', 'kontakt-sms', 'kontakt-mejl', 'kontakt-annons', 'kontakt-skickat', 'sparad', 'puls', 'aktiv', 'bevakning', 'minbasta'];
+$TILLATNA = ['visa', 'konf', 'bestall', 'utlank', 'kontaktruta', 'kontakt-ring', 'kontakt-sms', 'kontakt-mejl', 'kontakt-annons', 'kontakt-skickat', 'sparad', 'puls', 'aktiv', 'bevakning', 'minbasta', 'leasinghjalp'];
 if (!in_array($handelse, $TILLATNA, true)) { http_response_code(204); exit; }
 $sida = $_POST['p'] ?? $_GET['p'] ?? '/';
 $sida = preg_replace('/[^a-z0-9\-\/\.]/', '', strtolower(substr($sida, 0, 80)));

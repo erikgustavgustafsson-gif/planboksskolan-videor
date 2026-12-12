@@ -94,3 +94,9 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 ## IndexNow (gratis snabbindexering hos Bing, DuckDuckGo, Ecosia m.fl., från 19 nov 2026)
 - `site/57ef8e3003528ddc515d27fd5530262d.txt` är nyckelfilen och `site/indexnow.php` skickar alla adresser i sitemap.xml. Ta inte bort dem.
 - Efter varje uppladdning till Strato: öppna `https://jamforprivatleasing.se/indexnow.php?k=addd4b77d576202b9419a55f` (svaret ska vara 200 eller 202).
+
+## Leasinghjälp (12 dec 2026, Eriks betaltjänst – gratis pilot just nu)
+- `leasinghjalp.html` (byggs av build.py) + `site/leasinghjalp.php`: kunden fyller i behov, uppdraget sparas i `data/leasinghjalp/` på servern (aldrig i repot) och mejlas till kontakt@. Erik öppnar arbetsverktyget `leasinghjalp.php?nyckel=…`, väljer tre alternativ ur `site/erbjudanden.json` (byggs av build.py), får färdiga mejl till handlarna och skickar rapporten (`leasinghjalp.php?r=<token>`).
+- Paket: Bas 295 kr (rapport inom 72 h vardagar), Premium 995 kr (offerter från handlare, rapport inom 48 h vardagar). Kundens namn och kontaktuppgifter lämnas aldrig till handlare utan kundens ja. Uppdrag raderas efter 12 månader; kunden kan radera själv.
+- Ändra inte de reglerna, och lägg inte in betalning utan att Erik bett om det.
+- Testperiod (12 dec): Leasinghjälp kräver inbjudningslänk `leasinghjalp.html?inbjudan=<kod>`. Koden finns bara hos Erik; i repot ligger bara dess SHA-256 (`INBJUDAN_SHA256` i leasinghjalp.php). Sidan är noindex, utanför sitemap och olänkad. Skriv aldrig koden i repot.

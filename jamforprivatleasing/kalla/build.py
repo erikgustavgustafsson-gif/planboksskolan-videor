@@ -608,6 +608,68 @@ sidor["min-basta-leasing.html"] = sida(
   </main>""",
     aktiv="", sida_typ="minbasta", ld=[brod_ld(("min-basta-leasing.html", "Min bästa leasing"))])
 
+# ---------- Leasinghjälp: betaltjänst där vi tar fram 3 alternativ åt kunden (dec 2026) ----------
+LH_MODELLER = sorted({f"{v[0]['marke']} {v[0]['mnamn']}" for v in MOD.values()})
+sidor["leasinghjalp.html"] = sida(
+    "leasinghjalp.html",
+    "Leasinghjälp – vi hittar de 3 bästa privatleasingbilarna åt dig | Jämföra Privatleasing",
+    "Berätta vad du behöver – budget, körsträcka, antal platser och utrymme. Vi går igenom alla erbjudanden, tar fram offerter och skickar en rapport med tre alternativ och hela kostnaden.",
+    sidhuvud("Leasinghjälp", "Berätta vad du behöver. Vi går igenom alla erbjudanden, kontaktar handlarna vid behov och skickar en rapport med de tre bästa alternativen – med hela kostnaden.", brod((None, "Leasinghjälp")))
+    + """
+  <main class="wrap" style="padding: 0 16px;">
+    <section class="lhpaket" aria-label="Paket">
+      <article class="lhkort">
+        <h2>Bas</h2><p class="lhpris"><s>295 kr</s> <b>Gratis i pilotperioden</b></p>
+        <ul><li>Tre alternativ som passar dina behov, valda för hand bland alla erbjudanden</li><li>Hela kostnaden på 36 månader för varje alternativ</li><li>Vad du får om du höjer eller sänker budgeten lite</li><li>Rapport på mejl inom 72 timmar (vardagar)</li></ul>
+      </article>
+      <article class="lhkort lhpremium">
+        <h2>Premium</h2><p class="lhpris"><s>995 kr</s> <b>Gratis i pilotperioden</b></p>
+        <ul><li>Allt i Bas</li><li>Vi kontaktar handlarna och tar fram skriftliga offerter – med avgifter, övermil, vinterhjul och leveranstid</li><li>Vi ber om bättre pris med andra handlares priser som underlag</li><li>Rapport inom 48 timmar (vardagar)</li><li>15 minuters genomgång på telefon eller video</li><li>Vi går igenom avtalet med dig innan du skriver på</li><li>Bevakning i 30 dagar – vi hör av oss om något bättre dyker upp</li></ul>
+      </article>
+    </section>
+    <p class="lhpilot">Just nu kör vi en pilot med ett begränsat antal kunder. Tjänsten är gratis och utan förpliktelser – du bestämmer själv om och var du vill leasa.</p>
+
+    <div id="lhstangd" class="lhstangd"><h2>Leasinghjälp öppnar snart</h2><p>Just nu testar vi tjänsten med ett fåtal inbjudna. Under tiden kan du göra en egen topplista med <a href="min-basta-leasing.html">Min bästa leasing</a>.</p></div>
+    <form id="lhform" class="mblform lhform" novalidate hidden>
+      <input type="hidden" name="inbjudan" value="">
+      <input type="text" name="webbplats" tabindex="-1" autocomplete="off" class="honung" aria-hidden="true">
+      <fieldset><legend>Vilket paket?</legend><div class="mblchips">""" + mblval("paket", "radio", [("bas", "Bas", True), ("premium", "Premium", False)]) + """</div></fieldset>
+      <fieldset><legend>1. Högsta kostnad per månad</legend>
+        <div class="lhrad"><label class="lhfalt"><span>Max kr/mån, allt inräknat</span><input type="number" name="budget" inputmode="numeric" min="1000" max="30000" step="100" placeholder="t.ex. 4500" required></label>
+        <label class="lhfalt"><span>Kontantinsats du kan lägga <small>(valfritt)</small></span><input type="number" name="insats" inputmode="numeric" min="0" max="200000" step="1000" placeholder="0 kr"></label></div></fieldset>
+      <fieldset><legend>2. Hur långt kör du per år?</legend><div class="mblchips">""" + mblval("mil", "radio", [(1000, "1 000 mil", True), (1500, "1 500 mil", False), (2000, "2 000 mil", False), (2500, "2 500 mil", False), (3000, "3 000 mil eller mer", False)]) + """</div></fieldset>
+      <fieldset><legend>3. Hur många ska åka med?</legend><div class="mblchips">""" + mblval("saten", "radio", [(4, "Upp till 4", False), (5, "5 platser", True), (7, "7 platser", False)]) + """</div></fieldset>
+      <fieldset><legend>4. Hur mycket utrymme behöver du?</legend><div class="mblchips">""" + mblval("utrymme", "radio", [("litet", "Lite – mest pendling", False), ("normalt", "Normalt – matkassar och väskor", True), ("stort", "Mycket – barnvagn, hund eller semesterpackning", False)]) + """</div></fieldset>
+      <fieldset><legend>5. Vilken sorts bil? <small>Välj en eller flera – inget val = alla</small></legend><div class="mblchips">""" + mblval("k", "checkbox", [("Småbil", "Småbil", False), ("Halvkombi/sedan", "Halvkombi eller sedan", False), ("Kombi", "Kombi", False), ("SUV", "SUV", False)]) + """</div></fieldset>
+      <fieldset><legend>6. Drivmedel <small>Välj en eller flera – inget val = alla</small></legend><div class="mblchips">""" + mblval("d", "checkbox", [("El", "El", False), ("Laddhybrid", "Laddhybrid", False), ("Hybrid", "Hybrid", False), ("Bensin", "Bensin", False), ("Diesel", "Diesel", False)]) + """</div>
+        <p class="mblhjalp">Kan du ladda hemma?</p><div class="mblchips">""" + mblval("ladd", "radio", [("ja", "Ja", False), ("nej", "Nej", False), ("vet", "Vet inte än", True)]) + """</div></fieldset>
+      <fieldset><legend>7. Måste bilen ha något särskilt? <small>Valfritt</small></legend><div class="mblchips">""" + mblval("mast", "checkbox", [("dragkrok", "Dragkrok", False), ("fyrhjulsdrift", "Fyrhjulsdrift", False), ("automat", "Automatlåda", False), ("isofix", "Plats för barnstolar", False), ("rackvidd", "Lång räckvidd (elbil)", False)]) + """</div></fieldset>
+      <fieldset><legend>8. Har du en bil i tankarna? <small>Valfritt</small></legend>
+        <input type="text" name="bil" list="lhmodeller" placeholder="t.ex. Kia EV3 – vi tar med den och jämför" aria-label="Bil du vill kolla på"><datalist id="lhmodeller">""" + "".join(f'<option value="{html.escape(m)}">' for m in LH_MODELLER) + """</datalist></fieldset>
+      <fieldset><legend>9. Var bor du och när behöver du bilen?</legend>
+        <div class="lhrad"><label class="lhfalt"><span>Län</span><select name="lan" required><option value="">Välj län</option>""" + "".join(f'<option value="{l}">{l}</option>' for l in MBLLAN) + """</select></label>
+        <label class="lhfalt"><span>Ort <small>(valfritt)</small></span><input type="text" name="ort" maxlength="60" autocomplete="address-level2"></label></div>
+        <div class="mblchips">""" + mblval("nar", "radio", [("snarast", "Så snart som möjligt", False), ("3man", "Inom 3 månader", True), ("ingen", "Spelar ingen roll", False)]) + """</div></fieldset>
+      <fieldset><legend>10. Något mer vi ska veta? <small>Valfritt</small></legend>
+        <textarea name="ovrigt" rows="3" maxlength="1500" placeholder="t.ex. vill ha värmepump, kör mycket på vintervägar, nuvarande avtal går ut i mars"></textarea></fieldset>
+      <fieldset><legend>Dina uppgifter</legend>
+        <div class="lhrad"><label class="lhfalt"><span>Namn</span><input type="text" name="namn" maxlength="80" autocomplete="name" required></label>
+        <label class="lhfalt"><span>E-post</span><input type="email" name="epost" maxlength="120" autocomplete="email" required></label>
+        <label class="lhfalt"><span>Telefon <small>(valfritt, för Premium)</small></span><input type="tel" name="telefon" maxlength="30" autocomplete="tel"></label></div>
+        <label class="bevkryss"><input type="checkbox" name="samtycke" value="1" required> <span>Jag vill att Jämföra Privatleasing tar fram alternativ åt mig och har läst <a href="integritetspolicy.html#leasinghjalp">hur mina uppgifter används</a>. Vi lämnar aldrig ut ditt namn eller dina kontaktuppgifter till en handlare utan att fråga dig först.</span></label>
+      </fieldset>
+      <button type="submit" class="cta mblknapp">Skicka – vi hör av oss</button>
+      <p class="bevsvar" role="status" hidden></p>
+    </form>
+    <section class="info alla" id="villkor-leasinghjalp"><h2>Så fungerar det</h2>
+      <details><summary>Vad händer när jag har skickat formuläret?</summary><p>Du får en bekräftelse på mejl direkt. Vi går igenom alla erbjudanden som passar dina behov, kontrollerar dem hos säljarna och – med Premium – ber handlarna om skriftliga offerter. Rapporten med tre alternativ kommer på mejl inom 72 timmar (Bas) eller 48 timmar (Premium), räknat på vardagar.</p></details>
+      <details><summary>Får handlarna mina uppgifter?</summary><p>Nej, inte utan att du säger ja. När vi frågar handlarna beskriver vi bara bilen, körsträckan och området. Vill du gå vidare med ett alternativ kontaktar du säljaren själv, eller ber oss presentera dig.</p></details>
+      <details><summary>Är jag bunden till något?</summary><p>Nej. Rapporten är ett underlag. Du tecknar ett eventuellt avtal direkt med säljaren eller leasingbolaget, och inget är bindande förrän du själv har signerat. Vi ger information och jämförelser – inte juridisk eller ekonomisk rådgivning.</p></details>
+      <details><summary>Vad kostar det?</summary><p>Under pilotperioden är tjänsten gratis. Efter piloten kostar Bas 295 kr och Premium 995 kr, och priset står alltid tydligt innan du beställer.</p></details>
+    </section>
+  </main>""",
+    aktiv="", sida_typ="leasinghjalp", ld=[brod_ld(("leasinghjalp.html", "Leasinghjälp"))])
+
 # ---------- Räkna: hela kostnaden + leasa eller köpa ----------
 def falt(id_, text, hjalp="", varde="", ph=""):
     return f'<div><label for="{id_}">{text}{f" <small>{hjalp}</small>" if hjalp else ""}</label><input id="{id_}" type="number" inputmode="numeric" min="0" value="{varde}" placeholder="{ph}"></div>'
@@ -620,6 +682,7 @@ sidor["mina-sidor.html"] = sida(
     + """
   <main class="wrap" style="padding: 0 16px;"><div id="minasidor" class="minasidor"><p>Laddar…</p></div></main>""",
     aktiv="mina-sidor.html", sida_typ="minasidor")
+sidor["leasinghjalp.html"] = sidor["leasinghjalp.html"].replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, nofollow">')
 sidor["mina-sidor.html"] = sidor["mina-sidor.html"].replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">')
 
 sidor["rakna.html"] = sida(
@@ -1005,6 +1068,15 @@ TEXTFIX = {
 # All kod i EN fil (paket.js): sidan hämtar en fil i stället för fem – snabbare och topplistan ritas direkt.
 # De enskilda filerna finns kvar (foretag.js används av villkorssidorna, prishistorik.js av prisbevakningen).
 import json as _json
+# Alla erbjudanden i kompakt form för Leasinghjälpens arbetsverktyg (leasinghjalp.php?u=…). Bara offentliga uppgifter.
+_kontakter = _json.loads((HIT / "saljare.json").read_text(encoding="utf-8"))
+def _snyckel(b): return (b["kalla"] + "|" + b["marke"]) if "hedinautomotive.se" in b["url"] else re.sub(r" \(via Bilweb\)$", "", b["kalla"])
+(UT / "erbjudanden.json").write_text(_json.dumps({"kontroll": KONTROLL, "rader": [
+    {"k": b["mkey"], "mk": b["marke"], "mn": b["mnamn"], "v": b["modell"], "f": b["foto"], "d": b["drivmedel"], "ka": b["kaross"],
+     "pr": b["manad"], "m": b["m"], "eff": b["eff"], "tot": b["total"], "st": b["start"], "adm": b["adm"], "ins": b["forhojd"], "fo": b["forsakring"],
+     "mil": b["mil"], "mo": b["milokand"], "ao": b.get("avgokand", False), "np": b["nypris"], "lan": b["lan"], "lok": b["lokal"], "ort": b["ort"],
+     "s": SALJARE(b), "u": b["url"], "ep": (_kontakter.get(_snyckel(b)) or {}).get("epost", ""), "tel": (_kontakter.get(_snyckel(b)) or {}).get("visa", "")}
+    for b in BILAR]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (UT / "saljare.js").write_text("// Säljarnas telefon och e-post – som de själva visar i sina annonser. Byggs av verktyg/gen_kontakt.py.\nconst SALJARE = " + _json.dumps(_json.loads((HIT / "saljare.json").read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 PAKET = "\n;\n".join((UT / f).read_text(encoding="utf-8") for f in ("foretag.js", "affiliate.js", "bildkalla.js", "prishistorik.js", "saljare.js")) + "\n;\n" + (HIT / "app.js").read_text(encoding="utf-8")
 (UT / "paket.js").write_text(PAKET, encoding="utf-8")
@@ -1036,7 +1108,7 @@ shutil.copy(HIT / "app.js", UT / "app.js")
 ovriga = ["om-oss.html", "villkor.html", "integritetspolicy.html"]
 prio = {"min-basta-leasing.html": "0.7", "index.html": "1.0", "alla-bilar.html": "0.9", "begagnad-privatleasing.html": "0.8", "kampanjer.html": "0.9", "marken.html": "0.7", "guide.html": "0.6", "fragor.html": "0.6"}
 rader = []
-for fil in [f for f in sidor if f != "mina-sidor.html"] + ovriga:
+for fil in [f for f in sidor if f not in ("mina-sidor.html", "leasinghjalp.html")] + ovriga:
     loc = DOMAN + ("" if fil == "index.html" else fil)
     p = prio.get(fil, "0.8" if fil.startswith("privatleasing-") else "0.2")
     rader.append(f"  <url><loc>{loc}</loc><lastmod>{DATUM}</lastmod><priority>{p}</priority></url>")
