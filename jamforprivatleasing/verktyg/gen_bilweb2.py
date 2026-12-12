@@ -105,6 +105,21 @@ def pris_och_insats(a):
     if len(belopp) > 1: return None
     return a["manad"], (belopp.pop() if belopp else 0)
 
+# Uppläggnings- och aviavgift som säljaren själv skriver i annonsen. None = annonsen anger inga avgifter (gissa aldrig).
+_NUM = r"(\d{1,3}(?:[ \u00a0.]?\d{3})?|\d{1,4})"
+_UPPL = re.compile(r"(?i)uppl[äa]gg\w*[\s\-]*(?:avgift\w*)?[^\d\n]{0,25}?" + _NUM + r"\s*(?:kr|:-|sek|,-)")
+_AVI = re.compile(r"(?i)(?:avi|administrations|adm\.?|fakturerings?|faktura|månads)[\s\-]*avgift\w*[^\d\n]{0,25}?" + _NUM + r"\s*(?:kr|:-|sek|,-)?\s*(?:/|per|i\s)\s*m[åa]n")
+_INGA = re.compile(r"(?i)inga (?:uppläggnings|start|övriga|dolda)[^.\n]{0,30}avgift|utan uppläggningsavgift")
+def avgifter(a):
+    t = (a.get("titel") or "") + "\n" + (a.get("besk") or "")
+    upp = [int(re.sub(r"\D", "", x)) for x in _UPPL.findall(t)]; upp = [x for x in upp if x <= 5000]
+    avi = [int(re.sub(r"\D", "", x)) for x in _AVI.findall(t)]; avi = [x for x in avi if x <= 200]
+    if not upp and not avi:
+        return [0, 0] if _INGA.search(t) else None
+    if len(set(upp)) > 1: return None                     # flera olika belopp – osäkert vilket som gäller
+    # aviavgiften slipper man ofta med e-faktura ("59 kr/mån, 0 kr vid e-faktura") – då räknas den lägsta
+    return [upp[0] if upp else 0, min(avi) if avi else 0]
+
 GILTIG = (1000, 1250, 1500, 2000, 2500, 3000)
 def bas_mil(a):
     """Körsträcka per år som ingår i priset. None = framgår inte (gissa aldrig)."""
@@ -303,9 +318,9 @@ for mal, annonser in sorted(modeller.items()):
         if ort and pos: orter[ort] = [pos, lan_namn]
         saljare = re.sub(r" - [Nn]ya (person)?bilar$", "", a["saljare"]).strip()
         kar = KAR.get(a.get("kaross", "").lower(), "")
-        # BW(märke, modellnamn, variant, bild, drivmedel, kr/mån, mil/år (0 = okänt), säljare, ort, sökväg hos Bilweb, datum, insats, karosstyp)
+        # BW(märke, modellnamn, variant, bild, drivmedel, kr/mån, mil/år (0 = okänt), säljare, ort, sökväg hos Bilweb, datum, insats, karosstyp, [uppläggning, avi/mån] eller null = avgifter anges inte)
         rader.append("      BW(" + ", ".join(json.dumps(x, ensure_ascii=False) for x in
-            [marke, mnamn, a["namn"], foto.get(mal), a["drivm"], a["pris"], a["mil"] or 0, saljare, ort, a["url"].replace("https://bilweb.se/", ""), f"{a['d'].day} {list(MAN)[a['d'].month - 1]}", a["forhojd"], kar]) + "),")
+            [marke, mnamn, a["namn"], foto.get(mal), a["drivm"], a["pris"], a["mil"] or 0, saljare, ort, a["url"].replace("https://bilweb.se/", ""), f"{a['d'].day} {list(MAN)[a['d'].month - 1]}", a["forhojd"], kar, avgifter(a)]) + "),")
         stat["ok"] += 1
 
 block = ("      // --- BILWEB START: handlarnas egna annonser från Bilweb (genereras av verktyg/gen_bilweb2.py – ändra inte för hand) ---\n"

@@ -281,15 +281,19 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     }
     // En handlarannons från Bilweb. Kort form för att hålla filen liten:
     // BW(märke, modellnamn, variant, bild, drivmedel, kr/mån, mil/år (0 = står inte i annonsen), säljare, ort, sökväg hos Bilweb, annonsens datum, insats, karosstyp)
-    function BW(marke, mnamn, modell, foto, drivmedel, manad, mil, saljare, ort, vag, dat, forhojd, kaross) {
+    function BW(marke, mnamn, modell, foto, drivmedel, manad, mil, saljare, ort, vag, dat, forhojd, kaross, avg) {
       const o = BWORT[ort] || [];
       mnamn = _alias(marke, mnamn); foto = foto || FOTOALIAS[marke + "|" + mnamn] || null; modell = snyggNamn(marke, mnamn, modell);
       const noter = [`Annons hos ${saljare}, uppdaterad ${dat}`];
       if (mil >= 2500) { noter.push(`Annonsen anger ${mil.toLocaleString("sv-SE")} mil, vilket vi räknar som hela avtalet (${Math.round(mil / 3).toLocaleString("sv-SE")} mil/år)`); mil = Math.round(mil / 3); }
       if (!mil) noter.push("Körsträckan framgår inte av annonsen – fråga handlaren");
       if (forhojd) noter.push(`Priset förutsätter ${forhojd.toLocaleString("sv-SE")} kr i insats/förhöjd första hyra`);
+      // Avgifter räknas bara in när annonsen själv anger dem – annars visas "fråga handlaren" (vi gissar aldrig)
+      const avgkand = Array.isArray(avg);
+      noter.push(avgkand ? `Avgifter enligt annonsen: uppläggning ${avg[0].toLocaleString("sv-SE")} kr, avi ${avg[1]} kr/mån` : "Annonsen anger inga uppläggnings- eller aviavgifter – fråga handlaren, de kan tillkomma");
       return B(marke, modell, foto, drivmedel, manad, mil || 1000, null, { mnamn, kaross: kaross || "", kalla: saljare + " (via Bilweb)", url: "https://bilweb.se/" + vag,
-        ort, ortpos: o[0] || null, ortlan: o[1] || "", service: null, not: noter.join(". "), tillval: "inga", bilweb: true, annonsdatum: dat, forhojd: forhojd || 0, milokand: !mil });
+        ort, ortpos: o[0] || null, ortlan: o[1] || "", service: null, not: noter.join(". "), tillval: "inga", bilweb: true, annonsdatum: dat, forhojd: forhojd || 0, milokand: !mil,
+        start: avgkand ? avg[0] : 0, adm: avgkand ? avg[1] : 0, avgokand: !avgkand });
     }
 
     // En lagerbil hos Hedin Automotive med Hedins egna privatleasinguppgifter (pris, avgifter, körsträcka):
@@ -4536,7 +4540,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
                 <p class="jmfhandlare">${handlare}${ort && !handlare.includes(ort) ? `<span>${esc(ort)}</span>` : ""}${r.avst != null ? `<span>${tillMil(r.avst)} mil bort</span>` : ""}</p>
               </div>
             </div>
-            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}</span>${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}</p>
+            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}</span>${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}${r.avgokand ? `<span class="avgokand" title="Annonsen anger inga uppläggnings- eller aviavgifter">Avgifter: fråga handlaren</span>` : ""}</p>
             ${r.forhojd ? `<p class="jk-insats">+ ${kr(r.forhojd)} i insats vid start${r.total != null ? ` – ${kr(Math.round(r.eff))}/mån med insatsen utslagen` : ""}</p>` : r.total != null && extra && Math.round(r.eff) !== r.m ? `<p class="jk-insats neutral">${kr(Math.round(r.eff))}/mån med ${[(r.start || r.adm) && "avgifter", (r.forsakring || jmfFors) && "försäkring"].filter(Boolean).join(" och ")} inräknat</p>` : ""}
             ${pos != null ? `<div class="jk-skala" role="img" aria-label="${billigast ? "Billigast" : pos >= 100 ? "Dyrast" : "Prisläge " + pos + " av 100"} bland erbjudandena på modellen"><i style="left:${pos}%"></i></div><p class="jk-skalatext"><span>Billigast</span><span>Dyrast</span></p>` : ""}
             ${(!r.forhojd || r.service || r.forsakring) ? `<div class="jmfchips">
@@ -4553,6 +4557,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
                 ${r.adm ? `<tr><td>Avi-/administrationsavgift</td><td>${kr(r.adm)} × 36</td></tr>` : ""}
                 ${r.forsakring ? `<tr><td>Obligatorisk försäkring</td><td>${kr(r.forsakring)} × 36</td></tr>` : ""}
                 ${r.start ? `<tr><td>Uppläggningsavgift</td><td>${kr(r.start)}</td></tr>` : ""}
+                ${r.avgokand ? `<tr><td>Uppläggnings- och aviavgift</td><td>Framgår inte av annonsen – fråga handlaren</td></tr>` : ""}
                 ${r.forhojd ? `<tr><td>Insats / förhöjd första hyra</td><td>${kr(r.forhojd)}</td></tr>` : ""}
                 ${!r.forsakring && jmfFors && r.total != null ? `<tr><td>Din försäkring</td><td>${kr(jmfFors)} × 36</td></tr>` : ""}
                 <tr class="sum"><td>Totalt på 36 månader</td><td>${r.medfors == null ? "–" : kr(r.medfors)}</td></tr>

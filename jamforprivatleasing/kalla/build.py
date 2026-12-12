@@ -819,7 +819,15 @@ for key, lst in sorted(MOD.items()):
     # Direkt svar – står i sidans HTML så att det går att läsa utan JavaScript
     # Första meningen svarar rakt på "vad kostar billigaste privatleasingen av X just nu?" – så att AI-tjänster och Google kan citera den direkt
     bbmil = "körsträcka enligt handlaren" if bb["milokand"] else f"""{bb["mil"]:,}""".replace(",", " ") + " mil/år"
-    svar = f'Billigaste privatleasingen av {hel} just nu: <b>{kr(st["min"])}/mån</b> hos {html.escape(SALJARE(bb))} (36 mån, {bbmil}, faktisk kostnad med insats och avgifter).'
+    avgtext = "faktisk kostnad med insats – annonsen anger inga avgifter, fråga handlaren" if bb.get("avgokand") else "faktisk kostnad med insats och avgifter"
+    svar = f'Billigaste privatleasingen av {hel} just nu: <b>{kr(st["min"])}/mån</b> hos {html.escape(SALJARE(bb))} (36 mån, {bbmil}, {avgtext}).'
+    # Annonspriset (det säljaren skriver) bredvid faktisk kostnad – andra sajter visar bara annonspriset
+    kand = kanda(lst); ab = min(kand, key=lambda b: (b["manad"], b["eff"]))
+    annons_min = ab["manad"]
+    if annons_min < st["min"] - 50:
+        varfor = " och ".join(x for x in (("insats " + kr(ab["forhojd"])) if ab["forhojd"] else "", "avgifter" if (ab["start"] or ab["adm"]) else "") if x) or "avgifter"
+        nb = lambda t: t.replace(" ", "\u00a0")   # så att "20 000 kr" inte bryts mitt i talet
+        svar += f' Lägsta annonspris är {nb(kr(annons_min))}/mån hos {html.escape(SALJARE(ab))}, men med {nb(varfor)} blir det {nb(kr(ab["eff"]))}/mån.'
     if st["n"] == 1:
         svar += ' Det är det enda erbjudandet på modellen just nu.'
     else:
@@ -833,7 +841,8 @@ for key, lst in sorted(MOD.items()):
         for b in sorted(lst, key=lambda b: (b["milokand"], b["eff"])))
     # Vanliga frågor om modellen – svaren bygger bara på datan ovan
     fr = [(f"Vad kostar privatleasing av {marke} {namn}?",
-           f"Det billigaste erbjudandet just nu kostar {kr(st['min'])} per månad i faktisk kostnad på 36 månader, hos {SALJARE(bb)}. Då är insats, uppläggningsavgift och aviavgift inräknade."
+           f"Det billigaste erbjudandet just nu kostar {kr(st['min'])} per månad i faktisk kostnad på 36 månader, hos {SALJARE(bb)}. "
+           + ("Insatsen är inräknad. Handlarens annons anger inga uppläggnings- eller aviavgifter, så fråga handlaren om sådana tillkommer." if bb.get("avgokand") else "Då är insats, uppläggningsavgift och aviavgift inräknade.")
            + (f" Det dyraste av de {st['n']} erbjudandena kostar {kr(st['max'])} per månad." if st["n"] > 1 else "")),
           (f"Vad ingår när jag privatleasar {marke} {namn}?",
            ("Service ingår i " + ("alla" if all(b["service"] for b in lst) else "en del av") + " erbjudandena här. " if any(b["service"] for b in lst) else "")
@@ -862,8 +871,8 @@ for key, lst in sorted(MOD.items()):
         relaterat += f'<section class="block ljus"><div class="wrap"><h2>Fler modeller från {html.escape(marke)}</h2><div class="markegrid">{"".join(kortlank(k) for k in samma)}</div></div></section>'
     sidor[fil] = sida(
         fil,
-        f"Privatleasing {marke} {namn} – {erb} från {kr(st['min'])}/mån ({MANAD}) | Jämföra Privatleasing",
-        f"Jämför privatleasing på {marke} {namn}: {erb} från {lista_ord(st['saljare'], 'säljare', 'säljare')}, billigast {kr(st['min'])}/mån med insats och avgifter inräknade. Se pris per mil, totalkostnad och vad som ingår. Kontrollerat {KONTROLL}.",
+        f"Privatleasing {marke} {namn} – {erb} från {kr(annons_min)}/mån ({MANAD}) | Jämföra Privatleasing",
+        f"Jämför privatleasing på {marke} {namn}: {erb} från {lista_ord(st['saljare'], 'säljare', 'säljare')}. Annonspris från {kr(annons_min)}/mån, billigast {kr(st['min'])}/mån i faktisk kostnad med insats och avgifter inräknade. Se pris per mil, totalkostnad och vad som ingår. Kontrollerat {KONTROLL}.",
         sidhuvud(f"Privatleasing {hel}",
                  f"Alla erbjudanden på {hel} hos märket och handlarna – billigast överst, med alla avgifter inräknade.",
                  brod(("marken.html", "Märken"), (mfil, html.escape(marke)), (None, html.escape(namn))))

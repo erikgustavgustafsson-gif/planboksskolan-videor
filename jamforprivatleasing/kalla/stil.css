@@ -1680,3 +1680,6 @@ html[data-tema] .herobil { display: none !important; }
 .heropanel li:first-child .stapel i { background: #F5C431; opacity: 1; }
 .heropanel li:first-child .hpris { background: #F5C431; color: #0F2138; padding: 0 8px; border-radius: 6px; }
 @media (max-width: 899px) { .heropanel { position: static; transform: none; width: auto; margin: 18px 0 0; } }
+/* Avgifter som annonsen inte anger (dec 2026) */
+.jk-fakta .avgokand { background: #FDEBD3 !important; color: #7A3E00 !important; border-color: transparent !important; }
+html[data-tema="mork"] .jk-fakta .avgokand { background: rgba(245,196,49,.18) !important; color: #F5C431 !important; }

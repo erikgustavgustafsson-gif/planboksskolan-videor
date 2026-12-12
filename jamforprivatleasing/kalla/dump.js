@@ -16,6 +16,6 @@ const ut = d.BILAR.map(x => {
   return { marke: x.marke, modell: x.modell, foto: x.foto, drivmedel: x.drivmedel, manad: x.manad, mil: x.mil, nypris: x.nypris,
     start: x.start || 0, adm: x.adm || 0, forhojd: x.forhojd || 0, forsakring: x.forsakring || 0, service: x.service, typ: x.typ,
     lan: x.lan || [], kaross: x.kaross || "", kalla: x.kalla, url: x.url, ort: x.orttext || x.ort || "", lokal: x.typ !== "Märket", milokand: !!x.milokand, milharledd: !!x.milharledd,
-    bilweb: !!x.bilweb, mnamn, mkey: slug(x.marke + " " + mnamn), m, total, eff: Math.round(total / 36) };
+    bilweb: !!x.bilweb, avgokand: !!x.avgokand, mnamn, mkey: slug(x.marke + " " + mnamn), m, total, eff: Math.round(total / 36) };
 });
 process.stdout.write(JSON.stringify({ kontroll: d.KONTROLL, bilar: ut }));
