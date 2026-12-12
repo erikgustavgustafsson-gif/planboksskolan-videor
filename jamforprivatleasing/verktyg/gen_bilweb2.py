@@ -121,6 +121,27 @@ def avgifter(a):
     return [upp[0] if upp else 0, min(avi) if avi else 0]
 
 GILTIG = (1000, 1250, 1500, 2000, 2500, 3000)
+_NIVA = r"(1250|1500|2000|2500|3000)"
+def miltillagg(a, bas):
+    """Vad högre körsträcka kostar enligt annonsen: {"m": {mil/år: +kr/mån}, "o": kr per övermil} eller None.
+    Bara det som står uttryckligen ("1500 mil/år: +247 kr/mån", "+300 kr/mån för 1500 mil/år", "Övermil debiteras med 15 kr per mil")."""
+    t = (a["titel"] + " \n " + html.unescape(a["besk"])).replace("\xa0", " ")
+    t = re.sub(r"(\d)[ .](\d{3})(?!\d)", r"\1\2", t)
+    mer = {}
+    for m in re.finditer(_NIVA + r"\s*mil(?:\s*/\s*år|\s*per\s*år|\s*/\s*36\s*mån)?\s*[:=]?\s*\+\s*(\d{2,4})\s*(?:kr|:-)", t, re.I):
+        mer[int(m.group(1))] = int(m.group(2))
+    for m in re.finditer(r"\+\s*(\d{2,4})\s*(?:kr|:-)\s*(?:/\s*mån\w*|per\s*mån\w*)?\s*för\s*" + _NIVA + r"\s*mil", t, re.I):
+        mer.setdefault(int(m.group(2)), int(m.group(1)))
+    mer = {k: v for k, v in mer.items() if k > (bas or 1000) and 30 <= v <= 5000}
+    nivaer = sorted(mer)
+    if any(mer[x] >= mer[y] for x, y in zip(nivaer, nivaer[1:])): mer = {}        # ska öka med körsträckan – annars feltolkning
+    o = None
+    m = re.search(r"övermil\w*[^\n.]{0,40}?(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:kr|:-)", t, re.I) or re.search(r"(\d{1,2}(?:[.,]\d{1,2})?)\s*kr\s*(?:inkl\.?\s*moms\s*)?(?:/|per)\s*övermil", t, re.I)
+    if m:
+        v = float(m.group(1).replace(",", "."))
+        if 3 <= v <= 40: o = int(v) if v == int(v) else v
+    if not mer and o is None: return None
+    return {"m": {str(k): mer[k] for k in sorted(mer)}, "o": o} if mer else {"m": None, "o": o}
 def bas_mil(a):
     """Körsträcka per år som ingår i priset. None = framgår inte (gissa aldrig)."""
     t = (a["titel"] + " \n " + html.unescape(a["besk"])).replace(" ", " ")
@@ -318,9 +339,10 @@ for mal, annonser in sorted(modeller.items()):
         if ort and pos: orter[ort] = [pos, lan_namn]
         saljare = re.sub(r" - [Nn]ya (person)?bilar$", "", a["saljare"]).strip()
         kar = KAR.get(a.get("kaross", "").lower(), "")
-        # BW(märke, modellnamn, variant, bild, drivmedel, kr/mån, mil/år (0 = okänt), säljare, ort, sökväg hos Bilweb, datum, insats, karosstyp, [uppläggning, avi/mån] eller null = avgifter anges inte)
+        # BW(märke, modellnamn, variant, bild, drivmedel, kr/mån, mil/år (0 = okänt), säljare, ort, sökväg hos Bilweb, datum, insats, karosstyp, [uppläggning, avi/mån] eller null = avgifter anges inte,
+        #    {"m": {mil/år: +kr/mån}, "o": kr per övermil} eller null = annonsen säger inget om fler mil)
         rader.append("      BW(" + ", ".join(json.dumps(x, ensure_ascii=False) for x in
-            [marke, mnamn, a["namn"], foto.get(mal), a["drivm"], a["pris"], a["mil"] or 0, saljare, ort, a["url"].replace("https://bilweb.se/", ""), f"{a['d'].day} {list(MAN)[a['d'].month - 1]}", a["forhojd"], kar, avgifter(a)]) + "),")
+            [marke, mnamn, a["namn"], foto.get(mal), a["drivm"], a["pris"], a["mil"] or 0, saljare, ort, a["url"].replace("https://bilweb.se/", ""), f"{a['d'].day} {list(MAN)[a['d'].month - 1]}", a["forhojd"], kar, avgifter(a), miltillagg(a, a["mil"])]) + "),")
         stat["ok"] += 1
 
 block = ("      // --- BILWEB START: handlarnas egna annonser från Bilweb (genereras av verktyg/gen_bilweb2.py – ändra inte för hand) ---\n"
