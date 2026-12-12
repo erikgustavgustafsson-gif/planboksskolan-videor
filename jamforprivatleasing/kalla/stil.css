@@ -1599,3 +1599,69 @@ html[data-tema] .jmfknappar .kontaktknapp { color: var(--t-text); border-color: 
   .begpris { align-items: stretch; text-align: left; padding-bottom: 14px; min-width: 0; }
   .begpris .knapp { text-align: center; }
 }
+
+/* Min bästa leasing (dec 2026) */
+.mblform { display: grid; gap: 14px; max-width: 760px; margin: 8px 0 28px; }
+.mblform fieldset { margin: 0; padding: 16px 18px; border: 1px solid var(--t-linje, #D9E2EA); border-radius: 16px; background: var(--t-yta, #fff); }
+.mblform legend { padding: 0 6px; font-weight: 800; font-size: 16.5px; color: var(--t-text, #0E2A47); }
+.mblform legend small { font-weight: 500; font-size: 13px; opacity: .7; margin-left: 4px; }
+.mblchips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.mblchip { position: relative; }
+.mblchip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mblchip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--t-linje, #CBD3DE); font-size: 15px; font-weight: 600; color: var(--t-text, #0E2A47); cursor: pointer; background: transparent; }
+.mblchip input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+html[data-tema="mork"] .mblchip input:checked + span { background: var(--yellow); border-color: var(--yellow); color: #0E2A47; }
+.mblchip input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.mblbudget { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.mblbudget input { flex: 1; accent-color: var(--yellow); min-height: 44px; }
+.mblbudget output { font-weight: 800; font-size: 20px; min-width: 96px; text-align: right; color: var(--t-text, #0E2A47); }
+.mblform select { width: 100%; min-height: 46px; margin-top: 6px; font: inherit; font-size: 16px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--t-linje, #CBD3DE); background: #fff; color: #1A2433; }
+.mblhjalp { margin: 8px 0 0; font-size: 13.5px; color: var(--t-text, #1A2433); opacity: .75; }
+.mblknapp { justify-self: start; min-height: 52px; padding: 0 28px; font-size: 17px; border: 0; cursor: pointer; }
+.mblrapport { max-width: 860px; margin: 0 0 40px; scroll-margin-top: 80px; }
+.mblhuvud h2 { margin: 0 0 4px; font-size: 26px; color: var(--t-text, #0E2A47); }
+.mblval { margin: 0 0 10px; font-size: 14px; opacity: .75; color: var(--t-text, #1A2433); }
+.mbllista { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 14px; }
+.mblbil { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 14px; border-radius: 16px; border: 1px solid var(--t-linje, #D9E2EA); background: var(--t-yta, #fff); }
+.mblbild img { width: 100%; height: auto; border-radius: 12px; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.mblingen { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--mint); font-weight: 800; color: var(--navy); }
+.mblplats { margin: 0; font-size: 13px; font-weight: 700; color: var(--mint-dark); }
+html[data-tema="mork"] .mblplats { color: var(--yellow); }
+.mblinfo h3 { margin: 2px 0 4px; font-size: 20px; } .mblinfo h3 a { color: var(--t-text, #0E2A47); text-decoration: none; }
+.mblpris { margin: 0 0 6px; font-size: 16px; color: var(--t-text, #0E2A47); } .mblpris b { font-size: 22px; }
+.mbldetalj { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--t-text, #1A2433); opacity: .85; }
+.mblknappar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.mblknappar .cta { margin: 0; }
+.mblfler { font-weight: 700; font-size: 14.5px; color: var(--t-accent, #1F7A6B); }
+.mbltips { margin: 20px 0 10px; padding: 16px 18px; border-radius: 16px; background: var(--mint); color: #0E2A47; }
+.mbltips h3 { margin: 0 0 8px; font-size: 17px; } .mbltips ul { margin: 0; padding-left: 20px; } .mbltips li { margin: 6px 0; line-height: 1.5; font-size: 14.5px; } .mbltips a { color: #0E2A47; font-weight: 700; }
+.mblfot { font-size: 13px; opacity: .7; color: var(--t-text, #1A2433); }
+.mbldela { display: flex; flex-wrap: wrap; gap: 10px; }
+.mbldelaknapp { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--t-linje, #CBD3DE); background: transparent; color: var(--t-text, #0E2A47); font: inherit; font-weight: 700; cursor: pointer; }
+@media (max-width: 560px) { .mblbil { grid-template-columns: 1fr; } .mblbild img { aspect-ratio: 16 / 9; } }
+@media print { .mblform, header, footer, .mbldela, .sidfot { display: none !important; } .mblbil { break-inside: avoid; } }
+
+/* Ny logga (dec 2026): nyckel vars tänder är ett fallande prisdiagram – gul punkt = lägsta priset */
+html[data-tema] .logo { gap: 9px; align-items: center; }
+.logomark { width: 34px; height: 34px; flex: none; display: block; }
+html[data-tema] .logo > span::before, html[data-tema] .topnav .logo span::before { content: none; display: none; }
+html[data-tema="mork"] .logomark { --lm-bg: #E9F0F6; --lm-fg: #0F2138; }
+html[data-tema] .sidfot .logomark { --lm-bg: #FFFFFF; --lm-fg: #0F2138; }
+@media (max-width: 380px) { .logomark { width: 30px; height: 30px; } }
+
+/* Startsidan på mobilen (dec 2026): kortare hjälte så att topplistan syns tidigare */
+@media (max-width: 600px) {
+  html[data-tema] header.hero.foto { padding-top: 22px !important; padding-bottom: 14px !important; }
+  html[data-tema] header.hero.foto h1 { font-size: 33px; line-height: 1.05; margin-bottom: 8px; max-width: none; }
+  html[data-tema] .heroingress { font-size: 15.5px !important; margin-bottom: 14px !important; }
+  html[data-tema] .herogenvagar { margin-top: 12px; }
+  html[data-tema] .trust { margin-top: 10px; }
+  html[data-tema] section.topp { padding-top: 18px; }
+}
+@media (max-width: 440px) {
+  html[data-tema] .navrad { flex-wrap: nowrap; }
+  html[data-tema] .logo { gap: 7px; min-width: 0; }
+  html[data-tema] .logo > span, html[data-tema] .topnav .logo span { font-size: 18px; }
+  .logomark { width: 30px; height: 30px; }
+}
+@media (max-width: 360px) { html[data-tema] .logo > span, html[data-tema] .topnav .logo span { font-size: 16px; } .logomark { width: 27px; height: 27px; } }

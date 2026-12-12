@@ -88,7 +88,7 @@ HERO = """<header class="hero foto">
     <img class="herobil" src="bilder/hero-960.webp" alt="" width="960" height="600" decoding="async">
     <div class="wrap herotext">
       <h1>Jämför privatleasing på alla nya bilar</h1>
-      <p class="heroingress">Märkenas och handlarnas erbjudanden sida vid sida – med insats och avgifter inräknade, billigast först och kontrollerade varje dag.</p>
+      <p class="heroingress">Alla märkens och handlarnas erbjudanden – avgifter inräknade, billigast först, kontrollerat varje dag.</p>
       <form class="startsok" id="startsok" role="search"><input name="q" type="search" list="modellforslag" placeholder="Sök bil, t.ex. Volvo EX30" aria-label="Sök bil"><datalist id="modellforslag"></datalist><button type="submit">Jämför</button></form>
       <nav class="herogenvagar" aria-label="Genvägar"><a href="billigaste-privatleasing.html">Billigast just nu</a><a href="privatleasing-elbil.html">Elbil</a><a href="privatleasing-suv.html">SUV</a><a href="privatleasing-kombi.html">Kombi</a><a href="privatleasing-smabil.html">Småbil</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="alla-bilar.html">Alla bilar</a></nav>
       <div class="trust" id="trust"></div>
@@ -137,7 +137,7 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
 <body{data}>
   <nav class="topnav">
     <div class="wrap navrad">
-      <a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><span><b>Jämföra</b> <i>privatleasing</i></span></a>
+      <a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><svg class="logomark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--lm-bg, #0F2138)"/><g transform="rotate(-35 32 32)"><circle cx="17" cy="32" r="9" fill="none" stroke="var(--lm-dot, #F5C431)" stroke-width="5.5"/><rect x="24" y="29" width="30" height="6" rx="3" fill="var(--lm-fg, #FFFFFF)"/><rect x="33" y="33" width="6" height="12" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="41" y="33" width="6" height="8.5" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="49" y="33" width="5" height="5" rx="2" fill="var(--lm-dot, #F5C431)"/></g></svg><span><b>Jämföra</b> <i>privatleasing</i></span></a>
       <button type="button" class="temaknapp" id="temaKnapp" aria-label="Byt till mörkt läge" title="Byt till mörkt läge"><svg class="ikon-mane" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="currentColor"/></svg><svg class="ikon-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
       <button type="button" class="menyknapp" id="menyKnapp" aria-label="Meny" aria-expanded="false">☰</button>
       <div class="navlankar">{meny}</div>
@@ -148,9 +148,9 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
 
   <footer class="sidfot">
     <div class="wrap fotrad">
-      <div><a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
+      <div><a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><svg class="logomark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--lm-bg, #0F2138)"/><g transform="rotate(-35 32 32)"><circle cx="17" cy="32" r="9" fill="none" stroke="var(--lm-dot, #F5C431)" stroke-width="5.5"/><rect x="24" y="29" width="30" height="6" rx="3" fill="var(--lm-fg, #FFFFFF)"/><rect x="33" y="33" width="6" height="12" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="41" y="33" width="6" height="8.5" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="49" y="33" width="5" height="5" rx="2" fill="var(--lm-dot, #F5C431)"/></g></svg><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
       <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a></div>
-      <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a></div>
+      <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="min-basta-leasing.html">Min bästa leasing</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a></div>
       <div><b>Företag</b><span id="fotforetag"></span></div>
     </div>
   </footer>
@@ -365,13 +365,40 @@ sidor = {}
 antal_bilar = sum(m["n"] for m in MARKEN.values())
 
 # ---------- Startsidan ----------
+# Topplistan och "trust"-raden skrivs in i html:en redan vid bygget, så att korten syns direkt på mobilen
+# innan paket.js (all data) har laddats. app.js ritar bara om topplistan om den är tom.
+_toppkod = re.search(r"const TOPP = \[(.*?)\];", (HIT / "app.js").read_text(encoding="utf-8"), re.S).group(1)
+TOPPLISTA = re.findall(r'namn: "([^"]+)", k: "([^"]+)"', _toppkod)
+def topp_html():
+    ut = []
+    for i, (namn, k) in enumerate(TOPPLISTA):
+        if k not in MOD: continue
+        st = stats(MOD[k]); b = st["bast"]
+        version = re.sub("^" + re.escape(b["mnamn"]) + r"\s*", "", b["modell"], flags=re.I)
+        bild = f'<img src="bilder/{b["foto"]}-480.webp" alt="{html.escape(namn)}" width="480" height="360" decoding="async"{" fetchpriority=\"high\"" if i < 2 else ""}>' if b["foto"] else ""
+        mil = "Körsträcka: fråga handlaren" if b["milokand"] else f'{b["mil"]:,} mil/år'.replace(",", "\u00a0")
+        hos = "" if re.search(r"\bvia\b", b["kalla"]) else "hos "
+        ut.append(f"""<article class="tkort">
+          <a class="tbild" href="{b['msida'] if 'msida' in b else 'privatleasing-' + k + '.html'}">{bild}<span class="tplats">#{i + 1} mest leasade</span></a>
+          <div class="tinner">
+            <div class="thuvud">
+              <div><div class="tnamn">{html.escape(namn)}</div><div class="tversion">{html.escape(version) or "&nbsp;"}</div></div>
+              <div class="tfran">Från<div class="tpris">{kr(b["m"])}<small>/mån</small><sup class="fn"><a href="#villkor">1</a></sup></div></div>
+            </div>
+            <div class="tchips"><span>36 månader</span><span>{mil}</span>{f'<span>{kr(b["forhojd"])} vid start</span>' if b["forhojd"] else ""}</div>
+            <div class="ttotal">{kr(b["total"])} totalt · {hos}{html.escape(SALJARE(b))}{f' · billigast av {st["n"]}' if st["n"] > 1 else ""}</div>
+            <div class="tfot"><span></span><a class="cta" href="privatleasing-{k}.html">{"Se erbjudanden" if st["n"] > 1 else "Se erbjudandet"}</a></div>
+          </div>
+        </article>""")
+    return "".join(ut)
+_trust = f'<span>{len(BILAR)} erbjudanden på {len(MOD)} modeller</span><span>Kontrollerat {KONTROLL}</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span>'
 sidor["index.html"] = sida(
     "index.html",
     f"Jämföra Privatleasing – jämför {len({b['mkey'] for b in BILAR})} bilmodeller, billigast först",
     f"Jämför {antal_bilar} privatleasingerbjudanden från märken och handlare på {len({b['mkey'] for b in BILAR})} nya bilmodeller. Insats och avgifter inräknade, billigast överst, kontrollerat varje dag.",
     f"""
-  {HERO}
-  {TOPP.replace('</small>', '</small><p class="toppmer"><a class="knapp" href="kampanjer.html">Mest bil för pengarna</a></p>', 1)}
+  {HERO.replace('<div class="trust" id="trust"></div>', '<div class="trust" id="trust">' + _trust + '</div>')}
+  {TOPP.replace('</small>', '</small><p class="toppmer"><a class="knapp" href="kampanjer.html">Mest bil för pengarna</a></p>', 1).replace('<div class="topplista" id="topp"></div>', '<div class="topplista" id="topp">' + topp_html() + '</div>')}
   <section class="block lita">
     <div class="wrap">
       <h2>Därför kan du lita på jämförelsen</h2>
@@ -388,6 +415,7 @@ sidor["index.html"] = sida(
     <div class="wrap">
       <h2>Verktyg som hjälper dig välja</h2>
       <div class="verktyglista">
+        <a href="min-basta-leasing.html"><b>Min bästa leasing</b><span>Sex frågor – din personliga topplista.</span></a>
         <a href="jamfor-bilar.html"><b>Jämför sida vid sida</b><span>Ställ två till fyra bilar bredvid varandra.</span></a>
         <a href="rakna.html"><b>Räkna på hela kostnaden</b><span>Med försäkring, vinterhjul och övermil.</span></a>
         <a href="rakna.html#kopa"><b>Leasa eller köpa?</b><span>Se vad som blir billigast för dig.</span></a>
@@ -545,6 +573,34 @@ sidor["jamfor-bilar.html"] = sida(
     + '\n  <main class="wrap" style="padding: 0 16px;"><section id="sidavid"></section><details class="svfardiga"><summary>Färdiga jämförelser (' + str(len(PAR)) + ' st)</summary><div class="katlankar radbryt">'
     + "".join(f'<a href="{parfil(p)}">{html.escape(MOD[p[0]][0]["marke"])} {html.escape(MOD[p[0]][0]["mnamn"])} eller {html.escape(MOD[p[1]][0]["marke"])} {html.escape(MOD[p[1]][0]["mnamn"])}</a>' for p in PAR) + "</div></details></main>",
     aktiv="jamfor-bilar.html", sida_typ="jamforbilar", ld=[brod_ld(("jamfor-bilar.html", "Jämför bilar"))])
+
+# ---------- Min bästa leasing: frågor -> personlig rapport (dec 2026) ----------
+MBLLAN = ['Blekinge', 'Dalarna', 'Gotland', 'Gävleborg', 'Halland', 'Jämtland', 'Jönköping', 'Kalmar', 'Kronoberg', 'Norrbotten', 'Skåne', 'Stockholm', 'Södermanland', 'Uppsala', 'Värmland', 'Västerbotten', 'Västernorrland', 'Västmanland', 'Västra Götaland', 'Örebro', 'Östergötland']
+def mblval(namn, typ, val):
+    return "".join(f'<label class="mblchip"><input type="{typ}" name="{namn}" value="{v}"{" checked" if c else ""}><span>{t}</span></label>' for v, t, c in val)
+sidor["min-basta-leasing.html"] = sida(
+    "min-basta-leasing.html",
+    "Min bästa leasing – din personliga topplista | Jämföra Privatleasing",
+    f"Svara på sex frågor om budget, körsträcka, bilstorlek och var du bor – få en personlig topplista bland {str(len(BILAR)) if len(BILAR) < 1000 else f"{len(BILAR):,}".replace(",", " ")} privatleasingerbjudanden, med hela månadskostnaden.",
+    sidhuvud("Min bästa leasing", f"Svara på sex frågor så går vi igenom alla {f"{len(BILAR):,}".replace(",", " ")} erbjudanden och gör en personlig topplista – med hela kostnaden inräknad.", brod((None, "Min bästa leasing")))
+    + """
+  <main class="wrap" style="padding: 0 16px;">
+    <form id="mblform" class="mblform" novalidate>
+      <fieldset><legend>1. Hur mycket får bilen kosta per månad?</legend>
+        <div class="mblbudget"><input type="range" id="mblbudget" name="b" min="2000" max="12000" step="250" value="4500" aria-label="Högsta månadskostnad"><output id="mblbudgettext" for="mblbudget">4 500 kr</output></div>
+        <p class="mblhjalp">Högst, med uppläggningsavgift, aviavgift och insats utslagna på 36 månader.</p></fieldset>
+      <fieldset><legend>2. Hur långt kör du per år?</legend><div class="mblchips">""" + mblval("mil", "radio", [(1000, "Upp till 1 000 mil", True), (1500, "1 500 mil", False), (2000, "2 000 mil", False), (2500, "2 500 mil", False)]) + """</div></fieldset>
+      <fieldset><legend>3. Vilken sorts bil? <small>Välj en eller flera</small></legend><div class="mblchips">""" + mblval("k", "checkbox", [("Småbil", "Småbil", False), ("Halvkombi/sedan", "Halvkombi eller sedan", False), ("Kombi", "Kombi", False), ("SUV", "SUV", False)]) + """</div><p class="mblhjalp">Inget val = alla storlekar.</p></fieldset>
+      <fieldset><legend>4. Vilket drivmedel? <small>Välj en eller flera</small></legend><div class="mblchips">""" + mblval("d", "checkbox", [("El", "El", False), ("Laddhybrid", "Laddhybrid", False), ("Hybrid", "Hybrid", False), ("Bensin", "Bensin", False), ("Diesel", "Diesel", False)]) + """</div><p class="mblhjalp">Inget val = alla drivmedel.</p></fieldset>
+      <fieldset><legend>5. Kan du ladda hemma?</legend><div class="mblchips">""" + mblval("ladd", "radio", [("ja", "Ja", False), ("nej", "Nej", False), ("vet", "Vet inte än", True)]) + """</div></fieldset>
+      <fieldset><legend>6. Var bor du?</legend><select id="mbllan" name="l" aria-label="Län"><option value="">Spelar ingen roll – hela Sverige</option>""" + "".join(f'<option value="{l}">{l}</option>' for l in MBLLAN) + """</select>
+        <p class="mblhjalp">Handlarnas bilar hämtas oftast hos handlaren. Märkenas egna erbjudanden gäller i hela landet.</p></fieldset>
+      <fieldset><legend>Vad är viktigast?</legend><div class="mblchips">""" + mblval("v", "radio", [("pris", "Lägsta månadskostnaden", True), ("varde", "Mest bil för pengarna", False)]) + """</div><p class="mblhjalp">"Mest bil för pengarna" = lägst kostnad i förhållande till bilens nypris.</p></fieldset>
+      <button type="submit" class="cta mblknapp">Visa min topplista</button>
+    </form>
+    <section id="mblrapport" class="mblrapport" aria-live="polite" hidden></section>
+  </main>""",
+    aktiv="", sida_typ="minbasta", ld=[brod_ld(("min-basta-leasing.html", "Min bästa leasing"))])
 
 # ---------- Räkna: hela kostnaden + leasa eller köpa ----------
 def falt(id_, text, hjalp="", varde="", ph=""):
@@ -963,7 +1019,7 @@ shutil.copy(HIT / "stil.css", UT / "stil.css")
 shutil.copy(HIT / "app.js", UT / "app.js")
 
 ovriga = ["om-oss.html", "villkor.html", "integritetspolicy.html"]
-prio = {"index.html": "1.0", "alla-bilar.html": "0.9", "begagnad-privatleasing.html": "0.8", "kampanjer.html": "0.9", "marken.html": "0.7", "guide.html": "0.6", "fragor.html": "0.6"}
+prio = {"min-basta-leasing.html": "0.7", "index.html": "1.0", "alla-bilar.html": "0.9", "begagnad-privatleasing.html": "0.8", "kampanjer.html": "0.9", "marken.html": "0.7", "guide.html": "0.6", "fragor.html": "0.6"}
 rader = []
 for fil in [f for f in sidor if f != "mina-sidor.html"] + ovriga:
     loc = DOMAN + ("" if fil == "index.html" else fil)

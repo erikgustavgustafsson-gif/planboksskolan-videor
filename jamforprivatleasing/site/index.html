@@ -22,13 +22,13 @@
   <link rel="apple-touch-icon" href="bilder/app-ikon.png">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stil.css?v=07d8650e">
+  <link rel="stylesheet" href="stil.css?v=0ea67137">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Jämföra Privatleasing", "url": "https://jamforprivatleasing.se/", "inLanguage": "sv-SE", "description": "Jämför privatleasing på nya bilar i Sverige med alla avgifter inräknade."}, {"@type": "Organization", "name": "Jämföra Privatleasing", "url": "https://jamforprivatleasing.se/"}]}</script>
 </head>
 <body data-sida="start">
   <nav class="topnav">
     <div class="wrap navrad">
-      <a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><span><b>Jämföra</b> <i>privatleasing</i></span></a>
+      <a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><svg class="logomark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--lm-bg, #0F2138)"/><g transform="rotate(-35 32 32)"><circle cx="17" cy="32" r="9" fill="none" stroke="var(--lm-dot, #F5C431)" stroke-width="5.5"/><rect x="24" y="29" width="30" height="6" rx="3" fill="var(--lm-fg, #FFFFFF)"/><rect x="33" y="33" width="6" height="12" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="41" y="33" width="6" height="8.5" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="49" y="33" width="5" height="5" rx="2" fill="var(--lm-dot, #F5C431)"/></g></svg><span><b>Jämföra</b> <i>privatleasing</i></span></a>
       <button type="button" class="temaknapp" id="temaKnapp" aria-label="Byt till mörkt läge" title="Byt till mörkt läge"><svg class="ikon-mane" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="currentColor"/></svg><svg class="ikon-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
       <button type="button" class="menyknapp" id="menyKnapp" aria-label="Meny" aria-expanded="false">☰</button>
       <div class="navlankar"><a href="index.html" class="aktiv" aria-current="page">Start</a><a href="kampanjer.html">Mest för pengarna</a><a href="alla-bilar.html">Alla bilar</a><a href="begagnad-privatleasing.html">Begagnat</a><a href="marken.html">Märken</a><a href="jamfor-bilar.html">Jämför bilar</a><a href="rakna.html">Räkna</a><a href="guide.html">Guide</a><a href="fragor.html">Frågor &amp; svar</a><a href="mina-sidor.html">Logga in</a></div>
@@ -39,17 +39,72 @@
     <img class="herobil" src="bilder/hero-960.webp" alt="" width="960" height="600" decoding="async">
     <div class="wrap herotext">
       <h1>Jämför privatleasing på alla nya bilar</h1>
-      <p class="heroingress">Märkenas och handlarnas erbjudanden sida vid sida – med insats och avgifter inräknade, billigast först och kontrollerade varje dag.</p>
+      <p class="heroingress">Alla märkens och handlarnas erbjudanden – avgifter inräknade, billigast först, kontrollerat varje dag.</p>
       <form class="startsok" id="startsok" role="search"><input name="q" type="search" list="modellforslag" placeholder="Sök bil, t.ex. Volvo EX30" aria-label="Sök bil"><datalist id="modellforslag"></datalist><button type="submit">Jämför</button></form>
       <nav class="herogenvagar" aria-label="Genvägar"><a href="billigaste-privatleasing.html">Billigast just nu</a><a href="privatleasing-elbil.html">Elbil</a><a href="privatleasing-suv.html">SUV</a><a href="privatleasing-kombi.html">Kombi</a><a href="privatleasing-smabil.html">Småbil</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="alla-bilar.html">Alla bilar</a></nav>
-      <div class="trust" id="trust"></div>
+      <div class="trust" id="trust"><span>2546 erbjudanden på 188 modeller</span><span>Kontrollerat 12 dec 2026</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span></div>
     </div>
   </header>
   <section class="topp" id="kampanjer" aria-labelledby="toppRubrik">
     <div class="wrap">
       <h2 id="toppRubrik" class="sektionsrubrik">Lägsta priset just nu</h2>
       <p class="sektionsingress">på Sveriges 5 mest privatleasade bilar 2026</p>
-      <div class="topplista" id="topp"></div>
+      <div class="topplista" id="topp"><article class="tkort">
+          <a class="tbild" href="privatleasing-volvo-ex40.html"><img src="bilder/ex40-480.webp" alt="Volvo EX40" width="480" height="360" decoding="async" fetchpriority="high"><span class="tplats">#1 mest leasade</span></a>
+          <div class="tinner">
+            <div class="thuvud">
+              <div><div class="tnamn">Volvo EX40</div><div class="tversion">Single Motor Extended Range Plus</div></div>
+              <div class="tfran">Från<div class="tpris">4 790 kr<small>/mån</small><sup class="fn"><a href="#villkor">1</a></sup></div></div>
+            </div>
+            <div class="tchips"><span>36 månader</span><span>1 000 mil/år</span></div>
+            <div class="ttotal">172 440 kr totalt · hos Volvo Car Kista · billigast av 18</div>
+            <div class="tfot"><span></span><a class="cta" href="privatleasing-volvo-ex40.html">Se erbjudanden</a></div>
+          </div>
+        </article><article class="tkort">
+          <a class="tbild" href="privatleasing-volvo-ex30.html"><img src="bilder/ex30-480.webp" alt="Volvo EX30" width="480" height="360" decoding="async" fetchpriority="high"><span class="tplats">#2 mest leasade</span></a>
+          <div class="tinner">
+            <div class="thuvud">
+              <div><div class="tnamn">Volvo EX30</div><div class="tversion">P5 RWD</div></div>
+              <div class="tfran">Från<div class="tpris">3 790 kr<small>/mån</small><sup class="fn"><a href="#villkor">1</a></sup></div></div>
+            </div>
+            <div class="tchips"><span>36 månader</span><span>1 000 mil/år</span></div>
+            <div class="ttotal">136 440 kr totalt · Volvo Car Kista · billigast av 29</div>
+            <div class="tfot"><span></span><a class="cta" href="privatleasing-volvo-ex30.html">Se erbjudanden</a></div>
+          </div>
+        </article><article class="tkort">
+          <a class="tbild" href="privatleasing-volkswagen-tiguan.html"><img src="bilder/tiguan-480.webp" alt="Volkswagen Tiguan" width="480" height="360" decoding="async"><span class="tplats">#3 mest leasade</span></a>
+          <div class="tinner">
+            <div class="thuvud">
+              <div><div class="tnamn">Volkswagen Tiguan</div><div class="tversion">&nbsp;</div></div>
+              <div class="tfran">Från<div class="tpris">2 545 kr<small>/mån</small><sup class="fn"><a href="#villkor">1</a></sup></div></div>
+            </div>
+            <div class="tchips"><span>36 månader</span><span>1 000 mil/år</span></div>
+            <div class="ttotal">91 620 kr totalt · Din Bil / Volkswagen Backa · billigast av 28</div>
+            <div class="tfot"><span></span><a class="cta" href="privatleasing-volkswagen-tiguan.html">Se erbjudanden</a></div>
+          </div>
+        </article><article class="tkort">
+          <a class="tbild" href="privatleasing-kia-ev3.html"><img src="bilder/ev3-480.webp" alt="Kia EV3" width="480" height="360" decoding="async"><span class="tplats">#4 mest leasade</span></a>
+          <div class="tinner">
+            <div class="thuvud">
+              <div><div class="tnamn">Kia EV3</div><div class="tversion">Long Range 81.4 kWh</div></div>
+              <div class="tfran">Från<div class="tpris">3 900 kr<small>/mån</small><sup class="fn"><a href="#villkor">1</a></sup></div></div>
+            </div>
+            <div class="tchips"><span>36 månader</span><span>1 000 mil/år</span><span>20 000 kr vid start</span></div>
+            <div class="ttotal">160 400 kr totalt · Aftén Bil KIA Nybil Bromma · billigast av 70</div>
+            <div class="tfot"><span></span><a class="cta" href="privatleasing-kia-ev3.html">Se erbjudanden</a></div>
+          </div>
+        </article><article class="tkort">
+          <a class="tbild" href="privatleasing-volvo-xc60.html"><img src="bilder/xc60-480.webp" alt="Volvo XC60" width="480" height="360" decoding="async"><span class="tplats">#5 mest leasade</span></a>
+          <div class="tinner">
+            <div class="thuvud">
+              <div><div class="tnamn">Volvo XC60</div><div class="tversion">&nbsp;</div></div>
+              <div class="tfran">Från<div class="tpris">8 990 kr<small>/mån</small><sup class="fn"><a href="#villkor">1</a></sup></div></div>
+            </div>
+            <div class="tchips"><span>36 månader</span><span>1 000 mil/år</span></div>
+            <div class="ttotal">323 640 kr totalt · Volvo Car Hammarby Sjöstad · billigast av 2</div>
+            <div class="tfot"><span></span><a class="cta" href="privatleasing-volvo-xc60.html">Se erbjudanden</a></div>
+          </div>
+        </article></div>
       <small class="toppkalla">Topplistan bygger på statistik från Volkswagen Finans (jan–maj 2026), Carplus och Mobility Sweden. Priset är det billigaste erbjudandet på modellen just nu, med alla avgifter inräknade.</small><p class="toppmer"><a class="knapp" href="kampanjer.html">Mest bil för pengarna</a></p>
     </div>
   </section>
@@ -69,6 +124,7 @@
     <div class="wrap">
       <h2>Verktyg som hjälper dig välja</h2>
       <div class="verktyglista">
+        <a href="min-basta-leasing.html"><b>Min bästa leasing</b><span>Sex frågor – din personliga topplista.</span></a>
         <a href="jamfor-bilar.html"><b>Jämför sida vid sida</b><span>Ställ två till fyra bilar bredvid varandra.</span></a>
         <a href="rakna.html"><b>Räkna på hela kostnaden</b><span>Med försäkring, vinterhjul och övermil.</span></a>
         <a href="rakna.html#kopa"><b>Leasa eller köpa?</b><span>Se vad som blir billigast för dig.</span></a>
@@ -125,9 +181,9 @@
 
   <footer class="sidfot">
     <div class="wrap fotrad">
-      <div><a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
+      <div><a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><svg class="logomark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--lm-bg, #0F2138)"/><g transform="rotate(-35 32 32)"><circle cx="17" cy="32" r="9" fill="none" stroke="var(--lm-dot, #F5C431)" stroke-width="5.5"/><rect x="24" y="29" width="30" height="6" rx="3" fill="var(--lm-fg, #FFFFFF)"/><rect x="33" y="33" width="6" height="12" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="41" y="33" width="6" height="8.5" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="49" y="33" width="5" height="5" rx="2" fill="var(--lm-dot, #F5C431)"/></g></svg><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
       <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a></div>
-      <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a></div>
+      <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="min-basta-leasing.html">Min bästa leasing</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a></div>
       <div><b>Företag</b><span id="fotforetag"></span></div>
     </div>
   </footer>
@@ -139,7 +195,7 @@
   </section>
   <footer>Jämföra Privatleasing · priser kontrollerade 12 dec 2026 · nybilspriser från Skatteverket · bilder från biltillverkarna</footer>
 
-  <script src="samtycke.js?v=07d8650e"></script>
-  <script src="paket.js?v=07d8650e"></script>
+  <script src="samtycke.js?v=0ea67137"></script>
+  <script src="paket.js?v=0ea67137"></script>
 </body>
 </html>
