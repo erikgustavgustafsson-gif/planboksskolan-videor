@@ -61,7 +61,7 @@ function behov_text($u) {
   global $BEHOV_NAMN, $NAR_NAMN, $MAST_NAMN;
   $r = ['Paket' => $u['paket'] === 'premium' ? 'Premium' : 'Bas', 'Högst per månad' => kr($u['budget']) . ' allt inräknat',
         'Kontantinsats' => $u['insats'] ? kr($u['insats']) : 'Ingen', 'Körsträcka' => number_format($u['mil'], 0, ',', ' ') . ' mil/år',
-        'Platser' => $u['saten'] == 4 ? 'Upp till 4' : $u['saten'] . ' platser', 'Utrymme' => $BEHOV_NAMN[$u['utrymme']] ?? '',
+        'Säten' => $u['saten'] . ' säten', 'Utrymme' => $BEHOV_NAMN[$u['utrymme']] ?? '',
         'Bilsort' => $u['k'] ? implode(', ', $u['k']) : 'Alla', 'Drivmedel' => $u['d'] ? implode(', ', $u['d']) : 'Alla',
         'Ladda hemma' => ['ja' => 'Ja', 'nej' => 'Nej', 'vet' => 'Vet inte än'][$u['ladd']] ?? '',
         'Måste ha' => $u['mast'] ? implode(', ', array_map(fn($x) => $MAST_NAMN[$x] ?? $x, $u['mast'])) : '–',
@@ -205,7 +205,7 @@ $h = '<p><a href="?nyckel=' . $N . '">← Alla uppdrag</a></p><h1>' . e($u['namn
    . '<p class="liten">' . e($u['epost']) . ($u['telefon'] ? ' · ' . e($u['telefon']) : '') . ' · inkom ' . date('j/n H:i', $u['skapad']) . ($u['rapport'] ? ' · <a href="?r=' . e($u['rapport']) . '" target="_blank">rapporten</a>' : '') . '</p>'
    . '<p><label class="liten">Status <select id="status" style="width:auto">' . implode('', array_map(fn($s) => '<option' . ($s === $u['status'] ? ' selected' : '') . '>' . $s . '</option>', ['ny', 'pågår', 'väntar på offert', 'skickad', 'klar', 'kö'])) . '</select></label></p>'
    . '<div class="kort"><table>' . $beh . '</table></div>'
-   . '<h2>1. Välj tre alternativ</h2><p class="liten">Bästa erbjudandet per modell som passar budget, bilsort, drivmedel, körsträcka och län. Kolla platser, utrymme och "måste ha" själv – den datan finns inte i annonserna. <label><input type="checkbox" id="visaalla" style="width:auto"> Visa även över budget (+15 %)</label></p>'
+   . '<h2>1. Välj tre alternativ</h2><p class="liten">' . ($u['insats'] > 0 ? 'Budgeten räknas som ' . kr($u['budget']) . '/mån + insatsen ' . kr($u['insats']) . ' delat på 36 = <b>' . kr($u['budget'] + $u['insats'] / 36) . '/mån faktisk kostnad</b>. ' : '') . 'Bästa erbjudandet per modell som passar budget, bilsort, drivmedel, körsträcka och län. Kolla platser, utrymme och "måste ha" själv – den datan finns inte i annonserna. <label><input type="checkbox" id="visaalla" style="width:auto"> Visa även över budget (+15 %)</label></p>'
    . '<div id="kandidater" class="kort">Laddar erbjudanden…</div>'
    . '<h2>2. Offerter och noteringar</h2><div id="valda"><p class="liten">Inga valda än.</p></div>'
    . '<h2>3. Rapporten</h2><div class="kort"><p class="liten">Personligt meddelande överst (valfritt)</p><textarea id="hej" rows="3">Hej ' . e(explode(' ', $u['namn'])[0]) . '! Här är tre alternativ som passar dina behov.</textarea>'
@@ -217,6 +217,8 @@ $js = <<<JS
 const U = $U, NYCKEL = "$N";
 const kr = n => Math.round(n).toLocaleString("sv-SE") + " kr", esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 let R = [], valda = [];
+// Kundens kontantinsats räknas in: "Faktisk" i erbjudandena är (hyra + avgifter) + handlarens insats/36, så kundens tak blir budget + insats/36.
+const BUDGET = U.budget + (U.insats || 0) / 36;
 const post = async d => { const f = new FormData(); f.set("nyckel", NYCKEL); for (const [k, v] of Object.entries(d)) f.set(k, v); return (await fetch(location.pathname, { method: "POST", body: f })).json(); };
 function passar(r, tak) {
   if (r.eff > tak) return false;
@@ -226,13 +228,13 @@ function passar(r, tak) {
   return true;
 }
 function rita() {
-  const tak = U.budget * (document.getElementById("visaalla").checked ? 1.15 : 1);
+  const tak = BUDGET * (document.getElementById("visaalla").checked ? 1.15 : 1);
   const bast = {};
   R.filter(r => passar(r, tak)).forEach(r => { if (!bast[r.k] || r.eff < bast[r.k].eff) bast[r.k] = r; });
   const bil = (U.bil || "").toLowerCase();
   const lista = Object.values(bast).sort((a, b) => ((bil && (b.mk + " " + b.mn).toLowerCase().includes(bil)) - (bil && (a.mk + " " + a.mn).toLowerCase().includes(bil))) || a.eff - b.eff);
   document.getElementById("kandidater").innerHTML = lista.length ? "<table><tr><th></th><th>Bil</th><th>Faktisk</th><th>Mil</th><th>Säljare</th></tr>" + lista.slice(0, 60).map((r, i) =>
-    `<tr><td><input type="checkbox" data-i="\${R.indexOf(r)}" style="width:auto" \${valda.includes(r) ? "checked" : ""}></td><td><b>\${esc(r.mk + " " + r.mn)}</b><br><span class="liten">\${esc(r.v)} · \${esc(r.d)} · \${esc(r.ka)}</span></td><td>\${kr(r.eff)}/mån\${r.ins ? "<br><span class=liten>insats " + kr(r.ins) + "</span>" : ""}\${r.ao ? "<br><span class=liten>avgifter okända</span>" : ""}\${r.eff > U.budget ? "<br><span class=gul>över budget</span>" : ""}</td><td>\${r.mo ? "okänd" : r.mil + (r.mil < U.mil ? " <span class=gul>för lite</span>" : "")}</td><td>\${esc(r.s)}<br><span class="liten">\${esc(r.ort)}</span> <a href="\${esc(r.u)}" target="_blank">annons</a></td></tr>`).join("") + "</table>" : "Inget passar – prova 'Visa även över budget'.";
+    `<tr><td><input type="checkbox" data-i="\${R.indexOf(r)}" style="width:auto" \${valda.includes(r) ? "checked" : ""}></td><td><b>\${esc(r.mk + " " + r.mn)}</b><br><span class="liten">\${esc(r.v)} · \${esc(r.d)} · \${esc(r.ka)}</span></td><td>\${kr(r.eff)}/mån\${r.ins ? "<br><span class=liten>insats " + kr(r.ins) + "</span>" : ""}\${r.ao ? "<br><span class=liten>avgifter okända</span>" : ""}\${r.eff > BUDGET ? "<br><span class=gul>över budget</span>" : ""}</td><td>\${r.mo ? "okänd" : r.mil + (r.mil < U.mil ? " <span class=gul>för lite</span>" : "")}</td><td>\${esc(r.s)}<br><span class="liten">\${esc(r.ort)}</span> <a href="\${esc(r.u)}" target="_blank">annons</a></td></tr>`).join("") + "</table>" : "Inget passar – prova 'Visa även över budget'.";
 }
 function ritaValda() {
   document.getElementById("valda").innerHTML = valda.length ? valda.map((r, i) => {

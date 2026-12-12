@@ -620,7 +620,7 @@ sidor["leasinghjalp.html"] = sida(
     <section class="lhpaket" aria-label="Paket">
       <article class="lhkort">
         <h2>Bas</h2><p class="lhpris"><s>295 kr</s> <b>Gratis i pilotperioden</b></p>
-        <ul><li>Tre alternativ som passar dina behov, valda för hand bland alla erbjudanden</li><li>Hela kostnaden på 36 månader för varje alternativ</li><li>Vad du får om du höjer eller sänker budgeten lite</li><li>Rapport på mejl inom 72 timmar (vardagar)</li></ul>
+        <ul><li>Tre alternativ som passar dina behov, valda för hand bland alla erbjudanden på sajten</li><li>Passar inget – till exempel om du kör långt – letar vi även hos leasingbolag och handlare på andra sajter</li><li>Hela kostnaden på 36 månader för varje alternativ</li><li>Vad du får om du höjer eller sänker budgeten lite</li><li>Rapport på mejl inom 72 timmar (vardagar)</li></ul>
       </article>
       <article class="lhkort lhpremium">
         <h2>Premium</h2><p class="lhpris"><s>995 kr</s> <b>Gratis i pilotperioden</b></p>
@@ -636,9 +636,9 @@ sidor["leasinghjalp.html"] = sida(
       <fieldset><legend>Vilket paket?</legend><div class="mblchips">""" + mblval("paket", "radio", [("bas", "Bas", True), ("premium", "Premium", False)]) + """</div></fieldset>
       <fieldset><legend>1. Högsta kostnad per månad</legend>
         <div class="lhrad"><label class="lhfalt"><span>Max kr/mån, allt inräknat</span><input type="number" name="budget" inputmode="numeric" min="1000" max="30000" step="100" placeholder="t.ex. 4500" required></label>
-        <label class="lhfalt"><span>Kontantinsats du kan lägga <small>(valfritt)</small></span><input type="number" name="insats" inputmode="numeric" min="0" max="200000" step="1000" placeholder="0 kr"></label></div></fieldset>
+        <label class="lhfalt"><span>Kontantinsats du kan lägga <small>(valfritt, utöver månadskostnaden)</small></span><input type="number" name="insats" inputmode="numeric" min="0" max="200000" step="1000" placeholder="0 kr"></label></div></fieldset>
       <fieldset><legend>2. Hur långt kör du per år?</legend><div class="mblchips">""" + mblval("mil", "radio", [(1000, "1 000 mil", True), (1500, "1 500 mil", False), (2000, "2 000 mil", False), (2500, "2 500 mil", False), (3000, "3 000 mil eller mer", False)]) + """</div></fieldset>
-      <fieldset><legend>3. Hur många ska åka med?</legend><div class="mblchips">""" + mblval("saten", "radio", [(4, "Upp till 4", False), (5, "5 platser", True), (7, "7 platser", False)]) + """</div></fieldset>
+      <fieldset><legend>3. Hur många säten behöver du?</legend><div class="mblchips">""" + mblval("saten", "radio", [(4, "4 säten", False), (5, "5 säten", True), (7, "7 säten", False)]) + """</div></fieldset>
       <fieldset><legend>4. Hur mycket utrymme behöver du?</legend><div class="mblchips">""" + mblval("utrymme", "radio", [("litet", "Lite – mest pendling", False), ("normalt", "Normalt – matkassar och väskor", True), ("stort", "Mycket – barnvagn, hund eller semesterpackning", False)]) + """</div></fieldset>
       <fieldset><legend>5. Vilken sorts bil? <small>Välj en eller flera – inget val = alla</small></legend><div class="mblchips">""" + mblval("k", "checkbox", [("Småbil", "Småbil", False), ("Halvkombi/sedan", "Halvkombi eller sedan", False), ("Kombi", "Kombi", False), ("SUV", "SUV", False)]) + """</div></fieldset>
       <fieldset><legend>6. Drivmedel <small>Välj en eller flera – inget val = alla</small></legend><div class="mblchips">""" + mblval("d", "checkbox", [("El", "El", False), ("Laddhybrid", "Laddhybrid", False), ("Hybrid", "Hybrid", False), ("Bensin", "Bensin", False), ("Diesel", "Diesel", False)]) + """</div>
