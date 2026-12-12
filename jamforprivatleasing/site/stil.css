@@ -1665,3 +1665,18 @@ html[data-tema] .sidfot .logomark { --lm-bg: #FFFFFF; --lm-fg: #0F2138; }
   .logomark { width: 30px; height: 30px; }
 }
 @media (max-width: 360px) { html[data-tema] .logo > span, html[data-tema] .topnav .logo span { font-size: 16px; } .logomark { width: 27px; height: 27px; } }
+
+/* Startsidans hjälte (dec 2026): ingen inklippt bil – panel med lägsta priset på de mest leasade bilarna */
+html[data-tema] .herobil { display: none !important; }
+.heropanel { position: absolute; right: max(24px, calc(50% - 600px)); top: 50%; transform: translateY(-50%); width: min(36vw, 420px); padding: 22px 22px 18px; border-radius: 20px; background: var(--t-kort); border: 1px solid var(--t-linje); box-shadow: var(--t-skugga); }
+.heropanel h2 { margin: 0 0 2px; font-size: 17px; color: var(--t-text); }
+.heropanel p { margin: 0 0 14px; font-size: 13px; color: var(--t-dampad); }
+.heropanel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.heropanel li a { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; text-decoration: none; color: var(--t-text); font-size: 14.5px; font-weight: 700; border-radius: 8px; }
+.heropanel li a:hover .hpris { text-decoration: underline; }
+.heropanel li a:focus-visible { outline: 3px solid var(--t-gul); outline-offset: 3px; }
+.heropanel .stapel { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: var(--t-linje); overflow: hidden; }
+.heropanel .stapel i { display: block; height: 100%; border-radius: 99px; background: var(--t-text); opacity: .55; }
+.heropanel li:first-child .stapel i { background: #F5C431; opacity: 1; }
+.heropanel li:first-child .hpris { background: #F5C431; color: #0F2138; padding: 0 8px; border-radius: 6px; }
+@media (max-width: 899px) { .heropanel { position: static; transform: none; width: auto; margin: 18px 0 0; } }

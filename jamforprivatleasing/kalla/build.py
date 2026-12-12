@@ -85,7 +85,6 @@ assert "Kan jag leasa bilen hos er?" in FAQ_LD
 EJBIL = ""   # formuläret "Hittar du inte din bil?" används inte när vi bara jämför
 
 HERO = """<header class="hero foto">
-    <img class="herobil" src="bilder/hero-960.webp" alt="" width="960" height="600" decoding="async">
     <div class="wrap herotext">
       <h1>Jämför privatleasing på alla nya bilar</h1>
       <p class="heroingress">Alla märkens och handlarnas erbjudanden – avgifter inräknade, billigast först, kontrollerat varje dag.</p>
@@ -391,13 +390,20 @@ def topp_html():
           </div>
         </article>""")
     return "".join(ut)
+def heropanel_html():
+    rader = []
+    for namn, k in TOPPLISTA:
+        if k in MOD: rader.append((namn, k, stats(MOD[k])["bast"]["m"]))
+    rader.sort(key=lambda r: r[2]); mx = max(r[2] for r in rader)
+    li = "".join(f'<li><a href="privatleasing-{k}.html"><span>{html.escape(n)}</span><span class="hpris">från {kr(m)}/mån</span><span class="stapel"><i style="width:{max(12, round(m / mx * 100))}%"></i></span></a></li>' for n, k, m in rader)
+    return f'<aside class="heropanel" aria-label="Lägsta pris just nu"><h2>Lägsta pris just nu</h2><p>De {len(rader)} mest leasade bilarna, billigast först</p><ol>{li}</ol></aside>'
 _trust = f'<span>{len(BILAR)} erbjudanden på {len(MOD)} modeller</span><span>Kontrollerat {KONTROLL}</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span>'
 sidor["index.html"] = sida(
     "index.html",
     f"Jämföra Privatleasing – jämför {len({b['mkey'] for b in BILAR})} bilmodeller, billigast först",
     f"Jämför {antal_bilar} privatleasingerbjudanden från märken och handlare på {len({b['mkey'] for b in BILAR})} nya bilmodeller. Insats och avgifter inräknade, billigast överst, kontrollerat varje dag.",
     f"""
-  {HERO.replace('<div class="trust" id="trust"></div>', '<div class="trust" id="trust">' + _trust + '</div>')}
+  {HERO.replace('<div class="trust" id="trust"></div>', '<div class="trust" id="trust">' + _trust + '</div>').replace('</header>', heropanel_html() + '</header>')}
   {TOPP.replace('</small>', '</small><p class="toppmer"><a class="knapp" href="kampanjer.html">Mest bil för pengarna</a></p>', 1).replace('<div class="topplista" id="topp"></div>', '<div class="topplista" id="topp">' + topp_html() + '</div>')}
   <section class="block lita">
     <div class="wrap">
