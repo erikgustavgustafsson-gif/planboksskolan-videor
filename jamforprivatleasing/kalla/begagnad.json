@@ -1,5 +1,5 @@
 {
-"datum": "2026-12-12",
+"datum": "2026-12-13",
 "erbjudanden": [
 {
 "marke": "Hyundai",
@@ -359,24 +359,6 @@
 "ort": "Sollentuna",
 "url": "https://bilweb.se/stockholms-lan/lynk-co-08-core-phev-kampanj-privatleasing-24man-2025-suv-367158",
 "datum": "7 sep",
-"kaross": "SUV"
-},
-{
-"marke": "Lynk & Co",
-"modell": "08",
-"namn": "08 More PHEV",
-"foto": null,
-"drivmedel": "Laddhybrid",
-"manad": 5495,
-"insats": 0,
-"manader": 24,
-"mil": 1500,
-"ar": 2025,
-"matare": 1723,
-"saljare": "Volvo Car Enköping",
-"ort": "Enköping",
-"url": "https://bilweb.se/uppsala-lan/lynk-co-08-more-phev-privatleasing-5495-man-2025-suv-487553",
-"datum": "1 dec",
 "kaross": "SUV"
 },
 {
