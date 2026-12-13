@@ -2,7 +2,10 @@
 
 Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLAUDE.md). Skriv bara slutsatser som stöds av siffrorna i `statistik/rapport.md`, och ange datum. Ta bort lärdomar som nya data motsäger.
 
-## Nuläge (uppdaterad 2026-12-12, 38 videor med statistik, 58 följare)
+## Nuläge (uppdaterad 2026-12-13, 38 videor med statistik, 58 följare)
+
+- **2026-12-13: Ingen ny data** – alla 38 videor och följarna (58) är identiska med 12 dec (inga nya videor sedan 10 dec). Slutsatserna nedan står kvar.
+- **Ingen video 13 dec:** ElevenLabs-credits fortfarande slut (53 tecken kvar av 10 033, nollställs 30 dec). Klar spec väntar på röst: `specs/2026-12-08_reapriser-ko-sex-miljoner.json`.
 
 - **2026-12-12: Ny data – friskvård (9 dec) och bolån (10 dec) har kommit in, båda under golvet.** Bolånevideon fick 621 (index 0,75, näst sämst av alla) och friskvård 723 (0,88). Det bekräftar att "händelse/datum + du betalar mer" utan känt namn eller avslöjande inte tar sig förbi golvet. Nya kontomedianen är 824.
 - **Elva videor i rad (2–10 dec, utom kvittning 1 dec) ligger på eller under golvet (306–849).** Alla var `myndighet-datum`, `vardagskostnad` eller konsumenträtt utan avslöjande. `myndighet-datum` har nu 8 videor med medianindex 0,93 och `vardagskostnad` 5 videor med 0,97 – båda nära gränsen 0,9. Nästa video ska vara `aktier-din-plånbok` (index 1,94, enda "utnyttja"-kategorin) eller ett `konsumentfalla`-avslöjande med siffra.
