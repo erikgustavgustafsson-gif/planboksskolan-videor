@@ -2922,6 +2922,18 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       B("BYD", "Seal 6 DM-i Touring Comfort", "seal6", "Laddhybrid", 4511, 1000, 482800, { kalla: "Hedin Automotive (Arval)", url: HA + "214169/pc-nc-byd-seal-6-dm-i-touring-2025" }),
       B("Mazda", "6e Takumi", "mazda6e", "El", 8530, 1000, 464600, { kalla: "Nybergs Bil", url: "https://nybergsbil.se/kampanjer/mazda-6e" })
     ];
+    // Samma Hedin-lagerbil kan finnas både som handinlagt erbjudande och i nattens Hedin-block (samma adress, samma pris).
+    // Då visas den bara en gång: nattens rad behålls (färskast, har ort); nypris och egen notering tas över från den handinlagda.
+    {
+      const nattlig = new Map(BILAR.filter(b => /^Hedin Automotive [^(]/.test(b.kalla) && b.url).map(b => [b.url, b]));
+      for (let i = BILAR.length - 1; i >= 0; i--) {
+        const b = BILAR[i], d = nattlig.get(b.url);
+        if (!d || d === b || d.manad !== b.manad) continue;
+        if (!d.nypris && b.nypris) d.nypris = b.nypris;
+        if (b.not && !(d.not || "").includes(b.not)) d.not = (d.not ? d.not + ". " : "") + b.not;
+        BILAR.splice(i, 1);
+      }
+    }
 
     // Utrustning som ingår i priset (utr), tillval med pris i kr/mån (tv) – från respektive erbjudandesida
     const UTRUSTNING = {
@@ -3852,7 +3864,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     function rita() {
       const text = sok ? sok.value.trim().toLowerCase() : "";
       const valdMil = mil ? Number(mil.value) : 1000;
-      const forsMan = forsakring ? Number(forsakring.value) || 0 : 0;
+      const forsMan = forsakring ? Math.max(0, Number(forsakring.value) || 0) : 0;   // minusbelopp räknas som 0
 
       // 1) Räkna fram pris och andel för varje bil
       let rader = BILAR.map(bil => {
@@ -4496,7 +4508,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       // Väljer man ett län visas även erbjudanden som gäller i hela landet – de går att hämta där också
       let rader = urval.filter(r => jmfRegion === "Alla" || r.lan.includes(jmfRegion) || (jmfRegion !== "Hela Sverige" && r.lan[0] === "Hela Sverige"));
       const big = Number.MAX_SAFE_INTEGER, e = r => r.eff ?? big;
-      rader.sort((a, b) => s === "krmil" ? (a.krmil ?? big) - (b.krmil ?? big) : s === "total" ? (a.medfors ?? big) - (b.medfors ?? big) : s === "nara" ? (a.avst ?? (a.lokal ? big : -1)) - (b.avst ?? (b.lokal ? big : -1)) || e(a) - e(b) : e(a) - e(b) || (a.milokand ? 1 : 0) - (b.milokand ? 1 : 0) || (a.m ?? big) - (b.m ?? big));
+      rader.sort((a, b) => s === "krmil" ? (a.krmil ?? big) - (b.krmil ?? big) : s === "total" ? (a.milokand ? 1 : 0) - (b.milokand ? 1 : 0) || (a.medfors ?? big) - (b.medfors ?? big) : s === "nara" ? (a.avst ?? (a.lokal ? big : -1)) - (b.avst ?? (b.lokal ? big : -1)) || e(a) - e(b) : (a.milokand ? 1 : 0) - (b.milokand ? 1 : 0) || e(a) - e(b) || (a.m ?? big) - (b.m ?? big));   // okänd körsträcka kan inte bli Billigast – sorteras efter erbjudandena med kända villkor
       const tal = n => n.toLocaleString("sv-SE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const milTxt = n => n.toLocaleString("sv-SE") + " mil/år";
       const bast = kanda.length ? [...kanda].sort((a, b) => a.eff - b.eff)[0] : null;
@@ -4811,6 +4823,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const d = postIn.value.replace(/\D/g, "");
       if (d.length === 5 && POSTNR[d.slice(0, 2)]) { sparaPlats({ pos: POSTNR[d.slice(0, 2)], text: "postnummer " + d.slice(0, 3) + " " + d.slice(3), postnr: d.slice(0, 3) + " " + d.slice(3) }); visaPlats(); antalVisas = STEGVIS; rita(); }
       else if (d.length === 5 && platsText) platsText.textContent = "Vi känner inte igen det postnumret.";
+      else if (/[^\d\s]/.test(postIn.value) && platsText) platsText.textContent = "Skriv postnumret med fem siffror, t.ex. 111 22.";
     });
     if (platsKnapp) platsKnapp.onclick = () => {
       if (!navigator.geolocation || !window.isSecureContext) { platsText.textContent = "Din webbläsare kan inte dela plats här. Skriv ditt postnummer i stället."; return; }

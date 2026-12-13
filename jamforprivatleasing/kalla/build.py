@@ -55,7 +55,7 @@ def kr(n):
 ICON = re.search(r'<link rel="icon"[^>]*>', ORIG).group(0)
 HERO = block('<header class="hero">', "</header>")
 TOPP = block('<section class="topp" id="kampanjer"', "</section>")
-TOPP = (TOPP.replace('Bästa kampanjerna just nu', 'Lägsta priset just nu')
+TOPP = (TOPP.replace('Bästa kampanjerna just nu', 'Topp 5 bland de mest leasade bilarna')
         .replace('Bästa kampanj = lägst kostnad i förhållande till nypriset.', 'Priset är det billigaste erbjudandet på modellen just nu, med alla avgifter inräknade.'))
 TOPP = TOPP.replace('<div class="topp10" id="topp"></div>', '<div class="topp10" id="topp"></div><p class="sveptips">Svep för att se alla fem →</p>')
 STEG = block('<section class="steg2" id="sa-funkar-det">', "</section>")
@@ -393,10 +393,10 @@ def topp_html():
 def heropanel_html():
     rader = []
     for namn, k in TOPPLISTA:
-        if k in MOD: rader.append((namn, k, stats(MOD[k])["bast"]["m"]))
+        if k in MOD: rader.append((namn, k, stats(MOD[k])["bast"]["eff"]))   # faktisk kostnad (insats och avgifter inräknade), som topplistan rangordnar på
     rader.sort(key=lambda r: r[2]); mx = max(r[2] for r in rader)
     li = "".join(f'<li><a href="privatleasing-{k}.html"><span>{html.escape(n)}</span><span class="hpris">från {kr(m)}/mån</span><span class="stapel"><i style="width:{max(12, round(m / mx * 100))}%"></i></span></a></li>' for n, k, m in rader)
-    return f'<aside class="heropanel" aria-label="Lägsta pris just nu"><h2>Lägsta pris just nu</h2><p>De {len(rader)} mest leasade bilarna, billigast först</p><ol>{li}</ol></aside>'
+    return f'<aside class="heropanel" aria-label="Lägsta pris just nu"><h2>Lägsta pris just nu</h2><p>De {len(rader)} mest leasade bilarna, billigast först – avgifter inräknade</p><ol>{li}</ol></aside>'
 _trust = f'<span>{len(BILAR)} erbjudanden på {len(MOD)} modeller</span><span>Kontrollerat {KONTROLL}</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span>'
 sidor["index.html"] = sida(
     "index.html",

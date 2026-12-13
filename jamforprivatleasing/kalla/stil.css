@@ -1660,6 +1660,7 @@ html[data-tema] .sidfot .logomark { --lm-bg: #FFFFFF; --lm-fg: #0F2138; }
 }
 @media (max-width: 440px) {
   html[data-tema] .navrad { flex-wrap: nowrap; }
+  html[data-tema] body.menyoppen .navrad { flex-wrap: wrap; }   /* öppen meny läggs under loggan, inte bredvid */
   html[data-tema] .logo { gap: 7px; min-width: 0; }
   html[data-tema] .logo > span, html[data-tema] .topnav .logo span { font-size: 18px; }
   .logomark { width: 30px; height: 30px; }
@@ -1707,3 +1708,11 @@ html[data-tema="mork"] .jk-fakta .avgokand { background: rgba(245,196,49,.18) !i
 .lhstangd h2 { margin: 0 0 6px; font-size: 20px; }
 .lhstangd p { margin: 0; }
 .lhstangd[hidden], .lhform[hidden] { display: none; }
+
+/* Kakrutan i mörkt läge (13 dec 2026) – samma färger som övriga kort i mörkt läge */
+html[data-tema="mork"] .kakinne { background: var(--t-kort); color: var(--t-text); border: 1px solid var(--t-linje); }
+html[data-tema="mork"] .kakinne > b, html[data-tema="mork"] .kakval label { color: var(--t-text); }
+html[data-tema="mork"] .kakinne p { color: var(--t-dampad) !important; }
+html[data-tema="mork"] .kakinne a { color: var(--t-text) !important; }
+html[data-tema="mork"] .kakknappar button { background: #E9F0F6; border-color: #E9F0F6; color: #07121D; }
+html[data-tema="mork"] .kakknappar button[data-k="val"] { background: transparent; color: var(--t-text); border-color: var(--t-linje); }
