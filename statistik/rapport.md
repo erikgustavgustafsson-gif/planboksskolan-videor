@@ -1,6 +1,6 @@
-# Statistikrapport 2026-12-14
+# Statistikrapport 2026-12-15
 
-Källa: Metricool getAnalyticsDataByMetrics, brandId 7817087, hämtad 2026-12-14. 38 videor, medianvideo 824 visningar (index 1,0). Följare: 58.
+Källa: Metricool getAnalyticsDataByMetrics, brandId 7817087, hämtad 2026-12-15. 38 videor, medianvideo 824 visningar (index 1,0). Följare: 60.
 
 ## Per kategori (sorterat på medianindex)
 
@@ -27,7 +27,7 @@ Källa: Metricool getAnalyticsDataByMetrics, brandId 7817087, hämtad 2026-12-14
 ## Botten 5
 
 - 306 visningar (index 0.37): Skänker du pengar i jul? Få 25 % tillbaka [myndighet-datum, 23 s]
-- 621 visningar (index 0.75): Ditt bolån blev dyrare – 16 december kan det hända igen [vardagskostnad, 21 s]
+- 624 visningar (index 0.76): Ditt bolån blev dyrare – 16 december kan det hända igen [vardagskostnad, 21 s]
 - 723 visningar (index 0.88): Upp till 5 000 kr från jobbet försvinner vid nyår [myndighet-datum, 21 s]
 - 733 visningar (index 0.89): Anna vs Erik [sparande-basics, 43 s]
 - 750 visningar (index 0.91): Julklappen från jobbet: 601 kr = skatt på allt [myndighet-datum, 21 s]
@@ -45,7 +45,7 @@ Källa: Metricool getAnalyticsDataByMetrics, brandId 7817087, hämtad 2026-12-14
 - 2026-12-07: 849 (index 1.03) – Väntar du på skatteåterbäringen? Den kommer nu [myndighet-datum]
 - 2026-12-08: 750 (index 0.91) – Julklappen från jobbet: 601 kr = skatt på allt [myndighet-datum]
 - 2026-12-09: 723 (index 0.88) – Upp till 5 000 kr från jobbet försvinner vid nyår [myndighet-datum]
-- 2026-12-10: 621 (index 0.75) – Ditt bolån blev dyrare – 16 december kan det hända igen [vardagskostnad]
+- 2026-12-10: 624 (index 0.76) – Ditt bolån blev dyrare – 16 december kan det hända igen [vardagskostnad]
 
 ## Dagar med flest nya följare
 

@@ -2,7 +2,10 @@
 
 Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLAUDE.md). Skriv bara slutsatser som stöds av siffrorna i `statistik/rapport.md`, och ange datum. Ta bort lärdomar som nya data motsäger.
 
-## Nuläge (uppdaterad 2026-12-14, 38 videor med statistik, 58 följare)
+## Nuläge (uppdaterad 2026-12-15, 38 videor med statistik, 60 följare)
+
+- **2026-12-15: Nästan ingen ny data** – bolånevideon 621 → 624, övriga oförändrade; följarna 58 → 60 (+2 den 13 dec, utan ny video). Slutsatserna nedan står kvar.
+- **Ingen video 15 dec:** ElevenLabs-credits fortfarande slut (53 tecken kvar av 10 033, nollställs 30 dec). Klar spec väntar på röst: `specs/2026-12-08_reapriser-ko-sex-miljoner.json`.
 
 - **2026-12-14: Ingen ny data** – alla 38 videor och följarna (58) är identiska med 13 dec (inga nya videor sedan 10 dec). Slutsatserna nedan står kvar.
 - **Ingen video 14 dec:** ElevenLabs-credits fortfarande slut (53 tecken kvar av 10 033, nollställs 30 dec). Klar spec väntar på röst: `specs/2026-12-08_reapriser-ko-sex-miljoner.json`.
