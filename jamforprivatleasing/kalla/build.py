@@ -470,8 +470,7 @@ sidor["kampanjer.html"] = sida(
     sidhuvud("Mest bil för pengarna",
              "Bilarna där du betalar minst i förhållande till bilens nypris – under 45 % på 36 månader, med alla avgifter inräknade. Vi tar inte betalt av säljarna, så ordningen bestäms bara av priset. <a href=\"privatleasing-slutar-snart.html\">Se kampanjer som slutar snart →</a>",
              brod((None, "Mest för pengarna")))
-    + "\n  " + TOPP.replace(' id="kampanjer"', "").replace('<h2 id="toppRubrik" class="sektionsrubrik">Lägsta priset just nu</h2>', '<h2 id="toppRubrik" class="sektionsrubrik">Topp 5 bland de mest leasade bilarna</h2>')
-    + lista_html("Lägst andel av nypriset", ejbil=True),
+    + lista_html("Lägst andel av nypriset", ejbil=True),   # Topp 5 (mest leasade) visas bara på startsidan
     aktiv="kampanjer.html", sida_typ="kampanjer", ld=[brod_ld(("kampanjer.html", "Mest för pengarna"))])
 
 # ---------- Alla bilar ----------
