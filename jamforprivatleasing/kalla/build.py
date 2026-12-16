@@ -198,7 +198,7 @@ def filter_html(med_marke=True):
         <div class="chips" id="drivchips"><button type="button" class="vald" data-v="alla">Alla</button><button type="button" data-v="El">El</button><button type="button" data-v="Laddhybrid">Laddhybrid</button><button type="button" data-v="Hybrid">Hybrid</button><button type="button" data-v="Bensin">Bensin</button><button type="button" data-v="Diesel">Diesel</button></div>
         <input type="hidden" id="drivmedel" value="alla"></div>
       <input type="hidden" id="tillval" value="alla">
-      <details class="flerfilter"><summary>Fler filter: plats, {"märke, " if med_marke else ""}maxpris, körsträcka</summary>
+      <details class="flerfilter"><summary>Fler filter: plats, {"märke, " if med_marke else ""}maxpris, körsträcka, räckvidd</summary>
         <div class="hel narabox"><label for="postnr">Nära dig</label>
           <div class="narad">
             <input id="postnr" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Postnummer">
@@ -211,6 +211,7 @@ def filter_html(med_marke=True):
           {marke}
           <div><label for="maxpris">Max per månad</label><select id="maxpris"><option value="0">Inget tak</option>{tak}</select></div>
           <div><label for="mil">Körsträcka per år</label><select id="mil"><option value="1000">1 000 mil</option><option value="1500">1 500 mil</option><option value="2000">2 000 mil</option></select></div>
+          <div><label for="rackvidd">Räckvidd, elbil</label><select id="rackvidd"><option value="0">Alla</option><option value="300">Minst 300 km</option><option value="400">Minst 400 km</option><option value="500">Minst 500 km</option></select></div>
           <div><label for="forsakring">Din försäkring (kr/mån)</label><input id="forsakring" type="number" min="0" step="50" value="0"></div>
         </div>
       </details>

@@ -599,7 +599,8 @@
 "datum": "7 sep",
 "kaross": "SUV",
 "villkor": {
-"v": "i"
+"v": "i",
+"r": 610
 }
 },
 {
@@ -685,7 +686,9 @@
 "url": "https://bilweb.se/stockholms-lan/lynk-co-08-superkampanj-more-privatleasing-24-man-plus-vinterhjul-2026-suv-424508",
 "datum": "12 okt",
 "kaross": "SUV",
-"villkor": null
+"villkor": {
+"r": 200
+}
 },
 {
 "marke": "Lynk & Co",

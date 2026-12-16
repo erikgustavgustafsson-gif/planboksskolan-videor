@@ -49,7 +49,7 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Rapportera antalet begagnade erbjudanden i den dagliga rapporten. Blir det 0 trots att Bilweb gav över 1 000 rader för nya bilar: behåll gårdagens begagnad.json och skriv det i rapporten.
 
 ## Villkor ur annonserna, korttidsleasing och nya sidor (16 dec 2026, Eriks beslut)
-- `gen_bilweb2.py` läser nu ur annonstexten: kampanjens slutdatum, vinterhjul (ingår/tillkommer + kr/mån) och fast/rörlig avgift. De ligger som 16:e argument i `BW(...)` (`{"t": "ÅÅÅÅ-MM-DD", "v": "i"/"t", "vp": kr/mån, "a": "f"/"r"}` eller `null`). Bara det som står uttryckligen – gissa aldrig.
+- `gen_bilweb2.py` läser nu ur annonstexten: kampanjens slutdatum, vinterhjul (ingår/tillkommer + kr/mån) och fast/rörlig avgift. De ligger som 16:e argument i `BW(...)` (`{"t": "ÅÅÅÅ-MM-DD", "v": "i"/"t", "vp": kr/mån, "a": "f"/"r", "r": räckvidd km}` eller `null`). Räckvidden används bara för elbilar (filtret "Räckvidd, elbil" och etiketten på erbjudandet). Bara det som står uttryckligen – gissa aldrig.
 - Bilwebs pris för fler mil och övermil (15:e argumentet) används nu på modellsidorna och i Jämför bilar (raden "Kostnad med 1 500 mil/år").
 - **Korttidsleasing:** nya bilar på 12 eller 24 månader skrivs till `kalla/korttid.json` och visas bara på `korttidsleasing.html`. De blandas aldrig in i 36-månadersjämförelsen, rangordningen eller prishistoriken.
 - Nya sidor som byggs automatiskt: `privatleasing-familjebil.html`, `prisandringar.html` (+ `privatleasingpriser.csv`), `privatleasing-slutar-snart.html`, `korttidsleasing.html`. Publicera dem tillsammans med övriga ändrade filer.
