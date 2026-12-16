@@ -281,7 +281,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     }
     // En handlarannons från Bilweb. Kort form för att hålla filen liten:
     // BW(märke, modellnamn, variant, bild, drivmedel, kr/mån, mil/år (0 = står inte i annonsen), säljare, ort, sökväg hos Bilweb, annonsens datum, insats, karosstyp)
-    function BW(marke, mnamn, modell, foto, drivmedel, manad, mil, saljare, ort, vag, dat, forhojd, kaross, avg) {
+    function BW(marke, mnamn, modell, foto, drivmedel, manad, mil, saljare, ort, vag, dat, forhojd, kaross, avg, fm) {
       const o = BWORT[ort] || [];
       mnamn = _alias(marke, mnamn); foto = foto || FOTOALIAS[marke + "|" + mnamn] || null; modell = snyggNamn(marke, mnamn, modell);
       const noter = [`Annons hos ${saljare}, uppdaterad ${dat}`];
@@ -290,10 +290,13 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       if (forhojd) noter.push(`Priset förutsätter ${forhojd.toLocaleString("sv-SE")} kr i insats/förhöjd första hyra`);
       // Avgifter räknas bara in när annonsen själv anger dem – annars visas "fråga handlaren" (vi gissar aldrig)
       const avgkand = Array.isArray(avg);
+      // fm = vad fler mil kostar enligt annonsen: {m: {mil/år: +kr/mån}, o: kr per övermil} (genereras av gen_bilweb2.py)
+      const mer = fm && fm.m && mil ? Object.fromEntries(Object.entries(fm.m).map(([k, v]) => [Number(k), v])) : null;
+      if (fm && fm.o && mil) noter.push(`Övermil enligt annonsen: ${String(fm.o).replace(".", ",")} kr/mil`);
       noter.push(avgkand ? `Avgifter enligt annonsen: uppläggning ${avg[0].toLocaleString("sv-SE")} kr, avi ${avg[1]} kr/mån` : "Annonsen anger inga uppläggnings- eller aviavgifter – fråga handlaren, de kan tillkomma");
       return B(marke, modell, foto, drivmedel, manad, mil || 1000, null, { mnamn, kaross: kaross || "", kalla: saljare + " (via Bilweb)", url: "https://bilweb.se/" + vag,
         ort, ortpos: o[0] || null, ortlan: o[1] || "", service: null, not: noter.join(". "), tillval: "inga", bilweb: true, annonsdatum: dat, forhojd: forhojd || 0, milokand: !mil,
-        start: avgkand ? avg[0] : 0, adm: avgkand ? avg[1] : 0, avgokand: !avgkand });
+        start: avgkand ? avg[0] : 0, adm: avgkand ? avg[1] : 0, avgokand: !avgkand, mer, overmil: fm && fm.o && mil ? fm.o : null });
     }
 
     // En lagerbil hos Hedin Automotive med Hedins egna privatleasinguppgifter (pris, avgifter, körsträcka):
@@ -3896,7 +3899,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         (!drivmedel || drivmedel.value === "alla" || b.drivmedel === drivmedel.value) &&
         (SIDMARKE ? b.marke === SIDMARKE : (!markeSel || markeSel.value === "alla" || b.marke === markeSel.value)) &&
         (!tak || (b.eff != null && !b.milokand && b.eff <= tak)) &&
-        (!FORVAL.kaross || b.kaross === FORVAL.kaross) &&
+        (!FORVAL.kaross || FORVAL.kaross.split(",").includes(b.kaross)) &&
         (!FORVAL.lan || !b.lokal || b.lan.includes(FORVAL.lan)) &&
         (SIDA !== "kampanjer" || (b.andel != null && b.andel < 0.45)) &&
         (!radie || !MINPLATS || !b.orter || avstand(b) <= radie) &&
@@ -4423,9 +4426,9 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <div class="tinner">
             <div class="thuvud">
               <div><div class="tnamn">${t.namn}</div><div class="tversion">${esc(version) || "&nbsp;"}</div></div>
-              <div class="tfran">Från<div class="tpris">${kr(b.m)}<small>/mån</small><sup class="fn"><a href="#villkor">1</a></sup></div></div>
+              <div class="tfran">Från<div class="tpris">${kr(b.eff != null ? b.eff : b.m)}<small>/mån</small><sup class="fn"><a href="#villkor">1</a></sup></div></div>
             </div>
-            <div class="tchips"><span>36 månader</span><span>${b.milokand ? "Körsträcka: fråga handlaren" : b.mil.toLocaleString("sv-SE") + " mil/år"}</span>${b.forhojd ? `<span>${kr(b.forhojd)} vid start</span>` : ""}</div>
+            <div class="tchips"><span>36 månader</span><span>${b.milokand ? "Körsträcka: fråga handlaren" : b.mil.toLocaleString("sv-SE") + " mil/år"}</span>${b.forhojd ? `<span>${kr(b.forhojd)} vid start (inräknat)</span>` : ""}</div>
             <div class="ttotal">${kr(b.total)} totalt · ${/\bvia\b/.test(b.kalla) ? "" : "hos "}${esc(b.kalla.split(/ \(|,/)[0])}${antal > 1 ? ` · billigast av ${antal}` : ""}</div>
             <div class="tfot"><span></span><a class="cta" href="${b.msida}">${antal > 1 ? "Se erbjudanden" : "Se erbjudandet"}</a></div>
           </div>
@@ -4744,9 +4747,11 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <div class="svvalj">${val}</div>${snabb}</div>`;
         return;
       }
-      const d = l.map(k => ({ k, ...modellSammanfattning(k) }));
+      // Billigaste faktiska kostnad om man kör 1 500 mil/år – bara där säljaren själv anger priset för den körsträckan
+      const vid1500 = k => { const v = (MODELLER[k] || []).filter(b => !b.milokand && !(b.milharledd && b.mil < 1500)).map(b => { const p = manadFor(b, 1500); return p == null ? null : Math.round(((p + (b.forsakring || 0)) * 36 + b.start + b.forhojd) / 36); }).filter(x => x != null); return v.length ? Math.min(...v) : null; };
+      const d = l.map(k => ({ k, ...modellSammanfattning(k), m1500: vid1500(k) }));
       const minst = f => { const v = d.map(f).filter(v => v != null); return v.length ? Math.min(...v) : null; };
-      const lEff = minst(x => x.bast.eff), lKrmil = minst(x => x.bast.krmil), lStart = minst(x => x.bast.forhojd + x.bast.start), lTot = minst(x => x.bast.total);
+      const l1500 = minst(x => x.m1500), lEff = minst(x => x.bast.eff), lKrmil = minst(x => x.bast.krmil), lStart = minst(x => x.bast.forhojd + x.bast.start), lTot = minst(x => x.bast.total);
       const unik = (f, v) => d.filter(x => f(x) === v).length < d.length;   // markera bara om alla inte är lika
       const rad = (rub, f, bastF, forklaring) => `<div class="svrad${forklaring ? " viktig" : ""}"><div class="svrub">${rub}${forklaring ? `<small>${forklaring}</small>` : ""}</div>${d.map(x => `<div class="svcell${bastF && bastF(x) ? " bast" : ""}">${f(x)}</div>`).join("")}</div>`;
       sidavid.innerHTML = `
@@ -4759,6 +4764,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           ${rad("Betalas vid start", x => kr(x.bast.forhojd + x.bast.start), x => x.bast.forhojd + x.bast.start === lStart && unik(y => y.bast.forhojd + y.bast.start, lStart))}
           ${rad("Totalt på 36 månader", x => kr(x.bast.total), x => x.bast.total === lTot && unik(y => y.bast.total, lTot))}
           ${rad("Körsträcka som ingår", x => x.bast.milokand ? "Fråga handlaren" : x.bast.mil.toLocaleString("sv-SE") + " mil/år")}
+          ${rad("Kostnad med 1 500 mil/år", x => x.m1500 == null ? "Fråga säljaren" : kr(x.m1500), x => x.m1500 != null && x.m1500 === l1500 && unik(y => y.m1500, l1500), "Billigaste erbjudandet där säljaren anger priset")}
           ${rad("Pris per mil", x => x.bast.krmil == null ? "–" : tal(x.bast.krmil) + " kr", x => x.bast.krmil != null && x.bast.krmil === lKrmil && unik(y => y.bast.krmil, lKrmil))}
           ${rad("Drivmedel", x => esc(x.bast.drivmedel))}
           ${rad("Kaross", x => esc(x.bast.kaross || "–"))}
