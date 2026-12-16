@@ -1725,3 +1725,68 @@ html[data-tema="mork"] .kakinne p { color: var(--t-dampad) !important; }
 html[data-tema="mork"] .kakinne a { color: var(--t-text) !important; }
 html[data-tema="mork"] .kakknappar button { background: #E9F0F6; border-color: #E9F0F6; color: #07121D; }
 html[data-tema="mork"] .kakknappar button[data-k="val"] { background: transparent; color: var(--t-text); border-color: var(--t-linje); }
+
+/* --- UI modellsidor (dec 2026) --- */
+html[data-tema] .jmflista { gap: 14px; padding-top: 12px; }
+html[data-tema] .jmfkort { position: relative; min-width: 0; padding: 18px 16px 6px; border-radius: 18px; overflow-wrap: anywhere; }
+html[data-tema] .jmfkort.bast { border: 2px solid var(--t-mint); box-shadow: 0 0 0 4px var(--t-mintljus), var(--t-skugga); padding-top: 22px; }
+/* Etikett överst på kortet: Billigast / Märkets eget pris */
+html[data-tema] .jmfkort > .jk-skylt { position: absolute; top: -13px; left: 14px; margin: 0; padding: 5px 12px 5px 10px; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; border-radius: 99px; background: var(--t-mint); color: #03201C; box-shadow: 0 2px 6px rgba(15,33,56,.15); }
+html[data-tema] .jmfkort > .jk-skylt::before { content: "★ "; }
+html[data-tema] .jmfkort > .jk-markets { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--t-accent); background: var(--t-mintljus); }
+/* Huvud: pris till vänster, bil och säljare till höger */
+html[data-tema] .jk-huvud { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center; }
+html[data-tema] .jk-pris { min-width: 0; padding-right: 16px; border-right: 1px solid var(--t-linje); }
+html[data-tema] .jk-pris b { font-size: 36px; }
+html[data-tema] .jk-pris small { margin-top: 5px; text-transform: none; }
+html[data-tema] .jk-vem h3 { font-size: 16.5px; }
+html[data-tema] .jk-vem .jmfhandlare { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--t-text) !important; font-weight: 600; }
+html[data-tema] .jk-vem .jmfhandlare span { display: block; font-weight: 500; color: var(--t-dampad); font-size: 13px; }
+html[data-tema] .jk-vem .jmfhandlare span::before { content: ""; }
+html[data-tema] .jk-vem .jmfhandlare span + span::before { content: "· "; }
+html[data-tema] .jk-vem .jmfhandlare span + span { display: inline; }
+/* Faktarad: lugn, en rad där det går */
+html[data-tema] .jk-fakta { margin: 14px 0 0; padding: 10px 0 0; border-top: 1px solid var(--t-linje); font-size: 13.5px; gap: 2px 0; }
+html[data-tema] .jk-fakta span:not(:last-child)::after { content: "·"; margin: 0 7px; opacity: .6; }
+/* Faktisk kostnad med insats/avgifter */
+html[data-tema] .jk-insats { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; border-left: 4px solid #E0A100; font-size: 14px; line-height: 1.4; }
+html[data-tema] .jk-insats.neutral { border-left-color: var(--t-linje); }
+html[data-tema] .jk-skala { margin-top: 16px; }
+/* Etiketter */
+html[data-tema] .jmfkort .jmfchips { gap: 6px; margin: 14px 0 0; }
+html[data-tema] .jmfkort .jmfchips span { font-size: 12.5px; padding: 4px 10px; line-height: 1.35; }
+html[data-tema] .jmfkort .jmfchips span:not(.ja):not(.obs) { background: transparent; color: var(--t-dampad); box-shadow: inset 0 0 0 1px var(--t-linje); }
+/* Knappar: stora tryckytor */
+html[data-tema] .jmfknappar { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+html[data-tema] .jmfknappar .cta, html[data-tema] .jmfknappar .kontaktknapp { display: flex; align-items: center; justify-content: center; min-height: 50px; margin: 0; padding: 12px 14px; font-size: 15.5px; border-radius: 12px; box-sizing: border-box; width: 100%; }
+html[data-tema] .jmfknappar .kontaktknapp { border-width: 1.5px; }
+html[data-tema] .jmfknappar .annons { grid-column: 1 / -1; margin: -4px 0 0; text-align: center; }
+@media (min-width: 340px) { html[data-tema] .jmfknappar:has(.kontaktknapp) { grid-template-columns: 1fr 1fr; } html[data-tema] .jmfknappar .cta, html[data-tema] .jmfknappar .kontaktknapp { white-space: nowrap; padding: 12px 8px; font-size: 15px; } }
+/* Panelen "Hela kostnaden och villkoren" */
+html[data-tema] .jmfmerinfo { margin: 14px -16px 0; padding: 0; border-top: 1px solid var(--t-linje); }
+html[data-tema] .jmfmerinfo summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 4px 16px; list-style: none; color: var(--t-text); font-weight: 700; font-size: 14.5px; }
+html[data-tema] .jmfmerinfo summary::-webkit-details-marker { display: none; }
+html[data-tema] .jmfmerinfo summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+html[data-tema] .jmfmerinfo[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+html[data-tema] .jmfmerinfo summary:hover { color: var(--t-accent); }
+html[data-tema] .jk-panel { margin: 0 10px 12px; padding: 4px 14px 12px; background: var(--t-yta); border-radius: 12px; font-size: 14px; }
+html[data-tema] .jk-panel table { margin: 6px 0 10px; font-size: 14px; table-layout: fixed; }
+html[data-tema] .jk-panel td { padding: 9px 0; vertical-align: top; line-height: 1.35; }
+html[data-tema] .jk-panel td:first-child { width: 52%; padding-right: 12px; color: var(--t-dampad); }
+html[data-tema] .jk-panel td:last-child { white-space: normal; font-variant-numeric: tabular-nums; }
+html[data-tema] .jk-panel tr.sum td { color: var(--t-text); font-size: 15px; border-bottom: 0; border-top: 2px solid var(--t-text); padding-top: 11px; }
+html[data-tema] .jk-panel tr:has(+ tr.sum) td { border-bottom: 0; }
+html[data-tema] .jk-panel p, html[data-tema] .jk-panel li { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; }
+html[data-tema] .jk-panel .jmfvillkor { margin: 4px 0 10px; }
+html[data-tema] .jk-panel .jmftillk { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--t-linje); font-size: 12.5px; }
+html[data-tema] .jk-panel a { display: inline-block; padding: 2px 0; }
+html[data-tema="mork"] .jmfkort > .jk-skylt { color: #03201C; }
+@media (min-width: 900px) {
+  html[data-tema] .jmflista { gap: 20px 18px; }
+  html[data-tema] .jmfkort { padding: 22px 20px 6px; }
+  html[data-tema] .jmfkort.bast { padding-top: 26px; }
+  html[data-tema] .jmfmerinfo { margin: 14px -20px 0; }
+  html[data-tema] .jmfmerinfo summary { padding: 4px 20px; }
+  html[data-tema] .jk-panel { margin: 0 14px 14px; }
+  html[data-tema] .jmfkort .cta:hover { filter: brightness(1.1); }
+}

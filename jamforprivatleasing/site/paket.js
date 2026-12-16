@@ -4568,15 +4568,15 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           const pos = r.eff != null && !r.milokand && hogstEff > lagst ? Math.round((r.eff - lagst) / (hogstEff - lagst) * 100) : null;
           const ort = !r.lokal ? "Hela Sverige" : r.orter ? r.orter[0] + (r.orter.length > 1 ? " m.fl." : "") : "";
           return `<article class="jmfkort ${billigast ? "bast" : ""}">
+            ${billigast ? `<span class="jk-skylt">Billigast</span>` : r.typ === "Märket" ? `<span class="jk-markets">Märkets eget pris</span>` : ""}
             <div class="jk-huvud">
               <div class="jk-pris">${r.m == null ? `<b class="jmfsaknas">Pris saknas</b><span>för ${milTxt(jmfMil)} – fråga säljaren</span>` : `<b>${r.m.toLocaleString("sv-SE")}</b><small>kr/mån</small>`}</div>
               <div class="jk-vem">
-                ${billigast ? `<span class="jk-skylt">Billigast</span>` : r.typ === "Märket" ? `<span class="jk-markets">Märkets eget pris</span>` : ""}
                 <h3>${esc(r.marke)} ${esc(r.modell)}</h3>
                 <p class="jmfhandlare">${handlare}${ort && !handlare.includes(ort) ? `<span>${esc(ort)}</span>` : ""}${r.avst != null ? `<span>${tillMil(r.avst)} mil bort</span>` : ""}</p>
               </div>
             </div>
-            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}</span>${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}${r.avgokand ? `<span class="avgokand" title="Annonsen anger inga uppläggnings- eller aviavgifter">Avgifter: fråga handlaren</span>` : ""}</p>
+            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}</span>${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}</p>
             ${r.forhojd ? `<p class="jk-insats">+ ${kr(r.forhojd)} i insats vid start${r.total != null ? ` – ${kr(Math.round(r.eff))}/mån med insatsen utslagen` : ""}</p>` : r.total != null && extra && Math.round(r.eff) !== r.m ? `<p class="jk-insats neutral">${kr(Math.round(r.eff))}/mån med ${[(r.start || r.adm) && "avgifter", (r.forsakring || jmfFors) && "försäkring"].filter(Boolean).join(" och ")} inräknat</p>` : ""}
             ${pos != null ? `<div class="jk-skala" role="img" aria-label="${billigast ? "Billigast" : pos >= 100 ? "Dyrast" : "Prisläge " + pos + " av 100"} bland erbjudandena på modellen"><i style="left:${pos}%"></i></div><p class="jk-skalatext"><span>Billigast</span><span>Dyrast</span></p>` : ""}
             ${(() => { const kvar = r.slutdatum ? dagarKvar(r.slutdatum) : null; const c = [
@@ -4586,12 +4586,13 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               r.rackvidd ? `<span title="WLTP-räckvidd enligt säljarens annons">Räckvidd ${r.rackvidd} km</span>` : "",
               r.vinterhjul === "i" ? `<span class="ja">Vinterhjul ingår</span>` : r.vinterhjul === "t" && r.vinterpris ? `<span>Vinterhjul +${kr(r.vinterpris)}/mån</span>` : "",
               r.avgtyp === "f" ? `<span class="ja" title="Enligt annonsen">Fast avgift</span>` : r.avgtyp === "r" ? `<span class="obs" title="Enligt annonsen kan månadsavgiften ändras, till exempel om räntan stiger">Rörlig avgift</span>` : "",
+              r.avgokand ? `<span class="obs avgokand" title="Annonsen anger inga uppläggnings- eller aviavgifter">Avgifter: fråga handlaren</span>` : "",
               kvar != null && kvar >= 0 && kvar <= 21 ? `<span class="obs">Slutar ${slutTxt(r.slutdatum)}</span>` : kvar != null && kvar < 0 ? `<span class="obs">Kampanjen gick ut ${slutTxt(r.slutdatum)} – kolla priset</span>` : ""].filter(Boolean);
               return c.length ? `<div class="jmfchips">${c.join("")}</div>` : ""; })()}
             <div class="jmfknappar">
               ${saljarKontakt(r) ? `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till annonsen ↗</a><button type="button" class="kontaktknapp" data-kontakt="${kontaktId(r)}">Kontakta säljaren</button>` : `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till erbjudandet ↗</a>`}${arAff(r.url) ? `<small class="annons">Annonslänk</small>` : ""}
             </div>
-            <details class="jmfmerinfo"><summary>Hela kostnaden och villkoren</summary>
+            <details class="jmfmerinfo"><summary>Hela kostnaden och villkoren</summary><div class="jk-panel">
               <table>
                 <tr><td>Månadshyra${jmfMil && !r.milokand && r.m != null && r.ingar === jmfMil && jmfMil > r.mil ? ` (${milTxt(jmfMil)})` : ""}</td><td>${r.m == null ? "–" : kr(r.m - r.adm - (r.forsakring || 0)) + " × 36"}</td></tr>
                 ${r.adm ? `<tr><td>Avi-/administrationsavgift</td><td>${kr(r.adm)} × 36</td></tr>` : ""}
@@ -4615,7 +4616,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               <p class="jmfskatt"><b>Avsluta i förtid:</b> hos flera finansbolag kostar det 40 % av de återstående avgifterna. <a href="guide.html#fortid">Se villkoren hos finansbolagen →</a></p>
               <p class="jmftillk">Tillkommer normalt: ${r.forsakring ? "" : "bilförsäkring, "}${r.vinterhjul === "i" ? "" : "vinterhjul, "}fordonsskatt (om inget annat står), drivmedel/el och eventuella övermil. Kontrollera alltid hos säljaren.</p>
               ${r.nypris && r.total != null ? `<p><a href="rakna.html?pris=${r.nypris}&leasing=${r.m}&start=${r.start + r.forhojd}${r.drivmedel === "El" ? "&skatt=360" : ""}${r.vinterpris ? "&hjul=" + r.vinterpris * 36 : ""}&bil=${encodeURIComponent(r.marke + " " + r.mnamn)}#kopa">Räkna: leasa eller köpa den här bilen? →</a></p>` : ""}
-            </details>
+            </div></details>
           </article>` + (ri === 2 && rader.length > 4 ? `<aside class="forsinline"><p><b>Glöm inte försäkringen.</b> Den ingår oftast inte i månadspriset. Nya bilar har oftast vagnskadegaranti, så en halvförsäkring räcker ofta. <a href="bilforsakring-privatleasing.html">Så fungerar det →</a></p><div data-forsakring="${esc(b0.marke + " " + b0.mnamn)}"></div></aside>` : "");
         }).join("") || "<p>Inga erbjudanden i den regionen.</p>"}</div>
         ${rader.length > jmfVisa ? `<button type="button" class="visamer" id="jmfmer">Visa fler erbjudanden (${rader.length - jmfVisa} till)</button>` : ""}
