@@ -266,6 +266,62 @@ def begagnad(a, marke, mnamn, mal, d, ar, km):
             "saljare": re.sub(r" - [Nn]ya (person)?bilar$", "", a["saljare"]).strip(), "ort": ort or LAN.get(a["lan"], ("", None))[0],
             "url": a["url"], "datum": f"{d.day} {list(MAN)[d.month - 1]}", "kaross": KAR.get(a.get("kaross", "").lower(), "")}
 
+# --- Villkor ur annonstexten (dec 2026): kampanjens slutdatum, vinterhjul, fast/rörlig avgift. Bara det som står uttryckligen – annars None.
+_MANN = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "maj": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "okt": 10, "nov": 11, "dec": 12}
+_DAT = r"(\d{4})[-./](\d{1,2})[-./](\d{1,2})|(\d{1,2})\s?/\s?(\d{1,2})(?:\s?[-/]\s?(\d{2,4}))?|(\d{1,2})(?:e|:e)?\s+(jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)[a-zåä]*\.?(?:\s+(\d{4}))?"
+_SLUT = re.compile(r"(?:kampanj\w*|erbjudande\w*|pris\w*|leasingpris\w*|gäller|gället|order\w*|beställ\w*|tecknas|kreditgodkä\w*|levere\w*)[^.\n!]{0,60}?"
+                   r"(?:t\.?\s?o\.?\s?m\.?|till och med|senast|innan|före|fram till)\s*(?:den\s*)?(?:" + _DAT + r")", re.I)
+def _datum_ur(m, annonsdag):
+    g = m.groups()[-9:]
+    try:
+        if g[0]: d = datetime.date(int(g[0]), int(g[1]), int(g[2]))
+        elif g[3]:
+            ar = int(g[5]) if g[5] else None
+            if ar and ar < 100: ar += 2000
+            d = datetime.date(ar or annonsdag.year, int(g[4]), int(g[3]))
+            if not ar and d < annonsdag - datetime.timedelta(days=60): d = d.replace(year=d.year + 1)
+        else:
+            d = datetime.date(int(g[8]) if g[8] else annonsdag.year, _MANN[g[7][:3].lower()], int(g[6]))
+            if not g[8] and d < annonsdag - datetime.timedelta(days=60): d = d.replace(year=d.year + 1)
+    except (ValueError, TypeError):
+        return None
+    return d if annonsdag - datetime.timedelta(days=1) <= d <= annonsdag + datetime.timedelta(days=200) else None
+_EJ_LEASING = re.compile(r"billån|restskuld|kontantinsats|lån med|löptid|besiktning|garanti|försäkringsform", re.I)
+def _meningar(t):
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n|\*|•|\s-\s", t) if s.strip()]
+def villkor(a, annonsdag):
+    t = (a.get("titel") or "") + "\n" + html.unescape(a.get("besk") or "").replace("\xa0", " ")
+    t = re.sub(r"(\d)[ .](\d{3})(?!\d)", r"\1\2", t)
+    ut = {}
+    # 1. Kampanjens slutdatum ("Erbjudandet gäller t.o.m. 2026-12-30", "Orderteckning senast 2026.12.31", "GÄLLER T.O.M 16/12")
+    slut = []
+    for s in _meningar(t):
+        if _EJ_LEASING.search(s): continue
+        for m in _SLUT.finditer(s):
+            d = _datum_ur(m, annonsdag)
+            if d: slut.append(d)
+    if slut: ut["t"] = min(slut).isoformat()
+    # 2. Vinterhjul: ingår / tillkommer (med pris om det står) – oklart eller villkorat = inget
+    vh = set(); vpris = []
+    for s in _meningar(t):
+        if not re.search(r"vinter(hjul|däck)", s, re.I): continue
+        if re.search(r"fram till|om du|vid köp|begagn|kampanjen gällde", s, re.I): continue
+        p = re.search(r"vinter(?:hjul|däck)[^\d]{0,40}?\+?\s*(\d{3,4})\s*(?::-|kr)\s*(?:/|per|i)?\s*mån", s, re.I)
+        if p: vpris.append(int(p.group(1))); vh.add("t"); continue
+        if re.search(r"tillkommer|tillval|tillägg|lägg till|välj till|köp till|\+", s, re.I): vh.add("t"); continue
+        if re.search(r"(inkl\.?|ink\.?|inklusive|ingår|på köpet|med)\b[^.]{0,40}vinter(hjul|däck)|vinter(hjul|däck)[^.]{0,30}\b(ingår|inkluder)", s, re.I): vh.add("i")
+    if len(vh) == 1:
+        ut["v"] = vh.pop()
+        if ut["v"] == "t" and len(set(vpris)) == 1 and 100 <= vpris[0] <= 1500: ut["vp"] = vpris[0]
+    # 3. Fast eller rörlig avgift (bara meningar om leasingavgiften, inte billånskalkyler)
+    av = set()
+    for s in _meningar(t):
+        if _EJ_LEASING.search(s): continue
+        if re.search(r"rörlig\w*\s+(?:leasing)?(?:avgift|hyra|månadsavgift|månadskostnad|ränta|pris)|(?:avgift|hyra|leasingavgiften|månadskostnaden)\w*\s+(?:är\s+)?rörlig", s, re.I): av.add("r")
+        if re.search(r"\bfast\w*\s+(?:leasing)?(?:avgift|hyra|månadsavgift|månadskostnad|ränta|pris)|(?:avgift|hyra|leasingavgiften|månadskostnaden)\w*\s+(?:är\s+)?fast\b|låst (?:pris|avgift|ränta)", s, re.I): av.add("f")
+    if len(av) == 1: ut["a"] = av.pop()
+    return ut or None
+
 kanon = {norm(k): k for k in foto}
 def modellfamilj(marke, m):
     """Bilweb anger ibland motorvarianten som modell (CLA250, 120). Slå ihop till modellen."""
@@ -296,7 +352,7 @@ for a in data.values():
         k = next((m for regex, m in VARIANT[k] if re.search(regex, a["titel"].lower())), k)
     modeller.setdefault(k, []).append(a)
 
-rader, orter, beg, begstat = [], {}, [], {}
+rader, orter, beg, begstat, kort = [], {}, [], {}, []
 for mal, annonser in sorted(modeller.items()):
     marke, mnamn = mal.split("|", 1)
     bra = []
@@ -313,7 +369,14 @@ for mal, annonser in sorted(modeller.items()):
             continue
         if not a.get("saljare") or not a.get("manad"): stat["pris"] += 1; continue
         a = {**a, "besk": finansblock(a)[1]}
-        if man(a) != 36 or ej_privatleasing(a): stat["avtal"] += 1; continue
+        if man(a) != 36 or ej_privatleasing(a):
+            # Korttidsleasing (dec 2026, Eriks beslut): nya bilar på 12 eller 24 mån får en egen lista (korttid.json) –
+            # de blandas aldrig in i 36-månadersjämförelsen. Samma krav som för begagnade: avtalstiden måste stå uttryckligen.
+            if avtalstid_beg(aorig) in (12, 24):
+                r = begagnad(aorig, marke, mnamn, mal, d, ar, km)
+                if isinstance(r, dict) and r["manader"] in (12, 24):
+                    r["villkor"] = villkor(aorig, d); kort.append(r); stat["korttid"] = stat.get("korttid", 0) + 1
+            stat["avtal"] += 1; continue
         if re.search(r"premie|bidrag|förmånsvärde|tjänstebil|företag|operationell|exkl\.? moms|ex\.? moms", a["titel"] + " " + a["url"], re.I): stat["pris"] += 1; continue
         if re.search(r"exkl\.? moms|ex\.? moms|företagsleasing", a["besk"][:400], re.I) and not re.search(r"privatleasing", a["titel"] + a["url"], re.I): stat["pris"] += 1; continue
         block = finansblock(aorig)[0]
@@ -340,9 +403,10 @@ for mal, annonser in sorted(modeller.items()):
         saljare = re.sub(r" - [Nn]ya (person)?bilar$", "", a["saljare"]).strip()
         kar = KAR.get(a.get("kaross", "").lower(), "")
         # BW(märke, modellnamn, variant, bild, drivmedel, kr/mån, mil/år (0 = okänt), säljare, ort, sökväg hos Bilweb, datum, insats, karosstyp, [uppläggning, avi/mån] eller null = avgifter anges inte,
-        #    {"m": {mil/år: +kr/mån}, "o": kr per övermil} eller null = annonsen säger inget om fler mil)
+        #    {"m": {mil/år: +kr/mån}, "o": kr per övermil} eller null = annonsen säger inget om fler mil,
+        #    {"t": kampanjen gäller t.o.m. ÅÅÅÅ-MM-DD, "v": vinterhjul "i" ingår / "t" tillkommer, "vp": vinterhjul kr/mån, "a": avgift "f" fast / "r" rörlig} eller null)
         rader.append("      BW(" + ", ".join(json.dumps(x, ensure_ascii=False) for x in
-            [marke, mnamn, a["namn"], foto.get(mal), a["drivm"], a["pris"], a["mil"] or 0, saljare, ort, a["url"].replace("https://bilweb.se/", ""), f"{a['d'].day} {list(MAN)[a['d'].month - 1]}", a["forhojd"], kar, avgifter(a), miltillagg(a, a["mil"])]) + "),")
+            [marke, mnamn, a["namn"], foto.get(mal), a["drivm"], a["pris"], a["mil"] or 0, saljare, ort, a["url"].replace("https://bilweb.se/", ""), f"{a['d'].day} {list(MAN)[a['d'].month - 1]}", a["forhojd"], kar, avgifter(a), miltillagg(a, a["mil"]), villkor(a, a["d"])]) + "),")
         stat["ok"] += 1
 
 block = ("      // --- BILWEB START: handlarnas egna annonser från Bilweb (genereras av verktyg/gen_bilweb2.py – ändra inte för hand) ---\n"
@@ -359,6 +423,14 @@ for r in sorted(beg, key=lambda r: (r["manad"] + r["insats"] / r["manader"], r["
     if k in sedda: begstat["dubblett"] = begstat.get("dubblett", 0) + 1; continue
     sedda.add(k); begut.append(r)
 json.dump({"datum": IDAG.isoformat(), "erbjudanden": begut}, open(os.path.join(os.path.dirname(os.path.abspath(APP)), "begagnad.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+# Korttidsleasing på nya bilar (12/24 mån): en per säljare + variant + pris + avtalstid, billigast först
+sedda, kortut = set(), []
+for r in sorted(kort, key=lambda r: (r["manad"] + r["insats"] / r["manader"], r["url"])):
+    k = (r["saljare"], norm(r["namn"]), r["manad"], r["manader"], r["drivmedel"])
+    if k in sedda: continue
+    sedda.add(k); kortut.append(r)
+json.dump({"datum": IDAG.isoformat(), "erbjudanden": kortut}, open(os.path.join(os.path.dirname(os.path.abspath(APP)), "korttid.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+print("Korttidsleasing:", len(kortut), "erbjudanden i korttid.json")
 nya = sorted({r.split('", "')[0][10:] + " " + r.split('", "')[1] for r in rader if ", null, " in r[:120]})
 print(json.dumps(stat), "|", len(rader), "erbjudanden på", len({tuple(json.loads("[" + r.strip()[3:-2] + "]")[:2]) for r in rader}), "modeller |", len(nya), "modeller utan bild")
 print("Begagnade:", len(begut), "erbjudanden i begagnad.json | bortsorterade:", json.dumps(begstat))
