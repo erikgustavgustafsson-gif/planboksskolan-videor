@@ -3841,7 +3841,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         const flera = b.antal > 1, handl = esc(b.kalla.split(/ \(|,/)[0]);
         const huvudlank = flera ? b.msida : ut(b.url), ny = flera ? "" : ` target="_blank" rel="${rel(b.url)}"`;
         return `
-        <article class="car">
+        <article class="car lkort">
           <a class="piclink" href="${huvudlank}"${ny}>${b.drivmedel === "El" ? `<span class="elbadge">⚡<b>100% EL</b></span>` : ""}${b.foto ? `<img class="pic" src="${bildUrl(b, "", 600)}" alt="${b.marke} ${b.mnamn}" loading="lazy">` : `<div class="pic ingen"><b>${esc(b.marke)} ${esc(b.mnamn)}</b><small>Bild kommer</small></div>`}</a>
           <div>
             <div class="brand">${visaRank ? `<span class="rank">#${i + 1}</span>` : ""}${b.marke}</div>
