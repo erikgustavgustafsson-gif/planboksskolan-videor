@@ -24,7 +24,7 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
    - `rm -f bw2.json; python3 skord_bilweb2.py bw2.json` med `background:true` (ca 10 min, hämtar ALLA privatleasingannonser på Bilweb, ~2 700 st). Kör om samma kommando utan `rm` om det avbryts – det fortsätter där det slutade. Polla med `sleep` högst 55 s.
    - `python3 skord_hedin.py hedin.json` med `background:true` (ca 5 min, Hedin Automotives nya lagerbilar med privatleasingpris).
    - `python3 gen_bilweb2.py bw2.json app.js <dagens datum ÅÅÅÅ-MM-DD> slugmap.json` och sedan `python3 gen_hedin.py hedin.json app.js`. Kör `node --check app.js`.
-   - För ut de tre blocken **och `begagnad.json`** (skapas av gen_bilweb2.py bredvid app.js): lägg dem i ett JSON-objekt, gzip → gråskale-PNG (4 byte längd big-endian + data, bredd 512) → `image_paths` → avkoda lokalt med PIL, sätt in blocken i kalla/app.js och skriv `kalla/begagnad.json`. (Base64 i kommandot nekas.)
+   - För ut de tre blocken **och `begagnad.json` och `korttid.json`** (skapas av gen_bilweb2.py bredvid app.js; skriv dem till `kalla/`): lägg dem i ett JSON-objekt, gzip → gråskale-PNG (4 byte längd big-endian + data, bredd 512) → `image_paths` → avkoda lokalt med PIL, sätt in blocken i kalla/app.js och skriv `kalla/begagnad.json`. (Base64 i kommandot nekas.)
    - **Rimlighetskontroll före publicering:** Bilweb ska ge minst 1 000 rader och Hedin minst 500. Blir det färre har en källa ändrats – behåll då gårdagens block för den källan och skriv det i rapporten.
    - Reglerna sitter i gen-skripten och får inte mjukas upp: bara nya bilar, 36 mån, annons högst 180 dagar, priset måste vara leasingpriset (Bilwebs "Billån"-kalkyl är inte det), körsträcka gissas aldrig, samma säljare + variant + pris = ett erbjudande.
    - Nya modeller utan bild visas med namnruta. Lägg bara till bild om du har sett bilden och den visar exakt rätt modell och generation; registrera den då i `FOTON` (fotograf + licens), `MODELLNAMN`, `KAROSS` och `FOTOALIAS` i kalla/app.js.
@@ -47,6 +47,12 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Data: `kalla/begagnad.json`, skapas varje natt av `verktyg/gen_bilweb2.py` av Bilweb-annonser som är äldre årsmodell eller har gått mer än 100 mil. Ändra aldrig filen för hand; build.py bygger sidan av den.
 - Regler (i gen-skriptet): avtalstid 12, 24 eller 36 mån och den måste stå uttryckligen i annonsen (annars hoppas annonsen över), verifierat leasingpris, inget billån eller företagsleasing, annons högst 180 dagar, samma säljare + variant + pris + avtalstid = ett erbjudande. Årsmodell, mätarställning och körsträcka visas som de står i annonsen – gissas aldrig. Faktisk kostnad = hyra + insats/avtalstid.
 - Rapportera antalet begagnade erbjudanden i den dagliga rapporten. Blir det 0 trots att Bilweb gav över 1 000 rader för nya bilar: behåll gårdagens begagnad.json och skriv det i rapporten.
+
+## Villkor ur annonserna, korttidsleasing och nya sidor (16 dec 2026, Eriks beslut)
+- `gen_bilweb2.py` läser nu ur annonstexten: kampanjens slutdatum, vinterhjul (ingår/tillkommer + kr/mån) och fast/rörlig avgift. De ligger som 16:e argument i `BW(...)` (`{"t": "ÅÅÅÅ-MM-DD", "v": "i"/"t", "vp": kr/mån, "a": "f"/"r"}` eller `null`). Bara det som står uttryckligen – gissa aldrig.
+- Bilwebs pris för fler mil och övermil (15:e argumentet) används nu på modellsidorna och i Jämför bilar (raden "Kostnad med 1 500 mil/år").
+- **Korttidsleasing:** nya bilar på 12 eller 24 månader skrivs till `kalla/korttid.json` och visas bara på `korttidsleasing.html`. De blandas aldrig in i 36-månadersjämförelsen, rangordningen eller prishistoriken.
+- Nya sidor som byggs automatiskt: `privatleasing-familjebil.html`, `prisandringar.html` (+ `privatleasingpriser.csv`), `privatleasing-slutar-snart.html`, `korttidsleasing.html`. Publicera dem tillsammans med övriga ändrade filer.
 
 ## Ren jämförelsesajt (från 11 nov 2026)
 - Sidan tar inte emot beställningar. Alla knappar leder till handlarens eller märkets erbjudande. Konfiguratorn och bestall.php finns kvar men används inte – koppla inte in dem igen utan att användaren ber om det.

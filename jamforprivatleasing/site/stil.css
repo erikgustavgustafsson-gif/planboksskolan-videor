@@ -871,6 +871,9 @@
     .jmfchips span { font-size: 12.5px; font-weight: 600; padding: 5px 9px; border-radius: 7px; background: #EEF2F6; color: #44505F; }
     .jmfchips span.ja { background: #E2F5EC; color: #11734B; }
     .jmfchips span.nej { background: #FFF1D6; color: #8A5A00; }
+    .jmfchips span.obs { background: #FFF1D6; color: #8A5A00; }
+    .jmfvillkor { margin: 8px 0; padding-left: 18px; font-size: 14px; }
+    .jmfvillkor li { margin: 3px 0; }
     .jmfmerinfo { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
     .jmfmerinfo summary { cursor: pointer; font-weight: 700; font-size: 14.5px; color: var(--navy); padding: 4px 0; }
     .jmfmerinfo table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
@@ -1299,6 +1302,11 @@ html[data-tema] .jk-skalatext { display: flex; justify-content: space-between; m
 html[data-tema] .jmfkort .jmfchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
 html[data-tema] .jmfkort .jmfchips span { background: var(--t-mintljus); color: var(--t-accent); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 0; }
 html[data-tema] .jmfkort .jmfchips span::before { content: "✓ "; }
+html[data-tema] .jmfkort .jmfchips span:not(.ja) { background: var(--t-linje); color: var(--t-text); }
+html[data-tema] .jmfkort .jmfchips span:not(.ja)::before { content: ""; }
+html[data-tema] .jmfkort .jmfchips span.obs { background: #FFF1D6; color: #8A5A00; }
+html[data-tema] .jmfkort .jmfchips span.obs::before { content: "! "; }
+html[data-tema="mork"] .jmfkort .jmfchips span.obs { background: #2C2410; color: #F5C431; }
 html[data-tema] .jmfknappar { display: flex; align-items: center; gap: 14px; margin: 14px 0 0; flex-wrap: wrap; }
 html[data-tema] .jmfknappar .cta { flex: 1 1 auto; margin: 0; text-align: center; padding: 13px 16px; font-size: 15px; border-radius: 12px; }
 html[data-tema] .jmfknappar .annonslank { color: var(--t-text) !important; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }

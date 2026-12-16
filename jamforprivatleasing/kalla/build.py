@@ -154,7 +154,7 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
     <div class="wrap fotrad">
       <div><a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><svg class="logomark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--lm-bg, #0F2138)"/><g transform="rotate(-35 32 32)"><circle cx="17" cy="32" r="9" fill="none" stroke="var(--lm-dot, #F5C431)" stroke-width="5.5"/><rect x="24" y="29" width="30" height="6" rx="3" fill="var(--lm-fg, #FFFFFF)"/><rect x="33" y="33" width="6" height="12" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="41" y="33" width="6" height="8.5" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="49" y="33" width="5" height="5" rx="2" fill="var(--lm-dot, #F5C431)"/></g></svg><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
       <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a></div>
-      <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="min-basta-leasing.html">Min bästa leasing</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a><a href="prisandringar.html">Prisändringar</a><a href="privatleasing-familjebil.html">Privatleasing familjebil</a></div>
+      <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="min-basta-leasing.html">Min bästa leasing</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a><a href="prisandringar.html">Prisändringar</a><a href="privatleasing-slutar-snart.html">Kampanjer som slutar snart</a><a href="korttidsleasing.html">Korttidsleasing 12–24 mån</a><a href="privatleasing-familjebil.html">Privatleasing familjebil</a></div>
       <div><b>Företag</b><span id="fotforetag"></span></div>
     </div>
   </footer>
@@ -279,7 +279,7 @@ CHECKLISTA = """
         <li><b>Fast eller rörlig avgift.</b> Fråga om månadskostnaden kan höjas om räntan stiger, och be om ett räkneexempel.</li>
         <li><b>Vad som ingår.</b> Service ingår ofta. Försäkring, vinterhjul och fordonsskatt tillkommer oftast – be om pris på dem.</li>
         <li><b>Avgifter vid start.</b> Uppläggningsavgift, aviavgift och förhöjd första hyra syns inte alltid i annonspriset. Hos oss är de inräknade i den faktiska kostnaden.</li>
-        <li><b>Du kan normalt inte säga upp avtalet i förtid.</b> Går leasingbolaget med på det kan det bli dyrt. Fråga vad som gäller innan du signerar.</li>
+        <li><b>Du kan normalt inte säga upp avtalet i förtid utan att det kostar.</b> Hos flera finansbolag är det 40 % av de återstående avgifterna. <a href="guide.html#fortid">Se villkoren →</a></li>
         <li><b>Återlämningen.</b> Be om leasingbolagets regler för normalt slitage, och fotografera bilen när du hämtar den och när du lämnar den.</li>
       </ul>
       <p>Källa: Konsumentverkets och M Sveriges råd om privatleasing. <a href="guide.html#checklista">Hela checklistan →</a></p>
@@ -339,6 +339,18 @@ GUIDE_CHECK = """
         <li><b>Fotografera bilen igen</b> och se till att nycklar, laddkablar och annan utrustning följer med.</li>
         <li><b>Inte nöjd med slutfakturan?</b> Klaga först hos företaget. Kommer ni inte överens kan du anmäla till Allmänna reklamationsnämnden (ARN).</li>
       </ul>
+      <h3 id="fortid">Vad kostar det att avsluta avtalet i förtid?</h3>
+      <p>Det bestäms av finansbolaget som står i ditt avtal – inte av märket eller handlaren. Fråga säljaren vilket bolag som finansierar innan du skriver på. Så här står det i villkoren hos några av de vanligaste:</p>
+      <div class="svrull"><table class="topptab">
+        <thead><tr><th>Finansbolag</th><th>Säga upp i förtid</th><th>Låta någon ta över avtalet</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.vwfs.se/content/dam/bluelabel/valid/www-vwfs-se/documents/privatkund/allmanna-villkor/villkor_privatleasing.pdf" target="_blank" rel="noopener">Volkswagen Financial Services</a></td><td>Tidigast efter 12 månader. 40 % av de återstående månadsavgifterna, minst 1 000 kr per återstående månad.</td><td>Inte tillåtet enligt villkoren.</td></tr>
+          <tr><td><a href="https://dnbportal.se/app/uploads/2024/04/AllmannaVillkorPrivatleasing.pdf" target="_blank" rel="noopener">DNB</a></td><td>40 % av de återstående avgifterna, minst tre månadsavgifter. Före månad 12: alla avgifter fram till månad 12. Tre månader eller mindre kvar: allt som återstår.</td><td>Bara om DNB godkänner det, mot en avgift.</td></tr>
+          <tr><td><a href="https://carplus.se/faq/" target="_blank" rel="noopener">Carplus</a></td><td>40 % av de återstående avgifterna, minst tre månadsavgifter. Före månad 12: alla avgifter fram till månad 12. Tre månader eller mindre kvar: allt som återstår.</td><td>Ja, om du själv hittar någon som godkänns i kreditprövningen. En avgift tillkommer.</td></tr>
+          <tr><td><a href="https://www.toyota.se/content/dam/toyota/sv/tfs/Kundservice%20FAQ%202022.pdf" target="_blank" rel="noopener">Toyota Financial Services</a></td><td>Kostar extra – beloppet anges inte i kundtjänstens frågor och svar.</td><td>Ja. Den som tar över betalar en avgift (1 875 kr enligt frågor och svar från 2022).</td></tr>
+        </tbody>
+      </table></div>
+      <p>Exempel: har du 20 månader kvar på 4 000 kr/mån blir 40 % av de återstående avgifterna 32 000 kr. Övermil och skador utöver normalt slitage tillkommer. Villkoren ändras ibland – läs ditt eget avtal.</p>
       <h3 id="kopa-loss">Kan jag köpa loss bilen när avtalet slutar?</h3>
       <ul>
         <li><b>Inte som en rättighet.</b> Bilen ägs av leasingbolaget. Ett vanligt privatleasingavtal ger dig ingen rätt att köpa bilen när avtalet går ut.</li>
@@ -455,7 +467,7 @@ sidor["kampanjer.html"] = sida(
     f"Privatleasing kampanjer jämförda – mest bil för pengarna ({MANAD}) | Jämföra Privatleasing",
     "Märkenas och handlarnas privatleasingerbjudanden jämförda mot bilens nypris. Här visas bilarna där du betalar under 45 % av nypriset på 36 månader. Kontrolleras varje dag.",
     sidhuvud("Mest bil för pengarna",
-             "Bilarna där du betalar minst i förhållande till bilens nypris – under 45 % på 36 månader, med alla avgifter inräknade. Vi tar inte betalt av säljarna, så ordningen bestäms bara av priset.",
+             "Bilarna där du betalar minst i förhållande till bilens nypris – under 45 % på 36 månader, med alla avgifter inräknade. Vi tar inte betalt av säljarna, så ordningen bestäms bara av priset. <a href=\"privatleasing-slutar-snart.html\">Se kampanjer som slutar snart →</a>",
              brod((None, "Mest för pengarna")))
     + "\n  " + TOPP.replace(' id="kampanjer"', "").replace('<h2 id="toppRubrik" class="sektionsrubrik">Lägsta priset just nu</h2>', '<h2 id="toppRubrik" class="sektionsrubrik">Topp 5 bland de mest leasade bilarna</h2>')
     + lista_html("Lägst andel av nypriset", ejbil=True),
@@ -1048,6 +1060,32 @@ sidor["prisandringar.html"] = sida(
     aktiv="alla-bilar.html", sida_typ="prisandringar",
     ld=[brod_ld(("alla-bilar.html", "Alla bilar"), ("prisandringar.html", "Prisändringar"))])
 
+# ---------- Kampanjer som slutar snart (dec 2026) ----------
+# Bara slutdatum som står i säljarens annons (gen_bilweb2.py läser ut dem). Räknas från KONTROLL-datumet.
+_idag = datetime.date.fromisoformat(KDATUM)
+_slut = sorted((b for b in BILAR if b.get("slutdatum") and 0 <= (datetime.date.fromisoformat(b["slutdatum"]) - _idag).days <= 31),
+               key=lambda b: (b["slutdatum"], b["eff"]))
+def _slutdag(d):
+    d = datetime.date.fromisoformat(d); return f'{d.day} {_MAN[d.month - 1][:3]}'
+_sper = {}
+for b in _slut: _sper.setdefault((b["mkey"], b["slutdatum"]), b)   # billigast per modell och slutdatum
+_srader = "".join(f'<tr><td>{_slutdag(b["slutdatum"])}</td><td><a href="privatleasing-{b["mkey"]}.html">{html.escape(b["marke"])} {html.escape(b["mnamn"])}</a></td><td>{html.escape(SALJARE(b))}</td><td>{kr(b["eff"])}/mån</td></tr>'
+                  for b in sorted(_sper.values(), key=lambda b: (b["slutdatum"], b["eff"])))
+sidor["privatleasing-slutar-snart.html"] = sida(
+    "privatleasing-slutar-snart.html",
+    f"Privatleasingkampanjer som slutar snart – {MANAD} | Jämföra Privatleasing",
+    f"{len(_sper)} privatleasingkampanjer hos handlarna slutar inom en månad. Se slutdatum och faktisk kostnad med alla avgifter. Kontrollerat {KONTROLL}.",
+    sidhuvud("Kampanjer som slutar snart",
+             f"Erbjudanden där säljaren skriver i annonsen hur länge priset gäller – de som slutar inom en månad. Det som slutar först står överst. Kontrollerat {KONTROLL}.",
+             brod(("kampanjer.html", "Mest för pengarna"), (None, "Slutar snart")))
+    + '\n  <div class="wrap" style="padding:0 16px">'
+    + (f'<p class="direktsvar"><b>{len(_sper)} kampanjer</b> på {len({k for k, _ in _sper})} modeller slutar inom 31 dagar. Slutdatumet är det som står i säljarens annons – kolla alltid med säljaren innan du räknar med priset.</p>'
+       f'<div class="svrull"><table class="topptab"><thead><tr><th>Slutar</th><th>Bil</th><th>Säljare</th><th>Faktisk kostnad</th></tr></thead><tbody>{_srader}</tbody></table></div>'
+       if _sper else '<p class="direktsvar">Just nu hittar vi inga kampanjer med slutdatum inom en månad.</p>')
+    + '<p>Många kampanjer har inget slutdatum i annonsen, så listan är inte komplett. <a href="billigaste-privatleasing.html">Se alla bilar, billigast först →</a></p></div>',
+    aktiv="kampanjer.html", sida_typ="slutar",
+    ld=[brod_ld(("kampanjer.html", "Mest för pengarna"), ("privatleasing-slutar-snart.html", "Slutar snart"))])
+
 # ---------- Snabbare bilder: WebP i två storlekar skapas för varje jpg som saknar dem ----------
 try:
     from PIL import Image
@@ -1069,7 +1107,7 @@ def _beg_kort(r):
     bild = (f'<img src="bilder/{r["foto"]}-480.webp" alt="{html.escape(namn)}" width="480" height="360" loading="lazy" decoding="async">'
             if r["foto"] and (UT / "bilder" / f'{r["foto"]}-480.webp').exists() else f'<span class="begnamnruta">{html.escape(namn)}</span>')
     fakta = [f'Årsmodell {r["ar"]}' if r["ar"] else "Årsmodell: fråga handlaren",
-             f'{r["matare"]:,} mil på mätaren'.replace(",", " ") if r["matare"] is not None else "Mätarställning: fråga handlaren",
+             "Ny bil" if "villkor" in r else f'{r["matare"]:,} mil på mätaren'.replace(",", " ") if r["matare"] is not None else "Mätarställning: fråga handlaren",
              r["drivmedel"], f'{r["manader"]} månaders avtal',
              f'{r["mil"]:,} mil/år ingår'.replace(",", " ") if r["mil"] else "Körsträcka: fråga handlaren"]
     insats = f'<span class="beginsats">+ {kr(r["insats"])} i insats</span>' if r["insats"] else '<span class="beginsats">Ingen insats</span>'
@@ -1114,6 +1152,40 @@ sidor["begagnad-privatleasing.html"] = sida(
     aktiv="begagnad-privatleasing.html", sida_typ="begagnad",
     ld=[brod_ld(("begagnad-privatleasing.html", "Begagnad privatleasing")),
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in BEG_FR]}])
+
+# ---------- Korttidsleasing: nya bilar på 12 eller 24 månader (dec 2026, Eriks beslut) ----------
+# Data: kalla/korttid.json, skapas av verktyg/gen_bilweb2.py varje natt. Blandas aldrig in i 36-månadersjämförelsen,
+# eftersom faktisk kostnad på olika avtalstider inte går att rangordna rakt av.
+_KTF = HIT / "korttid.json"
+KT = json.loads(_KTF.read_text(encoding="utf-8")) if _KTF.exists() else {"datum": "", "erbjudanden": []}
+_kt = KT["erbjudanden"]
+for _r in _kt:   # bild från modellen om den finns hos oss (samma märke och modellnamn)
+    if not _r["foto"]:
+        _m = MOD.get(slug(_r["marke"] + " " + _r["modell"]))
+        if _m: _r["foto"] = next((b["foto"] for b in _m if b["foto"]), None)
+_ktn = {n: sum(1 for r in _kt if r["manader"] == n) for n in (12, 24)}
+KT_FR = [
+    ("Vad är korttidsleasing?", "Privatleasing med kortare avtal än de vanliga 36 månaderna, oftast 12 eller 24 månader. Du binder dig kortare tid, men månadshyran är oftast högre än på 36 månader."),
+    ("Är det billigare än 36 månader?", "Sällan per månad, men det kan bli billigare totalt om du bara behöver bilen ett år eller två. Jämför vad du betalar under hela avtalet, inklusive insats och avgifter, och tänk på att du kan behöva en ny bil tidigare."),
+    ("Varför finns de inte med i den vanliga jämförelsen?", "Vi rangordnar alla nya bilar på samma avtalstid, 36 månader, så att priserna går att jämföra rakt av. Kortare avtal visas därför här, med avtalstiden tydligt utskriven på varje erbjudande."),
+]
+sidor["korttidsleasing.html"] = sida(
+    "korttidsleasing.html",
+    f"Korttidsleasing – privatleasing på 12 och 24 månader ({MANAD}) | Jämföra Privatleasing",
+    f"Privatleasa en ny bil på kortare tid: {len(_kt)} erbjudanden på 12 eller 24 månader hos handlarna, billigast först. Kontrolleras varje dag.",
+    sidhuvud("Korttidsleasing: 12 och 24 månader", "Nya bilar som handlarna erbjuder med kortare avtal än 36 månader, billigast först. De hålls åtskilda från 36-månadersjämförelsen.", brod((None, "Korttidsleasing")))
+    + f"""
+  <main class="wrap textsida begsida" style="padding: 0 16px;">
+    <p class="begsammanfattning"><b>{len(_kt)} erbjudanden</b>{f" (12 mån: {_ktn[12]} · 24 mån: {_ktn[24]})" if _kt else ""}. Priserna kontrolleras varje dag mot handlarnas annonser. Senaste kontroll: {KONTROLL}.</p>
+    <div class="begregler">
+      <p><b>Så har vi valt ut dem:</b> nya bilar med privatleasing för privatpersoner, där avtalstiden 12 eller 24 månader står i annonsen, ett månadspris vi kan belägga och en annons som uppdaterats det senaste halvåret. Den faktiska kostnaden är månadshyran plus en eventuell insats utslagen på avtalstiden. Bilden visar modellen, inte den bil som säljs.</p>
+    </div>
+""" + (f'    <ol class="beglista">\n{"".join(_beg_kort(r) for r in _kt)}    </ol>\n' if _kt else '    <p>Just nu hittar vi inga korttidsavtal som uppfyller kraven. Titta gärna in igen i morgon.</p>\n') + """    <p class="begmer">Vill du hellre jämföra vanliga 36-månadersavtal? <a href="billigaste-privatleasing.html">Se alla bilar, billigast först →</a></p>
+    <h2>Frågor och svar</h2>
+""" + "".join(f"    <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>\n" for q, a in KT_FR) + """  </main>""",
+    aktiv="alla-bilar.html", sida_typ="korttid",
+    ld=[brod_ld(("korttidsleasing.html", "Korttidsleasing")),
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KT_FR]}])
 
 # ---------- Skriv ut ----------
 # Texter från den ursprungliga sidan som inte stämmer för en ren jämförelsesajt rättas här (gammal text -> ny text)
