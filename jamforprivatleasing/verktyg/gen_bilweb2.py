@@ -320,6 +320,10 @@ def villkor(a, annonsdag):
         if re.search(r"rörlig\w*\s+(?:leasing)?(?:avgift|hyra|månadsavgift|månadskostnad|ränta|pris)|(?:avgift|hyra|leasingavgiften|månadskostnaden)\w*\s+(?:är\s+)?rörlig", s, re.I): av.add("r")
         if re.search(r"\bfast\w*\s+(?:leasing)?(?:avgift|hyra|månadsavgift|månadskostnad|ränta|pris)|(?:avgift|hyra|leasingavgiften|månadskostnaden)\w*\s+(?:är\s+)?fast\b|låst (?:pris|avgift|ränta)", s, re.I): av.add("f")
     if len(av) == 1: ut["a"] = av.pop()
+    # 4. Räckvidd (WLTP) som annonsen anger – bara om exakt ett värde står (elbilar; 150–800 km)
+    rv = {int(x or y) for x, y in re.findall(r"(?:räckvidd|wltp)[^\n.]{0,40}?(\d{3})\s?km|(\d{3})\s?km[^\n.]{0,25}?(?:räckvidd|wltp)", t, re.I)}
+    rv = {v for v in rv if 150 <= v <= 800}
+    if len(rv) == 1: ut["r"] = rv.pop()
     return ut or None
 
 kanon = {norm(k): k for k in foto}
@@ -404,7 +408,7 @@ for mal, annonser in sorted(modeller.items()):
         kar = KAR.get(a.get("kaross", "").lower(), "")
         # BW(märke, modellnamn, variant, bild, drivmedel, kr/mån, mil/år (0 = okänt), säljare, ort, sökväg hos Bilweb, datum, insats, karosstyp, [uppläggning, avi/mån] eller null = avgifter anges inte,
         #    {"m": {mil/år: +kr/mån}, "o": kr per övermil} eller null = annonsen säger inget om fler mil,
-        #    {"t": kampanjen gäller t.o.m. ÅÅÅÅ-MM-DD, "v": vinterhjul "i" ingår / "t" tillkommer, "vp": vinterhjul kr/mån, "a": avgift "f" fast / "r" rörlig} eller null)
+        #    {"t": kampanjen gäller t.o.m. ÅÅÅÅ-MM-DD, "v": vinterhjul "i" ingår / "t" tillkommer, "vp": vinterhjul kr/mån, "a": avgift "f" fast / "r" rörlig, "r": räckvidd km enligt annonsen} eller null)
         rader.append("      BW(" + ", ".join(json.dumps(x, ensure_ascii=False) for x in
             [marke, mnamn, a["namn"], foto.get(mal), a["drivm"], a["pris"], a["mil"] or 0, saljare, ort, a["url"].replace("https://bilweb.se/", ""), f"{a['d'].day} {list(MAN)[a['d'].month - 1]}", a["forhojd"], kar, avgifter(a), miltillagg(a, a["mil"]), villkor(a, a["d"])]) + "),")
         stat["ok"] += 1
