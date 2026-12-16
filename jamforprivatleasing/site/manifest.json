@@ -1,0 +1,19 @@
+{
+ "name": "Jämföra Privatleasing",
+ "short_name": "Privatleasing",
+ "lang": "sv-SE",
+ "description": "Jämför privatleasing på nya bilar i Sverige med alla avgifter inräknade.",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
+ "icons": [
+  {
+   "src": "bilder/app-ikon.png",
+   "sizes": "180x180",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
