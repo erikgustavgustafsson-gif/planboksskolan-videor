@@ -1725,3 +1725,52 @@ html[data-tema="mork"] .kakinne p { color: var(--t-dampad) !important; }
 html[data-tema="mork"] .kakinne a { color: var(--t-text) !important; }
 html[data-tema="mork"] .kakknappar button { background: #E9F0F6; border-color: #E9F0F6; color: #07121D; }
 html[data-tema="mork"] .kakknappar button[data-k="val"] { background: transparent; color: var(--t-text); border-color: var(--t-linje); }
+
+/* --- UI startsida och listor (dec 2026) --- */
+/* Hero: genvägarna bryts på rader i stället för att gå utanför skärmen */
+.herogenvagar { flex-wrap: wrap; overflow: visible; row-gap: 8px; }
+.herogenvagar a { white-space: nowrap; }
+.blockingress { color: var(--muted); margin: -4px 0 14px; font-size: 15px; max-width: 60ch; }
+
+/* Märken: kompakt rutnät */
+.startmarken .markegrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.startmarken .markegrid a { padding: 10px 12px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; min-height: 56px; transition: border-color .15s, box-shadow .15s; }
+.startmarken .markegrid a:hover { box-shadow: 0 2px 10px rgba(14,42,71,.08); }
+.startmarken .markegrid b { font-size: 15px; line-height: 1.2; }
+.startmarken .markegrid small { font-size: 12.5px; }
+
+/* Kategorier och orter: rutnät av brickor */
+.startlankar .katlankar.katrutnat, .startlankar .katlankar.ortrutnat { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin: 0 0 8px; padding: 0; overflow: visible; }
+.startlankar .katlankar.ortrutnat { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.startlankar .katlankar a { display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: normal; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.25; min-height: 44px; }
+.startlankar .katlankar a small { margin-left: auto; }
+.startlankar .katlankar.katrutnat a::after { content: "›"; font-size: 18px; opacity: .45; margin-left: auto; }
+.startlankar .ortrub { margin-top: 28px; }
+
+/* Listkort: tydlig prisruta och antal erbjudanden */
+.car.lkort .price { background: var(--mint); border-radius: 12px; padding: 10px 12px; }
+.car.lkort .price .month { line-height: 1.1; }
+.car.lkort .effpris { font-weight: 600; color: var(--navy); font-size: 13.5px; margin-top: 2px; }
+.car.lkort .total { color: var(--muted); }
+.car.lkort .kortpiller .antalerb { background: var(--navy); color: #fff; font-weight: 700; }
+.car.lkort .kortvariant { margin-bottom: 8px; }
+
+/* Filter: "Fler filter" ser ut som en knapp */
+details.flerfilter > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 99px; padding: 8px 14px; background: #fff; max-width: 100%; }
+details.flerfilter > summary::-webkit-details-marker { display: none; }
+details.flerfilter > summary::before { content: "＋"; font-weight: 700; }
+details.flerfilter[open] > summary::before { content: "−"; }
+
+@media (max-width: 640px) {
+  .car.lkort .pic { height: 190px; object-fit: cover; }
+  .car.lkort .price .month { font-size: 26px; }
+  .startmarken .markegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .startlankar .katlankar.katrutnat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .startlankar .katlankar.ortrutnat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .startlankar .katlankar a { font-size: 13.5px; padding: 9px 10px; }
+  details.flerfilter > summary { font-size: 13.5px; }
+  .controls { gap: 10px; }
+}
+.car.lkort .price .kortpiller span:not(.antalerb) { background: #fff; }
+.car.lkort .kortpiller { gap: 6px; }
+.startlankar .wrap h2.ortrub { margin-top: 32px; }

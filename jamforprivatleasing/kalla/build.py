@@ -580,13 +580,15 @@ sidor["index.html"] = sida(
       </div>
     </div>
   </section>
-  {MARKE_BLOCK.replace('class="block"', 'class="block ljus"').replace('<div class="markegrid" id="markelankar"></div>', '<div class="markegrid" id="markelankar">' + MARKE_STATISK + '</div>')}
-  <section class="block">
+  {MARKE_BLOCK.replace('class="block"', 'class="block ljus startmarken"').replace('<h2>Privatleasing per märke</h2>', '<h2>Privatleasing per märke</h2><p class="blockingress">Alla märken med erbjudanden just nu, A–Ö.</p>').replace('<div class="markegrid" id="markelankar"></div>', '<div class="markegrid" id="markelankar">' + MARKE_STATISK + '</div>')}
+  <section class="block startlankar">
     <div class="wrap">
       <h2>Privatleasing per kategori</h2>
-      {KATLANKAR_ALLA}
+      <p class="blockingress">Välj biltyp, budget eller villkor – billigast först i varje lista.</p>
+      {KATLANKAR_ALLA.replace('class="katlankar radbryt"', 'class="katlankar radbryt katrutnat"')}
       <h2 class="ortrub">Privatleasing nära dig</h2>
-      {ORTBLOCK.replace('class="katlankar"', 'class="katlankar radbryt"')}
+      <p class="blockingress">Handlarnas erbjudanden per ort. Siffran är antal erbjudanden.</p>
+      {ORTBLOCK.replace('class="katlankar"', 'class="katlankar radbryt ortrutnat"')}
     </div>
   </section>
   {STEG}
