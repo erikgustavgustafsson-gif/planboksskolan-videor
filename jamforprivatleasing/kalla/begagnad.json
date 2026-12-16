@@ -1,24 +1,6 @@
 {
-"datum": "2026-12-15",
+"datum": "2026-12-16",
 "erbjudanden": [
-{
-"marke": "Hyundai",
-"modell": "i20",
-"namn": "i",
-"foto": "i20",
-"drivmedel": "Bensin",
-"manad": 1995,
-"insats": 0,
-"manader": 36,
-"mil": 1000,
-"ar": 2025,
-"matare": 880,
-"saljare": "Biltjänst Västgötagatan Lidköping",
-"ort": "Lidköping",
-"url": "https://bilweb.se/vastra-gotalands-lan/hyundai-i20-0-privatleasing-1-2-mpi-backkamera-2025-halvkombi-291203",
-"datum": "8 jul",
-"kaross": "Halvkombi/sedan"
-},
 {
 "marke": "Toyota",
 "modell": "Aygo X",
@@ -162,24 +144,6 @@
 "url": "https://bilweb.se/stockholms-lan/skoda-kamiq-selection-1-0-tsi-116-dsg-privatleasing-24-man-2026-suv-497698",
 "datum": "9 dec",
 "kaross": "SUV"
-},
-{
-"marke": "Hyundai",
-"modell": "i20",
-"namn": "i20 1.0 T-GDI",
-"foto": "i20",
-"drivmedel": "Bensin",
-"manad": 2595,
-"insats": 0,
-"manader": 36,
-"mil": 1000,
-"ar": 2025,
-"matare": 1600,
-"saljare": "Biltjänst Truvegatan Lidköping",
-"ort": "Lidköping",
-"url": "https://bilweb.se/vastra-gotalands-lan/hyundai-i20-1-0-t-gdi-n-line-privatleasing-automat-2025-halvkombi-363063",
-"datum": "3 sep",
-"kaross": "Halvkombi/sedan"
 },
 {
 "marke": "Toyota",
