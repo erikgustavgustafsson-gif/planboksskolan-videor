@@ -133,6 +133,7 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="bilder/app-ikon.png">
+  <link rel="manifest" href="manifest.json">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stil.css?v=__VER__">
@@ -285,6 +286,112 @@ CHECKLISTA = """
       </ul>
       <p>Källa: Konsumentverkets och M Sveriges råd om privatleasing. <a href="guide.html#checklista">Hela checklistan →</a></p>
     </section>"""
+
+# ---------- AI-tjänster och sökmotorer: strukturerad data, llms.txt och manifest (ai-schema, dec 2026) ----------
+# Allt här räknas ur samma data som sidorna. Inga siffror skrivs för hand. Används av kategori-, modell- och
+# prisändringssidorna (ld=…) och skrivs ut sist i filen (llms.txt, manifest.json).
+_AI_MAN = {"jan": 1, "feb": 2, "mar": 3, "mars": 3, "apr": 4, "maj": 5, "jun": 6, "juni": 6, "jul": 7, "juli": 7, "aug": 8, "sep": 9, "sept": 9, "okt": 10, "nov": 11, "dec": 12}
+def ai_kdatum():
+    """KONTROLL ("16 dec 2026") som datum."""
+    d, m, y = KONTROLL.split()
+    return datetime.date(int(y), _AI_MAN[m.lower().rstrip(".")], int(d))
+
+def ai_tid():
+    """Kontrolldatumet som <time> – samma text som förut, men maskinläsbart datum."""
+    return f'<time datetime="{ai_kdatum().isoformat()}">{html.escape(KONTROLL)}</time>'
+
+def ai_giltig_till():
+    # Priserna kontrolleras varje natt men sidan laddas upp för hand – vi lovar inget längre än en vecka från kontrolldagen.
+    return (ai_kdatum() + datetime.timedelta(days=7)).isoformat()
+
+def ai_bild(lst):
+    for b in lst:
+        if b.get("foto") and (UT / "bilder" / f'{b["foto"]}-960.webp').exists():
+            return f'{DOMAN}bilder/{b["foto"]}-960.webp'
+    return None
+
+def ai_produkt_ld(fil, lst, st):
+    """Product + AggregateOffer för en modellsida. Priset är faktisk kostnad per månad (36 mån, insats och avgifter inräknade)."""
+    bb = st["bast"]
+    p = {"@type": "Product", "name": f'{bb["marke"]} {bb["mnamn"]}', "brand": {"@type": "Brand", "name": bb["marke"]},
+         "category": "Privatleasing av ny bil",
+         "description": (f'Privatleasing av {bb["marke"]} {bb["mnamn"]} i Sverige: {st["n"]} erbjudanden från {st["saljare"]} säljare, '
+                         f'36 månader. Priserna är faktisk kostnad per månad med insats och avgifter inräknade. Kontrollerat {KONTROLL}.'),
+         "url": DOMAN + fil,
+         "offers": {"@type": "AggregateOffer", "priceCurrency": "SEK", "lowPrice": st["min"], "highPrice": st["max"],
+                    "offerCount": st["n"], "priceValidUntil": ai_giltig_till(), "itemCondition": "https://schema.org/NewCondition",
+                    "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut", "url": DOMAN + fil,
+                    "priceSpecification": {"@type": "UnitPriceSpecification", "priceCurrency": "SEK", "minPrice": st["min"], "maxPrice": st["max"],
+                                           "unitCode": "MON", "unitText": "kr per månad, 36 månader"}}}
+    bild = ai_bild([bb] + lst)
+    if bild: p["image"] = bild
+    return p
+
+def ai_itemlist_ld(fil, rubrik, urval, n=30):
+    """ItemList för en kategorisida: modellerna i samma ordning som topplistan (billigast faktisk kostnad först)."""
+    per = {}
+    for b in sorted(kanda(urval), key=lambda b: b["eff"]): per.setdefault(b["mkey"], b)
+    return {"@type": "ItemList", "name": f"{rubrik} – billigast först, {MANAD}", "url": DOMAN + fil, "numberOfItems": len(per),
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f'{DOMAN}privatleasing-{b["mkey"]}.html',
+                                 "name": f'{b["marke"]} {b["mnamn"]} – från {kr(b["eff"])}/mån'} for i, b in enumerate(list(per.values())[:n])]}
+
+def ai_dataset_ld():
+    """Dataset för privatleasingpriser.csv (Google Dataset Search m.fl.)."""
+    return {"@type": "Dataset", "name": "Privatleasingpriser för nya bilar i Sverige",
+            "description": (f"Lägsta, genomsnittliga och högsta faktiska månadskostnad för privatleasing av {ALLT['modeller']} nya bilmodeller i Sverige, "
+                            f"med antal erbjudanden och säljare per modell och prisändring senaste 7 och 30 dagarna. Faktisk kostnad = hyra, insats och "
+                            f"avgifter på 36 månader delat på 36. Bygger på {ALLT['n']} erbjudanden från märken och handlare. Uppdateras dagligen, kontrollerat {KONTROLL}."),
+            "url": DOMAN + "prisandringar.html", "inLanguage": "sv-SE", "isAccessibleForFree": True,
+            "license": DOMAN + "prisandringar.html",
+            "creator": {"@type": "Organization", "name": "Jämföra Privatleasing", "url": DOMAN},
+            "dateModified": ai_kdatum().isoformat(), "spatialCoverage": {"@type": "Place", "name": "Sverige"},
+            "keywords": ["privatleasing", "bilpriser", "elbil", "leasingpriser", "Sverige"],
+            "variableMeasured": ["lagst_kr_man", "snitt_kr_man", "hogst_kr_man", "erbjudanden", "saljare", "andring_7_dagar_kr", "andring_30_dagar_kr"],
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": DOMAN + "privatleasingpriser.csv"}]}
+
+def ai_bevaka_genvag(hel):
+    """Genväg till prisbevakningen högt upp på modellsidan (formuläret och reglerna är oförändrade)."""
+    return f'<p class="jmfmer"><a href="#bevaka">Bevaka priset på {hel} – få ett mejl när det blir billigare →</a></p>'
+
+def ai_skriv_filer():
+    """llms.txt (sammanfattning för AI-tjänster) och manifest.json (app-ikon på hemskärmen, ingen service worker)."""
+    kat = "".join(f"- [{h1}]({DOMAN}{f})\n" for f, h1, *_ in KATEGORIER if (UT / f).exists())
+    mod = "".join(f'- [{MOD[k][0]["marke"]} {MOD[k][0]["mnamn"]}]({DOMAN}privatleasing-{k}.html): från {kr(stats(MOD[k])["min"])}/mån, {len(MOD[k])} erbjudanden\n'
+                  for k in sorted(MOD, key=lambda k: (MOD[k][0]["marke"], MOD[k][0]["mnamn"])))
+    txt = f"""# Jämföra Privatleasing
+
+> Oberoende jämförelse av privatleasing på nya bilar i Sverige: {kr(ALLT['n']).replace(' kr', '')} erbjudanden på {ALLT['modeller']} modeller från märken och handlare, kontrollerade varje natt (senast {KONTROLL}). Priserna är faktisk kostnad per månad – hyra, insats och avgifter på 36 månader delat på 36 – inte bara annonspriset.
+
+Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten drivs av en enskild firma i Sverige och tar inte emot beställningar – besökaren går vidare till märkets eller handlarens erbjudande. Det är alltid säljarens avtal som gäller.
+
+## Metod och data
+- [Så jämför vi]({DOMAN}sa-jamfor-vi.html): metod, källor och hur sajten tjänar pengar
+- [Prisändringar]({DOMAN}prisandringar.html): sänkta och höjda priser senaste 7 och 30 dagarna
+- [Alla modeller som CSV]({DOMAN}privatleasingpriser.csv): lägsta, snitt och högsta faktiska kostnad, antal säljare och ändringar per modell (fri att använda med källhänvisning)
+
+## Jämför
+- [Alla bilar]({DOMAN}alla-bilar.html)
+{kat}- [Kampanjer som slutar snart]({DOMAN}privatleasing-slutar-snart.html)
+- [Korttidsleasing 12–24 månader]({DOMAN}korttidsleasing.html)
+- [Begagnad privatleasing]({DOMAN}begagnad-privatleasing.html)
+- [Jämför bilar sida vid sida]({DOMAN}jamfor-bilar.html)
+- [Räkna: hela kostnaden och leasa eller köpa]({DOMAN}rakna.html)
+- [Guide och checklista]({DOMAN}guide.html)
+
+## Modeller (lägsta faktiska kostnad, {KONTROLL})
+{mod}
+## Kontakt
+- kontakt@jamforprivatleasing.se
+"""
+    (UT / "llms.txt").write_text(txt, encoding="utf-8")
+    (UT / "manifest.json").write_text(json.dumps({
+        "name": "Jämföra Privatleasing", "short_name": "Privatleasing", "lang": "sv-SE",
+        "description": "Jämför privatleasing på nya bilar i Sverige med alla avgifter inräknade.",
+        "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#FFFFFF",
+        "icons": [{"src": "bilder/app-ikon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"}]},
+        ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
 
 # ---------- Kategorisidor (elbil, SUV, under 3 000 kr …) ----------
 KATEGORIER = [
@@ -594,7 +701,7 @@ for fil, h1, ord_, forval, villkor_f, intro in KATEGORIER:
         + lista_html(f"{html.escape(h1)} – billigast först", ejbil=False)
         + f'\n  <div class="wrap" style="padding:0 16px">{faqhtml}{CHECKLISTA}</div>',
         aktiv="alla-bilar.html", sida_typ="kategori", forval=forval,
-        ld=[brod_ld(("alla-bilar.html", "Alla bilar"), (fil, h1))] + ([faqld] if faqld else []))
+        ld=[brod_ld(("alla-bilar.html", "Alla bilar"), (fil, h1))] + ([faqld] if faqld else []) + [ai_itemlist_ld(fil, h1, urval)])
 
 # ---------- Jämför bilar sida vid sida ----------
 sidor["jamfor-bilar.html"] = sida(
@@ -920,8 +1027,8 @@ for key, lst in sorted(MOD.items()):
     if st["n"] == 1:
         svar += ' Det är det enda erbjudandet på modellen just nu.'
     else:
-        svar += (f' Vi jämför <b>{erb}</b> från {lista_ord(st["saljare"], "säljare", "säljare")}: snittet är {kr(st["snitt"])}/mån och det dyraste kostar {kr(st["max"])}/mån.')
-    svar += f' Kontrollerat {KONTROLL}.'
+        svar += (f' Vi jämför <b>{erb}</b> från {lista_ord(st["saljare"], "säljare", "säljare")}: snittet är {kr(st["snitt"])}/mån och det dyraste kostar {kr(st["max"])}/mån i faktisk kostnad.')
+    svar += f' Kontrollerat {ai_tid()}.'
     rutor = (f'<div class="jmfstats"><div><small>Lägst</small><b>{kr(st["min"])}</b></div><div><small>Snitt</small><b>{kr(st["snitt"])}</b></div>'
              f'<div><small>Högst</small><b>{kr(st["max"])}</b></div><div><small>Säljare</small><b>{st["saljare"]}</b></div></div>') if st["n"] > 1 else ""
     statisk = "".join(
@@ -970,6 +1077,7 @@ for key, lst in sorted(MOD.items()):
     <div class="jmfbild" id="jmfbild"></div>
     <p class="direktsvar">{svar}</p>
     {rutor}
+    {ai_bevaka_genvag(hel)}
     <section id="jamfor"><h2 class="jmfrub">{erb} på {html.escape(namn)}</h2><ol class="jmfstatisk">{statisk}</ol></section>
     <section class="bevaka" id="bevaka">
       <h2>Bevaka priset på {hel}</h2>
@@ -987,7 +1095,7 @@ for key, lst in sorted(MOD.items()):
     {VILLKOR}
   </main>""" + relaterat,
         aktiv="marken.html", sida_typ="modell", marke=marke, modell=key,
-        ld=[brod_ld(("marken.html", "Märken"), (mfil, f"Privatleasing {marke}"), (fil, f"{marke} {namn}")), faqld])
+        ld=[brod_ld(("marken.html", "Märken"), (mfil, f"Privatleasing {marke}"), (fil, f"{marke} {namn}")), faqld, ai_produkt_ld(fil, lst, st)])
 
 # ---------- Prishistorik: lägsta faktiska månadskostnad per modell och kontrolldag ----------
 # kalla/prishistorik.json fylls på vid varje bygge med dagens värde (datum = KONTROLL i app.js). Ändra aldrig filen för hand.
@@ -1058,7 +1166,7 @@ sidor["prisandringar.html"] = sida(
     + '<p><b>Använd siffrorna:</b> <a href="privatleasingpriser.csv" download>Ladda ner alla modeller som CSV</a> (lägsta, snitt och högsta pris, antal säljare och ändringar). Fritt att använda med källhänvisning till Jämföra Privatleasing.</p></section>'
     + '</div>',
     aktiv="alla-bilar.html", sida_typ="prisandringar",
-    ld=[brod_ld(("alla-bilar.html", "Alla bilar"), ("prisandringar.html", "Prisändringar"))])
+    ld=[brod_ld(("alla-bilar.html", "Alla bilar"), ("prisandringar.html", "Prisändringar")), ai_dataset_ld()])
 
 # ---------- Kampanjer som slutar snart (dec 2026) ----------
 # Bara slutdatum som står i säljarens annons (gen_bilweb2.py läser ut dem). Räknas från KONTROLL-datumet.
@@ -1255,4 +1363,5 @@ for fil in [f for f in sidor if f not in ("mina-sidor.html", "leasinghjalp.html"
     p = prio.get(fil, "0.8" if fil.startswith("privatleasing-") else "0.2")
     rader.append(f"  <url><loc>{loc}</loc><lastmod>{DATUM}</lastmod><priority>{p}</priority></url>")
 (UT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rader) + "\n</urlset>\n", encoding="utf-8")
+ai_skriv_filer()   # llms.txt och manifest.json (ai-schema)
 print(len(sidor), "sidor byggda:", ", ".join(sidor))
