@@ -1,6 +1,6 @@
-# Statistikrapport 2026-12-16
+# Statistikrapport 2026-12-17
 
-Källa: Metricool getAnalyticsDataByMetrics, brandId 7817087, hämtad 2026-12-16. 38 videor, medianvideo 828 visningar (index 1,0). Följare: 60.
+Källa: Metricool getAnalyticsDataByMetrics, brandId 7817087, hämtad 2026-12-17. 38 videor, medianvideo 828 visningar (index 1,0). Följare: 60.
 
 ## Per kategori (sorterat på medianindex)
 

@@ -2,7 +2,10 @@
 
 Den här filen uppdateras vid varje daglig körning efter analysen (steg A i CLAUDE.md). Skriv bara slutsatser som stöds av siffrorna i `statistik/rapport.md`, och ange datum. Ta bort lärdomar som nya data motsäger.
 
-## Nuläge (uppdaterad 2026-12-16, 38 videor med statistik, 60 följare)
+## Nuläge (uppdaterad 2026-12-17, 38 videor med statistik, 60 följare)
+
+- **2026-12-17: Ingen ny data** – alla 38 videor och följarna (60) är identiska med 16 dec (ingen ny video sedan 10 dec). Kontomedianen 828. Slutsatserna nedan står kvar.
+- **Ingen video 17 dec:** ElevenLabs-credits fortfarande slut (53 tecken kvar av 10 033, nollställs 30 dec). Klar spec väntar på röst: `specs/2026-12-08_reapriser-ko-sex-miljoner.json`.
 
 - **2026-12-16: Nästan ingen ny data** – små efterslängar (+1–33 visningar; "Nvidia, Amazon eller Investor?" 2 381 → 2 414, pensionens techjättar 816 → 831). Kontomedianen 828. Följarna 60 (oförändrat sedan 13 dec). Slutsatserna nedan står kvar.
 - **Ingen video 16 dec:** ElevenLabs-credits fortfarande slut (53 tecken kvar av 10 033, nollställs 30 dec). Klar spec väntar på röst: `specs/2026-12-08_reapriser-ko-sex-miljoner.json`.
