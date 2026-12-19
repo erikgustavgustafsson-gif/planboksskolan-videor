@@ -1,5 +1,5 @@
 {
-"datum": "2026-12-18",
+"datum": "2026-12-19",
 "erbjudanden": [
 {
 "marke": "MG",
@@ -75,6 +75,25 @@
 "url": "https://bilweb.se/blekinge-lan/peugeot-2008-hybrid-privatleasing-12man-3299-kr-man-fast-pris-2026-suv-400466",
 "datum": "30 sep",
 "kaross": "SUV",
+"villkor": null
+},
+{
+"marke": "Audi",
+"modell": "A5 Avant",
+"namn": "A5 Avant TDI",
+"foto": "a5avant",
+"drivmedel": "Diesel",
+"manad": 3595,
+"insats": 0,
+"manader": 24,
+"mil": 1000,
+"ar": 2025,
+"matare": null,
+"saljare": "Din Bil / Audi Hudiksvall",
+"ort": "Hudiksvall",
+"url": "https://bilweb.se/gavleborgs-lan/audi-a5-avant-tdi-quattro-privatleasing-kampanj-beg-24-man-2025-sportkupe-509493",
+"datum": "19 dec",
+"kaross": "Halvkombi/sedan",
 "villkor": null
 },
 {
