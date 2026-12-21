@@ -1,5 +1,5 @@
 {
-"datum": "2026-12-19",
+"datum": "2026-12-21",
 "erbjudanden": [
 {
 "marke": "MG",
@@ -92,7 +92,7 @@
 "saljare": "Din Bil / Audi Hudiksvall",
 "ort": "Hudiksvall",
 "url": "https://bilweb.se/gavleborgs-lan/audi-a5-avant-tdi-quattro-privatleasing-kampanj-beg-24-man-2025-sportkupe-509493",
-"datum": "19 dec",
+"datum": "18 dec",
 "kaross": "Halvkombi/sedan",
 "villkor": null
 },
@@ -455,25 +455,6 @@
 "saljare": "J BIL Vällingby",
 "ort": "Vällingby",
 "url": "https://bilweb.se/stockholms-lan/peugeot-5008-gt-hybrid-aut-kampanjpris-privatleasing-12-man-2026-suv-487402",
-"datum": "1 dec",
-"kaross": "SUV",
-"villkor": null
-},
-{
-"marke": "Peugeot",
-"modell": "5008",
-"namn": "5008 GT Hybrid",
-"foto": "p5008",
-"drivmedel": "Hybrid",
-"manad": 3999,
-"insats": 0,
-"manader": 12,
-"mil": null,
-"ar": 2026,
-"matare": null,
-"saljare": "J BIL Frölunda",
-"ort": "Västra Frölunda",
-"url": "https://bilweb.se/vastra-gotalands-lan/peugeot-5008-gt-hybrid-aut-kampanjpris-privatleasing-12-man-2026-suv-487437",
 "datum": "1 dec",
 "kaross": "SUV",
 "villkor": null

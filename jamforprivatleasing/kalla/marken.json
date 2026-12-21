@@ -1,7 +1,7 @@
 {
  "BMW": {
-  "n": 50,
-  "min": 2610,
+  "n": 48,
+  "min": 2495,
   "mod": "1-serie",
   "driv": [
    "Bensin",
@@ -20,7 +20,7 @@
   ]
  },
  "Ford": {
-  "n": 63,
+  "n": 64,
   "min": 3495,
   "mod": "Puma Gen-E",
   "driv": [
@@ -49,7 +49,7 @@
   ]
  },
  "Kia": {
-  "n": 372,
+  "n": 373,
   "min": 2896,
   "mod": "EV2",
   "driv": [
@@ -260,7 +260,7 @@
   ]
  },
  "Skoda": {
-  "n": 76,
+  "n": 77,
   "min": 2395,
   "mod": "Kamiq",
   "driv": [
@@ -291,12 +291,12 @@
   ]
  },
  "Volkswagen": {
-  "n": 223,
+  "n": 221,
   "min": 2395,
   "mod": "T-Roc",
   "driv": [
-   "Bensin",
    "Hybrid",
+   "Bensin",
    "El",
    "Laddhybrid"
   ]

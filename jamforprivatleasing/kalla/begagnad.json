@@ -1,5 +1,5 @@
 {
-"datum": "2026-12-19",
+"datum": "2026-12-21",
 "erbjudanden": [
 {
 "marke": "Skoda",
@@ -305,6 +305,24 @@
 "ort": "Sollentuna",
 "url": "https://bilweb.se/stockholms-lan/lynk-co-08-core-phev-kampanj-privatleasing-24man-2025-suv-367158",
 "datum": "7 sep",
+"kaross": "SUV"
+},
+{
+"marke": "Lynk & Co",
+"modell": "08",
+"namn": "08 More PHEV",
+"foto": null,
+"drivmedel": "Laddhybrid",
+"manad": 5495,
+"insats": 0,
+"manader": 24,
+"mil": 1500,
+"ar": 2025,
+"matare": 1578,
+"saljare": "Volvo Car Upplands Väsby",
+"ort": "Upplands Väsby",
+"url": "https://bilweb.se/stockholms-lan/lynk-co-08-more-phev-privatleasing-5-495kr-man-2025-suv-511051",
+"datum": "21 dec",
 "kaross": "SUV"
 },
 {
