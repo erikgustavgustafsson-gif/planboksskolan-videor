@@ -35,6 +35,7 @@ RewriteRule ^privatleasing-byd-seal-6-dm-i-touring\.html$ https://jamforprivatle
 RewriteRule ^privatleasing-byd-seal-6-touring\.html$ https://jamforprivatleasing.se/privatleasing-byd-seal-6.html [R=301,L]
 RewriteRule ^privatleasing-byd-atto-3-evo\.html$ https://jamforprivatleasing.se/privatleasing-byd-atto-3.html [R=301,L]
 RewriteRule ^privatleasing-audi-a3\.html$ https://jamforprivatleasing.se/privatleasing-audi-a3-sportback.html [R=301,L]
+RewriteRule ^privatleasing-mg-4-ev-urban\.html$ https://jamforprivatleasing.se/privatleasing-mg-mg4.html [R=301,L]
 RewriteRule ^privatleasing-alpine\.html$ https://jamforprivatleasing.se/privatleasing-alpine-a290.html [R=301,L]
 RewriteRule ^privatleasing-opel-corsa-e\.html$ https://jamforprivatleasing.se/privatleasing-opel-corsa.html [R=301,L]
 RewriteRule ^privatleasing-renault-scenic\.html$ https://jamforprivatleasing.se/privatleasing-renault-scenic-e-tech.html [R=301,L]

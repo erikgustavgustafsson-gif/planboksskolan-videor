@@ -2012,3 +2012,8 @@ html[data-tema] .jmffalt small { color: #B7C4D6; }
 .lagrepris { font-size: 12px; line-height: 1.35; color: var(--t-dampad); margin: 3px 0 0; }
 .lagrepris b { color: var(--t-text); white-space: nowrap; }
 .mhlagre { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: var(--t-bg); font-size: 13.5px !important; line-height: 1.45; color: var(--t-text) !important; max-width: 62ch; }
+
+/* Frågor på modellsidan: luft i raderna och rubriker som är lätta att trycka på */
+html[data-tema] section.info.modellfaq details { border: 0 !important; border-top: 1px solid var(--t-linje) !important; padding: 0; margin: 0; border-radius: 0; background: none; box-shadow: none; }
+html[data-tema] .modellfaq summary { padding: 13px 2px; font-weight: 600; font-size: 16px; line-height: 1.4; cursor: pointer; }
+html[data-tema] .modellfaq details p { margin: 0 2px 14px; font-size: 15px; line-height: 1.55; }

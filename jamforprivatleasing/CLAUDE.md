@@ -121,3 +121,4 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - **Sajtkartan:** lastmod = dagen då modellens lägsta pris eller antal erbjudanden senast ändrades (tidigast `MALLDATUM`). Sätt inte dagens datum på allt.
 - Startsidan länkas som `./` eller `/`, aldrig `index.html`.
 - **Lägre annons utan körsträcka:** från-priset bygger bara på annonser där körsträckan står. Finns en billigare annons utan körsträcka visas den som "Lägre annons" på modellsidan och i listorna. Den får aldrig bli från-pris eller Billigast. (I erbjudanden.json betyder `mo` = körsträckan är OKÄND.)
+- **Modellsidornas rubriker i Google (21 dec 2026):** "<namn> privatleasing – leasing från X kr/mån (månad)". Folk söker både "leasing" och "privatleasing". `helnamn()` ger "MG4", inte "MG MG4". MG 4 EV Urban och MG4 är samma sida (privatleasing-mg-mg4.html).

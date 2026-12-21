@@ -1082,12 +1082,30 @@ for par in FASTA_PAR:
 def lista_ord(n, en, fl):
     return f"{n} {en if n == 1 else fl}"
 
+def helnamn(marke, namn):
+    """Namnet som folk söker på: MG4 (inte "MG MG4"), DS 7, Volkswagen Tiguan. Samma regel som i app.js."""
+    return namn if namn.lower().startswith(marke.lower()) else f"{marke} {namn}"
+
+def pris_med_mil(b, mil):
+    """Faktisk månadskostnad med minst så många mil per år, bara ur säljarens egna uppgifter. None = säljaren anger inget pris."""
+    if b["milokand"]: return None
+    if b["mil"] >= mil: return b["eff"]
+    till = (b.get("mer") or {}).get(str(mil))
+    return None if b["milharledd"] or till is None else b["eff"] + till
+
+def _taltext(t):
+    """Tal och kr hålls ihop på samma rad: 2 545 kr, 1 500 mil."""
+    return html.escape(re.sub(r"(?<=\d) (?=\d{3}(?!\d)|kr\b|mil\b)", "\u00a0", t))
+
+_MANNAMN = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"]
+_FHIST = json.loads((HIT / "prishistorik.json").read_text(encoding="utf-8"))
+
 for key, lst in sorted(MOD.items()):
     fil = f"privatleasing-{key}.html"
     assert fil not in sidor, fil
     st = stats(lst); bb = st["bast"]
     marke, namn = bb["marke"], bb["mnamn"]
-    hel = html.escape(f"{marke} {namn}")
+    hnamn = helnamn(marke, namn); hel = html.escape(hnamn)
     mfil = f"privatleasing-{slug(marke)}.html"
     erb = lista_ord(st["n"], "erbjudande", "erbjudanden")
     driv = sorted({b["drivmedel"] for b in lst})
@@ -1116,19 +1134,30 @@ for key, lst in sorted(MOD.items()):
         f'{", " + html.escape(b["ort"]) if b["ort"] else ""} · {"körsträcka: fråga handlaren" if b["milokand"] else f"""{b["mil"]:,}""".replace(",", " ") + " mil/år"}</li>'
         for b in sorted(lst, key=lambda b: (b["milokand"], b["eff"])))
     # Vanliga frågor om modellen – svaren bygger bara på datan ovan
-    fr = [(f"Vad kostar privatleasing av {marke} {namn}?",
+    fr = [(f"Vad kostar det att leasa {hnamn} privat?",
            f"Det billigaste erbjudandet just nu kostar {kr(st['min'])} per månad i faktisk kostnad på 36 månader, hos {SALJARE(bb)}. "
            + ("Insatsen är inräknad. Handlarens annons anger inga uppläggnings- eller aviavgifter, så fråga handlaren om sådana tillkommer." if bb.get("avgokand") else "Då är insats, uppläggningsavgift och aviavgift inräknade.")
            + (f" Det dyraste av de {st['n']} erbjudandena kostar {kr(st['max'])} per månad." if st["n"] > 1 else "")),
-          (f"Vad ingår när jag privatleasar {marke} {namn}?",
+          (f"Vad ingår när jag leasar {hnamn}?",
            ("Service ingår i " + ("alla" if all(b["service"] for b in lst) else "en del av") + " erbjudandena här. " if any(b["service"] for b in lst) else "")
            + "Försäkring, vinterhjul och fordonsskatt tillkommer oftast. På varje erbjudande står vad som ingår, och under \"Hela kostnaden och villkor\" ser du alla avgifter."),
           (f"Var hämtar jag bilen?",
            "Märkets egna erbjudanden gäller i hela Sverige och hämtas hos närmaste märkeshandlare. Handlarnas erbjudanden hämtas på orten som står på erbjudandet. Välj region för att se det som finns nära dig.")]
+    for _mil in (1500, 2000):
+        _p = [(pris_med_mil(b, _mil), b) for b in lst]; _p = sorted((x for x in _p if x[0] is not None), key=lambda x: x[0])
+        if _p and not (bb["mil"] >= _mil and not bb["milokand"]):
+            _mt = f"{_mil:,}".replace(",", " ")
+            fr.insert(1 if _mil == 1500 else len(fr) - 2, (f"Vad kostar {hnamn} med {_mt} mil per år?",
+                f"Från {kr(_p[0][0])} per månad hos {SALJARE(_p[0][1])}, i faktisk kostnad på 36 månader. Det bygger på säljarens eget pris för minst {_mt} mil per år."))
+    _h = [x for x in _FHIST.get(key, []) if (ai_kdatum() - datetime.date.fromisoformat(x[0])).days >= 21]
+    if _h:
+        _f = _h[-1]; _dat = datetime.date.fromisoformat(_f[0]); _skill = st["min"] - _f[1]
+        fr.append((f"Har priset på {hnamn} ändrats?",
+            f"Den {_dat.day} {_MANNAMN[_dat.month - 1]} kostade det billigaste erbjudandet {kr(_f[1])} per månad. " + ("Det är samma pris som nu." if abs(_skill) < 1 else f"Nu är det {kr(st['min'])}, alltså {kr(abs(_skill))} {'mer' if _skill > 0 else 'mindre'}.") + " Priset kan ändras både när en säljare byter pris och när ett erbjudande tillkommer eller försvinner."))
     if okanda:
         fr.append(("Varför står det \"fråga handlaren\" vid körsträckan?",
                    "Handlarens annons anger inte hur många mil per år som ingår. Vi gissar inte, så de erbjudandena får inget pris per mil och kan inte bli märkta Billigast."))
-    faqhtml = '<section class="info alla modellfaq"><h2>Frågor om ' + hel + '</h2>' + "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in fr) + "</section>"
+    faqhtml = '<section class="info alla modellfaq"><h2>Frågor om ' + hel + '</h2>' + "".join(f"<details><summary>{_taltext(q)}</summary><p>{_taltext(a)}</p></details>" for q, a in fr) + "</section>"
     faqld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fr]}
     # Andra modeller: samma märke + liknande bilar (samma karosstyp, närmast i pris)
     def kortlank(k):
@@ -1147,13 +1176,13 @@ for key, lst in sorted(MOD.items()):
         relaterat += f'<section class="block ljus"><div class="wrap"><h2>Fler modeller från {html.escape(marke)}</h2><div class="markegrid">{"".join(kortlank(k) for k in samma)}</div></div></section>'
     sidor[fil] = sida(
         fil,
-        f"Privatleasing {marke} {namn} – från {kr(st['min'])}/mån ({erb}, {MANAD}) | Jämföra Privatleasing",
-        f"Jämför privatleasing på {marke} {namn}: {erb} från {lista_ord(st['saljare'], 'säljare', 'säljare')}, billigast {kr(st['min'])}/mån i faktisk kostnad med insats och angivna avgifter inräknade. Se pris per mil, totalkostnad och vad som ingår. Kontrollerat {KONTROLL}.",
+        f"{hnamn} privatleasing – leasing från {kr(st['min'])}/mån ({MANAD})",
+        f"Leasa {hnamn} privat från {kr(st['min'])}/mån hos {SALJARE(bb)}{'' if bb['milokand'] else f' (36 mån, {bbmil})'}. " + (f"Jämför {erb} från {lista_ord(st['saljare'], 'säljare', 'säljare')} med insats och angivna avgifter inräknade." if st['n'] > 1 else "Se hela kostnaden med insats och angivna avgifter, och liknande bilar.") + f" Kontrollerat {KONTROLL}.",
         modellhuvud(hel, marke, namn, mfil, st, bb)
         + f"""
   <main class="wrap jmfsida" style="padding: 0 16px;">
-    <section id="jamfor"><h2 class="jmfrub">{erb} på {html.escape(namn)}</h2><ol class="jmfstatisk">{statisk}</ol></section>
-    <section class="kortom"><h2>Kort om priset på {hel}</h2><p class="direktsvar">{svar}</p></section>
+    <section id="jamfor"><h2 class="jmfrub">{erb} på {hel}</h2><ol class="jmfstatisk">{statisk}</ol></section>
+    <section class="kortom"><h2>Vad kostar {hel} att leasa?</h2><p class="direktsvar">{svar}</p></section>
     <section class="bevaka" id="bevaka">
       <h2>Bevaka priset på {hel}</h2>
       <p>Få ett mejl när det billigaste erbjudandet blir lägre än i dag. Gratis, och du avslutar med ett klick.</p>
