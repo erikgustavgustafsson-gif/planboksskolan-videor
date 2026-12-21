@@ -3812,7 +3812,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           </div>
           <div class="price">
             ${b.m != null
-              ? `<small class="fran">${flera ? "Från" : "Pris"}</small><div class="month">${kr(b.m)}/mån<sup class="fn"><a href="#villkor">1</a></sup></div>${b.forhojd || b.start || b.forsakring ? `<div class="effpris">= ${kr(b.eff)}/mån med ${[b.forhojd && "insats", b.start && "avgifter", b.forsakring && "obligatorisk försäkring"].filter(Boolean).join(" och ")} inräknat</div>` : ""}<div class="total">${kr(b.total)} totalt på 36 mån${flera && b.maxm > b.m ? ` · upp till ${kr(b.maxm)}/mån` : ""}</div>`
+              ? `<small class="fran">${flera ? "Från" : "Pris"}</small><div class="month">${kr(b.eff)}/mån<sup class="fn"><a href="#villkor">1</a></sup></div>${b.eff !== b.m ? `<div class="effpris">allt inräknat · annonspris ${kr(b.m)}</div>` : `<div class="effpris">allt inräknat</div>`}<div class="total">${kr(b.total)} totalt på 36 mån</div>`
               : `<div class="month">${kr(b.manad)}/mån</div><div class="total">vid ${b.mil || "?"} mil/år · tillägg för ${valdMil} mil: fråga handlaren</div>`}
             <div class="kortpiller"><span class="antalerb">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}${b.handlare > 1 ? ` · ${b.handlare} säljare` : ""}</span><span>36 mån</span><span>${b.milokand ? "Körsträcka: fråga handlaren" : (b.m != null ? valdMil : b.mil).toLocaleString("sv-SE") + " mil/år"}</span></div>
             ${flera
@@ -4298,10 +4298,10 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     let jmfRegion = "Alla", jmfMil = 0, jmfFors = 0, jmfVisa = 20, jmfDriv = "Alla", jmfNiva = "Alla", jmfMot = "Alla";
     // Utrustningsnivåer som märkena använder – för att kunna filtrera erbjudandena på samma modell per version.
     // Ordningen spelar roll: längre namn först ("GT-Line" före "GT").
-    const NIVAORD = ["Calligraphy", "Prime", "N Line", "N-Line", "ProMax", "Proline", "Instyle", "Intense", "Invite", "Engage", "Evolve", "Explore", "Essence", "Trend", "Business", "GS", "GT-Line", "GT Line", "ST-Line", "R-Line", "AMG Line", "M Sport", "GR Sport", "N-Connecta", "N-Design", "Esprit Alpine", "Black Edition",
+    const NIVAORD = ["Calligraphy", "Prime", "N Line", "N-Line", "ProMax", "Proline", "Instyle", "Intense", "Invite", "Engage", "Evolve", "Explore", "Essence", "Trend", "GS", "GT-Line", "GT Line", "ST-Line", "R-Line", "AMG Line", "M Sport", "GR Sport", "N-Connecta", "N-Design", "Esprit Alpine", "Black Edition",
       "Allure", "Active", "Style", "Action", "Advance", "Advanced", "Plus", "Ultra", "Core", "Essential", "Ultimate", "Life", "Pro", "Pure", "Max", "GTX",
       "Executive", "Comfort", "Elegant", "Luxury", "Excite", "Exclusive", "Selection", "Sportline", "Ambition", "Evolution", "Techno", "Iconic", "Equilibre",
-      "Titanium", "Premium", "Select", "Tekna", "Acenta", "Visia", "Expression", "Journey", "Extreme", "Edition", "Boost", "Design", "Performance", "GT"];
+      "Titanium", "Premium", "Select", "Tekna", "Acenta", "Visia", "Expression", "Journey", "Extreme", "Edition", "Boost", "Design", "Performance", "Business", "GT"];
     const NIVARE = NIVAORD.map(n => [n.replace("GT Line", "GT-Line").replace("N Line", "N-Line"), new RegExp("(^|[\\s/(])" + n.replace(/[-\s]/g, "[-\\s]?") + "(?=$|[\\s/),.])", "i")]);
     // Batteri och drivning – för elbilar och bilar där märket anger det i stället för utrustningsnivå
     const MOTORRE = [["Fyrhjulsdrift", /\b(AWD|4WD|4x4|4MOTION|quattro|xDrive|Twin Motor|Dual Motor|All-?Wheel)\b/i],
@@ -4314,9 +4314,13 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       for (const [namn, re] of MOTORRE) if (re.test(t)) return namn;
       return "";
     }
+    const GTLINE = {};   // modeller där märket har GT-Line: då är "GT" handlarens förkortning av samma nivå (utom Kia EV6/EV9, där GT är en egen sportversion)
     function niva(r) {
       const t = " " + r.modell.replace(r.mnamn, "") + " ";
-      for (const [namn, re] of NIVARE) if (re.test(t)) return namn;
+      for (const [namn, re] of NIVARE) if (re.test(t)) {
+        if (namn === "GT") { if (GTLINE[r.mkey] === undefined) GTLINE[r.mkey] = !/^kia-ev(6|9)$/.test(r.mkey) && (MODELLER[r.mkey] || []).some(x => /GT[-\s]?Line/i.test(x.modell)); if (GTLINE[r.mkey]) return "GT-Line"; }
+        return namn;
+      }
       return "";
     }
     try { jmfFors = Number(localStorage.getItem("jp_fors")) || 0; } catch (e) {}
@@ -4335,6 +4339,8 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         <p>${diff ? `<span class="${diff < 0 ? "ned" : "upp"}">${diff < 0 ? "↓ " + kr(-diff) + " lägre" : "↑ " + kr(diff) + " högre"}</span> än ${datumKort(andr[0])}. ` : `Oförändrat sedan ${datumKort(forst[0])}. `}Lägst ${kr(lagst)}/mån, högst ${kr(hogst)}/mån sedan vi började mäta ${datumKort(forst[0])}.</p></div>
         <svg viewBox="0 0 ${w} ${hh}" width="${w}" height="${hh}" role="img" aria-label="Kurva över lägsta pris per dag"><path d="${linje}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${sx(n - 1).toFixed(1)}" cy="${sy(nu[1]).toFixed(1)}" r="3.5" fill="currentColor"/></svg></section>`;
     }
+    let jmfFlerOppen = false;
+    const franPris = g => { const k = g.filter(r => !r.milokand && r.eff != null); return k.length ? Math.round(Math.min(...k.map(r => r.eff))) : null; };
     function ritaJamfor() {
       const mk = document.body.dataset.modell, grund = MODELLER[mk] || [];
       if (!grund.length) { jamfor.innerHTML = `<p>Just nu finns inga erbjudanden på den här modellen. <a href="alla-bilar.html">Se alla bilar →</a></p>`; return; }
@@ -4360,6 +4366,8 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const nivaN = {}; efterDriv.forEach(r => { const n = niva(r) || "Övriga"; nivaN[n] = (nivaN[n] || 0) + 1; });
       const nivaK = Object.keys(nivaN).filter(n => n !== "Övriga").sort((a, b) => nivaN[b] - nivaN[a]);
       const visaNiva = nivaK.length > 1 && (efterDriv.length - (nivaN["Övriga"] || 0)) / efterDriv.length >= 0.5;
+      // Ordningen enklare → mer utrustad: nivåns lägsta faktiska pris inom valt drivmedel (dyrare nivå = mer utrustning, nästan alltid)
+      const nivaOrd = [...nivaK].sort((x, y) => (franPris(efterDriv.filter(r => niva(r) === x)) || 1e9) - (franPris(efterDriv.filter(r => niva(r) === y)) || 1e9));
       if (!visaNiva || !nivaN[jmfNiva]) jmfNiva = "Alla";
       const efterNiva = efterDriv.filter(r => jmfNiva === "Alla" || (niva(r) || "Övriga") === jmfNiva);
       const motN = {}; efterNiva.forEach(r => { const n = motor(r) || "Övriga"; motN[n] = (motN[n] || 0) + 1; });
@@ -4383,21 +4391,25 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       jamfor.innerHTML = `
         <h2 class="jmfrub">${alla.length} ${alla.length === 1 ? "erbjudande" : "erbjudanden"} på ${esc(b0.mnamn)}</h2>
         <div class="jmfdin">
-          ${milval.length > 1 ? `<div><label>Hur långt kör du per år?</label><div class="chips" id="jmfmil"><button type="button" data-mil="0" class="${!jmfMil ? "vald" : ""}">Som i erbjudandet</button>${milval.map(v => `<button type="button" data-mil="${v}" class="${jmfMil === v ? "vald" : ""}">${milTxt(v)}</button>`).join("")}</div></div>` : ""}
-          <div><label for="jmffors">Din bilförsäkring, kr/mån <small>(valfritt – räknas in där den inte redan ingår)</small></label><input id="jmffors" type="number" inputmode="numeric" min="0" step="50" value="${jmfFors || ""}" placeholder="t.ex. 600"></div>
+          ${milval.length > 1 ? `<div><label>Hur långt kör du per år?</label><div class="chips jmfmilchips" id="jmfmil"><button type="button" data-mil="0" class="${!jmfMil ? "vald" : ""}">Som i erbjudandet</button>${milval.map(v => `<button type="button" data-mil="${v}" class="${jmfMil === v ? "vald" : ""}">${milTxt(v)}</button>`).join("")}</div></div>` : ""}
         </div>
-        ${drivK.length > 1 || visaNiva || visaMot ? `<div class="jmfversion">
-          <p class="jmfvrub">Jämför samma version${jmfDriv !== "Alla" || jmfNiva !== "Alla" || jmfMot !== "Alla" ? ` – visar ${urval.length} av ${alla.length}` : ""}</p>
-          ${drivK.length > 1 ? `<div class="jmfregion"><span>Drivmedel:</span><button type="button" data-driv="Alla" class="${jmfDriv === "Alla" ? "vald" : ""}">Alla</button>${drivK.map(d => `<button type="button" data-driv="${esc(d)}" class="${jmfDriv === d ? "vald" : ""}">${esc(d)} <i>${drivN[d]}</i></button>`).join("")}</div>` : ""}
-          ${visaNiva ? `<div class="jmfregion"><span>Utrustning:</span><button type="button" data-niva="Alla" class="${jmfNiva === "Alla" ? "vald" : ""}">Alla</button>${nivaK.map(n => `<button type="button" data-niva="${esc(n)}" class="${jmfNiva === n ? "vald" : ""}">${esc(n)} <i>${nivaN[n]}</i></button>`).join("")}${nivaN["Övriga"] ? `<button type="button" data-niva="Övriga" class="${jmfNiva === "Övriga" ? "vald" : ""}">Ej angiven <i>${nivaN["Övriga"]}</i></button>` : ""}</div>` : ""}
-          ${visaMot ? `<div class="jmfregion"><span>Batteri/drivning:</span><button type="button" data-mot="Alla" class="${jmfMot === "Alla" ? "vald" : ""}">Alla</button>${motK.map(n => `<button type="button" data-mot="${esc(n)}" class="${jmfMot === n ? "vald" : ""}">${esc(n)} <i>${motN[n]}</i></button>`).join("")}${motN["Övriga"] ? `<button type="button" data-mot="Övriga" class="${jmfMot === "Övriga" ? "vald" : ""}">Ej angiven <i>${motN["Övriga"]}</i></button>` : ""}</div>` : ""}
+        ${drivK.length > 1 || visaNiva ? `<div class="jmfversion ny">
+          <h3 class="jmfvrub">Vilken ${esc(b0.mnamn)} vill du ha?</h3>
+          ${drivK.length > 1 ? `<p class="vsteg"><span>1</span>Drivmedel</p><div class="vflikar">${drivK.map(d => { const f = franPris(alla.filter(r => r.drivmedel === d)); return `<button type="button" data-driv="${jmfDriv === d ? "Alla" : esc(d)}" class="${jmfDriv === d ? "vald" : ""}" aria-pressed="${jmfDriv === d}">${esc(d)}<small>${f ? "från " + kr(f) : drivN[d] + " st"}</small></button>`; }).join("")}</div>` : ""}
+          ${visaNiva ? `<p class="vsteg">${drivK.length > 1 ? "<span>2</span>" : ""}Utrustning<em>enklare → mer utrustad</em></p><div class="vnivaer">${nivaOrd.map((n, i) => { const g = efterDriv.filter(r => (niva(r) || "Övriga") === n), f = franPris(g), sal = new Set(g.map(r => r.kalla.split(/ \(|,/)[0])).size;
+            return `<button type="button" data-niva="${jmfNiva === n ? "Alla" : esc(n)}" class="vniva${jmfNiva === n ? " vald" : ""}" aria-pressed="${jmfNiva === n}"><span class="prick" aria-hidden="true">${nivaOrd.length > 1 ? nivaOrd.map((x, j) => j <= i ? "●" : "○").join("") : ""}</span><b>${esc(n)}</b><span class="vpris">${f ? `från <strong>${kr(f)}</strong>` : "pris: fråga"}</span><span class="vsal">${sal} ${sal === 1 ? "säljare" : "säljare"}</span></button>`; }).join("")}${nivaN["Övriga"] ? (() => { const g = efterDriv.filter(r => !niva(r)), f = franPris(g); return `<button type="button" data-niva="${jmfNiva === "Övriga" ? "Alla" : "Övriga"}" class="vniva okand${jmfNiva === "Övriga" ? " vald" : ""}" aria-pressed="${jmfNiva === "Övriga"}"><span class="prick" aria-hidden="true">?</span><b>Ej angivet</b><span class="vpris">${f ? `från <strong>${kr(f)}</strong>` : ""}</span><span class="vsal">${nivaN["Övriga"]} erbjudanden</span></button>`; })() : ""}</div>` : ""}
+          ${visaMot ? `<div class="jmfregion vmot"><span>Batteri/drivning:</span><button type="button" data-mot="Alla" class="${jmfMot === "Alla" ? "vald" : ""}">Alla</button>${motK.map(n => `<button type="button" data-mot="${esc(n)}" class="${jmfMot === n ? "vald" : ""}">${esc(n)}</button>`).join("")}${motN["Övriga"] ? `<button type="button" data-mot="Övriga" class="${jmfMot === "Övriga" ? "vald" : ""}">Ej angiven</button>` : ""}</div>` : ""}
+          ${jmfDriv !== "Alla" || jmfNiva !== "Alla" || jmfMot !== "Alla" ? `<p class="vvisar">Visar ${urval.length} av ${alla.length} erbjudanden. <button type="button" data-driv="Alla">Visa alla</button></p>` : `<p class="vvisar">${visaNiva ? "Tryck på en nivå för att bara jämföra samma utrustning. ”Ej angivet” betyder att annonsen inte säger vilket utförande det är." : ""}</p>`}
         </div>` : ""}
-        <div class="jmfkontroll">
+        <details class="jmffler"${jmfFlerOppen ? " open" : ""}><summary>Sortera, region och försäkring</summary>
+          <div class="jmfkontroll">
           <select id="jmfsort" aria-label="Sortera erbjudandena">
             <option value="manad">Lägsta faktiska månadskostnad</option><option value="total">Lägsta totalkostnad</option><option value="krmil">Lägsta pris per mil</option>${MINPLATS ? `<option value="nara">Närmast mig</option>` : ""}
           </select>
           ${lankn.length > 1 ? `<div class="jmfregion"><span>Region:</span><button type="button" data-lan="Alla" class="${jmfRegion === "Alla" ? "vald" : ""}">Alla</button>${lankn.map(l => `<button type="button" data-lan="${esc(l)}" class="${jmfRegion === l ? "vald" : ""}">${esc(l)} <i>${lan[l]}</i></button>`).join("")}</div>` : ""}
-        </div>
+          <div class="jmfforsfalt"><label for="jmffors">Din bilförsäkring, kr/mån <small>(valfritt – räknas in där den inte redan ingår)</small></label><input id="jmffors" type="number" inputmode="numeric" min="0" step="50" value="${jmfFors || ""}" placeholder="t.ex. 600"></div>
+          </div>
+        </details>
         ${jmfRegion !== "Alla" && jmfRegion !== "Hela Sverige" && rader.some(r => r.lan[0] === "Hela Sverige") ? `<p class="jmfnot">Erbjudanden som gäller i hela Sverige visas också – de hämtas hos närmaste märkeshandlare.</p>` : ""}
         <div class="jmflista">${rader.slice(0, jmfVisa).map((r, ri) => {
           const billigast = lagst != null && r.eff === lagst && !r.milokand, handlare = esc(r.kalla.split(/ \(|,/)[0]);
@@ -4409,7 +4421,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           const ort = !r.lokal ? "Hela Sverige" : r.orter ? r.orter[0] + (r.orter.length > 1 ? " m.fl." : "") : "";
           return `<article class="jmfkort ${billigast ? "bast" : ""}">
             <div class="jk-huvud">
-              <div class="jk-pris">${r.m == null ? `<b class="jmfsaknas">Pris saknas</b><span>för ${milTxt(jmfMil)} – fråga säljaren</span>` : `<b>${r.m.toLocaleString("sv-SE")}</b><small>kr/mån</small>`}</div>
+              <div class="jk-pris">${r.m == null ? `<b class="jmfsaknas">Pris saknas</b><span>för ${milTxt(jmfMil)} – fråga säljaren</span>` : r.eff != null && Math.round(r.eff) !== r.m ? `<b>${Math.round(r.eff).toLocaleString("sv-SE")}</b><small>kr/mån allt inräknat</small><span class="jk-annons">annonspris ${kr(r.m)}</span>` : `<b>${r.m.toLocaleString("sv-SE")}</b><small>kr/mån</small>`}</div>
               <div class="jk-vem">
                 ${billigast ? `<span class="jk-skylt">Billigast</span>` : r.typ === "Märket" ? `<span class="jk-markets">Märkets eget pris</span>` : ""}
                 <h3>${esc(r.marke)} ${esc(r.modell)}</h3>
@@ -4467,6 +4479,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     }
     if (jamfor) {
       ritaJamfor();
+      jamfor.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("jmffler")) jmfFlerOppen = e.target.open; }, true);
       jamfor.addEventListener("change", e => {
         if (e.target.id === "jmfsort") ritaJamfor();
         if (e.target.id === "jmffors") { jmfFors = Math.max(0, Number(e.target.value) || 0); try { localStorage.setItem("jp_fors", String(jmfFors)); } catch (err) {} ritaJamfor(); }

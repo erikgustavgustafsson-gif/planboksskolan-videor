@@ -91,8 +91,8 @@ EJBIL = ""   # formuläret "Hittar du inte din bil?" används inte när vi bara 
 
 HERO = """<header class="hero foto">
     <div class="wrap herotext">
-      <h1>Jämför privatleasing på alla nya bilar</h1>
-      <p class="heroingress">Alla märkens och handlarnas erbjudanden – avgifter inräknade, billigast först, kontrollerat varje dag.</p>
+      <h1>Jämför privatleasing – med hela kostnaden</h1>
+      <p class="heroingress">Alla märkens och handlarnas erbjudanden. Uppläggning, avier och insats räknas in, billigast först, kontrollerat varje dag.</p>
       <form class="startsok" id="startsok" role="search"><input name="q" type="search" list="modellforslag" placeholder="Sök bil, t.ex. Volvo EX30" aria-label="Sök bil"><datalist id="modellforslag"></datalist><button type="submit">Jämför</button></form>
       <nav class="herogenvagar" aria-label="Genvägar"><a href="billigaste-privatleasing.html">Billigast just nu</a><a href="privatleasing-elbil.html">Elbil</a><a href="privatleasing-suv.html">SUV</a><a href="privatleasing-kombi.html">Kombi</a><a href="privatleasing-familjebil.html">Familjebil</a><a href="privatleasing-smabil.html">Småbil</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="alla-bilar.html">Alla bilar</a></nav>
       <div class="trust" id="trust"></div>
@@ -542,12 +542,14 @@ def topp_html():
         </article>""")
     return "".join(ut)
 def heropanel_html():
-    rader = []
-    for namn, k in TOPPLISTA:
-        if k in MOD: rader.append((namn, k, stats(MOD[k])["bast"]["eff"]))   # faktisk kostnad (insats och avgifter inräknade), som topplistan rangordnar på
-    rader.sort(key=lambda r: r[2]); mx = max(r[2] for r in rader)
-    li = "".join(f'<li><a href="privatleasing-{k}.html"><span>{html.escape(n)}</span><span class="hpris">från {kr(m)}/mån</span><span class="stapel"><i style="width:{max(12, round(m / mx * 100))}%"></i></span></a></li>' for n, k, m in rader)
-    return f'<aside class="heropanel" aria-label="Lägsta pris just nu"><h2>Lägsta pris just nu</h2><p>De {len(rader)} mest leasade bilarna, billigast först – avgifter inräknade</p><ol>{li}</ol></aside>'
+    """Startsidans prislista: billigaste erbjudandet per modell, med känd körsträcka och kända avgifter, billigast först."""
+    bast = {}
+    for b in sorted((b for b in BILAR if not b["milokand"] and not b.get("avgokand") and b.get("eff")), key=lambda b: b["eff"]):
+        bast.setdefault(b["mkey"], b)
+    rader = list(bast.values())[:6]
+    li = "".join(f'<li><a href="privatleasing-{b["mkey"]}.html"><span class="hnr">{i + 1}</span><span class="hnamn"><b>{html.escape(b["marke"])} {html.escape(b["mnamn"])}</b><small>{html.escape(SALJARE(b))}</small></span><span class="hpris">{kr(b["eff"])[:-3]}<small>kr/mån</small></span></a></li>' for i, b in enumerate(rader))
+    return (f'<aside class="heropanel tavla" aria-label="Billigast just nu"><h2>Billigast just nu</h2><p>Faktisk kostnad med avgifter, 36 mån</p>'
+            + f'<ol>{li}</ol><a class="tavlamer" href="billigaste-privatleasing.html">Hela listan</a></aside>')
 _trust = f'<span>{len(BILAR)} erbjudanden på {len(MOD)} modeller</span><span>Kontrollerat {KONTROLL}</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span>'
 sidor["index.html"] = sida(
     "index.html",
@@ -1064,10 +1066,10 @@ for key, lst in sorted(MOD.items()):
     if st["n"] == 1:
         svar += ' Det är det enda erbjudandet på modellen just nu.'
     else:
-        svar += (f' Vi jämför <b>{erb}</b> från {lista_ord(st["saljare"], "säljare", "säljare")}: snittet är {kr(st["snitt"])}/mån och det dyraste kostar {kr(st["max"])}/mån i faktisk kostnad.')
+        svar += (f' Vi jämför <b>{erb}</b> från {lista_ord(st["saljare"], "säljare", "säljare")}: de dyrare har oftast mer utrustning eller större motor – välj utförande nedan för att jämföra samma bil.')
     svar += f' Kontrollerat {ai_tid()}.'
-    rutor = (f'<div class="jmfstats"><div><small>Lägst</small><b>{kr(st["min"])}</b></div><div><small>Snitt</small><b>{kr(st["snitt"])}</b></div>'
-             f'<div><small>Högst</small><b>{kr(st["max"])}</b></div><div><small>Säljare</small><b>{st["saljare"]}</b></div></div>') if st["n"] > 1 else ""
+    rutor = (f'<div class="jmfstats"><div><small>Lägst</small><b>{kr(st["min"])}</b></div><div><small>Erbjudanden</small><b>{st["n"]}</b></div>'
+             f'<div><small>Säljare</small><b>{st["saljare"]}</b></div></div>') if st["n"] > 1 else ""
     statisk = "".join(
         f'<li><b>{kr(b["m"])}/mån</b> – {html.escape(b["marke"])} {html.escape(b["modell"])}, {html.escape(SALJARE(b))}'
         f'{", " + html.escape(b["ort"]) if b["ort"] else ""} · {"körsträcka: fråga handlaren" if b["milokand"] else f"""{b["mil"]:,}""".replace(",", " ") + " mil/år"}</li>'

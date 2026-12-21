@@ -107,3 +107,9 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Paket: Bas 295 kr (rapport inom 72 h vardagar), Premium 995 kr (offerter från handlare, rapport inom 48 h vardagar). Kundens namn och kontaktuppgifter lämnas aldrig till handlare utan kundens ja. Uppdrag raderas efter 12 månader; kunden kan radera själv.
 - Ändra inte de reglerna, och lägg inte in betalning utan att Erik bett om det.
 - Testperiod (12 dec): Leasinghjälp kräver inbjudningslänk `leasinghjalp.html?inbjudan=<kod>`. Koden finns bara hos Erik; i repot ligger bara dess SHA-256 (`INBJUDAN_SHA256` i leasinghjalp.php). Sidan är noindex, utanför sitemap och olänkad. Skriv aldrig koden i repot.
+
+## Ny design (21 dec 2026, Eriks beslut)
+- Mörk topp (#0F1B2D), ljusgrå sida (#EDF0F4), vita kort, gult (#F5C431) bara för det billigaste. Ligger sist i `kalla/stil.css` under "NY DESIGN" och vinner över äldre regler; mörkt läge har egna färger.
+- Startsidan: "Billigast just nu" (heropanel_html i build.py) – billigaste erbjudandet per modell med känd körsträcka och kända avgifter.
+- Modellsidan: "Vilken X vill du ha?" – drivmedel → utrustning (namnet ur annonsen, ordnat efter nivåns lägsta pris, "Ej angivet" för annonser utan nivå). Jämför aldrig ett prisspann mellan olika utrustningsnivåer – Erik: billigaste har ofta noll utrustning och dyraste max.
+- Stort pris på korten = faktisk kostnad (allt inräknat), annonspriset i liten text under.
