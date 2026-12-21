@@ -443,7 +443,7 @@ KATEGORIER = [
      "Den bästa privatleasingen är den som kostar minst på riktigt. Här är alla bilar sorterade efter vad de faktiskt kostar på 36 månader – insats, uppläggningsavgift och aviavgift är inräknade, så att ett lågt annonspris inte kan gömma en dyr start."),
 ]
 KATLANKAR = '<div class="katlankar">' + "".join(
-    f'<a href="{f}">{html.escape(h.replace("Privatleasing ", "").replace(" just nu", "").capitalize())}</a>' for f, h, *_ in KATEGORIER) + "</div>"
+    f'<a href="{f}">{html.escape(h.replace("Privatleasing ", "").replace(" just nu", "").capitalize().replace("Suv", "SUV"))}</a>' for f, h, *_ in KATEGORIER) + "</div>"
 # Sidor efter sökord (dec 2026): byggs längre ned. Länkas från startsidan och sidfoten.
 TEMASIDOR = [("privatleasing-kampanj.html", "Kampanjer just nu"), ("privatleasing-utan-insats.html", "Utan kontantinsats"),
              ("privatleasing-1500-mil.html", "1 500 mil per år"), ("billigaste-elbilarna-att-privatleasa.html", "Billigaste elbilarna"),
@@ -451,7 +451,7 @@ TEMASIDOR = [("privatleasing-kampanj.html", "Kampanjer just nu"), ("privatleasin
              ("avsluta-privatleasing-i-fortid.html", "Avsluta i förtid"), ("korttidsleasing.html", "Korttidsleasing"),
              ("begagnad-privatleasing.html", "Begagnad privatleasing")]
 KATLANKAR_ALLA = '<div class="katlankar radbryt">' + "".join(
-    f'<a href="{f}">{html.escape(h.replace("Privatleasing ", "").replace(" just nu", "").capitalize())}</a>' for f, h, *_ in KATEGORIER) + "".join(
+    f'<a href="{f}">{html.escape(h.replace("Privatleasing ", "").replace(" just nu", "").capitalize().replace("Suv", "SUV"))}</a>' for f, h, *_ in KATEGORIER) + "".join(
     f'<a href="{f}">{html.escape(n)}</a>' for f, n in TEMASIDOR) + "</div>"
 _mn = {}
 for _b in BILAR: _mn[_b["marke"]] = _mn.get(_b["marke"], 0) + 1
