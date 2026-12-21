@@ -2007,3 +2007,8 @@ html[data-tema="mork"] .startsok input { background: transparent; color: #E9F0F6
 html[data-tema="mork"] .startsok input::placeholder { color: #9FB0C3; }
 html[data-tema="mork"] .jk-fakta .avgokand { background: none !important; }
 html[data-tema] .jmffalt small { color: #B7C4D6; }
+
+/* Billigare annons utan angiven körsträcka – visas bredvid från-priset, blir aldrig från-priset */
+.lagrepris { font-size: 12px; line-height: 1.35; color: var(--t-dampad); margin: 3px 0 0; }
+.lagrepris b { color: var(--t-text); white-space: nowrap; }
+.mhlagre { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: var(--t-bg); font-size: 13.5px !important; line-height: 1.45; color: var(--t-text) !important; max-width: 62ch; }

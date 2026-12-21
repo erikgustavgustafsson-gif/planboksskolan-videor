@@ -181,6 +181,10 @@ def modellhuvud(hel, marke, namn, mfil, st, bb):
     if bb.get("avgokand"): vad = "Med insats, men annonsen anger inga avgifter – fråga handlaren." if bb["forhojd"] else "Annonsen anger inga avgifter – fråga handlaren."
     else: vad = "Insats och avgifter inräknade."
     if bb["milokand"]: vad = "Annonsen anger inte körsträckan – fråga handlaren."
+    # Finns en billigare annons som inte anger körsträckan? Visa den bredvid från-priset, men låt den aldrig bli från-priset (den går inte att jämföra).
+    okb = min((b for b in MOD[bb["mkey"]] if b["milokand"] and b["eff"]), key=lambda b: b["eff"], default=None)
+    lagre = (f'<p class="mhlagre"><b>Lägre annons: {kr(okb["eff"])}/mån</b> för {html.escape(okb["modell"])} hos {html.escape(SALJARE(okb))}. {"Körsträcka och avgifter står" if okb.get("avgokand") else "Körsträckan står"} inte i annonsen – fråga säljaren innan du jämför.</p>'
+             if okb and not bb["milokand"] and okb["eff"] < st["min"] else "")
     return f"""
   <header class="sidhuvud modell{'' if bild else ' utanbild'}">
     <div class="wrap">
@@ -190,7 +194,7 @@ def modellhuvud(hel, marke, namn, mfil, st, bb):
         <p class="mhpris">från <b>{kr(st["min"])}</b>/mån</p>
         <p class="mhvad">{vad}</p></div>
       </div>
-      <p class="mhfakta"><span>{st["n"]} {"erbjudande" if st["n"] == 1 else "erbjudanden"} från {st["saljare"]} säljare</span><span>Kontrollerat {KONTROLL}</span><a href="#bevaka">Bevaka priset</a></p>
+      <p class="mhfakta"><span>{st["n"]} {"erbjudande" if st["n"] == 1 else "erbjudanden"} från {st["saljare"]} säljare</span><span>Kontrollerat {KONTROLL}</span><a href="#bevaka">Bevaka priset</a></p>{lagre}
     </div>
   </header>"""
 

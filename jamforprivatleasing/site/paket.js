@@ -3902,7 +3902,8 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const modellRader = Object.values(grupper).map(g => {
         const kg = g.filter(x => !x.milokand);
         const bill = [...(kg.length ? kg : g)].sort((a, b) => (a.total ?? big) - (b.total ?? big) || (a.m ?? big) - (b.m ?? big))[0];
-        return { ...bill, antal: g.length, handlare: new Set(g.map(x => x.kalla.split(/ \(|,/)[0])).size, maxm: Math.max(...g.map(x => x.m ?? 0)) };
+        const ok = g.filter(x => x.milokand && x.eff != null).map(x => x.eff), okl = ok.length ? Math.min(...ok) : null;
+        return { ...bill, lagre: !bill.milokand && bill.eff != null && okl != null && okl < bill.eff ? okl : null, antal: g.length, handlare: new Set(g.map(x => x.kalla.split(/ \(|,/)[0])).size, maxm: Math.max(...g.map(x => x.m ?? 0)) };
       }).sort(kmp);
 
       // 4) Sammanfattningen överst
@@ -3932,7 +3933,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <div>
             <div class="brand">${visaRank ? `<span class="rank">#${i + 1}</span>` : ""}${b.marke}</div>
             <h3><a href="${b.msida}" style="color:inherit;text-decoration:none">${esc(b.marke)} ${esc(b.mnamn)}</a></h3>
-            <p class="kortvariant">Billigast: ${esc(b.modell)}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}</p>
+            <p class="kortvariant">Billigast: ${esc(b.modell)}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
           </div>
           <div class="price">
             ${b.m != null

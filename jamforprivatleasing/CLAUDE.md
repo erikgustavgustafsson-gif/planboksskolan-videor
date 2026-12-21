@@ -120,3 +120,4 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - **Modeller som försvinner:** build.py bygger automatiskt en sida "inga erbjudanden just nu" (namnen sparas i kalla/modellnamn.json) så att gamla priser aldrig ligger kvar. Sidorna är inte med i sajtkartan. Commita modellnamn.json.
 - **Sajtkartan:** lastmod = dagen då modellens lägsta pris eller antal erbjudanden senast ändrades (tidigast `MALLDATUM`). Sätt inte dagens datum på allt.
 - Startsidan länkas som `./` eller `/`, aldrig `index.html`.
+- **Lägre annons utan körsträcka:** från-priset bygger bara på annonser där körsträckan står. Finns en billigare annons utan körsträcka visas den som "Lägre annons" på modellsidan och i listorna. Den får aldrig bli från-pris eller Billigast. (I erbjudanden.json betyder `mo` = körsträckan är OKÄND.)
