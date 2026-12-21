@@ -56,7 +56,7 @@ ICON = re.search(r'<link rel="icon"[^>]*>', ORIG).group(0)
 HERO = block('<header class="hero">', "</header>")
 TOPP = block('<section class="topp" id="kampanjer"', "</section>")
 TOPP = (TOPP.replace('Bästa kampanjerna just nu', 'Topp 5 bland de mest leasade bilarna')
-        .replace('Bästa kampanj = lägst kostnad i förhållande till nypriset.', 'Priset är det billigaste erbjudandet på modellen just nu, med alla avgifter inräknade.'))
+        .replace('Bästa kampanj = lägst kostnad i förhållande till nypriset.', 'Priset är det billigaste erbjudandet på modellen just nu, med insats och angivna avgifter inräknade.'))
 TOPP = TOPP.replace('<div class="topp10" id="topp"></div>', '<div class="topp10" id="topp"></div><p class="sveptips">Svep för att se alla fem →</p>')
 STEG = block('<section class="steg2" id="sa-funkar-det">', "</section>")
 INGAR = block('<section class="ingar" id="vad-ingar">', "</section>")
@@ -91,8 +91,8 @@ EJBIL = ""   # formuläret "Hittar du inte din bil?" används inte när vi bara 
 
 HERO = """<header class="hero foto">
     <div class="wrap herotext">
-      <h1>Jämför privatleasing – med hela kostnaden</h1>
-      <p class="heroingress">Alla märkens och handlarnas erbjudanden. Uppläggning, avier och insats räknas in, billigast först, kontrollerat varje dag.</p>
+      <h1>Jämför privatleasing med hela kostnaden</h1>
+      <p class="heroingress">Alla märkens och handlarnas erbjudanden. Vi räknar in insats och avgifter – och säger till när en annons inte anger dem.</p>
       <form class="startsok" id="startsok" role="search"><input name="q" type="search" list="modellforslag" placeholder="Sök bil, t.ex. Volvo EX30" aria-label="Sök bil"><datalist id="modellforslag"></datalist><button type="submit">Jämför</button></form>
       <nav class="herogenvagar" aria-label="Genvägar"><a href="billigaste-privatleasing.html">Billigast just nu</a><a href="privatleasing-elbil.html">Elbil</a><a href="privatleasing-suv.html">SUV</a><a href="privatleasing-kombi.html">Kombi</a><a href="privatleasing-familjebil.html">Familjebil</a><a href="privatleasing-smabil.html">Småbil</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="alla-bilar.html">Alla bilar</a></nav>
       <div class="trust" id="trust"></div>
@@ -174,6 +174,26 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
 """
 
 
+def modellhuvud(hel, marke, namn, mfil, st, bb):
+    """Modellsidans topp: bild, rubrik, lägsta pris och vad priset innehåller – så att erbjudandena syns direkt."""
+    foto = bb["foto"] or next((b["foto"] for b in MOD[bb["mkey"]] if b["foto"]), "")
+    bild = f'<img src="bilder/{foto}-480.webp" srcset="bilder/{foto}-480.webp 480w, bilder/{foto}-960.webp 960w" sizes="(max-width: 899px) 40vw, 420px" alt="{hel}" width="480" height="360" fetchpriority="high">' if foto else ""
+    if bb.get("avgokand"): vad = "Med insats, men annonsen anger inga avgifter – fråga handlaren." if bb["forhojd"] else "Annonsen anger inga avgifter – fråga handlaren."
+    else: vad = "Insats och avgifter inräknade."
+    if bb["milokand"]: vad = "Annonsen anger inte körsträckan – fråga handlaren."
+    return f"""
+  <header class="sidhuvud modell{'' if bild else ' utanbild'}">
+    <div class="wrap">
+      <div class="brodsmula">{brod(("marken.html", "Märken"), (mfil, html.escape(marke)), (None, html.escape(namn)))}</div>
+      <div class="mhrad">{bild}
+        <div><h1><small>Privatleasing</small> {hel}</h1>
+        <p class="mhpris">från <b>{kr(st["min"])}</b>/mån</p>
+        <p class="mhvad">{vad}</p></div>
+      </div>
+      <p class="mhfakta"><span>{st["n"]} {"erbjudande" if st["n"] == 1 else "erbjudanden"} från {st["saljare"]} säljare</span><span>Kontrollerat {KONTROLL}</span><a href="#bevaka">Bevaka priset</a></p>
+    </div>
+  </header>"""
+
 def sidhuvud(h1, text, brod=None):
     b = f'<div class="brodsmula">{brod}</div>' if brod else ""
     return f"""
@@ -193,7 +213,7 @@ def filter_html(med_marke=True):
     <section class="controls">
       <div class="sokfalt"><label for="sok">Sök modell</label><input id="sok" type="search" placeholder="t.ex. EX30 eller Tiguan"></div>
       <div class="sorterafalt"><label for="sortera">Sortera</label><select id="sortera">
-        <option value="total">Billigast totalt (alla avgifter)</option><option value="manad">Lägst månadshyra</option>
+        <option value="total">Billigast först (faktisk kostnad)</option><option value="manad">Lägst månadshyra</option>
         <option value="andel">Mest bil för pengarna</option><option value="marke">Märke A–Ö</option></select></div>
       <div class="hel"><label>Drivmedel</label>
         <div class="chips" id="drivchips"><button type="button" class="vald" data-v="alla">Alla</button><button type="button" data-v="El">El</button><button type="button" data-v="Laddhybrid">Laddhybrid</button><button type="button" data-v="Hybrid">Hybrid</button><button type="button" data-v="Bensin">Bensin</button><button type="button" data-v="Diesel">Diesel</button></div>
@@ -241,7 +261,7 @@ MARKE_BLOCK = """
   </section>"""
 
 ORG_LD = [{"@type": "WebSite", "name": "Jämföra Privatleasing", "url": DOMAN, "inLanguage": "sv-SE",
-           "description": "Jämför privatleasing på nya bilar i Sverige med alla avgifter inräknade."},
+           "description": "Jämför privatleasing på nya bilar i Sverige med insats och angivna avgifter inräknade."},
           {"@type": "Organization", "name": "Jämföra Privatleasing", "url": DOMAN}]
 
 
@@ -311,12 +331,12 @@ def ai_bild(lst):
     return None
 
 def ai_produkt_ld(fil, lst, st):
-    """Product + AggregateOffer för en modellsida. Priset är faktisk kostnad per månad (36 mån, insats och avgifter inräknade)."""
+    """Product + AggregateOffer för en modellsida. Priset är faktisk kostnad per månad (36 mån, insats och angivna avgifter inräknade)."""
     bb = st["bast"]
     p = {"@type": "Product", "name": f'{bb["marke"]} {bb["mnamn"]}', "brand": {"@type": "Brand", "name": bb["marke"]},
          "category": "Privatleasing av ny bil",
          "description": (f'Privatleasing av {bb["marke"]} {bb["mnamn"]} i Sverige: {st["n"]} erbjudanden från {st["saljare"]} säljare, '
-                         f'36 månader. Priserna är faktisk kostnad per månad med insats och avgifter inräknade. Kontrollerat {KONTROLL}.'),
+                         f'36 månader. Priserna är faktisk kostnad per månad med insats och angivna avgifter inräknade. Kontrollerat {KONTROLL}.'),
          "url": DOMAN + fil,
          "offers": {"@type": "AggregateOffer", "priceCurrency": "SEK", "lowPrice": st["min"], "highPrice": st["max"],
                     "offerCount": st["n"], "priceValidUntil": ai_giltig_till(), "itemCondition": "https://schema.org/NewCondition",
@@ -387,7 +407,7 @@ Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten dr
     (UT / "llms.txt").write_text(txt, encoding="utf-8")
     (UT / "manifest.json").write_text(json.dumps({
         "name": "Jämföra Privatleasing", "short_name": "Privatleasing", "lang": "sv-SE",
-        "description": "Jämför privatleasing på nya bilar i Sverige med alla avgifter inräknade.",
+        "description": "Jämför privatleasing på nya bilar i Sverige med insats och angivna avgifter inräknade.",
         "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#FFFFFF",
         "icons": [{"src": "bilder/app-ikon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"}]},
         ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -548,13 +568,13 @@ def heropanel_html():
         bast.setdefault(b["mkey"], b)
     rader = list(bast.values())[:6]
     li = "".join(f'<li><a href="privatleasing-{b["mkey"]}.html"><span class="hnr">{i + 1}</span><span class="hnamn"><b>{html.escape(b["marke"])} {html.escape(b["mnamn"])}</b><small>{html.escape(SALJARE(b))}</small></span><span class="hpris">{kr(b["eff"])[:-3]}<small>kr/mån</small></span></a></li>' for i, b in enumerate(rader))
-    return (f'<aside class="heropanel tavla" aria-label="Billigast just nu"><h2>Billigast just nu</h2><p>Faktisk kostnad med avgifter, 36 mån</p>'
+    return (f'<aside class="heropanel tavla" aria-label="Billigast just nu"><h2>Billigast just nu</h2><p>Per månad i 36 månader, med alla avgifter kända och inräknade</p>'
             + f'<ol>{li}</ol><a class="tavlamer" href="billigaste-privatleasing.html">Hela listan</a></aside>')
 _trust = f'<span>{len(BILAR)} erbjudanden på {len(MOD)} modeller</span><span>Kontrollerat {KONTROLL}</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span>'
 sidor["index.html"] = sida(
     "index.html",
     f"Jämför privatleasing – {kr(len(BILAR))[:-3]} erbjudanden från {kr(ALLT['min'])}/mån ({MANAD})",
-    f"Jämför {antal_bilar} privatleasingerbjudanden från märken och handlare på {len({b['mkey'] for b in BILAR})} nya bilmodeller. Insats och avgifter inräknade, billigast överst, kontrollerat varje dag.",
+    f"Jämför {antal_bilar} privatleasingerbjudanden från märken och handlare på {len({b['mkey'] for b in BILAR})} nya bilmodeller. Insats och angivna avgifter inräknade, billigast överst, kontrollerat varje dag.",
     f"""
   {HERO.replace('<div class="trust" id="trust"></div>', '<div class="trust" id="trust">' + _trust + '</div>').replace('</header>', heropanel_html() + '</header>')}
   {TOPP.replace('</small>', '</small><p class="toppmer"><a class="knapp" href="kampanjer.html">Mest bil för pengarna</a></p>', 1).replace('<div class="topplista" id="topp"></div>', '<div class="topplista" id="topp">' + topp_html() + '</div>')}
@@ -594,7 +614,7 @@ sidor["index.html"] = sida(
   {STEG}
   <div class="wrap" style="padding:0 16px">{VILLKOR}</div>""",
     aktiv="index.html", sida_typ="start", ld=ORG_LD,
-    ogtitel="Jämför privatleasing – alla märken, alla avgifter, ett pris")
+    ogtitel="Jämför privatleasing – alla märken, hela kostnaden")
 
 # ---------- Kampanjer ----------
 sidor["kampanjer.html"] = sida(
@@ -602,7 +622,7 @@ sidor["kampanjer.html"] = sida(
     f"Privatleasing kampanjer {MANAD} – mest bil för pengarna",
     "Märkenas och handlarnas privatleasingerbjudanden jämförda mot bilens nypris. Här visas bilarna där du betalar under 45 % av nypriset på 36 månader. Kontrolleras varje dag.",
     sidhuvud("Privatleasing kampanjer – mest bil för pengarna",
-             "Bilarna där du betalar minst i förhållande till bilens nypris – under 45 % på 36 månader, med alla avgifter inräknade. Vi tar inte betalt av säljarna, så ordningen bestäms bara av priset. <a href=\"privatleasing-kampanj.html\">Alla kampanjer just nu →</a> · <a href=\"privatleasing-slutar-snart.html\">Kampanjer som slutar snart →</a>",
+             "Bilarna där du betalar minst i förhållande till bilens nypris – under 45 % på 36 månader, med insats och angivna avgifter inräknade. Vi tar inte betalt av säljarna, så ordningen bestäms bara av priset. <a href=\"privatleasing-kampanj.html\">Alla kampanjer just nu →</a> · <a href=\"privatleasing-slutar-snart.html\">Kampanjer som slutar snart →</a>",
              brod((None, "Mest för pengarna")))
     + lista_html("Lägst andel av nypriset", ejbil=True),   # Topp 5 (mest leasade) visas bara på startsidan
     aktiv="kampanjer.html", sida_typ="kampanjer", ld=[brod_ld(("kampanjer.html", "Mest för pengarna"))])
@@ -613,7 +633,7 @@ sidor["alla-bilar.html"] = sida(
     f"Jämför privatleasing på alla bilar ({antal_bilar} st) – sök och filtrera | Jämföra Privatleasing",
     f"Sök bland {antal_bilar} privatleasingerbjudanden. Filtrera på märke, drivmedel och max månadspris och se totalkostnaden på 36 månader.",
     sidhuvud("Jämför alla bilar",
-             f"<span data-antal>{antal_bilar}</span> erbjudanden från {len(MARKEN)} märken. Filtrera på pris och drivmedel – vi räknar med alla avgifter.",
+             f"<span data-antal>{antal_bilar}</span> erbjudanden från {len(MARKEN)} märken, billigast först.",
              brod((None, "Alla bilar")))
     + f'\n  <div class="wrap" style="padding:0 16px">{KATLANKAR}</div>'
     + lista_html("Bilar som matchar") + f'\n  <div class="wrap" style="padding:0 16px"><h2 class="ortrub">Privatleasing nära dig</h2>{ORTBLOCK}{INFOKORT}</div>',
@@ -672,9 +692,9 @@ for marke, m in sorted(MARKEN.items(), key=lambda x: x[0]):
     sidor[fil] = sida(
         fil,
         f"Privatleasing {marke} – {m['n']} {bilord} från {kr(m['min'])}/mån ({MANAD}) | Jämföra Privatleasing",
-        f"Jämför privatleasing på {marke}: {m['n']} {bilord}, billigast från {kr(m['min'])}/mån ({marke} {m['mod']}). Alla avgifter inräknade, kontrollerat varje dag.",
+        f"Jämför privatleasing på {marke}: {m['n']} {bilord}, billigast från {kr(m['min'])}/mån ({marke} {m['mod']}). Insats och angivna avgifter inräknade, kontrollerat varje dag.",
         sidhuvud(f"Privatleasing {html.escape(marke)}",
-                 f"{m['n']} {bilord} på {html.escape(marke)} – {typtext}. Billigast just nu: <b>{html.escape(marke)} {html.escape(m['mod'])}</b> från <b>{kr(m['min'])}/mån</b> i faktisk kostnad. Vi räknar med alla avgifter på 36 månader.",
+                 f"{m['n']} {bilord} på {html.escape(marke)} – {typtext}. Billigast just nu: <b>{html.escape(marke)} {html.escape(m['mod'])}</b> från <b>{kr(m['min'])}/mån</b> i faktisk kostnad. Vi räknar in insats och de avgifter säljaren anger, på 36 månader.",
                  brod(("marken.html", "Märken"), (None, html.escape(marke))))
         + lista_html(f"Alla {html.escape(marke)}-erbjudanden", med_marke=False, ejbil=False)
         + MARKE_BLOCK.replace("Privatleasing per märke", "Andra märken"),
@@ -705,7 +725,7 @@ def kategori_faq(fil, ord_, urval, st):
            "Kolla sedan hur många mil per år som ingår och vad en övermil kostar, om service ingår och om månadsavgiften är fast eller rörlig. ")
     if fil == "billigaste-privatleasing.html":
         fr = [("Vilken är den bästa privatleasingen just nu?", f"Räknat på vad bilen faktiskt kostar på 36 månader är det {bb['marke']} {bb['mnamn']} för {kr(bb['eff'])}/mån hos {SALJARE(bb)}.{pm} Vi jämför {kr(st['n']).replace(' kr', '')} erbjudanden på {st['modeller']} modeller. Kontrollerat {KONTROLL}."),
-              ("Hur hittar jag det bästa leasingavtalet?", hur + "Det är så listan här är sorterad, med alla avgifter inräknade."),
+              ("Hur hittar jag det bästa leasingavtalet?", hur + "Det är så listan här är sorterad, med insats och angivna avgifter inräknade."),
               ("Vad är en bra privatleasing?", "En bra privatleasing har låg faktisk månadskostnad, ingen eller låg insats, tillräckligt många mil per år för hur du kör och tydliga villkor för övermil och slitage. Det billigaste annonspriset är inte alltid billigast när insatsen räknas in."),
               ("Är det märkets kampanj eller handlarens pris som är bäst?", "Det varierar. Vi visar både märkenas egna erbjudanden och handlarnas, i samma lista. Handlare har ibland lägre pris på bilar i lager, men kontrollera körsträckan – en del annonser anger den inte.")]
     elif ord_ in EN_SORT:
@@ -734,11 +754,11 @@ for fil, h1, ord_, forval, villkor_f, intro in KATEGORIER:
     sidor[fil] = sida(
         fil,
         (f"Billigaste privatleasing just nu – från {kr(st['min'])}/mån ({MANAD})" if fil == "billigaste-privatleasing.html" else f"{h1} – från {kr(st['min'])}/mån, {MANAD}"),
-        f"Jämför {ord_} med privatleasing: {st['n']} erbjudanden på {st['modeller']} modeller, billigast {bb['marke']} {bb['mnamn']} från {kr(st['min'])}/mån med alla avgifter inräknade. Kontrollerat {KONTROLL}.",
+        f"Jämför {ord_} med privatleasing: {st['n']} erbjudanden på {st['modeller']} modeller, billigast {bb['marke']} {bb['mnamn']} från {kr(st['min'])}/mån med insats och angivna avgifter inräknade. Kontrollerat {KONTROLL}.",
         sidhuvud(html.escape(h1), intro, brod(("alla-bilar.html", "Alla bilar"), (None, html.escape(h1))))
-        + f'\n  <div class="wrap" style="padding:0 16px"><p class="direktsvar">{svar}</p>{KATLANKAR}{extra}</div>'
+        + f'\n  <div class="wrap" style="padding:0 16px"><p class="direktsvar">{svar}</p>{KATLANKAR}</div>'
         + lista_html(f"{html.escape(h1)} – billigast först", ejbil=False)
-        + f'\n  <div class="wrap" style="padding:0 16px">{faqhtml}{CHECKLISTA}</div>',
+        + f'\n  <div class="wrap" style="padding:0 16px">{extra}{faqhtml}{CHECKLISTA}</div>',
         aktiv="alla-bilar.html", sida_typ="kategori", forval=forval,
         ld=[brod_ld(("alla-bilar.html", "Alla bilar"), (fil, h1))] + ([faqld] if faqld else []) + [ai_itemlist_ld(fil, h1, urval)])
 
@@ -977,8 +997,8 @@ for oslug, ort, lan, omrade in ORTSIDOR:
     sidor[fil] = sida(
         fil,
         f"Privatleasing {ort} – {st['n']} erbjudanden från {kr(st['min'])}/mån ({MANAD}) | Jämföra Privatleasing",
-        f"Jämför privatleasing i {omrade}: {st['n']} erbjudanden från {st['saljare']} lokala handlare, billigast {bb['marke']} {bb['mnamn']} från {kr(st['min'])}/mån med insats och avgifter inräknade. Kontrollerat {KONTROLL}.",
-        sidhuvud(f"Privatleasing i {html.escape(ort)}", f"Alla privatleasingerbjudanden hos handlare i {html.escape(omrade)} – billigast överst, med alla avgifter inräknade.",
+        f"Jämför privatleasing i {omrade}: {st['n']} erbjudanden från {st['saljare']} lokala handlare, billigast {bb['marke']} {bb['mnamn']} från {kr(st['min'])}/mån med insats och angivna avgifter inräknade. Kontrollerat {KONTROLL}.",
+        sidhuvud(f"Privatleasing i {html.escape(ort)}", f"Alla privatleasingerbjudanden hos handlare i {html.escape(omrade)} – billigast överst, med insats och angivna avgifter inräknade.",
                  brod(("alla-bilar.html", "Alla bilar"), (None, html.escape(ort))))
         + f'''
   <div class="wrap" style="padding:0 16px">
@@ -1026,7 +1046,7 @@ for par in PAR:
                  brod(("jamfor-bilar.html", "Jämför bilar"), (None, f"{html.escape(A['mnamn'])} eller {html.escape(B['mnamn'])}")))
         + f'''
   <main class="wrap" style="padding: 0 16px;">
-    <p class="direktsvar">{slut} Vi jämför det billigaste erbjudandet med känd körsträcka på varje modell, med insats och avgifter inräknade. Kontrollerat {KONTROLL}.</p>
+    <p class="direktsvar">{slut} Vi jämför det billigaste erbjudandet med känd körsträcka på varje modell, med insats och angivna avgifter inräknade. Kontrollerat {KONTROLL}.</p>
     <div class="svrull"><table class="svtab par"><thead><tr><td></td>{huvud}</tr></thead><tbody>
       {"".join(f'<tr><th scope="row">{r}</th>{c}</tr>' for r, c in rader)}
       <tr><th scope="row"></th><td><a class="cta" href="privatleasing-{par[0]}.html">Se erbjudanden</a></td><td><a class="cta" href="privatleasing-{par[1]}.html">Se erbjudanden</a></td></tr>
@@ -1107,17 +1127,12 @@ for key, lst in sorted(MOD.items()):
     sidor[fil] = sida(
         fil,
         f"Privatleasing {marke} {namn} – från {kr(st['min'])}/mån ({erb}, {MANAD}) | Jämföra Privatleasing",
-        f"Jämför privatleasing på {marke} {namn}: {erb} från {lista_ord(st['saljare'], 'säljare', 'säljare')}, billigast {kr(st['min'])}/mån i faktisk kostnad med insats och avgifter inräknade. Se pris per mil, totalkostnad och vad som ingår. Kontrollerat {KONTROLL}.",
-        sidhuvud(f"Privatleasing {hel} – från {kr(st['min'])}/mån",
-                 f"Alla erbjudanden på {hel} hos märket och handlarna – billigast överst, med alla avgifter inräknade.",
-                 brod(("marken.html", "Märken"), (mfil, html.escape(marke)), (None, html.escape(namn))))
+        f"Jämför privatleasing på {marke} {namn}: {erb} från {lista_ord(st['saljare'], 'säljare', 'säljare')}, billigast {kr(st['min'])}/mån i faktisk kostnad med insats och angivna avgifter inräknade. Se pris per mil, totalkostnad och vad som ingår. Kontrollerat {KONTROLL}.",
+        modellhuvud(hel, marke, namn, mfil, st, bb)
         + f"""
   <main class="wrap jmfsida" style="padding: 0 16px;">
-    <div class="jmfbild" id="jmfbild"></div>
-    <p class="direktsvar">{svar}</p>
-    {rutor}
-    {ai_bevaka_genvag(hel)}
     <section id="jamfor"><h2 class="jmfrub">{erb} på {html.escape(namn)}</h2><ol class="jmfstatisk">{statisk}</ol></section>
+    <section class="kortom"><h2>Kort om priset på {hel}</h2><p class="direktsvar">{svar}</p></section>
     <section class="bevaka" id="bevaka">
       <h2>Bevaka priset på {hel}</h2>
       <p>Få ett mejl när det billigaste erbjudandet blir lägre än i dag. Gratis, och du avslutar med ett klick.</p>
@@ -1191,7 +1206,7 @@ _pa_txt = (f'Största sänkningen senaste veckan: <a href="privatleasing-{_pa[1]
 sidor["prisandringar.html"] = sida(
     "prisandringar.html",
     f"Prisändringar privatleasing – sänkta och höjda priser, {MANAD} | Jämföra Privatleasing",
-    f"Vilka bilar har blivit billigare att privatleasa? {len(_sank7)} modeller sänkta och {len(_hoj7)} höjda senaste veckan, räknat i faktisk kostnad med alla avgifter. Kontrollerat {KONTROLL}.",
+    f"Vilka bilar har blivit billigare att privatleasa? {len(_sank7)} modeller sänkta och {len(_hoj7)} höjda senaste veckan, räknat i faktisk kostnad. Kontrollerat {KONTROLL}.",
     sidhuvud("Prisändringar på privatleasing",
              f"Lägsta faktiska månadskostnad per modell, jämfört med för en vecka och en månad sedan. {_pa_txt}Kontrollerat {KONTROLL}.",
              brod(("alla-bilar.html", "Alla bilar"), (None, "Prisändringar")))
@@ -1221,7 +1236,7 @@ _srader = "".join(f'<tr><td>{_slutdag(b["slutdatum"])}</td><td><a href="privatle
 sidor["privatleasing-slutar-snart.html"] = sida(
     "privatleasing-slutar-snart.html",
     f"Privatleasingkampanjer som slutar snart – {MANAD} | Jämföra Privatleasing",
-    f"{len(_sper)} privatleasingkampanjer hos handlarna slutar inom en månad. Se slutdatum och faktisk kostnad med alla avgifter. Kontrollerat {KONTROLL}.",
+    f"{len(_sper)} privatleasingkampanjer hos handlarna slutar inom en månad. Se slutdatum och faktisk kostnad. Kontrollerat {KONTROLL}.",
     sidhuvud("Kampanjer som slutar snart",
              f"Erbjudanden där säljaren skriver i annonsen hur länge priset gäller – de som slutar inom en månad. Det som slutar först står överst. Kontrollerat {KONTROLL}.",
              brod(("kampanjer.html", "Mest för pengarna"), (None, "Slutar snart")))
@@ -1275,7 +1290,7 @@ if _ui:
     _ub = _uim[0][1]
     _tema("privatleasing-utan-insats.html",
         f"Privatleasing utan insats – från {kr(_ub['eff'])}/mån ({MANAD})",
-        f"Privatleasa en ny bil utan kontantinsats: {_t(len(_ui))} erbjudanden på {len(_uim)} modeller utan insats eller förhöjd första hyra. Billigast {_ub['marke']} {_ub['mnamn']} från {kr(_ub['eff'])}/mån med alla avgifter. Kontrollerat {KONTROLL}.",
+        f"Privatleasa en ny bil utan kontantinsats: {_t(len(_ui))} erbjudanden på {len(_uim)} modeller utan insats eller förhöjd första hyra. Billigast {_ub['marke']} {_ub['mnamn']} från {kr(_ub['eff'])}/mån i faktisk kostnad. Kontrollerat {KONTROLL}.",
         "Privatleasing utan kontantinsats",
         "De flesta privatleasingavtal kräver ingen insats. Men en del lockpriser bygger på en förhöjd första hyra, och den syns inte i månadspriset. Här ser du bara bilar utan insats, billigast först.",
         "Utan kontantinsats",
@@ -1305,14 +1320,14 @@ if _m15:
     _ingar = sum(1 for _, b in _m15 if not b["_till"])
     _tema("privatleasing-1500-mil.html",
         f"Privatleasing 1 500 mil/år – från {kr(_mv)}/mån ({MANAD})",
-        f"Kör du mycket? {_t(len(_m15))} privatleasingerbjudanden med säljarens eget pris för 1 500 mil per år, billigast {_mb['marke']} {_mb['mnamn']} från {kr(_mv)}/mån med alla avgifter. Kontrollerat {KONTROLL}.",
+        f"Kör du mycket? {_t(len(_m15))} privatleasingerbjudanden med säljarens eget pris för 1 500 mil per år, billigast {_mb['marke']} {_mb['mnamn']} från {kr(_mv)}/mån i faktisk kostnad. Kontrollerat {KONTROLL}.",
         "Privatleasing för dig som kör 1 500 mil per år",
         "De flesta annonser räknar med 1 000 mil per år. Kör du mer kan övermilen bli dyr när bilen lämnas tillbaka. Här ser du bara erbjudanden där säljaren själv anger pris för 1 500 mil.",
         "1 500 mil per år",
         f'<p class="direktsvar">Billigast med 1 500 mil per år just nu: <a href="privatleasing-{_mb["mkey"]}.html">{html.escape(_mb["marke"])} {html.escape(_mb["mnamn"])}</a> för <b>{kr(_mv)}/mån</b> i faktisk kostnad hos {html.escape(SALJARE(_mb))}. '
         f'{_t(len(_m15))} erbjudanden på {len(_m15m)} modeller har ett pris för 1 500 mil – {_t(_ingar)} har 1 500 mil eller mer i grundpriset och {_t(len(_m15) - _ingar)} har ett tillägg från säljaren. Kontrollerat {KONTROLL}.</p>'
         f'<section class="topp10"><h2>Topp 10 med 1 500 mil per år – {MANAD}</h2>{_tabell(_m15m, [K_BIL, K_SALJ, ("Tillägg för 1 500 mil", lambda v, b: "Ingår" if not b["_till"] else "+" + _nb(kr(b["_till"])) + "/mån"), ("Faktisk kostnad", lambda v, b: _nb(kr(v)) + "/mån")], 10)}</section>'
-        f'<section class="topp10"><h2>Alla modeller med pris för 1 500 mil ({len(_m15m)} st)</h2><p>Billigaste erbjudandet med 1 500 mil per år på varje modell, med insats och avgifter inräknade.</p>{_tabell(_m15m, [K_BIL, K_SALJ, ("Ingår i grundpriset", lambda v, b: _milcell(b)), ("Faktisk kostnad", lambda v, b: _nb(kr(v)) + "/mån")])}</section>'
+        f'<section class="topp10"><h2>Alla modeller med pris för 1 500 mil ({len(_m15m)} st)</h2><p>Billigaste erbjudandet med 1 500 mil per år på varje modell, med insats och angivna avgifter inräknade.</p>{_tabell(_m15m, [K_BIL, K_SALJ, ("Ingår i grundpriset", lambda v, b: _milcell(b)), ("Faktisk kostnad", lambda v, b: _nb(kr(v)) + "/mån")])}</section>'
         '<p>Vi visar bara erbjudanden där säljaren själv anger ett pris för 1 500 mil. Vi räknar aldrig fram ett tillägg, så bilar utan sådant pris finns inte med här. På varje modellsida kan du välja körsträcka och se priset för fler mil där säljaren har det.</p>',
         [("Vad kostar 1 500 mil per år jämfört med 1 000?", "Det skiljer mellan säljare. I tabellen ser du tillägget per månad där säljaren anger det. Jämför med vad en övermil kostar i avtalet om du väljer färre mil."),
          ("Vad händer om jag kör mer än avtalat?", "Du betalar övermil när avtalet slutar. Priset per mil står i avtalet. Kör du mindre får du sällan pengar tillbaka."),
@@ -1328,7 +1343,7 @@ for v, b in _vard:
 _kb = stats(BILAR)["bast"]
 _tema("privatleasing-kampanj.html",
     f"Privatleasing kampanj {MANAD} – från {kr(_kb['eff'])}/mån, slutar snart först",
-    f"Privatleasingkampanjer från märken och handlare i {MANAD}: {len(_sper)} kampanjer slutar inom en månad, {len(_marke_egna)} modeller har märkets eget kampanjpris. Billigast {_kb['marke']} {_kb['mnamn']} från {kr(_kb['eff'])}/mån med alla avgifter. Kontrollerat {KONTROLL}.",
+    f"Privatleasingkampanjer från märken och handlare i {MANAD}: {len(_sper)} kampanjer slutar inom en månad, {len(_marke_egna)} modeller har märkets eget kampanjpris. Billigast {_kb['marke']} {_kb['mnamn']} från {kr(_kb['eff'])}/mån i faktisk kostnad. Kontrollerat {KONTROLL}.",
     f"Privatleasing kampanjer {MANAD}",
     "Här samlar vi märkenas och handlarnas kampanjpriser på privatleasing. Kampanjer med slutdatum visas först, så att du hinner innan priset ändras. Alla priser är räknade med insats och avgifter.",
     "Kampanjer",
@@ -1398,7 +1413,7 @@ if _el:
         return "±0 kr" if d == 0 else ("+" if d > 0 else "−") + _nb(kr(abs(d)))
     _tema("billigaste-elbilarna-att-privatleasa.html",
         f"Billigaste elbilarna att privatleasa – {MANAD}: från {kr(_ev)}/mån",
-        f"Månadens topplista: de 10 billigaste elbilarna att privatleasa i {MANAD}, räknat med insats och alla avgifter. Bland {_t(sum(1 for b in BILAR if b['drivmedel'] == 'El'))} elbilserbjudanden är {_eb['marke']} {_eb['mnamn']} billigast, från {kr(_ev)}/mån. Kontrollerat {KONTROLL}.",
+        f"Månadens topplista: de 10 billigaste elbilarna att privatleasa i {MANAD}, räknat med insats och angivna avgifter. Bland {_t(sum(1 for b in BILAR if b['drivmedel'] == 'El'))} elbilserbjudanden är {_eb['marke']} {_eb['mnamn']} billigast, från {kr(_ev)}/mån. Kontrollerat {KONTROLL}.",
         f"Billigaste elbilarna att privatleasa – {MANAD}",
         f"Varje månad går vi igenom alla privatleasingerbjudanden på nya elbilar i Sverige och rangordnar dem efter vad du faktiskt betalar. Insats, uppläggningsavgift och aviavgift är inräknade. I {MANAD} är {html.escape(_eb['marke'])} {html.escape(_eb['mnamn'])} billigast, från {kr(_ev)}/mån.",
         "Billigaste elbilarna",
@@ -1409,7 +1424,7 @@ if _el:
         '<section class="info alla"><h2>Så räknade vi</h2><p>Faktisk kostnad = allt du betalar till säljaren på 36 månader – hyra, insats eller förhöjd första hyra, uppläggningsavgift och aviavgift – delat på 36. Vi tar bara med nya bilar, 36 månaders avtal och erbjudanden där körsträckan står i annonsen. Försäkring, vinterhjul och fordonsskatt ingår oftast inte. <a href="sa-jamfor-vi.html">Hela metoden →</a></p>'
         '<p><b>Fri att citera</b> med länk till Jämföra Privatleasing. Alla modeller finns också som <a href="privatleasingpriser.csv" download>CSV-fil</a>.</p></section>'
         '<p><a href="privatleasing-elbil.html">Se alla elbilar, billigast först →</a></p>',
-        [("Vilken elbil är billigast att privatleasa just nu?", f"I {MANAD} är det {_eb['marke']} {_eb['mnamn']}, från {kr(_ev)}/mån med alla avgifter inräknade, hos {SALJARE(_eb)}."),
+        [("Vilken elbil är billigast att privatleasa just nu?", f"I {MANAD} är det {_eb['marke']} {_eb['mnamn']}, från {kr(_ev)}/mån med insats och angivna avgifter inräknade, hos {SALJARE(_eb)}."),
          ("Varför skiljer sig era priser från annonsernas?", "Vi räknar in insats och avgifter, utslagna på 36 månader. Annonsens månadspris visar bara hyran."),
          ("Ingår försäkring och vinterhjul?", "Oftast inte. När något ingår står det på erbjudandet."),
          ("Hur ofta uppdateras listan?", "Priserna kontrolleras varje dag, och listan byggs om varje gång. Rubriken visar aktuell månad.")])

@@ -111,5 +111,6 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 ## Ny design (21 dec 2026, Eriks beslut)
 - Mörk topp (#0F1B2D), ljusgrå sida (#EDF0F4), vita kort, gult (#F5C431) bara för det billigaste. Ligger sist i `kalla/stil.css` under "NY DESIGN" och vinner över äldre regler; mörkt läge har egna färger.
 - Startsidan: "Billigast just nu" (heropanel_html i build.py) – billigaste erbjudandet per modell med känd körsträcka och kända avgifter.
-- Modellsidan: "Vilken X vill du ha?" – drivmedel → utrustning (namnet ur annonsen, ordnat efter nivåns lägsta pris, "Ej angivet" för annonser utan nivå). Jämför aldrig ett prisspann mellan olika utrustningsnivåer – Erik: billigaste har ofta noll utrustning och dyraste max.
-- Stort pris på korten = faktisk kostnad (allt inräknat), annonspriset i liten text under.
+- Modellsidan: "Vilken X vill du ha?" – drivmedel → utrustning → körsträcka i en ruta (nivåns namn ur annonsen, ordnat efter lägsta pris; påstå inte att det är utrustningsordning; "Ej angivet" för annonser utan nivå). Jämför aldrig ett prisspann mellan olika utrustningsnivåer – Erik: billigaste har ofta noll utrustning och dyraste max.
+- Stort pris på korten = faktisk kostnad (insats + avgifter utslagna), annonspriset i liten text under. Skriv ALDRIG "allt inräknat"/"alla avgifter" när `avgokand` är satt (117 av 189 modeller 21 dec) – `prisInnehall()` i app.js och `modellhuvud()` i build.py väljer rätt text.
+- Modellsidans topp byggs av `modellhuvud()`; erbjudandena ska börja inom ca 800 px i mobilen. Kategorisidor: listan först, topptabellen efter.

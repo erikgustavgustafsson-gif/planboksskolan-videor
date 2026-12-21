@@ -1861,3 +1861,123 @@ html[data-tema] .jk-pris small { display: block; }
   html[data-tema] .car .kortpiller span:not(.antalerb) { display: none; }
   html[data-tema] .car .cta { padding: 11px; font-size: 15px; border-radius: 10px; }
 }
+
+/* ---------- Omgång 1b (21 dec 2026): en bredd, en marginal, kompakt modellsida, täta listor ---------- */
+html[data-tema] .wrap, html[data-tema] .jmfsida, html[data-tema] section.topp .wrap { max-width: 1240px; }
+html[data-tema] header.sidhuvud { padding: 18px 0 20px; }
+html[data-tema] header.sidhuvud .wrap { padding: 0 16px; }
+html[data-tema] header.sidhuvud p { margin: 0; }
+html[data-tema] .katlankar { margin-top: 12px; }
+html[data-tema] .katlankar a { border: 1px solid var(--t-linje); background: var(--t-kort); }
+html[data-tema] table + .controls, html[data-tema] .topp10 { margin-bottom: 20px; }
+html[data-tema] section.block { padding: 32px 0; }
+html[data-tema="ljus"] section.block.ljus, html[data-tema="ljus"] section.topp { background: var(--t-bg); }
+
+/* Startsidan */
+html[data-tema] header.hero.foto { padding: 24px 0 24px; }
+html[data-tema] header.hero.foto .wrap.herotext { padding: 0 16px; margin: 0; max-width: none; }
+html[data-tema] header.hero.foto h1 { max-width: none; text-wrap: balance; }
+html[data-tema] .trust { gap: 4px 16px; }
+html[data-tema] .trust span::before { background: none !important; color: #F5C431 !important; margin-right: 2px; }
+html[data-tema] .herogenvagar { margin-right: -16px; padding-right: 16px; }
+.heropanel.tavla { margin: 18px 16px 0; padding: 16px 16px 6px; border-radius: 14px; }
+.heropanel.tavla h2 { font-size: 20px; }
+.heropanel.tavla p { margin: 0 0 6px; }
+.heropanel li a:hover .hpris { text-decoration: none; }
+@media (hover: hover) { .heropanel.tavla li a:hover .hnamn b { text-decoration: underline; text-underline-offset: 3px; } }
+@media (max-width: 899px) { html[data-tema] .startsok input::placeholder { font-size: 15px; } html[data-tema] .startsok input { padding-right: 0; } }
+@media (min-width: 900px) {
+  html[data-tema] header.sidhuvud .wrap, html[data-tema] .topnav .wrap, html[data-tema] section.block .wrap, html[data-tema] section.topp .wrap, html[data-tema] .fotrad { padding-left: 32px; padding-right: 32px; }
+  html[data-tema] .topnav .wrap { max-width: 1240px; }
+  html[data-tema] header.hero.foto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); gap: 56px; align-items: center; padding: 52px max(32px, calc(50% - 588px)) 56px; }
+  html[data-tema] header.hero.foto .wrap.herotext { padding: 0; }
+  html[data-tema] header.hero.foto .herotext > * { max-width: 600px; }
+  html[data-tema] .heropanel.tavla { position: static; transform: none; width: auto; margin: 0; }
+  html[data-tema] .herogenvagar { margin-right: 0; padding-right: 0; }
+}
+
+/* Modellsidans topp */
+html[data-tema] header.sidhuvud.modell { padding: 14px 0 14px; }
+.mhrad { display: grid; grid-template-columns: 38% 1fr; gap: 14px; align-items: center; margin-top: 10px; }
+.utanbild .mhrad { grid-template-columns: 1fr; }
+.mhrad img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
+html[data-tema] header.sidhuvud.modell h1 { font-size: clamp(23px, 6.4vw, 46px); margin: 0; }
+html[data-tema] header.sidhuvud.modell h1 small { display: block; font: 600 13px/1.4 "Inter", sans-serif; letter-spacing: 0; color: var(--t-dampad); }
+html[data-tema] header.sidhuvud.modell .mhpris { color: var(--t-text); font-size: 15px; margin-top: 4px; }
+.mhpris b { font: 800 clamp(26px, 7vw, 40px)/1.1 "Bricolage", "Inter", sans-serif; letter-spacing: -.03em; white-space: nowrap; }
+html[data-tema] header.sidhuvud.modell .mhvad { font-size: 13px; line-height: 1.4; margin-top: 2px; }
+html[data-tema] header.sidhuvud.modell .mhfakta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; margin-top: 12px; max-width: none; }
+.mhfakta a { font-weight: 600; }
+@media (min-width: 900px) { .mhrad { grid-template-columns: 300px 1fr; gap: 32px; } html[data-tema] header.sidhuvud.modell { padding: 22px 0 24px; } }
+
+/* Välj version: en vit ruta med tre rader */
+html[data-tema] .jmfsida .jmfrub { font-size: 21px; margin: 18px 0 10px; }
+html[data-tema] .jmfversion.ny { display: block; background: var(--t-kort); border: 1px solid var(--t-linje); border-radius: 14px; padding: 12px 14px 14px; margin: 0 0 10px; }
+html[data-tema] .jmfversion.ny .vsteg { margin: 12px 0 6px; font-size: 13px; color: var(--t-dampad); }
+html[data-tema] .jmfversion.ny .vsteg:first-child { margin-top: 0; }
+.vnivaer, .vmil { display: flex !important; flex-wrap: nowrap !important; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-right: -14px; padding-right: 14px; }
+.vnivaer::-webkit-scrollbar, .vmil::-webkit-scrollbar, .vflikar::-webkit-scrollbar { display: none; }
+.vniva { flex: 0 0 auto; min-width: 104px; padding: 8px 11px; }
+.vniva b { white-space: nowrap; }
+.vniva .vpris { margin-top: 0; }
+.vniva .vpris strong { display: inline; font: 700 13px "Inter", sans-serif; letter-spacing: 0; }
+.vmil button { flex: none; white-space: nowrap; }
+html[data-tema] .jmfversion.ny .vvisar { margin: 10px 0 0; font-size: 13px; color: var(--t-dampad); }
+.vmot { margin-top: 12px; }
+@media (min-width: 900px) { .vnivaer, .vmil { flex-wrap: wrap !important; } }
+
+/* Erbjudandekort */
+html[data-tema] .jk-insats { background: none; color: var(--t-dampad); padding: 0; font-weight: 500; }
+html[data-tema="mork"] .jk-insats { background: none; color: var(--t-dampad); }
+html[data-tema] .jk-skylt { box-shadow: none; }
+html[data-tema] .avgokand { background: none !important; color: #8A5300 !important; font-weight: 600; }
+html[data-tema="mork"] .avgokand { color: #F5C431 !important; }
+html[data-tema] .jmfknappar { gap: 8px; flex-wrap: nowrap; }
+html[data-tema] .jmfknappar .cta, html[data-tema] .jmfknappar .kontaktknapp { flex: 1 1 50%; padding: 11px 8px; white-space: nowrap; }
+html[data-tema] .jmfknappar .kontaktknapp { border: 1.5px solid var(--t-linje); background: transparent; }
+html[data-tema] .forsinline { grid-column: 1 / -1; background: var(--t-kort); border-radius: 14px; margin: 0; }
+.kortom { margin: 28px 0 0; }
+html[data-tema] .kortom h2 { font-size: 21px; margin: 0 0 8px; }
+html[data-tema] .kortom .direktsvar { background: none; border: 0; padding: 0; margin: 0; max-width: 70ch; }
+
+/* Listor i mobilen: hela raden är klickbar, priset till höger */
+@media (max-width: 720px) {
+  html[data-tema] #alla .allarubrik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html[data-tema] #alla > .summary { margin: 12px 0 10px; }
+  html[data-tema] #alla .list { gap: 8px; }
+  html[data-tema] .car { position: relative; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 12px 10px 10px; align-items: center; }
+  html[data-tema] .car > .piclink { grid-row: auto; }
+  html[data-tema] .car .pic { width: 92px; height: 69px; }
+  html[data-tema] .car .pic.ingen { font-size: 11px; }
+  html[data-tema] .car h3 { font-size: 16px; line-height: 1.2; }
+  html[data-tema] .car h3 a { font-size: inherit; }
+  html[data-tema] .car h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  html[data-tema] .car .brand, html[data-tema] .car .kortvariant, html[data-tema] .car .cta, html[data-tema] .car a.ext, html[data-tema] .car details.mer, html[data-tema] .car .fn, html[data-tema] .car small.annons { display: none; }
+  html[data-tema] .car .price { grid-column: auto; text-align: right; display: grid; justify-items: end; margin: 0; padding: 0; border: 0; max-width: 128px; }
+  html[data-tema] .car .price .fran { font-size: 11.5px; margin: 0; }
+  html[data-tema] .car .price .month { font-size: 19px; line-height: 1.1; white-space: nowrap; margin: 0; }
+  html[data-tema] .car .price .effpris { font-size: 11.5px; font-weight: 500; line-height: 1.3; margin: 2px 0 0; }
+  html[data-tema] .car .kortpiller { margin: 0; order: 9; }
+  html[data-tema] .car .kortpiller .antalerb { background: none; padding: 0; font-size: 11.5px; font-weight: 500; color: var(--t-dampad); text-align: right; }
+}
+html[data-tema] .car .effpris.obs { color: #8A5300; }
+html[data-tema="mork"] .car .effpris.obs { color: #F5C431; }
+
+/* Sidfoten: vänsterställd, länkarna i två spalter i mobilen */
+html[data-tema] .sidfot, html[data-tema] .sidfot .fotrad > div { text-align: left; }
+html[data-tema] .sidfot .logo { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 700px) { html[data-tema] .fotrad { grid-template-columns: 1fr 1fr; gap: 24px 16px; } html[data-tema] .fotrad > div:first-child, html[data-tema] .fotrad > div:last-child { grid-column: 1 / -1; } }
+
+.mantal { display: none; }
+@media (max-width: 720px) {
+  html[data-tema] .car .mantal { display: block; margin: 3px 0 0; font-size: 12px; color: var(--t-dampad); }
+  html[data-tema] .car .kortpiller { display: none; }
+  html[data-tema] .car .price { max-width: 136px; }
+  html[data-tema] section.topp, html[data-tema] section.topp .wrap { padding-left: 0; padding-right: 0; }
+  html[data-tema] section.topp > .wrap { padding: 0 16px; }
+}
+@media (max-width: 720px) {
+  html[data-tema] .car { grid-template-columns: 82px minmax(0, 1fr) auto; column-gap: 10px; }
+  html[data-tema] .car .pic { width: 82px; height: 64px; }
+  html[data-tema] .car .mantal { white-space: nowrap; }
+}

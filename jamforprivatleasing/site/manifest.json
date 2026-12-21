@@ -2,7 +2,7 @@
  "name": "Jämföra Privatleasing",
  "short_name": "Privatleasing",
  "lang": "sv-SE",
- "description": "Jämför privatleasing på nya bilar i Sverige med alla avgifter inräknade.",
+ "description": "Jämför privatleasing på nya bilar i Sverige med insats och angivna avgifter inräknade.",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
