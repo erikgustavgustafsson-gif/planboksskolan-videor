@@ -122,3 +122,9 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Startsidan länkas som `./` eller `/`, aldrig `index.html`.
 - **Lägre annons utan körsträcka:** från-priset bygger bara på annonser där körsträckan står. Finns en billigare annons utan körsträcka visas den som "Lägre annons" på modellsidan och i listorna. Den får aldrig bli från-pris eller Billigast. (I erbjudanden.json betyder `mo` = körsträckan är OKÄND.)
 - **Modellsidornas rubriker i Google (21 dec 2026):** "<namn> privatleasing – leasing från X kr/mån (månad)". Folk söker både "leasing" och "privatleasing". `helnamn()` ger "MG4", inte "MG MG4". MG 4 EV Urban och MG4 är samma sida (privatleasing-mg-mg4.html).
+
+## Versioner (22 dec 2026)
+- `tolkaVersion()` och `samordnaVersioner()` i kalla/app.js läser säljarens rubrik (`b.rubrik`) och annonsens adress och räknar ut drivmedel, utrustning (`niva`), batteri/motor (`motor`), `awd`, `vaxel`, kaross och säten. `b.modell` blir ett enhetligt namn. Bara det som står i annonsen används. Nya utrustningsnamn läggs till i `VNIVA` per märke, i rätt ordning (längre namn först).
+- Kombi/kupé som säljaren lagt under fel modell flyttas i början av MODELLER-loopen. Karosstyp per modell: `KAROSSMODELL` (vinner över `KAROSS`). Ny modell utan karosstyp hamnar inte i någon kategori – kontrollera med `ka` i site/erbjudanden.json.
+- Likadana bilar hos samma säljare till samma pris visas som ett kort ("6 likadana bilar").
+- Byter en modell adress: lägg 301 i site/.htaccess, flytta historiken i prishistorik.json och lägg till namnet i `NAMNBYTEN` i site/bevaka.php.

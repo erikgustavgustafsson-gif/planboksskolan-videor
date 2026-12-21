@@ -1678,6 +1678,7 @@ for fil, text in sidor.items():
         _i = text.index('id="fragor"'); _j = text.index("</section>", _i)
         _del = re.sub(r"<summary>(.*?)</summary>", lambda m: f'<summary><h2>{FRAGOR_RUBRIK.get(m.group(1), m.group(1))}</h2></summary>', text[_i:_j])
         text = text[:_i] + _del + text[_j:]
+    text = text.replace("MG MG4", "MG4")   # så skrivs namnet, se helnamn()
     text = text.replace('href="index.html"', 'href="./"')   # en adress till startsidan
     (UT / fil).write_text(text, encoding="utf-8")
 # Gamla jämförelsesidor skickas vidare med 301 i .htaccess (nedan). Filerna tas bort ur paketet.

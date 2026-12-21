@@ -38,6 +38,8 @@ function sida($rubrik, $text) {
      . '<body><main><h1>' . htmlspecialchars($rubrik) . '</h1><p>' . $text . '</p><p><a href="' . SAJT . '">Till Jämföra Privatleasing →</a></p></main></body></html>';
   exit;
 }
+// Modeller som bytt adress: gamla bevakningar fortsätter följa den nya sidan
+const NAMNBYTEN = ['mg-4-ev-urban' => 'mg-mg4', 'mini-cooper-s' => 'mini-cooper', 'ford-puma' => 'ford-puma-gen-e', 'mercedes-benz-c' => 'mercedes-benz-c-klass', 'skoda-superb' => 'skoda-superb-combi', 'skoda-octavia' => 'skoda-octavia-combi'];
 function priser() {                // lägsta faktiska månadskostnad per modell i dag, ur prishistorik.js
   $s = @file_get_contents(__DIR__ . '/prishistorik.js'); if (!$s) return [];
   $a = strpos($s, '{'); $b = strrpos($s, '}'); if ($a === false || $b === false) return [];
@@ -68,7 +70,7 @@ if (isset($_GET['a'])) {
 // ---------- Daglig körning ----------
 if (isset($_GET['kor'])) {
   header('Content-Type: application/json');
-  $pris = priser(); if (isset($pris['mg-mg4'])) $pris += ['mg-4-ev-urban' => $pris['mg-mg4']]; $idag = date('Y-m-d'); $skicka = [];
+  $pris = priser(); foreach (NAMNBYTEN as $gammal => $ny) if (isset($pris[$ny])) $pris += [$gammal => $pris[$ny]]; $idag = date('Y-m-d'); $skicka = [];
   med_data($fil, function (&$d) use ($pris, $idag, &$skicka) {
     if ($d['kord'] === $idag || !$pris) return;
     $d['kord'] = $idag; $nu = time();
@@ -99,7 +101,7 @@ $epost = strtolower(trim($_POST['epost'] ?? ''));
 $mkey = preg_replace('/[^a-z0-9\-]/', '', $_POST['mkey'] ?? '');
 if (!filter_var($epost, FILTER_VALIDATE_EMAIL) || strlen($epost) > 120 || preg_match('/[\r\n,;]/', $epost)) svar(false, 'Skriv en giltig e-postadress.');
 if (($_POST['samtycke'] ?? '') !== '1') svar(false, 'Kryssa i att du vill ha mejl om prisändringar.');
-$pris = priser(); if (isset($pris['mg-mg4'])) $pris += ['mg-4-ev-urban' => $pris['mg-mg4']];
+$pris = priser(); foreach (NAMNBYTEN as $gammal => $ny) if (isset($pris[$ny])) $pris += [$gammal => $pris[$ny]];
 if ($mkey === '' || !isset($pris[$mkey])) svar(false, 'Bilen hittades inte. Ladda om sidan och försök igen.');
 $namn = mb_substr(preg_replace('/[^\p{L}\p{N} \-\.\+]/u', '', $_POST['namn'] ?? $mkey), 0, 60);
 $ny = ['epost' => $epost, 'mkey' => $mkey, 'namn' => $namn, 'pris' => $pris[$mkey], 'kod' => bin2hex(random_bytes(16)), 'av' => bin2hex(random_bytes(16)), 't' => time(), 'ok' => 0];

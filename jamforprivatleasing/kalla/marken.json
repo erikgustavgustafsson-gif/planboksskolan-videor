@@ -1,13 +1,13 @@
 {
  "BMW": {
-  "n": 48,
+  "n": 47,
   "min": 2495,
   "mod": "1-serie",
   "driv": [
    "Bensin",
    "El",
-   "Hybrid",
-   "Laddhybrid"
+   "Laddhybrid",
+   "Hybrid"
   ]
  },
  "Dacia": {
@@ -42,9 +42,9 @@
   "min": 2395,
   "mod": "i20",
   "driv": [
-   "Hybrid",
    "Bensin",
    "El",
+   "Hybrid",
    "Laddhybrid"
   ]
  },
@@ -83,7 +83,6 @@
   "driv": [
    "Laddhybrid",
    "El",
-   "Hybrid",
    "Bensin"
   ]
  },
@@ -103,8 +102,8 @@
   "mod": "5 E-Tech",
   "driv": [
    "El",
-   "Hybrid",
    "Bensin",
+   "Hybrid",
    "Laddhybrid"
   ]
  },
@@ -131,7 +130,6 @@
   "driv": [
    "El",
    "Bensin",
-   "Hybrid",
    "Laddhybrid",
    "Diesel"
   ]
@@ -163,8 +161,7 @@
   "driv": [
    "El",
    "Bensin",
-   "Laddhybrid",
-   "Hybrid"
+   "Laddhybrid"
   ]
  },
  "DFSK": {
@@ -190,7 +187,7 @@
   "mod": "T03",
   "driv": [
    "El",
-   "Hybrid"
+   "Laddhybrid"
   ]
  },
  "Lynk & Co": {
@@ -266,8 +263,8 @@
   "driv": [
    "El",
    "Bensin",
-   "Hybrid",
-   "Laddhybrid"
+   "Laddhybrid",
+   "Hybrid"
   ]
  },
  "Suzuki": {
@@ -295,10 +292,10 @@
   "min": 2395,
   "mod": "T-Roc",
   "driv": [
-   "Hybrid",
    "Bensin",
    "El",
-   "Laddhybrid"
+   "Laddhybrid",
+   "Hybrid"
   ]
  },
  "Volvo": {

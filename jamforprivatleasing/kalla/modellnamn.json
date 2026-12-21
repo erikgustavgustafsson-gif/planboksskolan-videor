@@ -87,7 +87,7 @@
 "bmw-i3": [
 "BMW",
 "i3",
-""
+"Halvkombi/sedan"
 ],
 "bmw-ix": [
 "BMW",
@@ -172,7 +172,7 @@
 "citroen-e-c3": [
 "Citroën",
 "e-C3",
-"Halvkombi/sedan"
+"Småbil"
 ],
 "cupra-born": [
 "Cupra",
@@ -212,7 +212,7 @@
 "dacia-bigster": [
 "Dacia",
 "Bigster",
-""
+"SUV"
 ],
 "dacia-duster": [
 "Dacia",
@@ -222,7 +222,7 @@
 "dacia-jogger": [
 "Dacia",
 "Jogger",
-""
+"Kombi"
 ],
 "dacia-sandero": [
 "Dacia",
@@ -232,7 +232,7 @@
 "dacia-striker": [
 "Dacia",
 "Striker",
-""
+"Kombi"
 ],
 "dfsk-500": [
 "DFSK",
@@ -262,12 +262,12 @@
 "ford-kuga": [
 "Ford",
 "Kuga",
-""
+"SUV"
 ],
 "ford-mustang-mach-e": [
 "Ford",
 "Mustang Mach-E",
-""
+"SUV"
 ],
 "ford-puma": [
 "Ford",
@@ -277,22 +277,22 @@
 "ford-puma-gen-e": [
 "Ford",
 "Puma Gen-E",
-""
+"SUV"
 ],
 "honda-hr-v": [
 "Honda",
 "HR-V",
-""
+"SUV"
 ],
 "honda-jazz": [
 "Honda",
 "Jazz",
-"Halvkombi/sedan"
+"Småbil"
 ],
 "honda-zr-v": [
 "Honda",
 "ZR-V",
-""
+"SUV"
 ],
 "hyundai-bayon": [
 "Hyundai",
@@ -357,7 +357,7 @@
 "kia-ev6": [
 "Kia",
 "EV6",
-""
+"SUV"
 ],
 "kia-k4": [
 "Kia",
@@ -432,7 +432,7 @@
 "mazda-2": [
 "Mazda",
 "2",
-"Halvkombi/sedan"
+"Småbil"
 ],
 "mazda-6e": [
 "Mazda",
@@ -458,6 +458,11 @@
 "Mercedes-Benz",
 "C",
 ""
+],
+"mercedes-benz-c-klass": [
+"Mercedes-Benz",
+"C-Klass",
+"Halvkombi/sedan"
 ],
 "mercedes-benz-cla": [
 "Mercedes-Benz",
@@ -517,7 +522,7 @@
 "mg-s6": [
 "MG",
 "S6",
-""
+"SUV"
 ],
 "mini-aceman": [
 "MINI",
@@ -527,7 +532,7 @@
 "mini-cooper": [
 "MINI",
 "Cooper",
-"Halvkombi/sedan"
+"Småbil"
 ],
 "mini-cooper-s": [
 "MINI",
@@ -537,7 +542,7 @@
 "mini-countryman": [
 "MINI",
 "Countryman",
-"Halvkombi/sedan"
+"SUV"
 ],
 "mitsubishi-outlander": [
 "Mitsubishi",
@@ -547,7 +552,7 @@
 "nissan-ariya": [
 "Nissan",
 "Ariya",
-""
+"SUV"
 ],
 "nissan-juke": [
 "Nissan",
@@ -582,7 +587,7 @@
 "opel-corsa": [
 "Opel",
 "Corsa",
-"Halvkombi/sedan"
+"Småbil"
 ],
 "opel-frontera": [
 "Opel",
@@ -602,7 +607,7 @@
 "opel-zafira": [
 "Opel",
 "Zafira",
-"SUV"
+"Minibuss"
 ],
 "peugeot-2008": [
 "Peugeot",
@@ -612,7 +617,7 @@
 "peugeot-208": [
 "Peugeot",
 "208",
-"Halvkombi/sedan"
+"Småbil"
 ],
 "peugeot-3008": [
 "Peugeot",
@@ -657,12 +662,12 @@
 "renault-captur": [
 "Renault",
 "Captur",
-""
+"SUV"
 ],
 "renault-clio": [
 "Renault",
 "Clio",
-"Halvkombi/sedan"
+"Småbil"
 ],
 "renault-rafale": [
 "Renault",
@@ -752,12 +757,12 @@
 "smart-5": [
 "Smart",
 "#5",
-""
+"SUV"
 ],
 "subaru-e-outback": [
 "Subaru",
 "E-Outback",
-""
+"SUV"
 ],
 "subaru-forester": [
 "Subaru",
@@ -772,7 +777,7 @@
 "subaru-uncharted": [
 "Subaru",
 "Uncharted",
-""
+"SUV"
 ],
 "suzuki-e-vitara": [
 "Suzuki",
@@ -782,7 +787,7 @@
 "suzuki-swift": [
 "Suzuki",
 "Swift",
-"Halvkombi/sedan"
+"Småbil"
 ],
 "suzuki-vitara": [
 "Suzuki",
@@ -802,7 +807,7 @@
 "toyota-aygo-x": [
 "Toyota",
 "Aygo X",
-"Halvkombi/sedan"
+"Småbil"
 ],
 "toyota-bz4x": [
 "Toyota",
@@ -827,7 +832,7 @@
 "toyota-corolla": [
 "Toyota",
 "Corolla",
-"Kombi"
+"Halvkombi/sedan"
 ],
 "toyota-corolla-cross": [
 "Toyota",
@@ -912,7 +917,7 @@
 "volkswagen-t-cross": [
 "Volkswagen",
 "T-Cross",
-"Halvkombi/sedan"
+"SUV"
 ],
 "volkswagen-t-roc": [
 "Volkswagen",

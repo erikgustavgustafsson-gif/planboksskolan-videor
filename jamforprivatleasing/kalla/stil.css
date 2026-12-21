@@ -2017,3 +2017,10 @@ html[data-tema] .jmffalt small { color: #B7C4D6; }
 html[data-tema] section.info.modellfaq details { border: 0 !important; border-top: 1px solid var(--t-linje) !important; padding: 0; margin: 0; border-radius: 0; background: none; box-shadow: none; }
 html[data-tema] .modellfaq summary { padding: 13px 2px; font-weight: 600; font-size: 16px; line-height: 1.4; cursor: pointer; }
 html[data-tema] .modellfaq details p { margin: 0 2px 14px; font-size: 15px; line-height: 1.55; }
+
+/* Fler val på modellsidan: motor/batteri, fyrhjulsdrift, växellåda och körsträcka */
+.vfler { margin-top: 12px; border-top: 1px solid var(--t-linje); }
+.vfler > summary { padding: 12px 0 2px; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--t-text); }
+.jmfversion.ny > .vfler:first-child { margin-top: 0; border-top: 0; }
+.jmfversion.ny > .vfler:first-child > summary { padding-top: 2px; }
+.vkrav button[aria-pressed="true"]::before { content: "✓ "; }
