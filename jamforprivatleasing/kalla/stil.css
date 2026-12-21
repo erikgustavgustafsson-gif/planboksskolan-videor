@@ -1989,3 +1989,21 @@ html[data-tema] .sidfot .logo { display: inline-flex; align-items: center; gap: 
 .allamod li { padding: 6px 0; font-size: 15px; }
 .allamod li span { display: block; font-size: 12.5px; color: var(--t-dampad); }
 html[data-tema] .jmffalt .lanklik { color: #C9D3E6; }
+
+/* Lagning av ljust/mörkt läge (21 dec 2026) */
+html[data-tema] .temaknapp { flex: 0 0 40px; }
+/* 900–1239 px: menyn fick inte plats och knappen för ljust/mörkt hamnade utanför bild – samma meny som i mobilen */
+@media (min-width: 900px) and (max-width: 1239px) {
+  html[data-tema] .navrad { flex-wrap: nowrap; }
+  html[data-tema] body.menyoppen .navrad { flex-wrap: wrap; }
+  html[data-tema] .temaknapp { order: 0; margin: 0 8px 0 auto; }
+  html[data-tema] .menyknapp { display: block; }
+  html[data-tema] .navlankar { display: none !important; width: 100%; margin: 0; flex-direction: column; gap: 0; padding: 6px 0 10px; }
+  html[data-tema] body.menyoppen .navlankar { display: flex !important; }
+  html[data-tema] .navlankar a { display: block !important; padding: 12px 2px; border-top: 1px solid rgba(255,255,255,.1); font-size: 17px; }
+}
+html[data-tema="mork"] .startsok { background: #132338; border-color: #33455E; }
+html[data-tema="mork"] .startsok input { background: transparent; color: #E9F0F6; }
+html[data-tema="mork"] .startsok input::placeholder { color: #9FB0C3; }
+html[data-tema="mork"] .jk-fakta .avgokand { background: none !important; }
+html[data-tema] .jmffalt small { color: #B7C4D6; }

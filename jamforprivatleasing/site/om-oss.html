@@ -28,6 +28,15 @@
     .kort { background: #fff; padding: 16px 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(14,42,71,.06); }
     a { color: #1F7A6B; }
     footer { text-align: center; padding: 24px; color: var(--muted); font-size: 13px; }
+  /* Mörkt läge */
+    html[data-tema="mork"] { color-scheme: dark; }
+    html[data-tema="mork"] body { background: #07121D; color: #E9F0F6; }
+    html[data-tema="mork"] :is(h1, h2, h3, b, strong, label) { color: #F3F7FB; }
+    html[data-tema="mork"] :is(p, li, td, dd) { color: #C9D3E0; }
+    html[data-tema="mork"] .kort { background: #102033; box-shadow: none; border: 1px solid #22344A; }
+    html[data-tema="mork"] :is(main, footer) a:not(.knapp) { color: #4FD6C8; }
+    html[data-tema="mork"] :is(.liten, footer) { color: #9FB0C3; }
+    html[data-tema="mork"] :is(input, textarea, select) { background: #0B1827; color: #E9F0F6; border-color: #33455E; }
   </style>
   <script src="foretag.js"></script>
 </head>
