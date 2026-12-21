@@ -1,0 +1,997 @@
+{
+"alpine-a290": [
+"Alpine",
+"A290",
+"Småbil"
+],
+"audi-a2-e-tron": [
+"Audi",
+"A2 e-tron",
+"Halvkombi/sedan"
+],
+"audi-a3-sedan": [
+"Audi",
+"A3 Sedan",
+"Halvkombi/sedan"
+],
+"audi-a3-sportback": [
+"Audi",
+"A3 Sportback",
+"Halvkombi/sedan"
+],
+"audi-a5": [
+"Audi",
+"A5",
+"Halvkombi/sedan"
+],
+"audi-a5-avant": [
+"Audi",
+"A5 Avant",
+"Kombi"
+],
+"audi-a6": [
+"Audi",
+"A6",
+"Kombi"
+],
+"audi-a6-allroad": [
+"Audi",
+"A6 Allroad",
+"Kombi"
+],
+"audi-a6-e-tron": [
+"Audi",
+"A6 e-tron",
+"Halvkombi/sedan"
+],
+"audi-q3": [
+"Audi",
+"Q3",
+"SUV"
+],
+"audi-q4-e-tron": [
+"Audi",
+"Q4 e-tron",
+"SUV"
+],
+"audi-q5": [
+"Audi",
+"Q5",
+"SUV"
+],
+"audi-q6-e-tron": [
+"Audi",
+"Q6 e-tron",
+"SUV"
+],
+"audi-q7": [
+"Audi",
+"Q7",
+"SUV"
+],
+"audi-q8": [
+"Audi",
+"Q8",
+"SUV"
+],
+"bmw-1-serie": [
+"BMW",
+"1-serie",
+"Halvkombi/sedan"
+],
+"bmw-5-serie": [
+"BMW",
+"5-serie",
+"Kombi"
+],
+"bmw-i3": [
+"BMW",
+"i3",
+""
+],
+"bmw-ix": [
+"BMW",
+"iX",
+"SUV"
+],
+"bmw-ix1": [
+"BMW",
+"iX1",
+"SUV"
+],
+"bmw-ix2": [
+"BMW",
+"iX2",
+"SUV"
+],
+"bmw-ix3": [
+"BMW",
+"iX3",
+"SUV"
+],
+"bmw-x1": [
+"BMW",
+"X1",
+"SUV"
+],
+"bmw-x3": [
+"BMW",
+"X3",
+"SUV"
+],
+"byd-atto-2": [
+"BYD",
+"ATTO 2",
+"SUV"
+],
+"byd-atto-3": [
+"BYD",
+"ATTO 3",
+"SUV"
+],
+"byd-dolphin-g": [
+"BYD",
+"Dolphin G",
+"Halvkombi/sedan"
+],
+"byd-seal": [
+"BYD",
+"Seal",
+"Halvkombi/sedan"
+],
+"byd-seal-6": [
+"BYD",
+"Seal 6",
+"Halvkombi/sedan"
+],
+"byd-seal-u": [
+"BYD",
+"Seal U",
+"SUV"
+],
+"byd-sealion-7": [
+"BYD",
+"Sealion 7",
+"SUV"
+],
+"citroen-c3-aircross": [
+"Citroën",
+"C3 Aircross",
+"SUV"
+],
+"citroen-c4": [
+"Citroën",
+"C4",
+"Halvkombi/sedan"
+],
+"citroen-c5-aircross": [
+"Citroën",
+"C5 Aircross",
+"SUV"
+],
+"citroen-e-c3": [
+"Citroën",
+"e-C3",
+"Halvkombi/sedan"
+],
+"cupra-born": [
+"Cupra",
+"Born",
+"Halvkombi/sedan"
+],
+"cupra-formentor": [
+"Cupra",
+"Formentor",
+"SUV"
+],
+"cupra-leon": [
+"Cupra",
+"Leon",
+"Halvkombi/sedan"
+],
+"cupra-leon-sportstourer": [
+"Cupra",
+"Leon Sportstourer",
+"Kombi"
+],
+"cupra-raval": [
+"Cupra",
+"Raval",
+"Småbil"
+],
+"cupra-tavascan": [
+"Cupra",
+"Tavascan",
+"SUV"
+],
+"cupra-terramar": [
+"Cupra",
+"Terramar",
+"SUV"
+],
+"dacia-bigster": [
+"Dacia",
+"Bigster",
+""
+],
+"dacia-duster": [
+"Dacia",
+"Duster",
+"SUV"
+],
+"dacia-jogger": [
+"Dacia",
+"Jogger",
+""
+],
+"dacia-sandero": [
+"Dacia",
+"Sandero",
+"Småbil"
+],
+"dacia-striker": [
+"Dacia",
+"Striker",
+""
+],
+"dfsk-500": [
+"DFSK",
+"500",
+"SUV"
+],
+"dfsk-e5": [
+"DFSK",
+"E5",
+"SUV"
+],
+"ds-7": [
+"DS",
+"7",
+"SUV"
+],
+"ford-capri": [
+"Ford",
+"Capri",
+"SUV"
+],
+"ford-explorer": [
+"Ford",
+"Explorer",
+"SUV"
+],
+"ford-kuga": [
+"Ford",
+"Kuga",
+""
+],
+"ford-mustang-mach-e": [
+"Ford",
+"Mustang Mach-E",
+""
+],
+"ford-puma": [
+"Ford",
+"Puma",
+"Halvkombi/sedan"
+],
+"ford-puma-gen-e": [
+"Ford",
+"Puma Gen-E",
+""
+],
+"honda-hr-v": [
+"Honda",
+"HR-V",
+""
+],
+"honda-jazz": [
+"Honda",
+"Jazz",
+"Halvkombi/sedan"
+],
+"honda-zr-v": [
+"Honda",
+"ZR-V",
+""
+],
+"hyundai-bayon": [
+"Hyundai",
+"Bayon",
+"SUV"
+],
+"hyundai-i20": [
+"Hyundai",
+"i20",
+"Småbil"
+],
+"hyundai-ioniq-3": [
+"Hyundai",
+"IONIQ 3",
+"Halvkombi/sedan"
+],
+"hyundai-ioniq-5": [
+"Hyundai",
+"IONIQ 5",
+"SUV"
+],
+"hyundai-ioniq-9": [
+"Hyundai",
+"IONIQ 9",
+"SUV"
+],
+"hyundai-kona": [
+"Hyundai",
+"Kona",
+"SUV"
+],
+"hyundai-santa-fe": [
+"Hyundai",
+"Santa Fe",
+"SUV"
+],
+"hyundai-tucson": [
+"Hyundai",
+"Tucson",
+"SUV"
+],
+"kia-ev2": [
+"Kia",
+"EV2",
+"SUV"
+],
+"kia-ev3": [
+"Kia",
+"EV3",
+"SUV"
+],
+"kia-ev4": [
+"Kia",
+"EV4",
+"Halvkombi/sedan"
+],
+"kia-ev5": [
+"Kia",
+"EV5",
+"SUV"
+],
+"kia-ev6": [
+"Kia",
+"EV6",
+""
+],
+"kia-k4": [
+"Kia",
+"K4",
+"Halvkombi/sedan"
+],
+"kia-k4-sportswagon": [
+"Kia",
+"K4 Sportswagon",
+"Kombi"
+],
+"kia-niro": [
+"Kia",
+"Niro",
+"SUV"
+],
+"kia-picanto": [
+"Kia",
+"Picanto",
+"Småbil"
+],
+"kia-seltos": [
+"Kia",
+"Seltos",
+"SUV"
+],
+"kia-sorento": [
+"Kia",
+"Sorento",
+"SUV"
+],
+"kia-sportage": [
+"Kia",
+"Sportage",
+"SUV"
+],
+"kia-stonic": [
+"Kia",
+"Stonic",
+"SUV"
+],
+"leapmotor-b05": [
+"Leapmotor",
+"B05",
+"Halvkombi/sedan"
+],
+"leapmotor-b10": [
+"Leapmotor",
+"B10",
+"SUV"
+],
+"leapmotor-c10": [
+"Leapmotor",
+"C10",
+"SUV"
+],
+"leapmotor-t03": [
+"Leapmotor",
+"T03",
+"Småbil"
+],
+"lynk-co-01": [
+"Lynk & Co",
+"01",
+"SUV"
+],
+"lynk-co-08": [
+"Lynk & Co",
+"08",
+"SUV"
+],
+"mazda-2": [
+"Mazda",
+"2",
+"Halvkombi/sedan"
+],
+"mazda-6e": [
+"Mazda",
+"6e",
+"Halvkombi/sedan"
+],
+"mazda-cx-30": [
+"Mazda",
+"CX-30",
+"SUV"
+],
+"mazda-cx-60": [
+"Mazda",
+"CX-60",
+"SUV"
+],
+"mercedes-benz-a-klass": [
+"Mercedes-Benz",
+"A-Klass",
+"Halvkombi/sedan"
+],
+"mercedes-benz-c": [
+"Mercedes-Benz",
+"C",
+""
+],
+"mercedes-benz-cla": [
+"Mercedes-Benz",
+"CLA",
+"Halvkombi/sedan"
+],
+"mercedes-benz-cla-shooting-brake": [
+"Mercedes-Benz",
+"CLA Shooting Brake",
+"Kombi"
+],
+"mercedes-benz-cle": [
+"Mercedes-Benz",
+"CLE",
+""
+],
+"mercedes-benz-e-klass": [
+"Mercedes-Benz",
+"E-Klass",
+"Halvkombi/sedan"
+],
+"mercedes-benz-eqe": [
+"Mercedes-Benz",
+"EQE",
+"Halvkombi/sedan"
+],
+"mercedes-benz-gla": [
+"Mercedes-Benz",
+"GLA",
+"SUV"
+],
+"mercedes-benz-glb": [
+"Mercedes-Benz",
+"GLB",
+"SUV"
+],
+"mercedes-benz-glc": [
+"Mercedes-Benz",
+"GLC",
+"SUV"
+],
+"mercedes-benz-gls": [
+"Mercedes-Benz",
+"GLS",
+"SUV"
+],
+"mg-4-ev-urban": [
+"MG",
+"4 EV Urban",
+"Halvkombi/sedan"
+],
+"mg-mg4": [
+"MG",
+"MG4",
+"Halvkombi/sedan"
+],
+"mg-s5": [
+"MG",
+"S5",
+"SUV"
+],
+"mg-s6": [
+"MG",
+"S6",
+""
+],
+"mini-aceman": [
+"MINI",
+"Aceman",
+"SUV"
+],
+"mini-cooper": [
+"MINI",
+"Cooper",
+"Halvkombi/sedan"
+],
+"mini-cooper-s": [
+"MINI",
+"Cooper S",
+""
+],
+"mini-countryman": [
+"MINI",
+"Countryman",
+"Halvkombi/sedan"
+],
+"mitsubishi-outlander": [
+"Mitsubishi",
+"Outlander",
+"SUV"
+],
+"nissan-ariya": [
+"Nissan",
+"Ariya",
+""
+],
+"nissan-juke": [
+"Nissan",
+"Juke",
+"SUV"
+],
+"nissan-leaf": [
+"Nissan",
+"Leaf",
+"Halvkombi/sedan"
+],
+"nissan-micra": [
+"Nissan",
+"Micra",
+"Småbil"
+],
+"nissan-qashqai": [
+"Nissan",
+"Qashqai",
+"SUV"
+],
+"nissan-x-trail": [
+"Nissan",
+"X-Trail",
+"SUV"
+],
+"opel-astra": [
+"Opel",
+"Astra",
+"Kombi"
+],
+"opel-corsa": [
+"Opel",
+"Corsa",
+"Halvkombi/sedan"
+],
+"opel-frontera": [
+"Opel",
+"Frontera",
+"SUV"
+],
+"opel-grandland": [
+"Opel",
+"Grandland",
+"SUV"
+],
+"opel-mokka": [
+"Opel",
+"Mokka",
+"SUV"
+],
+"opel-zafira": [
+"Opel",
+"Zafira",
+"SUV"
+],
+"peugeot-2008": [
+"Peugeot",
+"2008",
+"SUV"
+],
+"peugeot-208": [
+"Peugeot",
+"208",
+"Halvkombi/sedan"
+],
+"peugeot-3008": [
+"Peugeot",
+"3008",
+"SUV"
+],
+"peugeot-408": [
+"Peugeot",
+"408",
+"Halvkombi/sedan"
+],
+"peugeot-5008": [
+"Peugeot",
+"5008",
+"SUV"
+],
+"peugeot-e-2008": [
+"Peugeot",
+"e-2008",
+"SUV"
+],
+"polestar-2": [
+"Polestar",
+"2",
+"Halvkombi/sedan"
+],
+"polestar-4": [
+"Polestar",
+"4",
+"SUV"
+],
+"renault-4-e-tech": [
+"Renault",
+"4 E-Tech",
+"SUV"
+],
+"renault-5-e-tech": [
+"Renault",
+"5 E-Tech",
+"Småbil"
+],
+"renault-captur": [
+"Renault",
+"Captur",
+""
+],
+"renault-clio": [
+"Renault",
+"Clio",
+"Halvkombi/sedan"
+],
+"renault-rafale": [
+"Renault",
+"Rafale",
+"SUV"
+],
+"renault-scenic-e-tech": [
+"Renault",
+"Scenic E-Tech",
+"SUV"
+],
+"seat-arona": [
+"Seat",
+"Arona",
+"SUV"
+],
+"seat-ibiza": [
+"Seat",
+"Ibiza",
+"Småbil"
+],
+"skoda-elroq": [
+"Skoda",
+"Elroq",
+"SUV"
+],
+"skoda-enyaq": [
+"Skoda",
+"Enyaq",
+"SUV"
+],
+"skoda-enyaq-coupe": [
+"Skoda",
+"Enyaq Coupé",
+"SUV"
+],
+"skoda-epiq": [
+"Skoda",
+"Epiq",
+"SUV"
+],
+"skoda-fabia": [
+"Skoda",
+"Fabia",
+"Småbil"
+],
+"skoda-kamiq": [
+"Skoda",
+"Kamiq",
+"SUV"
+],
+"skoda-karoq": [
+"Skoda",
+"Karoq",
+"SUV"
+],
+"skoda-kodiaq": [
+"Skoda",
+"Kodiaq",
+"SUV"
+],
+"skoda-octavia": [
+"Skoda",
+"Octavia",
+"Kombi"
+],
+"skoda-octavia-combi": [
+"Skoda",
+"Octavia Combi",
+"Kombi"
+],
+"skoda-peaq": [
+"Skoda",
+"Peaq",
+"SUV"
+],
+"skoda-superb": [
+"Skoda",
+"Superb",
+"Kombi"
+],
+"skoda-superb-combi": [
+"Skoda",
+"Superb Combi",
+"Kombi"
+],
+"smart-5": [
+"Smart",
+"#5",
+""
+],
+"subaru-e-outback": [
+"Subaru",
+"E-Outback",
+""
+],
+"subaru-forester": [
+"Subaru",
+"Forester",
+"SUV"
+],
+"subaru-outback": [
+"Subaru",
+"Outback",
+"Kombi"
+],
+"subaru-uncharted": [
+"Subaru",
+"Uncharted",
+""
+],
+"suzuki-e-vitara": [
+"Suzuki",
+"e Vitara",
+"SUV"
+],
+"suzuki-swift": [
+"Suzuki",
+"Swift",
+"Halvkombi/sedan"
+],
+"suzuki-vitara": [
+"Suzuki",
+"Vitara",
+"SUV"
+],
+"tesla-model-3": [
+"Tesla",
+"Model 3",
+"Halvkombi/sedan"
+],
+"tesla-model-y": [
+"Tesla",
+"Model Y",
+"SUV"
+],
+"toyota-aygo-x": [
+"Toyota",
+"Aygo X",
+"Halvkombi/sedan"
+],
+"toyota-bz4x": [
+"Toyota",
+"bZ4X",
+"SUV"
+],
+"toyota-bz4x-touring": [
+"Toyota",
+"bZ4X Touring",
+"SUV"
+],
+"toyota-c-hr": [
+"Toyota",
+"C-HR",
+"SUV"
+],
+"toyota-c-hr-plus": [
+"Toyota",
+"C-HR+",
+"SUV"
+],
+"toyota-corolla": [
+"Toyota",
+"Corolla",
+"Kombi"
+],
+"toyota-corolla-cross": [
+"Toyota",
+"Corolla Cross",
+"SUV"
+],
+"toyota-corolla-touring-sports": [
+"Toyota",
+"Corolla Touring Sports",
+"Kombi"
+],
+"toyota-rav4": [
+"Toyota",
+"RAV4",
+"SUV"
+],
+"toyota-yaris": [
+"Toyota",
+"Yaris",
+"Småbil"
+],
+"toyota-yaris-cross": [
+"Toyota",
+"Yaris Cross",
+"SUV"
+],
+"volkswagen-golf": [
+"Volkswagen",
+"Golf",
+"Halvkombi/sedan"
+],
+"volkswagen-golf-sportscombi": [
+"Volkswagen",
+"Golf Sportscombi",
+"Kombi"
+],
+"volkswagen-id-3": [
+"Volkswagen",
+"ID.3",
+"Halvkombi/sedan"
+],
+"volkswagen-id-4": [
+"Volkswagen",
+"ID.4",
+"SUV"
+],
+"volkswagen-id-7": [
+"Volkswagen",
+"ID.7",
+"Halvkombi/sedan"
+],
+"volkswagen-id-7-tourer": [
+"Volkswagen",
+"ID.7 Tourer",
+"Kombi"
+],
+"volkswagen-id-cross": [
+"Volkswagen",
+"ID.Cross",
+"SUV"
+],
+"volkswagen-id-polo": [
+"Volkswagen",
+"ID.Polo",
+"Småbil"
+],
+"volkswagen-id-tiguan": [
+"Volkswagen",
+"ID.Tiguan",
+"SUV"
+],
+"volkswagen-passat": [
+"Volkswagen",
+"Passat",
+"Kombi"
+],
+"volkswagen-polo": [
+"Volkswagen",
+"Polo",
+"Småbil"
+],
+"volkswagen-t-cross": [
+"Volkswagen",
+"T-Cross",
+"Halvkombi/sedan"
+],
+"volkswagen-t-roc": [
+"Volkswagen",
+"T-Roc",
+"SUV"
+],
+"volkswagen-taigo": [
+"Volkswagen",
+"Taigo",
+"SUV"
+],
+"volkswagen-tayron": [
+"Volkswagen",
+"Tayron",
+"SUV"
+],
+"volkswagen-tiguan": [
+"Volkswagen",
+"Tiguan",
+"SUV"
+],
+"volvo-ec40": [
+"Volvo",
+"EC40",
+"SUV"
+],
+"volvo-es90": [
+"Volvo",
+"ES90",
+"Halvkombi/sedan"
+],
+"volvo-ex30": [
+"Volvo",
+"EX30",
+"SUV"
+],
+"volvo-ex30-cross-country": [
+"Volvo",
+"EX30 Cross Country",
+"SUV"
+],
+"volvo-ex40": [
+"Volvo",
+"EX40",
+"SUV"
+],
+"volvo-ex60": [
+"Volvo",
+"EX60",
+"SUV"
+],
+"volvo-v60": [
+"Volvo",
+"V60",
+"Kombi"
+],
+"volvo-xc60": [
+"Volvo",
+"XC60",
+"SUV"
+],
+"volvo-xc90": [
+"Volvo",
+"XC90",
+"SUV"
+],
+"xpeng-g6": [
+"XPENG",
+"G6",
+"SUV"
+],
+"xpeng-l03": [
+"XPENG",
+"L03",
+"SUV"
+]
+}

@@ -531,6 +531,16 @@ for k in sorted(MOD):
         if par not in PAR: PAR.append(par)
         JMFMED.setdefault(k, []).append(par); JMFMED.setdefault(k2, []).append(par)
 def parfil(par): return f"jamfor-{par[0]}-eller-{par[1]}.html"
+# Jämförelsesidor med FASTA adresser (21 dec 2026): bara de som fått visningar i Google Search Console byggs som egna sidor.
+# Tidigare byggdes alla PAR, som byts när priserna ändras – 275 sidor gav 3 klick på tre månader. Övriga skickas (301) till
+# jamfor-bilar.html?m=a,b med bilarna ifyllda. Lägg till par här om Search Console visar efterfrågan; ta inte bort utan skäl.
+FASTA_PAR = [p for p in [
+    ("audi-a5-avant", "volkswagen-passat"), ("kia-ev2", "renault-4-e-tech"), ("ford-capri", "volkswagen-id-4"), ("hyundai-ioniq-5", "kia-ev3"),
+    ("mercedes-benz-glb", "toyota-bz4x"), ("toyota-bz4x", "volkswagen-id-tiguan"), ("toyota-c-hr-plus", "volkswagen-id-tiguan"),
+    ("mercedes-benz-glc", "volvo-ex60"), ("hyundai-ioniq-9", "volvo-ex60"), ("hyundai-i20", "kia-picanto"), ("kia-ev2", "skoda-elroq"),
+    ("audi-q5", "renault-rafale"), ("kia-ev3", "mg-s5"), ("citroen-c4", "mercedes-benz-a-klass"), ("kia-seltos", "toyota-c-hr")] if p[0] in MOD and p[1] in MOD]
+def MFIL(m): return f"privatleasing-{slug(m)}.html"   # märkets sida
+def parlank(par): return parfil(par) if par in FASTA_PAR else f"jamfor-bilar.html?m={par[0]},{par[1]}"
 sidor = {}
 antal_bilar = sum(m["n"] for m in MARKEN.values())
 
@@ -628,6 +638,13 @@ sidor["kampanjer.html"] = sida(
     aktiv="kampanjer.html", sida_typ="kampanjer", ld=[brod_ld(("kampanjer.html", "Mest för pengarna"))])
 
 # ---------- Alla bilar ----------
+def alla_modeller_html():
+    """Alla modeller A–Ö som vanliga länkar: listan ovanför ritas i webbläsaren, så utan den här hittar Google inte modellsidorna härifrån."""
+    per = {}
+    for k, v in MOD.items(): per.setdefault(v[0]["marke"], []).append(k)
+    return '<section class="allamod"><h2>Alla modeller A–Ö</h2>' + "".join(
+        f'<h3><a href="{MFIL(m)}">{html.escape(m)}</a></h3><ul>' + "".join(f'<li><a href="privatleasing-{k}.html">{html.escape(MOD[k][0]["mnamn"])}</a> <span>från {kr(stats(MOD[k])["min"])}</span></li>' for k in sorted(per[m], key=lambda k: MOD[k][0]["mnamn"].lower())) + "</ul>"
+        for m in sorted(per, key=str.lower)) + "</section>"
 sidor["alla-bilar.html"] = sida(
     "alla-bilar.html",
     f"Jämför privatleasing på alla bilar ({antal_bilar} st) – sök och filtrera | Jämföra Privatleasing",
@@ -636,7 +653,7 @@ sidor["alla-bilar.html"] = sida(
              f"<span data-antal>{antal_bilar}</span> erbjudanden från {len(MARKEN)} märken, billigast först.",
              brod((None, "Alla bilar")))
     + f'\n  <div class="wrap" style="padding:0 16px">{KATLANKAR}</div>'
-    + lista_html("Bilar som matchar") + f'\n  <div class="wrap" style="padding:0 16px"><h2 class="ortrub">Privatleasing nära dig</h2>{ORTBLOCK}{INFOKORT}</div>',
+    + lista_html("Bilar som matchar") + f'\n  <div class="wrap" style="padding:0 16px">{alla_modeller_html()}<h2 class="ortrub">Privatleasing nära dig</h2>{ORTBLOCK}{INFOKORT}</div>',
     aktiv="alla-bilar.html", sida_typ="alla", ld=[brod_ld(("alla-bilar.html", "Alla bilar"))])
 
 # ---------- Märken ----------
@@ -768,8 +785,8 @@ sidor["jamfor-bilar.html"] = sida(
     "Jämför bilar sida vid sida – privatleasing | Jämföra Privatleasing",
     "Ställ två till fyra bilar bredvid varandra och jämför faktisk månadskostnad, totalpris, pris per mil, körsträcka och vad som ingår.",
     sidhuvud("Jämför bilar sida vid sida", "Välj två till fyra modeller. Vi ställer det billigaste erbjudandet på varje bil bredvid varandra och markerar vilken som är bäst på varje rad.", brod((None, "Jämför bilar")))
-    + '\n  <main class="wrap" style="padding: 0 16px;"><section id="sidavid"></section><details class="svfardiga"><summary>Färdiga jämförelser (' + str(len(PAR)) + ' st)</summary><div class="katlankar radbryt">'
-    + "".join(f'<a href="{parfil(p)}">{html.escape(MOD[p[0]][0]["marke"])} {html.escape(MOD[p[0]][0]["mnamn"])} eller {html.escape(MOD[p[1]][0]["marke"])} {html.escape(MOD[p[1]][0]["mnamn"])}</a>' for p in PAR) + "</div></details></main>",
+    + '\n  <main class="wrap" style="padding: 0 16px;"><section id="sidavid"></section><details class="svfardiga"><summary>Färdiga jämförelser (' + str(len(FASTA_PAR)) + ' st)</summary><div class="katlankar radbryt">'
+    + "".join(f'<a href="{parfil(p)}">{html.escape(MOD[p[0]][0]["marke"])} {html.escape(MOD[p[0]][0]["mnamn"])} eller {html.escape(MOD[p[1]][0]["marke"])} {html.escape(MOD[p[1]][0]["mnamn"])}</a>' for p in FASTA_PAR) + "</div></details></main>",
     aktiv="jamfor-bilar.html", sida_typ="jamforbilar", ld=[brod_ld(("jamfor-bilar.html", "Jämför bilar"))])
 
 # ---------- Min bästa leasing: frågor -> personlig rapport (dec 2026) ----------
@@ -1014,7 +1031,7 @@ for oslug, ort, lan, omrade in ORTSIDOR:
         ld=[brod_ld(("alla-bilar.html", "Alla bilar"), (fil, f"Privatleasing {ort}"))])
 
 # ---------- Jämförelsesidor: "X eller Y" för bilar i samma klass och prisläge ----------
-for par in PAR:
+for par in FASTA_PAR:
     a, b = (stats(MOD[k]) for k in par); A, B = a["bast"], b["bast"]
     na, nb = f'{A["marke"]} {A["mnamn"]}', f'{B["marke"]} {B["mnamn"]}'
     diff = a["min"] - b["min"]
@@ -1037,7 +1054,7 @@ for par in PAR:
              ("Erbjudanden hos oss", cell(a, b, lambda s2: (s2["n"], f'{s2["n"]} st från {s2["saljare"]} säljare'), lagre=False))]
     huvud = "".join(f'<th scope="col"><a href="privatleasing-{k}.html">{f"""<img src="bilder/{s2["bast"]["foto"]}-480.webp" alt="{html.escape(n)}" width="480" height="360" loading="lazy">""" if s2["bast"]["foto"] else ""}<span>{html.escape(s2["bast"]["marke"])}</span><b>{html.escape(s2["bast"]["mnamn"])}</b></a></th>' for k, s2, n in ((par[0], a, na), (par[1], b, nb)))
     fil = parfil(par)
-    andra = [p for k in par for p in JMFMED.get(k, []) if p != par][:6]
+    andra = [p for p in FASTA_PAR if p != par and set(p) & set(par)] + [p for p in FASTA_PAR if not set(p) & set(par)][:4]
     sidor[fil] = sida(
         fil,
         f"{na} eller {nb}? Privatleasing jämförd ({MANAD}) | Jämföra Privatleasing",
@@ -1119,7 +1136,7 @@ for key, lst in sorted(MOD.items()):
     relaterat = ""
     if JMFMED.get(key):
         relaterat += '<section class="block"><div class="wrap"><h2>Jämför ' + hel + ' med</h2><div class="katlankar">' + "".join(
-            f'<a href="{parfil(p)}">{html.escape(MOD[p[0] if p[1] == key else p[1]][0]["marke"])} {html.escape(MOD[p[0] if p[1] == key else p[1]][0]["mnamn"])}</a>' for p in JMFMED[key][:6]) + "</div></div></section>"
+            f'<a href="{parlank(p)}">{html.escape(MOD[p[0] if p[1] == key else p[1]][0]["marke"])} {html.escape(MOD[p[0] if p[1] == key else p[1]][0]["mnamn"])}</a>' for p in JMFMED[key][:6]) + "</div></div></section>"
     if lika:
         relaterat += f'<section class="block"><div class="wrap"><h2>Liknande bilar i samma prisklass</h2><div class="markegrid">{"".join(kortlank(k) for k in lika)}</div></div></section>'
     if samma:
@@ -1593,6 +1610,32 @@ def _snyckel(b): return (b["kalla"] + "|" + b["marke"]) if "hedinautomotive.se" 
 PAKET = "\n;\n".join((UT / f).read_text(encoding="utf-8") for f in ("foretag.js", "affiliate.js", "bildkalla.js", "prishistorik.js", "saljare.js")) + "\n;\n" + (HIT / "app.js").read_text(encoding="utf-8")
 (UT / "paket.js").write_text(PAKET, encoding="utf-8")
 PVER = hashlib.md5((PAKET + (HIT / "stil.css").read_text(encoding="utf-8")).encode("utf-8")).hexdigest()[:8]
+MALLDATUM = "2026-12-21"   # senaste gången sidornas innehåll gjordes om – ändra bara vid större omarbetning, så att lastmod i sajtkartan är sann
+# ---------- Modeller utan erbjudanden just nu ----------
+# Servern raderar aldrig gamla filer, så en modell som försvinner måste få en ny sida – annars ligger gamla priser kvar och Google skickar folk dit.
+# modellnamn.json fylls på vid varje bygge med märke, namn och kaross, så att sidan kan byggas även när modellen är borta.
+NAMNFIL = HIT / "modellnamn.json"
+_mnamn = json.loads(NAMNFIL.read_text(encoding="utf-8"))
+_mnamn.update({k: [v[0]["marke"], v[0]["mnamn"], KAROSS_AV.get(k) or ""] for k, v in MOD.items()})
+NAMNFIL.write_text(json.dumps(_mnamn, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+_omdir = set(re.findall(r"\^(privatleasing-[a-z0-9-]+)\\\.html\$", (UT / ".htaccess").read_text(encoding="utf-8")))
+UTGANGNA = sorted(k for k in _mnamn if k not in MOD and f"privatleasing-{k}" not in _omdir)
+for k in UTGANGNA:
+    mk, mn, kar = _mnamn[k]; hel = html.escape(f"{mk} {mn}"); fil = f"privatleasing-{k}.html"
+    sist = HIST[k][-1] if HIST.get(k) else None
+    dat = f"{int(sist[0][8:])} {['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'][int(sist[0][5:7]) - 1]} {sist[0][:4]}" if sist else ""
+    lika = sorted((q for q in MOD if kar and KAROSS_AV.get(q) == kar), key=lambda q: abs(stats(MOD[q])["min"] - (sist[1] if sist else 5000)))[:6]
+    samma = [q for q in sorted(MOD) if MOD[q][0]["marke"] == mk][:12]
+    grid = lambda ks: '<div class="markegrid">' + "".join(f'<a href="privatleasing-{q}.html"><b>{html.escape(MOD[q][0]["marke"])} {html.escape(MOD[q][0]["mnamn"])}</b><small>från {kr(stats(MOD[q])["min"])}/mån</small></a>' for q in ks) + "</div>"
+    mlank = (MFIL(mk), html.escape(mk)) if samma else (None, html.escape(mk))
+    sidor[fil] = sida(fil, f"Privatleasing {mk} {mn} – inga erbjudanden just nu | Jämföra Privatleasing",
+        f"Just nu hittar vi ingen privatleasing på {mk} {mn} hos märket eller handlarna. Se liknande bilar och andra modeller från {mk}.",
+        sidhuvud(f"Privatleasing {hel}", "Just nu finns inga erbjudanden på den här modellen.", brod(("marken.html", "Märken"), mlank, (None, html.escape(mn))))
+        + '\n  <main class="wrap jmfsida" style="padding: 0 16px;"><p class="direktsvar">Vi letar hos märket och handlarna varje dag. '
+        + (f"Senast vi hittade {hel} var {dat}, då från {kr(sist[1])}/mån i faktisk kostnad. Det priset gäller inte längre. " if sist else "") + "Dyker bilen upp igen visas erbjudandena här.</p>"
+        + (f'<h2 class="ortrub">Liknande bilar som finns nu</h2>{grid(lika)}' if lika else "") + (f'<h2 class="ortrub">Andra modeller från {html.escape(mk)}</h2>{grid(samma)}' if samma else "")
+        + '<p><a class="knapp" href="alla-bilar.html">Se alla bilar</a></p></main>', aktiv="marken.html", sida_typ="utgangen", ld=[brod_ld(("marken.html", "Märken"), (fil, f"{mk} {mn}"))])
+print(len(UTGANGNA), "modeller utan erbjudanden:", ", ".join(UTGANGNA))
 _traff = {k: 0 for k in TEXTFIX}
 for fil, text in sidor.items():
     text = text.replace("__VER__", PVER)
@@ -1602,17 +1645,20 @@ for fil, text in sidor.items():
         _i = text.index('id="fragor"'); _j = text.index("</section>", _i)
         _del = re.sub(r"<summary>(.*?)</summary>", lambda m: f'<summary><h2>{FRAGOR_RUBRIK.get(m.group(1), m.group(1))}</h2></summary>', text[_i:_j])
         text = text[:_i] + _del + text[_j:]
+    text = text.replace('href="index.html"', 'href="./"')   # en adress till startsidan
     (UT / fil).write_text(text, encoding="utf-8")
-# Jämförelsesidor som inte längre byggs (paret finns inte kvar) får en liten sida som skickar vidare till Jämför bilar,
-# så att gamla priser inte ligger kvar på servern och Google slutar visa dem.
-_stub = ('<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow">'
-         f'<link rel="canonical" href="{DOMAN}jamfor-bilar.html"><meta http-equiv="refresh" content="0; url=jamfor-bilar.html">'
-         '<title>Jämför bilar sida vid sida</title></head><body><p>Den här jämförelsen finns inte längre. '
-         '<a href="jamfor-bilar.html">Jämför bilar sida vid sida</a></p></body></html>\n')
-_gamla = [f.name for f in UT.glob("jamfor-*-eller-*.html") if f.name not in sidor]
-for _f in _gamla:
-    (UT / _f).write_text(_stub, encoding="utf-8")
-print(len(_gamla), "gamla jämförelsesidor pekar nu vidare till jamfor-bilar.html")
+# Gamla jämförelsesidor skickas vidare med 301 i .htaccess (nedan). Filerna tas bort ur paketet.
+for _f in UT.glob("jamfor-*-eller-*.html"):
+    if _f.name not in sidor: _f.unlink()
+_ht = (UT / ".htaccess").read_text(encoding="utf-8")
+_a, _b = "# >>> byggs av build.py: jämförelsesidor och startsidan", "# <<< build.py"
+_block = (_a + "\nRewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?]\nRewriteRule ^index\\.html$ https://jamforprivatleasing.se/ [R=301,L]\n"
+          + "RewriteCond %{REQUEST_URI} !^/(" + "|".join(parfil(p)[:-5] for p in FASTA_PAR) + ")\\.html$\n"
+          + "RewriteRule ^jamfor-(.+)-eller-(.+)\\.html$ https://jamforprivatleasing.se/jamfor-bilar.html?m=$1,$2 [R=301,L]\n" + _b)
+if _a in _ht: _ht = _ht[:_ht.index(_a)] + _block + _ht[_ht.index(_b) + len(_b):]
+else: _ht = _ht.replace("# Sammanslagna modellsidor:", _block + "\n\n# Sammanslagna modellsidor:", 1)
+assert _block in _ht
+(UT / ".htaccess").write_text(_ht, encoding="utf-8")
 print("Texträttningar utan träff:", [k[:50] for k, v in _traff.items() if not v])
 # for-handlare.html togs bort 8 dec 2026 (Eriks beslut) – ligger kvar på servern, så den pekar till startsidan och indexeras inte.
 (UT / "for-handlare.html").write_text('<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
@@ -1626,8 +1672,11 @@ prio = {"min-basta-leasing.html": "0.7", "index.html": "1.0", "alla-bilar.html":
 rader = []
 for fil in [f for f in sidor if f not in ("mina-sidor.html", "leasinghjalp.html")] + ovriga:
     loc = DOMAN + ("" if fil == "index.html" else fil)
+    if fil.startswith("privatleasing-") and fil[14:-5] in UTGANGNA: continue
     p = prio.get(fil, "0.8" if fil.startswith("privatleasing-") else "0.2")
-    rader.append(f"  <url><loc>{loc}</loc><lastmod>{DATUM}</lastmod><priority>{p}</priority></url>")
+    _h = HIST.get(fil[14:-5], []) if fil[14:-5] in MOD else []
+    _lm = next((_h[n][0] for n in range(len(_h) - 1, 0, -1) if _h[n][1:] != _h[n - 1][1:]), _h[0][0]) if _h else DATUM
+    rader.append(f"  <url><loc>{loc}</loc><lastmod>{max(_lm, MALLDATUM)}</lastmod><priority>{p}</priority></url>")
 (UT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rader) + "\n</urlset>\n", encoding="utf-8")
 ai_skriv_filer()   # llms.txt och manifest.json (ai-schema)
 print(len(sidor), "sidor byggda:", ", ".join(sidor))

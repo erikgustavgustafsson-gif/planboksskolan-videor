@@ -114,3 +114,9 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Modellsidan: "Vilken X vill du ha?" – drivmedel → utrustning → körsträcka i en ruta (nivåns namn ur annonsen, ordnat efter lägsta pris; påstå inte att det är utrustningsordning; "Ej angivet" för annonser utan nivå). Jämför aldrig ett prisspann mellan olika utrustningsnivåer – Erik: billigaste har ofta noll utrustning och dyraste max.
 - Stort pris på korten = faktisk kostnad (insats + avgifter utslagna), annonspriset i liten text under. Skriv ALDRIG "allt inräknat"/"alla avgifter" när `avgokand` är satt (117 av 189 modeller 21 dec) – `prisInnehall()` i app.js och `modellhuvud()` i build.py väljer rätt text.
 - Modellsidans topp byggs av `modellhuvud()`; erbjudandena ska börja inom ca 800 px i mobilen. Kategorisidor: listan först, topptabellen efter.
+
+## Google-städning (21 dec 2026)
+- **Jämförelsesidor "X eller Y":** bara `FASTA_PAR` i build.py byggs (de som fått visningar i Search Console). Alla andra adresser skickas med 301 till `jamfor-bilar.html?m=X,Y`. Reglerna mellan `# >>> byggs av build.py` och `# <<< build.py` i site/.htaccess skrivs vid varje bygge – ändra dem inte för hand.
+- **Modeller som försvinner:** build.py bygger automatiskt en sida "inga erbjudanden just nu" (namnen sparas i kalla/modellnamn.json) så att gamla priser aldrig ligger kvar. Sidorna är inte med i sajtkartan. Commita modellnamn.json.
+- **Sajtkartan:** lastmod = dagen då modellens lägsta pris eller antal erbjudanden senast ändrades (tidigast `MALLDATUM`). Sätt inte dagens datum på allt.
+- Startsidan länkas som `./` eller `/`, aldrig `index.html`.

@@ -1981,3 +1981,11 @@ html[data-tema] .sidfot .logo { display: inline-flex; align-items: center; gap: 
   html[data-tema] .car .pic { width: 82px; height: 64px; }
   html[data-tema] .car .mantal { white-space: nowrap; }
 }
+
+/* Alla modeller A–Ö (Alla bilar) */
+.allamod { margin: 36px 0 28px; }
+.allamod h3 { font-size: 16px; margin: 18px 0 4px; }
+.allamod ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 16px; }
+.allamod li { padding: 6px 0; font-size: 15px; }
+.allamod li span { display: block; font-size: 12.5px; color: var(--t-dampad); }
+html[data-tema] .jmffalt .lanklik { color: #C9D3E6; }
