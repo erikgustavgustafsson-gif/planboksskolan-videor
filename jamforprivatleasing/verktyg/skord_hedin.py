@@ -1,6 +1,6 @@
 """Hämtar alla nya bilar med privatleasingpris från Hedin Automotive (sidans egen inbäddade data).  python3 skord_hedin.py hedin.json"""
 import re, json, subprocess, sys, time, urllib.parse
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+UA = "Mozilla/5.0 (compatible; JamforaPrivatleasing-bot/1.0; +https://jamforprivatleasing.se)"
 B = "https://hedinautomotive.se/bilar/kop-bil/alla-bilar"
 def page(u):
     for f in range(3):

@@ -15,7 +15,9 @@ RewriteRule ^data(/|$) - [F,L]
 # >>> byggs av build.py: jämförelsesidor och startsidan
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
 RewriteRule ^index\.html$ https://jamforprivatleasing.se/ [R=301,L]
-RewriteCond %{REQUEST_URI} !^/(jamfor-audi-a5-avant-eller-volkswagen-passat|jamfor-kia-ev2-eller-renault-4-e-tech|jamfor-ford-capri-eller-volkswagen-id-4|jamfor-hyundai-ioniq-5-eller-kia-ev3|jamfor-mercedes-benz-glb-eller-toyota-bz4x|jamfor-toyota-bz4x-eller-volkswagen-id-tiguan|jamfor-toyota-c-hr-plus-eller-volkswagen-id-tiguan|jamfor-mercedes-benz-glc-eller-volvo-ex60|jamfor-hyundai-ioniq-9-eller-volvo-ex60|jamfor-hyundai-i20-eller-kia-picanto|jamfor-kia-ev2-eller-skoda-elroq|jamfor-audi-q5-eller-renault-rafale|jamfor-kia-ev3-eller-mg-s5|jamfor-citroen-c4-eller-mercedes-benz-a-klass|jamfor-kia-seltos-eller-toyota-c-hr)\.html$
+RewriteCond %{REQUEST_URI} !^/(jamfor-audi-a5-avant-eller-volkswagen-passat|jamfor-kia-ev2-eller-renault-4-e-tech|jamfor-ford-capri-eller-volkswagen-id-4|jamfor-hyundai-ioniq-5-eller-kia-ev3|jamfor-mercedes-benz-glb-eller-toyota-bz4x|jamfor-toyota-bz4x-eller-volkswagen-id-tiguan|jamfor-toyota-c-hr-plus-eller-volkswagen-id-tiguan|jamfor-hyundai-i20-eller-kia-picanto|jamfor-kia-ev2-eller-skoda-elroq|jamfor-audi-q5-eller-renault-rafale|jamfor-kia-ev3-eller-mg-s5|jamfor-citroen-c4-eller-mercedes-benz-a-klass|jamfor-kia-seltos-eller-toyota-c-hr)\.html$
+RewriteRule ^privatleasing-vaxjo\.html$ https://jamforprivatleasing.se/alla-bilar.html [R=302,L]
+RewriteRule ^privatleasing-karlskrona\.html$ https://jamforprivatleasing.se/alla-bilar.html [R=302,L]
 RewriteRule ^jamfor-(.+)-eller-(.+)\.html$ https://jamforprivatleasing.se/jamfor-bilar.html?m=$1,$2 [R=301,L]
 # <<< build.py
 
@@ -39,7 +41,6 @@ RewriteRule ^privatleasing-mini-cooper-s\.html$ https://jamforprivatleasing.se/p
 RewriteRule ^privatleasing-ford-puma\.html$ https://jamforprivatleasing.se/privatleasing-ford-puma-gen-e.html [R=301,L]
 RewriteRule ^privatleasing-mercedes-benz-c\.html$ https://jamforprivatleasing.se/privatleasing-mercedes-benz-c-klass.html [R=301,L]
 RewriteRule ^privatleasing-skoda-superb\.html$ https://jamforprivatleasing.se/privatleasing-skoda-superb-combi.html [R=301,L]
-RewriteRule ^privatleasing-alpine\.html$ https://jamforprivatleasing.se/privatleasing-alpine-a290.html [R=301,L]
 RewriteRule ^privatleasing-opel-corsa-e\.html$ https://jamforprivatleasing.se/privatleasing-opel-corsa.html [R=301,L]
 RewriteRule ^privatleasing-renault-scenic\.html$ https://jamforprivatleasing.se/privatleasing-renault-scenic-e-tech.html [R=301,L]
 RewriteRule ^privatleasing-peugeot-e-3008\.html$ https://jamforprivatleasing.se/privatleasing-peugeot-3008.html [R=301,L]

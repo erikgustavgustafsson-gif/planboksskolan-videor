@@ -42,7 +42,7 @@
 "audi-a6-e-tron": [
 "Audi",
 "A6 e-tron",
-"Halvkombi/sedan"
+"Kombi"
 ],
 "audi-q3": [
 "Audi",
@@ -87,6 +87,11 @@
 "bmw-i3": [
 "BMW",
 "i3",
+"Halvkombi/sedan"
+],
+"bmw-i4": [
+"BMW",
+"i4",
 "Halvkombi/sedan"
 ],
 "bmw-ix": [
@@ -173,6 +178,11 @@
 "Citroën",
 "e-C3",
 "Småbil"
+],
+"citroen-spacetourer": [
+"Citroën",
+"SpaceTourer",
+"Minibuss"
 ],
 "cupra-born": [
 "Cupra",
@@ -278,6 +288,11 @@
 "Ford",
 "Puma Gen-E",
 "SUV"
+],
+"honda-civic": [
+"Honda",
+"Civic",
+"Halvkombi/sedan"
 ],
 "honda-hr-v": [
 "Honda",
@@ -424,6 +439,11 @@
 "01",
 "SUV"
 ],
+"lynk-co-02": [
+"Lynk & Co",
+"02",
+"SUV"
+],
 "lynk-co-08": [
 "Lynk & Co",
 "08",
@@ -447,6 +467,11 @@
 "mazda-cx-60": [
 "Mazda",
 "CX-60",
+"SUV"
+],
+"mazda-cx-6e": [
+"Mazda",
+"CX-6e",
 "SUV"
 ],
 "mercedes-benz-a-klass": [
@@ -477,17 +502,22 @@
 "mercedes-benz-cle": [
 "Mercedes-Benz",
 "CLE",
-""
+"Halvkombi/sedan"
 ],
 "mercedes-benz-e-klass": [
 "Mercedes-Benz",
 "E-Klass",
-"Kombi"
+"Halvkombi/sedan"
 ],
 "mercedes-benz-eqe": [
 "Mercedes-Benz",
 "EQE",
 "Halvkombi/sedan"
+],
+"mercedes-benz-g-klass": [
+"Mercedes-Benz",
+"G-Klass",
+"SUV"
 ],
 "mercedes-benz-gla": [
 "Mercedes-Benz",
@@ -509,6 +539,11 @@
 "GLS",
 "SUV"
 ],
+"mercedes-benz-sl": [
+"Mercedes-Benz",
+"SL",
+"Halvkombi/sedan"
+],
 "mg-mg4": [
 "MG",
 "MG4",
@@ -529,6 +564,11 @@
 "Aceman",
 "SUV"
 ],
+"mini-cabrio": [
+"MINI",
+"Cabrio",
+"Småbil"
+],
 "mini-cooper": [
 "MINI",
 "Cooper",
@@ -543,6 +583,11 @@
 "MINI",
 "Countryman",
 "SUV"
+],
+"mitsubishi-colt": [
+"Mitsubishi",
+"Colt",
+"Småbil"
 ],
 "mitsubishi-outlander": [
 "Mitsubishi",
@@ -639,10 +684,20 @@
 "e-2008",
 "SUV"
 ],
+"peugeot-traveller": [
+"Peugeot",
+"Traveller",
+"Minibuss"
+],
 "polestar-2": [
 "Polestar",
 "2",
 "Halvkombi/sedan"
+],
+"polestar-3": [
+"Polestar",
+"3",
+"SUV"
 ],
 "polestar-4": [
 "Polestar",
@@ -652,7 +707,7 @@
 "renault-4-e-tech": [
 "Renault",
 "4 E-Tech",
-"SUV"
+"Småbil"
 ],
 "renault-5-e-tech": [
 "Renault",
@@ -668,6 +723,11 @@
 "Renault",
 "Clio",
 "Småbil"
+],
+"renault-megane-e-tech": [
+"Renault",
+"Megane E-Tech",
+"Halvkombi/sedan"
 ],
 "renault-rafale": [
 "Renault",
@@ -688,6 +748,11 @@
 "Seat",
 "Ibiza",
 "Småbil"
+],
+"seat-leon-sportstourer": [
+"Seat",
+"Leon Sportstourer",
+"Kombi"
 ],
 "skoda-elroq": [
 "Skoda",
@@ -732,7 +797,7 @@
 "skoda-octavia": [
 "Skoda",
 "Octavia",
-"Kombi"
+"Halvkombi/sedan"
 ],
 "skoda-octavia-combi": [
 "Skoda",
@@ -774,6 +839,11 @@
 "Outback",
 "Kombi"
 ],
+"subaru-solterra": [
+"Subaru",
+"Solterra",
+"SUV"
+],
 "subaru-uncharted": [
 "Subaru",
 "Uncharted",
@@ -782,6 +852,11 @@
 "suzuki-e-vitara": [
 "Suzuki",
 "e Vitara",
+"SUV"
+],
+"suzuki-s-cross": [
+"Suzuki",
+"S-Cross",
 "SUV"
 ],
 "suzuki-swift": [
@@ -858,6 +933,11 @@
 "Toyota",
 "Yaris Cross",
 "SUV"
+],
+"volkswagen-caddy": [
+"Volkswagen",
+"Caddy",
+"Minibuss"
 ],
 "volkswagen-golf": [
 "Volkswagen",
@@ -992,6 +1072,6 @@
 "xpeng-l03": [
 "XPENG",
 "L03",
-"SUV"
+"Halvkombi/sedan"
 ]
 }
