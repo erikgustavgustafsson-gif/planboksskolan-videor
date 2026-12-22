@@ -128,3 +128,8 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Kombi/kupé som säljaren lagt under fel modell flyttas i början av MODELLER-loopen. Karosstyp per modell: `KAROSSMODELL` (vinner över `KAROSS`). Ny modell utan karosstyp hamnar inte i någon kategori – kontrollera med `ka` i site/erbjudanden.json.
 - Likadana bilar hos samma säljare till samma pris visas som ett kort ("6 likadana bilar").
 - Byter en modell adress: lägg 301 i site/.htaccess, flytta historiken i prishistorik.json och lägg till namnet i `NAMNBYTEN` i site/bevaka.php.
+
+## Filter, adresser och säkerhet (22 dec 2026)
+- Filtren på listsidorna skrivs i adressen (`?q=&driv=&marke=&max=&mil=&rackvidd=&sort=&kaross=&lan=&visa=`), så att länkar går att dela och bakåtknappen fungerar. Sökningen (`sokTraff`) tål "id4", "ID.4", "citroen", "vw".
+- Byter en modell adress: lägg också till namnet i `BYTTNAMN` i kalla/app.js (gamla jämförelselänkar och sparade bilar). Skriver build.py "FEL I .HTACCESS" pekar en 301-regel bort från en sida som finns (slinga) eller till en som saknas – rätta före publicering.
+- `site/stil.css` byggs utan kommentarer och indrag. `site/bestall.php` är avstängd (`PA = false`) – påslagen kunde vem som helst skicka egen text från vår adress.
