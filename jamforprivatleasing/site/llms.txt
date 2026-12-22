@@ -1,6 +1,6 @@
 # Jämföra Privatleasing
 
-> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 572 erbjudanden på 190 modeller från märken och handlare, kontrollerade varje natt (senast 22 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
+> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 566 erbjudanden på 189 modeller från märken och handlare, kontrollerade varje natt (senast 22 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
 
 Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten drivs av en enskild firma i Sverige och tar inte emot beställningar – besökaren går vidare till märkets eller handlarens erbjudande. Det är alltid säljarens avtal som gäller.
 
@@ -104,9 +104,8 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [BMW 1-serie](https://jamforprivatleasing.se/privatleasing-bmw-1-serie.html): från 2 567 kr/mån, 26 erbjudanden
 - [BMW X1](https://jamforprivatleasing.se/privatleasing-bmw-x1.html): från 6 467 kr/mån, 1 erbjudanden
 - [BMW X3](https://jamforprivatleasing.se/privatleasing-bmw-x3.html): från 8 367 kr/mån, 2 erbjudanden
-- [BMW i3](https://jamforprivatleasing.se/privatleasing-bmw-i3.html): från 9 167 kr/mån, 6 erbjudanden
-- [BMW i4](https://jamforprivatleasing.se/privatleasing-bmw-i4.html): från 9 867 kr/mån, 1 erbjudanden
-- [BMW iX](https://jamforprivatleasing.se/privatleasing-bmw-ix.html): från 12 367 kr/mån, 2 erbjudanden
+- [BMW i3](https://jamforprivatleasing.se/privatleasing-bmw-i3.html): från 9 569 kr/mån, 5 erbjudanden
+- [BMW iX](https://jamforprivatleasing.se/privatleasing-bmw-ix.html): från 12 367 kr/mån, 1 erbjudanden
 - [BMW iX1](https://jamforprivatleasing.se/privatleasing-bmw-ix1.html): från 6 067 kr/mån, 3 erbjudanden
 - [BMW iX2](https://jamforprivatleasing.se/privatleasing-bmw-ix2.html): från 6 967 kr/mån, 1 erbjudanden
 - [BMW iX3](https://jamforprivatleasing.se/privatleasing-bmw-ix3.html): från 9 267 kr/mån, 2 erbjudanden
@@ -130,7 +129,7 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Dacia Bigster](https://jamforprivatleasing.se/privatleasing-dacia-bigster.html): från 5 477 kr/mån, 18 erbjudanden
 - [Dacia Duster](https://jamforprivatleasing.se/privatleasing-dacia-duster.html): från 3 077 kr/mån, 59 erbjudanden
 - [Dacia Jogger](https://jamforprivatleasing.se/privatleasing-dacia-jogger.html): från 2 877 kr/mån, 12 erbjudanden
-- [Dacia Sandero](https://jamforprivatleasing.se/privatleasing-dacia-sandero.html): från 1 977 kr/mån, 52 erbjudanden
+- [Dacia Sandero](https://jamforprivatleasing.se/privatleasing-dacia-sandero.html): från 1 977 kr/mån, 51 erbjudanden
 - [Dacia Striker](https://jamforprivatleasing.se/privatleasing-dacia-striker.html): från 4 077 kr/mån, 10 erbjudanden
 - [Ford Capri](https://jamforprivatleasing.se/privatleasing-ford-capri.html): från 5 083 kr/mån, 15 erbjudanden
 - [Ford Explorer](https://jamforprivatleasing.se/privatleasing-ford-explorer.html): från 4 429 kr/mån, 36 erbjudanden
@@ -180,8 +179,8 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Mazda CX-6e](https://jamforprivatleasing.se/privatleasing-mazda-cx-6e.html): från 6 695 kr/mån, 4 erbjudanden
 - [Mercedes-Benz A-Klass](https://jamforprivatleasing.se/privatleasing-mercedes-benz-a-klass.html): från 5 079 kr/mån, 13 erbjudanden
 - [Mercedes-Benz C-Klass](https://jamforprivatleasing.se/privatleasing-mercedes-benz-c-klass.html): från 7 079 kr/mån, 4 erbjudanden
-- [Mercedes-Benz CLA](https://jamforprivatleasing.se/privatleasing-mercedes-benz-cla.html): från 6 079 kr/mån, 6 erbjudanden
-- [Mercedes-Benz CLA Shooting Brake](https://jamforprivatleasing.se/privatleasing-mercedes-benz-cla-shooting-brake.html): från 6 079 kr/mån, 4 erbjudanden
+- [Mercedes-Benz CLA](https://jamforprivatleasing.se/privatleasing-mercedes-benz-cla.html): från 6 079 kr/mån, 5 erbjudanden
+- [Mercedes-Benz CLA Shooting Brake](https://jamforprivatleasing.se/privatleasing-mercedes-benz-cla-shooting-brake.html): från 6 079 kr/mån, 3 erbjudanden
 - [Mercedes-Benz CLE](https://jamforprivatleasing.se/privatleasing-mercedes-benz-cle.html): från 11 637 kr/mån, 3 erbjudanden
 - [Mercedes-Benz E-Klass](https://jamforprivatleasing.se/privatleasing-mercedes-benz-e-klass.html): från 8 079 kr/mån, 2 erbjudanden
 - [Mercedes-Benz EQE](https://jamforprivatleasing.se/privatleasing-mercedes-benz-eqe.html): från 6 779 kr/mån, 2 erbjudanden

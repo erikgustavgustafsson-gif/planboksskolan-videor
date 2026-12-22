@@ -1,6 +1,6 @@
 {
  "BMW": {
-  "n": 44,
+  "n": 41,
   "min": 2495,
   "mod": "1-serie",
   "driv": [
@@ -11,7 +11,7 @@
   ]
  },
  "Dacia": {
-  "n": 151,
+  "n": 150,
   "min": 1890,
   "mod": "Sandero",
   "driv": [
@@ -77,7 +77,7 @@
   ]
  },
  "Mercedes-Benz": {
-  "n": 51,
+  "n": 49,
   "min": 4995,
   "mod": "A-Klass",
   "driv": [

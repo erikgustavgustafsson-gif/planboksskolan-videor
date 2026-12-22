@@ -33,6 +33,7 @@ def kontrollera(data, bilder=ROT / "site" / "bilder"):
     v += [f"DUBBEL ANNONS: {n} st {u}" for u, n in adr.items() if n > 1]
     for b in B:
         if b["drivmedel"] not in DRIVMEDEL: v.append(f"OKÄNT DRIVMEDEL {b['drivmedel']}: {namn(b)}")
+        if re.search(r"bilweb\.se|blocket\.se|bytbil\.com|wayke\.se", b["url"] or ""): v.append(f"ANNONSPLATS, INTE SÄLJAREN: {namn(b)}")
         if not re.match(r"https://[a-z0-9.-]+\.[a-z]{2,}(/\S*)?$", b["url"] or ""): v.append(f"KONSTIG ADRESS: {namn(b)}")
         if b["slutdatum"] and b["slutdatum"] < idag: v.append(f"SLUTDATUM PASSERAT {b['slutdatum']}: {namn(b)}")
         if b["eff"] != int(b["total"] / 36 + 0.5): v.append(f"KOSTNADEN STÄMMER INTE: {namn(b)}")
@@ -40,7 +41,7 @@ def kontrollera(data, bilder=ROT / "site" / "bilder"):
         v += [f"OKÄNT DRIVMEDEL ({l}): {r['marke']} {r['namn']}" for r in data[l]["erbjudanden"] if r["drivmedel"] not in DRIVMEDEL]
     try: datum = json.loads((ROT / "kalla" / "kontrollerat.json").read_text(encoding="utf-8"))
     except Exception: datum = {}
-    for del_ in ("bilweb", "hedin", "vwfs", "ovriga"):
+    for del_ in ("direkt", "hedin", "vwfs", "ovriga"):
         d = datum.get(del_, "")
         if d < (datetime.date.today() - datetime.timedelta(days=1)).isoformat(): v.append(f"INTE KONTROLLERAT: {del_} (senast {d or 'aldrig'}) – kör kontrollen enligt CLAUDE.md steg 0–1a")
     print(f"Datakontroll: {len(B)} erbjudanden, {len(mod)} modeller, {len(v)} varningar")

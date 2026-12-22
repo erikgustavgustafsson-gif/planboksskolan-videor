@@ -102,9 +102,11 @@ J = lambda x: json.dumps(x, ensure_ascii=False)
 orter = set(re.findall(r'"([^"]+)":\s*\[\[', re.search(r"// --- BWORT START.*?// --- BWORT SLUT", app, re.S).group(0)))
 stat, rader, kort, beg, sedda, okand = collections.Counter(), [], [], [], set(), collections.Counter()
 alla = [y for f in sorted(glob.glob(MAPP + "/*/data.json")) for y in json.load(open(f, encoding="utf-8"))]
+sp = f"{KALLA}/strukna.json"; STRUKNA = json.load(open(sp)) if os.path.exists(sp) else []   # annonser som slutkontrollen funnit döda
 for y in sorted(alla, key=lambda y: (norm(y["marke"]), y["modell"], y["pris"])):
     dom = re.sub(r"^www\.", "", y["url"].split("/")[2])
     if dom not in godk and y["kalla"] not in godk: stat["ej godkänd källa"] += 1; continue
+    if any(x in y["url"] for x in STRUKNA): stat["struken i slutkontroll"] += 1; continue
     if y.get("slutdatum") and y["slutdatum"] < IDAG.isoformat(): stat["utgången"] += 1; continue
     marke = MARKE.get(norm(y["marke"]), y["marke"].strip()); rub = y.get("rubrik") or y["modell"]; mnamn = modell(marke, y["modell"], rub)
     dm = DRIV.get(norm(y.get("drivmedel"))) or ("El" if marke + "|" + mnamn in BARAEL else None)
