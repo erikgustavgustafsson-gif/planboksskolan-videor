@@ -187,7 +187,8 @@ def modellhuvud(hel, marke, namn, mfil, st, bb):
     """Modellsidans topp: bild, rubrik, lägsta pris och vad priset innehåller – så att erbjudandena syns direkt."""
     foto = bb["foto"] or next((b["foto"] for b in MOD[bb["mkey"]] if b["foto"]), "")
     bild = f'<img src="bilder/{foto}-480.webp" srcset="bilder/{foto}-480.webp 480w, bilder/{foto}-960.webp 960w" sizes="(max-width: 899px) 40vw, 420px" alt="{hel}" width="480" height="360" fetchpriority="high">' if foto else ""
-    if bb.get("avgokand"): vad = "Med insats, men annonsen anger inga avgifter – fråga handlaren." if bb["forhojd"] else "Annonsen anger inga avgifter – fråga handlaren."
+    if bb.get("insatsokand"): vad = "Annonsen säger inte om någon insats" + (" eller några avgifter" if bb.get("avgokand") else "") + " tillkommer – fråga handlaren."
+    elif bb.get("avgokand"): vad = "Med insats, men annonsen anger inga avgifter – fråga handlaren." if bb["forhojd"] else "Annonsen anger inga avgifter – fråga handlaren."
     else: vad = "Insats och avgifter inräknade."
     if bb["milokand"]: vad = "Annonsen anger inte körsträckan – fråga handlaren."
     # Finns en billigare annons som inte anger körsträckan? Visa den bredvid från-priset, men låt den aldrig bli från-priset (den går inte att jämföra).
@@ -653,7 +654,7 @@ def avtalsexempel_html():
     """Två verkliga erbjudanden där det lägre annonspriset blir dyrare när insatsen räknas in. Tomt om datan inte har något sådant par."""
     k = [b for b in BILAR if not b["milokand"] and not b.get("avgokand") and b["mil"] == 1000]
     for a in sorted((b for b in k if b["forhojd"]), key=lambda b: b["manad"]):
-        q = [b for b in k if not b["forhojd"] and b["manad"] > a["manad"] and b["eff"] < a["eff"] and b["kaross"] == a["kaross"]]
+        q = [b for b in k if not b["forhojd"] and not b.get("insatsokand") and b["manad"] > a["manad"] and b["eff"] < a["eff"] and b["kaross"] == a["kaross"]]
         if not q: continue
         c = min(q, key=lambda b: (a["manad"] - b["manad"], b["eff"]))
         def rad(b): return (f'<tr><td><a href="privatleasing-{b["mkey"]}.html">{html.escape(helnamn(b["marke"], b["mnamn"]))}</a></td><td>{_nb(kr(b["manad"]))}</td>'
@@ -823,7 +824,7 @@ def marke_fakta(marke, bilar):
     dr = {d: u for d, u in dr.items() if billigast(u)}
     if len(dr) > 1:
         fr.append((f"Vilken {marke} är billigast per drivmedel?", "; ".join(f"{d}: {billigast(u)}" for d, u in dr.items()) + "." + nu))
-    utan = [b for b in bilar if not b["forhojd"]]
+    utan = [b for b in bilar if not b["forhojd"] and not b.get("insatsokand")]
     if billigast(utan):
         fr.append((f"Kan man privatleasa {marke} utan insats?", (f"Ja, alla {len(bilar)} erbjudanden vi hittar är utan insats." if len(utan) == len(bilar) and len(bilar) > 1 else f"Ja. {len(utan)} av {len(bilar)} erbjudanden har ingen insats. Billigast av dem är {billigast(utan)}.") + nu))
     p15 = sorted(((pris_med_mil(b, 1500), i, b) for i, b in enumerate(bilar) if pris_med_mil(b, 1500) is not None))
@@ -1584,7 +1585,7 @@ K_START = ("Vid start", lambda v, b: _nb(kr(b["start"] + b["forhojd"])))
 K_BIL = ("Bil", lambda v, b: _bilcell(b))
 
 # 1. Privatleasing utan kontantinsats
-_ui = [(b["eff"], b) for b in BILAR if not b["forhojd"] and not b["milokand"]]
+_ui = [(b["eff"], b) for b in BILAR if not b["forhojd"] and not b.get("insatsokand") and not b["milokand"]]
 _ui0 = [(v, b) for v, b in _ui if not b["start"]]
 if _ui:
     _uim, _ui0m = _per_modell(_ui), _per_modell(_ui0)
@@ -1735,16 +1736,16 @@ _fast = [(b["eff"], b) for b in BILAR if b.get("avgtyp") == "f"]
 _rorl = [(b["eff"], b) for b in BILAR if b.get("avgtyp") == "r"]
 _kand_avg = len(_fast) + len(_rorl)
 _andel_kand = round(_kand_avg / len(BILAR) * 100) if BILAR else 0
-if _fast or _rorl:
+if True:   # sidan är en guide och byggs även när inga annonser anger avgiftstyp
     _fm = _per_modell(_fast); _rm = _per_modell(_rorl)
     _fb = _fm[0] if _fm else None
     _tema("privatleasing-fast-manadskostnad.html",
         (f"Privatleasing med fast månadskostnad – från {kr(_fb[0])}/mån ({MANAD})" if _fb else f"Fast eller rörlig månadskostnad vid privatleasing ({MANAD})"),
-        f"Kan månadskostnaden höjas under avtalet? {_t(len(_fast))} privatleasingerbjudanden där annonsen säger att avgiften är fast" + (f", billigast {_fb[1]['marke']} {_fb[1]['mnamn']} från {kr(_fb[0])}/mån" if _fb else "") + f". Så skiljer sig fast och rörlig avgift. Kontrollerat {KONTROLL}.",
+        f"Kan månadskostnaden höjas under avtalet? Så skiljer sig fast och rörlig avgift, och det här ska du fråga säljaren." if not _kand_avg else f"Kan månadskostnaden höjas under avtalet? {_t(len(_fast))} privatleasingerbjudanden där annonsen säger att avgiften är fast" + (f", billigast {_fb[1]['marke']} {_fb[1]['mnamn']} från {kr(_fb[0])}/mån" if _fb else "") + f". Så skiljer sig fast och rörlig avgift. Kontrollerat {KONTROLL}.",
         "Fast eller rörlig månadskostnad vid privatleasing?",
-        "Med rörlig avgift kan leasingbolaget höja månadskostnaden under avtalet, till exempel om räntan stiger. Med fast avgift vet du vad du betalar i 36 månader. Här är bilarna där annonsen säger vad som gäller.",
+        "Med rörlig avgift kan leasingbolaget höja månadskostnaden under avtalet, till exempel om räntan stiger. Med fast avgift vet du vad du betalar i 36 månader." + (" Här är bilarna där annonsen säger vad som gäller." if _kand_avg else ""),
         "Fast eller rörlig avgift",
-        f'<p class="direktsvar"><b>De flesta annonser säger inte om avgiften är fast eller rörlig.</b> Bara {_t(_kand_avg)} av {_t(len(BILAR))} erbjudanden ({_andel_kand} %) anger det: {_t(len(_fast))} med fast och {len(_rorl)} med rörlig avgift. '
+        f'<p class="direktsvar"><b>De flesta annonser säger inte om avgiften är fast eller rörlig.</b> Fråga säljaren och be om att få det skriftligt i avtalet.</p>' if not _kand_avg else f'<p class="direktsvar"><b>De flesta annonser säger inte om avgiften är fast eller rörlig.</b> Bara {_t(_kand_avg)} av {_t(len(BILAR))} erbjudanden ({_andel_kand} %) anger det: {_t(len(_fast))} med fast och {len(_rorl)} med rörlig avgift. '
         f'För alla andra: fråga säljaren och be om att få det skriftligt i avtalet. Kontrollerat {KONTROLL}.</p>'
         + (f'<section class="topp10"><h2>Fast avgift enligt annonsen ({len(_fm)} modeller)</h2>{_tabell(_fm, [K_BIL, K_SALJ, ("Mil/år", lambda v, b: _milcell(b)), K_EFF])}</section>' if _fm else "")
         + (f'<section class="topp10"><h2>Rörlig avgift enligt annonsen ({len(_rm)} modeller)</h2><p>Här kan månadskostnaden höjas under avtalet. Be om ett räkneexempel innan du skriver på.</p>{_tabell(_rm, [K_BIL, K_SALJ, ("Mil/år", lambda v, b: _milcell(b)), K_EFF])}</section>' if _rm else ""),
@@ -1846,7 +1847,7 @@ except ImportError:
 # Namn, drivmedel och bild sätts av dump.js med samma regler som för de nya bilarna.
 BEG = DATA["begagnat"]
 def _beg_kort(r):
-    eff = int(r["manad"] + r["insats"] / r["manader"] + 0.5)
+    eff = int(r["manad"] + (r["insats"] or 0) / r["manader"] + 0.5)
     namn = helnamn(r["marke"], r["modell"])
     version = re.sub("^" + re.escape(r["modell"]) + r"\s*", "", r["namn"], flags=re.I)
     bild = (f'<img src="bilder/{r["foto"]}-480.webp" alt="{html.escape(namn)}" width="480" height="360" loading="lazy" decoding="async">'
@@ -1855,7 +1856,7 @@ def _beg_kort(r):
              "Ny bil" if "villkor" in r else f'{r["matare"]:,} mil på mätaren'.replace(",", " ") if r["matare"] is not None else "Mätarställning: fråga handlaren",
              r["drivmedel"] + (" (mildhybrid)" if r["mild"] else ""), f'{r["manader"]} månaders avtal',
              f'{r["mil"]:,} mil/år ingår'.replace(",", " ") if r["mil"] else "Körsträcka: fråga handlaren"]
-    insats = f'<span class="beginsats">+ {kr(r["insats"])} i insats</span>' if r["insats"] else '<span class="beginsats">Ingen insats</span>'
+    insats = f'<span class="beginsats">+ {kr(r["insats"])} i insats</span>' if r["insats"] else '<span class="beginsats">Insats: fråga handlaren</span>' if r["insats"] is None else '<span class="beginsats">Ingen insats</span>'
     plats = html.escape(r["saljare"]) + (f', {html.escape(r["ort"])}' if r["ort"] and r["ort"] not in r["saljare"] else "")
     return f"""      <li class="begkort" data-manader="{r['manader']}">
         <div class="begbild">{bild}</div>
@@ -2056,6 +2057,8 @@ _ht = (UT / ".htaccess").read_text(encoding="utf-8")
 _a, _b = "# >>> byggs av build.py: jämförelsesidor och startsidan", "# <<< build.py"
 _block = (_a + "\nRewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?]\nRewriteRule ^index\\.html$ https://jamforprivatleasing.se/ [R=301,L]\n"
           + "RewriteCond %{REQUEST_URI} !^/(" + "|".join(parfil(p)[:-5] for p in FASTA_PAR) + ")\\.html$\n"
+          # Ortssidor med för få bilar just nu: tillfällig hänvisning (302), eftersom sidan kan komma tillbaka
+          + "".join(f"RewriteRule ^privatleasing-{o[0]}\\.html$ https://jamforprivatleasing.se/alla-bilar.html [R=302,L]\n" for o in ORTSIDOR if f"privatleasing-{o[0]}.html" not in sidor)
           + "RewriteRule ^jamfor-(.+)-eller-(.+)\\.html$ https://jamforprivatleasing.se/jamfor-bilar.html?m=$1,$2 [R=301,L]\n" + _b)
 if _a in _ht: _ht = _ht[:_ht.index(_a)] + _block + _ht[_ht.index(_b) + len(_b):]
 else: _ht = _ht.replace("# Sammanslagna modellsidor:", _block + "\n\n# Sammanslagna modellsidor:", 1)
@@ -2070,6 +2073,8 @@ print("Texträttningar utan träff:", [k[:50] for k, v in _traff.items() if not 
     '<link rel="canonical" href="' + DOMAN + '"><meta http-equiv="refresh" content="0; url=index.html"><title>Jämföra Privatleasing</title></head>'
     '<body><p><a href="index.html">Till Jämföra Privatleasing</a></p></body></html>\n', encoding="utf-8")
 # En html-sida i site/ som bygget inte skriver ligger kvar med gamla priser
+for _o in ORTSIDOR:
+    if f"privatleasing-{_o[0]}.html" not in sidor: (UT / f"privatleasing-{_o[0]}.html").unlink(missing_ok=True)
 _kvar = [f.name for f in UT.glob("*.html") if f.name not in sidor and f.name not in ("for-handlare.html", "basta-privatleasing.html") and not f.name.startswith("google") and f.name[:-5] not in _omdir]
 if _kvar: print("GAMLA SIDOR SOM INTE BYGGS LÄNGRE (rätta eller lägg 301):", ", ".join(_kvar))
 # stil.css utan kommentarer och indrag (mindre att hämta); källan i kalla/ är oförändrad
