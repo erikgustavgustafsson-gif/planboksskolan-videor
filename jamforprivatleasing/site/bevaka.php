@@ -14,6 +14,8 @@ const MAX_PER_TIMME = 60;      // nya bevakningar per timme för hela sidan (sky
 const MAX_PER_ADRESS = 10;     // bevakningar per e-postadress
 
 $mapp = __DIR__ . '/data';
+$plus_pa = !empty((json_decode((string)@file_get_contents($mapp . '/plus-inst.json'), true) ?: [])['pa']);
+define('GRATIS', $plus_pa ? 1 : MAX_PER_ADRESS);   // när Prisbevakning Plus är påslagen är en ny bevakning gratis, gamla påverkas inte
 if (!is_dir($mapp)) { @mkdir($mapp, 0750, true); @file_put_contents($mapp . '/.htaccess', "Require all denied\nDeny from all\n"); }
 $fil = $mapp . '/bevakning.json';
 
@@ -115,11 +117,12 @@ $res = med_data($fil, function (&$d) use ($ny) {
   if ($d['timme'][$h] > MAX_PER_TIMME) return 'full';
   $egna = array_filter($d['bev'], fn($x) => $x['epost'] === $ny['epost']);
   foreach ($egna as $x) if ($x['mkey'] === $ny['mkey']) return $x['ok'] ? 'finns' : 'vantar';
-  if (count($egna) >= MAX_PER_ADRESS) return 'max';
+  if (count($egna) >= GRATIS) return 'max';
   $d['bev'][] = $ny; return 'ny';
 });
 if ($res === null) svar(false, 'Det gick inte att spara bevakningen just nu. Försök igen om en stund.');
 if ($res === 'full') svar(false, 'Många bevakar just nu. Försök igen om en stund.');
+if ($res === 'max' && $plus_pa) svar(false, 'En bevakning per e-postadress är gratis. Vill du bevaka fler bilar och se prishistoriken? Det kostar 49 kr för 12 månader: jamforprivatleasing.se/plus.php');
 if ($res === 'max') svar(false, 'Du har redan ' . MAX_PER_ADRESS . ' bevakningar. Avsluta någon via länken i ett av våra mejl.');
 if ($res === 'ny') {
   $GLOBALS['avkod'] = $ny['av'];

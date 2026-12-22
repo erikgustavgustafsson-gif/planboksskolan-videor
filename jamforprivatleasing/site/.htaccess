@@ -11,6 +11,7 @@ RewriteRule ^(.*)$ https://jamforprivatleasing.se/$1 [R=301,L]
 
 # Kontouppgifter och statistik ligger i data/ – aldrig åtkomligt utifrån
 RewriteRule ^data(/|$) - [F,L]
+RewriteRule ^prishistorik-lang\.json$ - [F,L]
 
 # >>> byggs av build.py: jämförelsesidor och startsidan
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
