@@ -37,7 +37,7 @@
   ]
  },
  "Hyundai": {
-  "n": 254,
+  "n": 253,
   "min": 2395,
   "mod": "i20",
   "driv": [
@@ -59,7 +59,7 @@
   ]
  },
  "MG": {
-  "n": 39,
+  "n": 38,
   "min": 2995,
   "mod": "MG4",
   "driv": [
@@ -96,7 +96,7 @@
   ]
  },
  "Renault": {
-  "n": 95,
+  "n": 94,
   "min": 3490,
   "mod": "5 E-Tech",
   "driv": [
@@ -123,7 +123,7 @@
   ]
  },
  "Audi": {
-  "n": 133,
+  "n": 134,
   "min": 2795,
   "mod": "A3 Sportback",
   "driv": [
@@ -134,7 +134,7 @@
   ]
  },
  "BYD": {
-  "n": 40,
+  "n": 39,
   "min": 3290,
   "mod": "Dolphin G",
   "driv": [
@@ -154,8 +154,8 @@
   ]
  },
  "Cupra": {
-  "n": 45,
-  "min": 2495,
+  "n": 46,
+  "min": 2745,
   "mod": "Formentor",
   "driv": [
    "El",
@@ -198,14 +198,13 @@
   ]
  },
  "Mazda": {
-  "n": 4,
+  "n": 3,
   "min": 8344,
   "mod": "CX-60",
   "driv": [
    "Hybrid",
    "Bensin",
-   "Laddhybrid",
-   "El"
+   "Laddhybrid"
   ]
  },
  "Mitsubishi": {
@@ -287,7 +286,7 @@
   ]
  },
  "Volkswagen": {
-  "n": 220,
+  "n": 218,
   "min": 2395,
   "mod": "T-Roc",
   "driv": [
@@ -297,8 +296,8 @@
   ]
  },
  "Volvo": {
-  "n": 66,
-  "min": 3790,
+  "n": 64,
+  "min": 3695,
   "mod": "EX30",
   "driv": [
    "El",

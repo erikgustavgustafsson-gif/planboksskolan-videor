@@ -38,6 +38,11 @@ def kontrollera(data, bilder=ROT / "site" / "bilder"):
         if b["eff"] != int(b["total"] / 36 + 0.5): v.append(f"KOSTNADEN STÄMMER INTE: {namn(b)}")
     for l in ("korttid", "begagnat"):
         v += [f"OKÄNT DRIVMEDEL ({l}): {r['marke']} {r['namn']}" for r in data[l]["erbjudanden"] if r["drivmedel"] not in DRIVMEDEL]
+    try: datum = json.loads((ROT / "kalla" / "kontrollerat.json").read_text(encoding="utf-8"))
+    except Exception: datum = {}
+    for del_ in ("bilweb", "hedin", "vwfs", "ovriga"):
+        d = datum.get(del_, "")
+        if d < (datetime.date.today() - datetime.timedelta(days=1)).isoformat(): v.append(f"INTE KONTROLLERAT: {del_} (senast {d or 'aldrig'}) – kör kontrollen enligt CLAUDE.md steg 0–1a")
     print(f"Datakontroll: {len(B)} erbjudanden, {len(mod)} modeller, {len(v)} varningar")
     for x in v: print("  VARNING", x)
     return v
