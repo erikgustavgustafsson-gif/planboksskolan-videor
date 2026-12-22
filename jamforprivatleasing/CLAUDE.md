@@ -140,3 +140,10 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Filtren på listsidorna skrivs i adressen (`?q=&driv=&marke=&max=&mil=&rackvidd=&sort=&kaross=&lan=&visa=`), så att länkar går att dela och bakåtknappen fungerar. Sökningen (`sokTraff`) tål "id4", "ID.4", "citroen", "vw".
 - Byter en modell adress: lägg också till namnet i `BYTTNAMN` i kalla/app.js (gamla jämförelselänkar och sparade bilar). Skriver build.py "FEL I .HTACCESS" pekar en 301-regel bort från en sida som finns (slinga) eller till en som saknas – rätta före publicering.
 - `site/stil.css` byggs utan kommentarer och indrag. `site/bestall.php` är avstängd (`PA = false`) – påslagen kunde vem som helst skicka egen text från vår adress.
+
+## Synlighet och prisindex (22 dec 2026)
+- **Privatleasingindex** ligger på `prisandringar.html` (+ `privatleasingindex.csv`). `kalla/prisindex.json` fylls på vid varje bygge och ska alltid committas. Gamla dagar räknas aldrig om; radera aldrig filen. Bara modeller som finns båda dagarna jämförs, så nya källor flyttar inte indexet. Ändra inte starten (14 nov 2026 = 100).
+- Nya sidor: `forsta-forhojd-hyra.html`, `privatleasing-2000-mil.html` (2 000 och 3 000 mil, bara säljarens egna priser) och `privatleasing-sedan.html` (`SEDANER` i build.py – lägg till nya sedanmodeller där).
+- Märkessidorna har tabell över alla modeller och frågor i html:en (`marke_fakta()`). Svar om SUV, 7 säten, fyrhjulsdrift och drivmedel byggs av `urval_faq()`. Dela inte in SUV:ar i kompakt/mellan/stor utan en källa för bilarnas mått.
+- `billigast()` skriver själv ut när annonsen saknar avgifter. FAQPage på `fragor.html` byggs av den synliga texten.
+- `sida()` kortar långa titlar och beskrivningar. `robots.txt` släpper in sökmotorer och AI-tjänster – ta inte bort det.
