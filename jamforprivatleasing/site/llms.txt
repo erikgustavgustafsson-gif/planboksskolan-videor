@@ -1,10 +1,10 @@
 # Jämföra Privatleasing
 
-> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 504 erbjudanden på 184 modeller från märken och handlare, kontrollerade varje natt (senast 21 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
+> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 480 erbjudanden på 184 modeller från märken och handlare, kontrollerade varje natt (senast 22 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
 
 Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten drivs av en enskild firma i Sverige och tar inte emot beställningar – besökaren går vidare till märkets eller handlarens erbjudande. Det är alltid säljarens avtal som gäller.
 
-## Snabba svar (21 dec 2026, faktisk kostnad på 36 månader)
+## Snabba svar (22 dec 2026, faktisk kostnad på 36 månader)
 - Billigaste privatleasingen: Dacia Sandero för 2 077 kr/mån hos Hedin Automotive Kista
 - Billigaste elbilen: Skoda Epiq för 2 795 kr/mån hos Börjessons Bil i Alingsås (annonsen anger inga avgifter)
 - Billigaste laddhybriden: BYD Dolphin G för 3 290 kr/mån hos Bendt Bil AB (annonsen anger inga avgifter)
@@ -88,13 +88,13 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Privatleasing Volvo](https://jamforprivatleasing.se/privatleasing-volvo.html)
 - [Privatleasing XPENG](https://jamforprivatleasing.se/privatleasing-xpeng.html)
 
-## Modeller (lägsta faktiska kostnad, 21 dec 2026)
+## Modeller (lägsta faktiska kostnad, 22 dec 2026)
 - [Audi A2 e-tron](https://jamforprivatleasing.se/privatleasing-audi-a2-e-tron.html): från 4 667 kr/mån, 13 erbjudanden
 - [Audi A3 Sedan](https://jamforprivatleasing.se/privatleasing-audi-a3-sedan.html): från 2 895 kr/mån, 5 erbjudanden
 - [Audi A3 Sportback](https://jamforprivatleasing.se/privatleasing-audi-a3-sportback.html): från 2 795 kr/mån, 18 erbjudanden
 - [Audi A5](https://jamforprivatleasing.se/privatleasing-audi-a5.html): från 4 395 kr/mån, 11 erbjudanden
 - [Audi A5 Avant](https://jamforprivatleasing.se/privatleasing-audi-a5-avant.html): från 4 395 kr/mån, 18 erbjudanden
-- [Audi A6](https://jamforprivatleasing.se/privatleasing-audi-a6.html): från 6 995 kr/mån, 5 erbjudanden
+- [Audi A6](https://jamforprivatleasing.se/privatleasing-audi-a6.html): från 6 995 kr/mån, 4 erbjudanden
 - [Audi A6 Allroad](https://jamforprivatleasing.se/privatleasing-audi-a6-allroad.html): från 8 995 kr/mån, 3 erbjudanden
 - [Audi A6 e-tron](https://jamforprivatleasing.se/privatleasing-audi-a6-e-tron.html): från 10 295 kr/mån, 6 erbjudanden
 - [Audi Q3](https://jamforprivatleasing.se/privatleasing-audi-q3.html): från 4 895 kr/mån, 3 erbjudanden
@@ -121,7 +121,7 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Citroën C4](https://jamforprivatleasing.se/privatleasing-citroen-c4.html): från 2 877 kr/mån, 13 erbjudanden
 - [Citroën C5 Aircross](https://jamforprivatleasing.se/privatleasing-citroen-c5-aircross.html): från 3 077 kr/mån, 41 erbjudanden
 - [Citroën e-C3](https://jamforprivatleasing.se/privatleasing-citroen-e-c3.html): från 3 477 kr/mån, 11 erbjudanden
-- [Cupra Born](https://jamforprivatleasing.se/privatleasing-cupra-born.html): från 4 151 kr/mån, 6 erbjudanden
+- [Cupra Born](https://jamforprivatleasing.se/privatleasing-cupra-born.html): från 4 151 kr/mån, 5 erbjudanden
 - [Cupra Formentor](https://jamforprivatleasing.se/privatleasing-cupra-formentor.html): från 2 773 kr/mån, 12 erbjudanden
 - [Cupra Leon](https://jamforprivatleasing.se/privatleasing-cupra-leon.html): från 4 215 kr/mån, 2 erbjudanden
 - [Cupra Leon Sportstourer](https://jamforprivatleasing.se/privatleasing-cupra-leon-sportstourer.html): från 3 649 kr/mån, 8 erbjudanden
@@ -152,26 +152,26 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Hyundai Santa Fe](https://jamforprivatleasing.se/privatleasing-hyundai-santa-fe.html): från 6 082 kr/mån, 32 erbjudanden
 - [Hyundai Tucson](https://jamforprivatleasing.se/privatleasing-hyundai-tucson.html): från 3 495 kr/mån, 56 erbjudanden
 - [Hyundai i20](https://jamforprivatleasing.se/privatleasing-hyundai-i20.html): från 2 483 kr/mån, 20 erbjudanden
-- [Kia EV2](https://jamforprivatleasing.se/privatleasing-kia-ev2.html): från 3 452 kr/mån, 81 erbjudanden
-- [Kia EV3](https://jamforprivatleasing.se/privatleasing-kia-ev3.html): från 4 456 kr/mån, 74 erbjudanden
-- [Kia EV4](https://jamforprivatleasing.se/privatleasing-kia-ev4.html): från 5 082 kr/mån, 5 erbjudanden
-- [Kia EV5](https://jamforprivatleasing.se/privatleasing-kia-ev5.html): från 6 570 kr/mån, 30 erbjudanden
+- [Kia EV2](https://jamforprivatleasing.se/privatleasing-kia-ev2.html): från 3 452 kr/mån, 75 erbjudanden
+- [Kia EV3](https://jamforprivatleasing.se/privatleasing-kia-ev3.html): från 4 456 kr/mån, 71 erbjudanden
+- [Kia EV4](https://jamforprivatleasing.se/privatleasing-kia-ev4.html): från 5 082 kr/mån, 4 erbjudanden
+- [Kia EV5](https://jamforprivatleasing.se/privatleasing-kia-ev5.html): från 6 570 kr/mån, 27 erbjudanden
 - [Kia EV6](https://jamforprivatleasing.se/privatleasing-kia-ev6.html): från 9 682 kr/mån, 1 erbjudanden
 - [Kia K4](https://jamforprivatleasing.se/privatleasing-kia-k4.html): från 3 682 kr/mån, 10 erbjudanden
-- [Kia K4 Sportswagon](https://jamforprivatleasing.se/privatleasing-kia-k4-sportswagon.html): från 3 552 kr/mån, 51 erbjudanden
+- [Kia K4 Sportswagon](https://jamforprivatleasing.se/privatleasing-kia-k4-sportswagon.html): från 3 552 kr/mån, 48 erbjudanden
 - [Kia Niro](https://jamforprivatleasing.se/privatleasing-kia-niro.html): från 4 890 kr/mån, 2 erbjudanden
-- [Kia Picanto](https://jamforprivatleasing.se/privatleasing-kia-picanto.html): från 2 995 kr/mån, 17 erbjudanden
+- [Kia Picanto](https://jamforprivatleasing.se/privatleasing-kia-picanto.html): från 2 995 kr/mån, 16 erbjudanden
 - [Kia Seltos](https://jamforprivatleasing.se/privatleasing-kia-seltos.html): från 3 870 kr/mån, 27 erbjudanden
 - [Kia Sorento](https://jamforprivatleasing.se/privatleasing-kia-sorento.html): från 7 920 kr/mån, 8 erbjudanden
 - [Kia Sportage](https://jamforprivatleasing.se/privatleasing-kia-sportage.html): från 4 695 kr/mån, 49 erbjudanden
-- [Kia Stonic](https://jamforprivatleasing.se/privatleasing-kia-stonic.html): från 3 295 kr/mån, 17 erbjudanden
+- [Kia Stonic](https://jamforprivatleasing.se/privatleasing-kia-stonic.html): från 3 295 kr/mån, 16 erbjudanden
 - [Leapmotor B05](https://jamforprivatleasing.se/privatleasing-leapmotor-b05.html): från 4 899 kr/mån, 13 erbjudanden
 - [Leapmotor B10](https://jamforprivatleasing.se/privatleasing-leapmotor-b10.html): från 4 499 kr/mån, 16 erbjudanden
 - [Leapmotor C10](https://jamforprivatleasing.se/privatleasing-leapmotor-c10.html): från 4 799 kr/mån, 42 erbjudanden
 - [Leapmotor T03](https://jamforprivatleasing.se/privatleasing-leapmotor-t03.html): från 3 199 kr/mån, 14 erbjudanden
 - [Lynk & Co 01](https://jamforprivatleasing.se/privatleasing-lynk-co-01.html): från 4 895 kr/mån, 1 erbjudanden
 - [MG MG4](https://jamforprivatleasing.se/privatleasing-mg-mg4.html): från 2 995 kr/mån, 21 erbjudanden
-- [MG S5](https://jamforprivatleasing.se/privatleasing-mg-s5.html): från 4 295 kr/mån, 9 erbjudanden
+- [MG S5](https://jamforprivatleasing.se/privatleasing-mg-s5.html): från 4 382 kr/mån, 6 erbjudanden
 - [MG S6](https://jamforprivatleasing.se/privatleasing-mg-s6.html): från 6 995 kr/mån, 12 erbjudanden
 - [MINI Aceman](https://jamforprivatleasing.se/privatleasing-mini-aceman.html): från 4 795 kr/mån, 2 erbjudanden
 - [MINI Cooper](https://jamforprivatleasing.se/privatleasing-mini-cooper.html): från 2 995 kr/mån, 11 erbjudanden
@@ -209,7 +209,7 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Peugeot 5008](https://jamforprivatleasing.se/privatleasing-peugeot-5008.html): från 3 299 kr/mån, 91 erbjudanden
 - [Peugeot e-2008](https://jamforprivatleasing.se/privatleasing-peugeot-e-2008.html): från 3 899 kr/mån, 21 erbjudanden
 - [Polestar 4](https://jamforprivatleasing.se/privatleasing-polestar-4.html): från 6 995 kr/mån, 8 erbjudanden
-- [Renault 4 E-Tech](https://jamforprivatleasing.se/privatleasing-renault-4-e-tech.html): från 3 877 kr/mån, 27 erbjudanden
+- [Renault 4 E-Tech](https://jamforprivatleasing.se/privatleasing-renault-4-e-tech.html): från 3 877 kr/mån, 26 erbjudanden
 - [Renault 5 E-Tech](https://jamforprivatleasing.se/privatleasing-renault-5-e-tech.html): från 3 577 kr/mån, 33 erbjudanden
 - [Renault Captur](https://jamforprivatleasing.se/privatleasing-renault-captur.html): från 4 477 kr/mån, 3 erbjudanden
 - [Renault Clio](https://jamforprivatleasing.se/privatleasing-renault-clio.html): från 4 077 kr/mån, 10 erbjudanden
