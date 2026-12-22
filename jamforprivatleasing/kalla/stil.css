@@ -2054,7 +2054,7 @@ main details:not([class]) > summary { min-height: 40px; box-sizing: border-box; 
 /* Privatleasingindex (prisandringar.html) */
 .indexfig { margin: 16px 0; padding: 14px 12px 10px; background: var(--index-yta, #FFFFFF); border: 1px solid var(--index-kant, #D5DBE3); border-radius: 12px; }
 .indexfig figcaption { font-size: 13px; color: var(--index-text, #4A5768); }
-.topptab.utannr td:first-child { width: auto; min-width: 104px; color: var(--text); }
+.topptab.utannr td:first-child { width: auto; min-width: 104px; color: var(--t-text); }
 .indexfig { max-width: 720px; }
 .indexsvg { display: block; width: 100%; height: auto; }
 .indexsvg text { font: 13px Inter, sans-serif; fill: var(--index-text, #4A5768); }
