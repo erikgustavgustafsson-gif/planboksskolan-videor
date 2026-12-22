@@ -3997,12 +3997,13 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       if (summary) summary.innerHTML = `<p class="antalrad">${modellRader.length ? `<b>${modellRader.length}</b> ${modellRader.length === 1 ? "modell" : "modeller"} · ${sortTxt}` : "<b>0</b> modeller"}${aktiva.length ? ` · filter: ${aktiva.join(", ")} <button type="button" class="lanklik" data-rensafilter>Rensa filter</button>` : ""}${rv && modellRader.length ? `<br>Bara elbilar där annonsen anger räckvidd (WLTP) är med.` : ""}</p>`;
 
       // 5) Bygg ett kort per bil
+      const visaN = modellRader.length - antalVisas <= 3 ? modellRader.length : antalVisas;   // en till tre sista visas direkt i stället för bakom en knapp
       if (visaMer) {
-        const kvar = modellRader.length - antalVisas;
+        const kvar = modellRader.length - visaN;
         visaMer.hidden = kvar <= 0;
         visaMer.textContent = `Visa fler modeller (${kvar} till)`;
       }
-      lista.innerHTML = modellRader.slice(0, antalVisas).map((b, i) => {
+      lista.innerHTML = modellRader.slice(0, visaN).map((b, i) => {
         const bt = betyg(b.andel);
         const visaRank = s !== "marke" && !b.milokand && (s === "andel" ? b.andel != null : b.total != null);
         const ms = MODELLER[b.mkey] ? modellSammanfattning(b.mkey) : null;
@@ -4015,7 +4016,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <div>
             <div class="brand">${visaRank ? `<span class="rank">#${i + 1}</span>` : ""}${b.marke}</div>
             <h3><a href="${b.msida}" style="color:inherit;text-decoration:none">${esc(helnamn(b.marke, b.mnamn))}</a></h3>
-            <p class="kortvariant">Billigast: ${esc(helnamn(b.marke, b.modell))}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
+            <p class="kortvariant">Billigast: ${esc(helnamn(b.marke, b.modell))}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}${b.handlare > 1 ? `<span> från ${b.handlare} säljare</span>` : ""}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
           </div>
           <div class="price">
             ${b.m != null
@@ -4024,7 +4025,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
             <div class="kortpiller"><span class="antalerb">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}${b.handlare > 1 ? ` · ${b.handlare} säljare` : ""}</span><span>36 mån</span><span>${b.milokand ? "Körsträcka: fråga handlaren" : (b.m != null ? Math.max(valdMil, b.mil) : b.mil).toLocaleString("sv-SE") + " mil/år"}</span></div>
             ${flera
               ? `<a class="cta" href="${b.msida}">Se alla ${b.antal} erbjudanden</a>`
-              : `<a class="cta" href="${ut(b.url)}" target="_blank" rel="${rel(b.url)}">Till erbjudandet ↗</a><a class="ext" href="${b.msida}">Om ${esc(b.mnamn)} →</a>`}${arAff(b.url) ? `<small class="annons">Annonslänk</small>` : ""}
+              : `<a class="cta" href="${ut(b.url)}" target="_blank" rel="${rel(b.url)}">Till erbjudandet</a><a class="ext" href="${b.msida}">Om ${esc(b.mnamn)}</a>`}${arAff(b.url) ? `<small class="annons">Annonslänk</small>` : ""}
             <button type="button" class="jmfval ${JMF.har(b.mkey) ? "vald" : ""}" data-jmf="${b.mkey}" aria-pressed="${JMF.har(b.mkey)}">${JMF.har(b.mkey) ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen"}</button>
           </div>
           <div class="tags">
@@ -4222,7 +4223,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const alltid = [`Privatleasing 36 mån, ${bil.mil.toLocaleString("sv-SE")} mil/år`, bil.service === true ? "Service ingår" : null].filter(Boolean);
       const lista = (bil.utr || []).concat(alltid);
       const not = bil.utr && bil.utr.length ? (bil.utrnot ? `<small>${esc(bil.utrnot)}</small>` : "")
-        : `<small>${esc(bil.utrnot || (bil.cfg ? "Märket listar inte grundutrustningen här, se deras sida. Motor och utrustningsnivå väljer du nedan." : (bil.typ === "Märket" ? "Märket" : "Handlaren") + " har inte publicerat utrustningslistan för just den här bilen. Den står i avtalet, så du ser den innan du signerar."))} <a href="${ut(bil.url)}" target="_blank" rel="${rel(bil.url)}">Se sidan ↗</a></small>`;
+        : `<small>${esc(bil.utrnot || (bil.cfg ? "Märket listar inte grundutrustningen här, se deras sida. Motor och utrustningsnivå väljer du nedan." : (bil.typ === "Märket" ? "Märket" : "Handlaren") + " har inte publicerat utrustningslistan för just den här bilen. Den står i avtalet, så du ser den innan du signerar."))} <a href="${ut(bil.url)}" target="_blank" rel="${rel(bil.url)}">Se sidan</a></small>`;
       return `<div class="kgrupp"><h4>Utrustning som ingår</h4><ul class="kutr">${lista.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${not}</div>`;
     }
     // Checklistan "Det här ingår" (som Carplus faktasida)
@@ -4393,7 +4394,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     function visaKopiera(ruta, text, rubrik) {
       ruta.innerHTML = `<div class="kinfo"><b>${rubrik}</b> Kopiera beställningen och skicka den till handlaren via länken, så får du avtalet att signera.<br><br>
         <button type="button" class="cta" id="kkopiera">Kopiera beställningen</button>
-        <a class="ext" href="${ut(K.bil.url)}" target="_blank" rel="${rel(K.bil.url)}">Öppna ${K.bil.typ === "Märket" ? "märkets" : "handlarens"} sida ↗</a>${arAff(K.bil.url) ? ` <small class="annons">Annonslänk</small>` : ""}</div>
+        <a class="ext" href="${ut(K.bil.url)}" target="_blank" rel="${rel(K.bil.url)}">Öppna ${K.bil.typ === "Märket" ? "märkets" : "handlarens"} sida</a>${arAff(K.bil.url) ? ` <small class="annons">Annonslänk</small>` : ""}</div>
         <textarea readonly rows="8" style="width:100%;box-sizing:border-box;margin-top:8px;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:8px;padding:8px">${esc(text)}</textarea>`;
       document.getElementById("kkopiera").onclick = async e => {
         try { await navigator.clipboard.writeText(text); e.target.textContent = "Kopierat ✓"; }
@@ -4499,7 +4500,9 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     }
     if (document.getElementById("topp")) document.getElementById("topp").addEventListener("click", e => { const b = e.target.closest("button[data-bil]"); if (b) oppnaKonf(BILAR[Number(b.dataset.bil)]); });
     if (document.getElementById("trust")) document.getElementById("trust").innerHTML = `<span>${BILAR.length.toLocaleString("sv-SE")} erbjudanden på ${Object.keys(MODELLER).length} modeller</span><span>Kontrollerat ${KONTROLL}</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span>`;
-    if (document.getElementById("fotforetag")) document.getElementById("fotforetag").innerHTML = [FORETAG.namn + " (enskild firma)", FORETAG.orgnr && "Org.nr " + FORETAG.orgnr, FORETAG.epost].filter(Boolean).map(esc).join("<br>");
+    // Infosidorna: företagsuppgifterna från foretag.js där det står data-f="…"
+    document.querySelectorAll("[data-f]").forEach(el => { const v = FORETAG[el.dataset.f]; if (v) el.textContent = v; else (el.closest(".valfri") || el).remove(); });
+    if (document.getElementById("fotforetag")) document.getElementById("fotforetag").innerHTML = [FORETAG.namn + " (enskild firma)", FORETAG.orgnr && "Org.nr " + FORETAG.orgnr, FORETAG.epost].filter(Boolean).map(esc).join("<br>").replace("@", "@<wbr>");
     // ---------- Jämför handlare: alla erbjudanden på en modell, billigast först ----------
     const jamfor = document.getElementById("jamfor");
     let jmfRegion = "Alla", jmfMil = 0, jmfFors = 0, jmfVisa = 20, jmfDriv = "Alla", jmfNiva = "Alla", jmfMot = "Alla";
@@ -4528,7 +4531,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     const franPris = g => { const k = g.filter(r => !r.milokand && r.eff != null); return k.length ? Math.round(Math.min(...k.map(r => r.eff))) : null; };
     function ritaJamfor() {
       const mk = document.body.dataset.modell, grund = MODELLER[mk] || [];
-      if (!grund.length) { jamfor.innerHTML = `<p>Just nu finns inga erbjudanden på den här modellen. <a href="alla-bilar.html">Se alla bilar →</a></p>`; return; }
+      if (!grund.length) { jamfor.innerHTML = `<p>Just nu finns inga erbjudanden på den här modellen. <a href="alla-bilar.html">Se alla bilar</a></p>`; return; }
       // Körsträckor som går att välja: de som minst ett erbjudande har pris för
       const milval = [...new Set(grund.filter(b => !b.milokand).flatMap(b => [b.mil, ...(b.milharledd ? [] : Object.keys(b.mer || {}).map(Number))]))].sort((a, b) => a - b);
       if (!milval.includes(jmfMil)) jmfMil = 0;
@@ -4639,7 +4642,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               kvar != null && kvar >= 0 && kvar <= 21 ? `<span class="obs">Slutar ${slutTxt(r.slutdatum)}</span>` : kvar != null && kvar < 0 ? `<span class="obs">Kampanjen gick ut ${slutTxt(r.slutdatum)} – kolla priset</span>` : ""].filter(Boolean);
               return c.length ? `<div class="jmfchips">${c.join("")}</div>` : ""; })()}
             <div class="jmfknappar">
-              ${saljarKontakt(r) ? `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till annonsen ↗</a><button type="button" class="kontaktknapp" data-kontakt="${kontaktId(r)}">Kontakta säljaren</button>` : `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till erbjudandet ↗</a>`}${arAff(r.url) ? `<small class="annons">Annonslänk</small>` : ""}
+              ${saljarKontakt(r) ? `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till annonsen</a><button type="button" class="kontaktknapp" data-kontakt="${kontaktId(r)}">Kontakta säljaren</button>` : `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till erbjudandet</a>`}${arAff(r.url) ? `<small class="annons">Annonslänk</small>` : ""}
             </div>
             <details class="jmfmerinfo"><summary>Hela kostnaden och villkoren</summary>
               <table>
@@ -4662,17 +4665,17 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               ${r.not ? `<p><b>Obs:</b> ${r.not}</p>` : ""}
               ${r.forsakring ? "" : `<p class="jmfforsrad"><b>Försäkring ingår inte</b> – <a href="bilforsakring-privatleasing.html">vad behöver jag?</a><span data-annons-lank="forsakring"></span></p>`}
               <p class="jmfskatt"><b>Fordonsskatt:</b> ${skattTxt(r.drivmedel)}</p>
-              <p class="jmfskatt"><b>Avsluta i förtid:</b> hos flera finansbolag kostar det 40 % av de återstående avgifterna. <a href="guide.html#fortid">Se villkoren hos finansbolagen →</a></p>
+              <p class="jmfskatt"><b>Avsluta i förtid:</b> hos flera finansbolag kostar det 40 % av de återstående avgifterna. <a href="guide.html#fortid">Se villkoren hos finansbolagen</a></p>
               <p class="jmftillk">Tillkommer normalt: ${r.forsakring ? "" : "bilförsäkring, "}${r.vinterhjul === "i" ? "" : "vinterhjul, "}fordonsskatt (om inget annat står), drivmedel/el och eventuella övermil. Kontrollera alltid hos säljaren.</p>
-              ${r.nypris && r.total != null ? `<p><a href="rakna.html?pris=${r.nypris}&leasing=${r.m}&start=${r.start + r.forhojd}${r.drivmedel === "El" ? "&skatt=360" : ""}${r.vinterpris ? "&hjul=" + r.vinterpris * 36 : ""}&bil=${encodeURIComponent(helnamn(r.marke, r.mnamn))}#kopa">Räkna: leasa eller köpa den här bilen? →</a></p>` : ""}
+              ${r.nypris && r.total != null ? `<p><a href="rakna.html?pris=${r.nypris}&leasing=${r.m}&start=${r.start + r.forhojd}${r.drivmedel === "El" ? "&skatt=360" : ""}${r.vinterpris ? "&hjul=" + r.vinterpris * 36 : ""}&bil=${encodeURIComponent(helnamn(r.marke, r.mnamn))}#kopa">Räkna: leasa eller köpa den här bilen?</a></p>` : ""}
             </details>
-          </article>` + (ri === 3 && rader.length > 5 ? `<aside class="forsinline"><p><b>Glöm inte försäkringen.</b> Den ingår oftast inte i månadspriset. Nya bilar har oftast vagnskadegaranti, så en halvförsäkring räcker ofta. <a href="bilforsakring-privatleasing.html">Så fungerar det →</a></p></aside>` : "") + (ri === Math.min(3, rader.length - 1) && rader.some(x => !x.forsakring) ? `<div data-annons="forsakring"></div>` : "");
+          </article>` + (ri === 3 && rader.length > 5 ? `<aside class="forsinline"><p><b>Glöm inte försäkringen.</b> Den ingår oftast inte i månadspriset. Nya bilar har oftast vagnskadegaranti, så en halvförsäkring räcker ofta. <a href="bilforsakring-privatleasing.html">Så fungerar det</a></p></aside>` : "") + (ri === Math.min(3, rader.length - 1) && rader.some(x => !x.forsakring) ? `<div data-annons="forsakring"></div>` : "");
         }).join("") || "<p>Inga erbjudanden i den regionen.</p>"}</div>
         ${rader.length > jmfVisa ? `<button type="button" class="visamer" id="jmfmer">Visa fler erbjudanden (${rader.length - jmfVisa} till)</button>` : ""}
         <p class="jmffot">${rader.some(r => r.milokand) ? "Står körsträckan inte i handlarens annons visar vi den inte och räknar inget pris per mil – fråga handlaren. Sådana erbjudanden kan inte bli märkta Billigast. " : ""}Priserna gäller 36 månader. Avi- och uppläggningsavgifter är inräknade i totalkostnad och kr/mil. Kontrollerat ${KONTROLL}.</p>
         ${histHtml(mk)}
         ${rader.length && rader.every(r => r.drivmedel === "El") ? `<div data-annons="laddbox"></div>` : ""}
-        <div class="jmfverktyg"><button type="button" class="sparaknapp ${arSparad(mk) ? "vald" : ""}" data-spara="${mk}" aria-pressed="${arSparad(mk)}">${arSparad(mk) ? "♥ Sparad på Mina sidor" : "♡ Spara bilen"}</button><button type="button" class="jmfval ${JMF.har(mk) ? "vald" : ""}" data-jmf="${mk}" aria-pressed="${JMF.har(mk)}">${JMF.har(mk) ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen"}</button><a href="rakna.html${bast ? `?leasing=${bast.m}&start=${bast.start + bast.forhojd}&ingar=${bast.ingar}&bil=${encodeURIComponent(helnamn(b0.marke, b0.mnamn))}` : ""}">Räkna på hela kostnaden →</a></div>`;
+        <div class="jmfverktyg"><button type="button" class="sparaknapp ${arSparad(mk) ? "vald" : ""}" data-spara="${mk}" aria-pressed="${arSparad(mk)}">${arSparad(mk) ? "♥ Sparad på Mina sidor" : "♡ Spara bilen"}</button><button type="button" class="jmfval ${JMF.har(mk) ? "vald" : ""}" data-jmf="${mk}" aria-pressed="${JMF.har(mk)}">${JMF.har(mk) ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen"}</button><a href="rakna.html${bast ? `?leasing=${bast.m}&start=${bast.start + bast.forhojd}&ingar=${bast.ingar}&bil=${encodeURIComponent(helnamn(b0.marke, b0.mnamn))}` : ""}">Räkna på hela kostnaden</a></div>`;
       if (typeof visaAnnonser === "function") visaAnnonser();   // annonsrutor – syns bara om affiliate.js har en länk
       document.getElementById("jmfsort").value = s;
       if (fNyckel) { const l = jamfor.querySelectorAll(fNyckel), f = l[fNr] || l[0]; if (f) f.focus({ preventScroll: true }); }   // tangentbordet står kvar där man var
@@ -4782,7 +4785,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               <h3><a href="${b.msida}">${esc(helnamn(b.marke, b.mnamn))}</a></h3>
               <p class="mblpris"><b>${kr(b.eff)}/mån</b> ${prisInnehall(b)}</p>
               <p class="mbldetalj">${esc(helnamn(b.marke, b.modell))} hos ${esc(b.kalla)}. Hyra ${kr(b.m)}/mån${avg ? `, ${esc(avg)}` : ""}. ${Math.max(b.mil, s.mil).toLocaleString("sv-SE")} mil/år ingår. Totalt ${kr(b.total)} på 36 månader.${s.v === "varde" && b.varde != null ? ` Du betalar ${Math.round(b.varde * 100)} % av nypriset.` : ""}</p>
-              <div class="mblknappar"><a class="cta" href="${ut(b.url)}" target="_blank" rel="${rel(b.url)}">Till erbjudandet ↗</a>${fler ? `<a class="mblfler" href="${b.msida}">${fler} till inom budget${saljare > 1 ? ` hos ${saljare} säljare` : ""} →</a>` : ""}</div>${arAff(b.url) ? `<small class="annons">Annonslänk</small>` : ""}
+              <div class="mblknappar"><a class="cta" href="${ut(b.url)}" target="_blank" rel="${rel(b.url)}">Till erbjudandet</a>${fler ? `<a class="mblfler" href="${b.msida}">${fler} till inom budget${saljare > 1 ? ` hos ${saljare} säljare` : ""}</a>` : ""}</div>${arAff(b.url) ? `<small class="annons">Annonslänk</small>` : ""}
             </div></li>`;
         }).join("") + "</ol>";
         // Att tänka på – bara det som gäller dina val
@@ -4822,7 +4825,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const forslag = TOPP.filter(t => MODELLER[t.k] && !l.includes(t.k)).slice(0, 4);
       const snabb = forslag.length ? `<p class="svsnabb"><span>Populära:</span>${forslag.map(t => `<button type="button" data-lagg="${t.k}">${esc(t.namn)}</button>`).join("")}</p>` : "";
       if (l.length < 2) {
-        sidavid.innerHTML = `<div class="svstart"><p class="svtom">${l.length ? `<b>${esc(namn(l[0]))}</b> är vald. Välj minst en bil till att jämföra med.` : "Välj två till fyra bilar så ställer vi dem bredvid varandra."}</p>
+        sidavid.innerHTML = `<div class="svstart"><p class="svtom">${l.length ? `<b>${esc(namn(l[0]))}</b> är vald. Välj minst en bil till att jämföra med.` : ""}</p>
           ${l.length ? `<p class="svvald"><span>${esc(namn(l[0]))}</span><button type="button" class="lanklik" data-bort="${l[0]}">Ta bort</button></p>` : ""}
           <div class="svvalj">${val}</div>${snabb}</div>`;
         return;
@@ -5120,7 +5123,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           ${k.tel ? `<a class="kkknapp ring" data-satt="ring" href="tel:${k.tel}">📞 Ring ${esc(k.visa || k.tel)}</a>` : ""}
           ${k.epost ? `<button type="button" class="kkknapp skicka" id="kSkicka">${KONTO.inloggad || !KAN_KONTO ? "✉️ Skicka till säljaren" : "✉️ Logga in och skicka"}</button>` : ""}
           ${arMobil(k.tel) ? `<a class="kkknapp sms" data-satt="sms" href="#">💬 Skicka sms</a>` : ""}
-          <a class="kkknapp kkannons" data-satt="annons" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Se annonsen ↗</a>
+          <a class="kkknapp kkannons" data-satt="annons" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Se annonsen</a>
         </div>
         <p class="kkfel" id="kFel" hidden></p>
         ${k.epost ? `<p class="kkinfo">${KONTO.inloggad || !KAN_KONTO ? "<b>Skicka</b> mejlar ditt meddelande till säljaren med din e-post" + (KONTO.epost ? " (" + esc(KONTO.epost) + ")" : "") + " som svarsadress – säljaren svarar direkt till dig, och du får en kopia." : "För att skicka direkt härifrån behöver du vara inloggad, så att säljaren vet att förfrågan kommer från en riktig person. Det tar en halv minut med Google eller e-post."} <a href="#" id="kMejlapp">Eller öppna i din egen mejlapp</a>.</p>` : ""}
@@ -5212,7 +5215,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const tbHtml = tillbaka && Date.now() - tillbaka.t < 3600000 && /^\/[\w\-\/.]*$/.test(tillbaka.url) ? `<a class="mstillbaka" href="${esc(tillbaka.url)}">← Tillbaka till ${esc(tillbaka.bil)} och skicka din förfrågan</a>` : "";
       el.innerHTML = tbHtml + `<section class="mskort"><h2>Hej${KONTO.namn ? " " + esc(KONTO.namn.split(" ")[0]) : ""}!</h2><p>Du är inloggad som <b>${esc(KONTO.epost)}</b>.</p></section>`
         + msSparade(KONTO.sparade)
-        + `<section class="mskort"><h2>Mina kontakter</h2>${KONTO.kontakter.length ? `<ul class="mskontakter">${KONTO.kontakter.map(k => `<li><div><b>${esc(k.bil)}</b><span>${esc(k.saljare)}${k.pris ? " · " + kr(k.pris) + "/mån" : ""}</span></div><div class="mskmeta">${sattTxt[k.satt] || ""} · ${datum(k.t)}${k.url ? ` · <a href="${esc(k.url)}" target="_blank" rel="noopener">Annonsen ↗</a>` : ""}${MODELLER[k.mkey] ? ` · <a href="privatleasing-${k.mkey}.html">Jämför igen →</a>` : ""}</div></li>`).join("")}</ul>` : "<p>Du har inte kontaktat någon säljare än. Tryck på <b>Kontakta säljaren</b> på ett erbjudande.</p>"}</section>`
+        + `<section class="mskort"><h2>Mina kontakter</h2>${KONTO.kontakter.length ? `<ul class="mskontakter">${KONTO.kontakter.map(k => `<li><div><b>${esc(k.bil)}</b><span>${esc(k.saljare)}${k.pris ? " · " + kr(k.pris) + "/mån" : ""}</span></div><div class="mskmeta">${sattTxt[k.satt] || ""} · ${datum(k.t)}${k.url ? ` · <a href="${esc(k.url)}" target="_blank" rel="noopener">Annonsen</a>` : ""}${MODELLER[k.mkey] ? ` · <a href="privatleasing-${k.mkey}.html">Jämför igen</a>` : ""}</div></li>`).join("")}</ul>` : "<p>Du har inte kontaktat någon säljare än. Tryck på <b>Kontakta säljaren</b> på ett erbjudande.</p>"}</section>`
         + `<section class="mskort"><h2>Mina uppgifter</h2><p class="msliten">Fylls i när du kontaktar en säljare. Valfritt.</p>
             <form id="msUpp" class="msupp"><label>Namn<input id="msNamn" autocomplete="name" value="${esc(KONTO.namn)}"></label><label>Telefon<input id="msTel" type="tel" autocomplete="tel" value="${esc(KONTO.telefon)}"></label><button type="submit">Spara</button><span id="msUppOk" class="msok" hidden>Sparat ✓</span></form></section>`
         + `<section class="mskort"><h2>Konto</h2><div class="mskonto"><button type="button" id="msUt">Logga ut</button><button type="button" id="msRadera" class="farlig">Radera mitt konto</button></div><p class="msliten" id="msRaderaInfo" hidden>Tryck igen för att radera kontot, dina sparade bilar och kontakthistoriken. Det går inte att ångra.</p></section>`;

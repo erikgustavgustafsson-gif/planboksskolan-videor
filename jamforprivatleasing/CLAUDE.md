@@ -5,7 +5,7 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 ## Filer (flera sidor – inte en enda index.html)
 - `kalla/app.js` – **all bildata och logik**: listan `BILAR` (`B(marke, modell, foto, drivmedel, manad, mil, nypris, extra)`), `UTRUSTNING`, bildkällor i `FOTON`, `FRILAGDA`, orter i `ORTREGLER`, `const KONTROLL`, `const TOPP`, konfiguratorn.
 - `kalla/stil.css` – all stil. `kalla/build.py` – bygger alla sidor till `site/` (startsida, kampanjer, alla bilar, 20 märkessidor, guide, frågor, sitemap). `kalla/marken.json` – texter för märkessidorna. `kalla/original-index.html` – mall som build.py läser.
-- `site/` – den färdiga sidan (det som publiceras och laddas upp till Strato). `site/konfig.js` – tillval per bil, genereras av `verktyg/gen_vwfs.py` (+ Toyota-delen, se nedan). Övriga filer i `site/` (foretag.js, affiliate.js, bildkalla.js, stat.php, statistik.php, info-sidor, bilder/) redigeras direkt där.
+- `site/` – den färdiga sidan (det som publiceras och laddas upp till Strato). `site/konfig.js` – tillval per bil, genereras av `verktyg/gen_vwfs.py` (+ Toyota-delen, se nedan). Övriga filer i `site/` (foretag.js, affiliate.js, bildkalla.js, stat.php, statistik.php, bilder/) redigeras direkt där.
 - **Redigera aldrig `site/app.js`, `site/stil.css` eller de byggda html-sidorna för hand** – ändra i `kalla/` och kör `python3 kalla/build.py` (kopierar app.js och stil.css till site/).
 
 ## Fasta uppgifter
@@ -153,3 +153,7 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Platserna är `<div data-annons="kategori">` (ruta) och `<span data-annons-lank="kategori">` (textlänk) i build.py och app.js. Rutan är alltid märkt "Annons", har `rel="sponsored"` och är aldrig gul. Annonser ändrar aldrig ordning eller priser.
 - Klick räknas som `annons` i stat.php (visas i oversikt.php), aldrig som klick till en säljare.
 - Ingen kategori för lån eller kredit utan att Erik har tagit reda på vad Finansinspektionen kräver (ny konsumentkreditlag 20 nov 2026).
+
+## Infosidor och utseende (22 dec 2026)
+- `om-oss.html`, `villkor.html`, `integritetspolicy.html` och `404.html` **byggs nu av build.py**. Texten ligger i `kalla/info/<sida>.html` (titel, beskrivning och rubrik i kommentarerna överst). Ändra där, aldrig i `site/`.
+- Sista avsnittet i `kalla/stil.css` ("HANTVERK") styr gemensamma marginaler, frågor, tabeller, bilkort, sidfot och infosidor. Gult används bara för det billigaste. Inga pilar i länktexter (build.py tar bort dem).
