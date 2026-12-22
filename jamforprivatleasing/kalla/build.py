@@ -113,7 +113,7 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
         _del = re.split(r"(?<=[.?!]) (?=[A-ZÅÄÖ0-9])", beskr)
         if len(_del) < 2: break
         beskr = " ".join(_del[:-1])
-    ogbild = f"{DOMAN}bilder/{bild}.jpg" if bild and (UT / "bilder" / f"{bild}.jpg").exists() else f"{DOMAN}bilder/delning.jpg"
+    ogbild = f"{DOMAN}bilder/{bild}.jpg" if bild and (UT / "bilder" / f"{bild}.jpg").exists() else f"{DOMAN}bilder/dela-jamfora-privatleasing.jpg"
     url = DOMAN + ("" if fil == "index.html" else fil)
     graf = ld or []
     ldtext = json.dumps({"@context": "https://schema.org", "@graph": graf}, ensure_ascii=False) if graf else ""
@@ -1410,12 +1410,14 @@ HIST = json.loads(HISTFIL.read_text(encoding="utf-8")) if HISTFIL.exists() else 
 for key, lst in MOD.items():
     rad = [KDATUM, stats(lst)["min"], len(lst)]
     h = [x for x in HIST.get(key, []) if x[0] != KDATUM] + [rad]
-    HIST[key] = sorted(h)[-120:]
+    HIST[key] = sorted(h)[-400:]   # minst 12 månader, behövs för prishistoriken i Plus
 # Har en bil flyttats till en annan modell sedan förra bygget samma dag ska dagens värde inte ligga kvar på den gamla (gav en modell för mycket i indexet)
 for key in [k for k in HIST if k not in MOD]:
     HIST[key] = [x for x in HIST[key] if x[0] != KDATUM]
     if not HIST[key]: del HIST[key]
 HISTFIL.write_text(json.dumps(HIST, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+# Hela historiken för Prisbevakning Plus (plus.php läser filen på servern, .htaccess stänger den för besökare)
+(UT / "prishistorik-lang.json").write_text(json.dumps({k: [[d, v] for d, v, *_ in h] for k, h in HIST.items() if k in MOD}, separators=(",", ":")), encoding="utf-8")
 (UT / "prishistorik.js").write_text("// Genereras av kalla/build.py – lägsta faktiska månadskostnad per modell och dag\nconst PRISHIST = "
     + json.dumps({k: [[d, v] for d, v, *_ in h if d >= KALLBYTE] for k, h in HIST.items() if k in MOD}, separators=(",", ":")) + ";\n", encoding="utf-8")
 

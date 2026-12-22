@@ -168,3 +168,9 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - **Frågor att ställa:** `saljarFragor()` frågar bara om det som saknas i annonsen. Samma frågor läggs i det färdiga meddelandet i kontaktrutan. Frågerutan skickar inget själv.
 - **Dela:** `data-dela="modell|jamforelse|lista"`. Länken innehåller filter och körsträcka, aldrig plats eller belopp.
 - Tester: `python3 verktyg/test_funktioner.py` efter bygget (alla ska vara godkända).
+
+## Prisbevakning Plus (22 dec 2026, Eriks betaltjänst, 49 kr en gång för 12 månader)
+- `site/plus.php`: köp via Stripe Checkout, kundens sida (obegränsat antal bevakningar, prishistorik, ångerknapp) och Eriks inställningar (`plus.php?installning=1&nyckel=…`). Avstängd tills Erik fyllt i Stripe-nycklar och firmans uppgifter där. Nycklar, org.nr och adress ligger bara i `data/` på servern och får ALDRIG skrivas i repot.
+- När den är på är en bevakning per adress gratis (`GRATIS` i bevaka.php). Gamla bevakningar påverkas inte.
+- Historiken (`site/prishistorik-lang.json`, stängd i .htaccess) börjar 11 nov 2026. Lova aldrig 12 månader bakåt förrän den finns. `HIST` sparar 400 dagar, sänk aldrig det.
+- Delningsbilden är `bilder/dela-jamfora-privatleasing.jpg` (XC60, CC0). Inga urklippta bilar.
