@@ -23,7 +23,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stil.css?v=a33b552d">
+  <link rel="stylesheet" href="stil.css?v=a354f02f">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://jamforprivatleasing.se/"}, {"@type": "ListItem", "position": 2, "name": "Märken", "item": "https://jamforprivatleasing.se/marken.html"}, {"@type": "ListItem", "position": 3, "name": "Privatleasing Dacia", "item": "https://jamforprivatleasing.se/privatleasing-dacia.html"}]}]}</script>
 </head>
 <body data-sida="marke" data-marke="Dacia">
@@ -45,12 +45,12 @@
   <main class="wrap" style="padding: 0 16px;" id="alla">
     
     <section class="controls">
-      <div class="sokfalt"><label for="sok">Sök modell</label><input id="sok" type="search" placeholder="t.ex. EX30 eller Tiguan"></div>
-      <div class="sorterafalt"><label for="sortera">Sortera</label><select id="sortera">
+      <div class="sokfalt"><label for="sok">Sök modell</label><input id="sok" type="search" autocomplete="off" placeholder="t.ex. EX30 eller Tiguan"></div>
+      <div class="sorterafalt"><label for="sortera">Sortera</label><select id="sortera" autocomplete="off">
         <option value="total">Billigast först (faktisk kostnad)</option><option value="manad">Lägst månadshyra</option>
         <option value="andel">Mest bil för pengarna</option><option value="marke">Märke A–Ö</option></select></div>
-      <div class="hel"><label>Drivmedel</label>
-        <div class="chips" id="drivchips"><button type="button" class="vald" data-v="alla">Alla</button><button type="button" data-v="El">El</button><button type="button" data-v="Laddhybrid">Laddhybrid</button><button type="button" data-v="Hybrid">Hybrid</button><button type="button" data-v="Bensin">Bensin</button><button type="button" data-v="Diesel">Diesel</button></div>
+      <div class="hel"><span class="faltnamn" id="drivrub">Drivmedel</span>
+        <div class="chips" id="drivchips" role="group" aria-labelledby="drivrub"><button type="button" class="vald" data-v="alla">Alla</button><button type="button" data-v="El">El</button><button type="button" data-v="Laddhybrid">Laddhybrid</button><button type="button" data-v="Hybrid">Hybrid</button><button type="button" data-v="Bensin">Bensin</button><button type="button" data-v="Diesel">Diesel</button></div>
         <input type="hidden" id="drivmedel" value="alla"></div>
       <input type="hidden" id="tillval" value="alla">
       <details class="flerfilter"><summary>Fler filter: plats, maxpris, körsträcka, räckvidd</summary>
@@ -64,24 +64,24 @@
         </div>
         <div class="rad">
           
-          <div><label for="maxpris">Max per månad</label><select id="maxpris"><option value="0">Inget tak</option><option value="3000">3 000 kr</option><option value="3500">3 500 kr</option><option value="4000">4 000 kr</option><option value="5000">5 000 kr</option><option value="6000">6 000 kr</option><option value="8000">8 000 kr</option></select></div>
-          <div><label for="mil">Körsträcka per år</label><select id="mil"><option value="1000">1 000 mil</option><option value="1500">1 500 mil</option><option value="2000">2 000 mil</option></select></div>
-          <div><label for="rackvidd">Räckvidd, elbil</label><select id="rackvidd"><option value="0">Alla</option><option value="300">Minst 300 km</option><option value="400">Minst 400 km</option><option value="500">Minst 500 km</option></select></div>
-          <div><label for="forsakring">Din försäkring (kr/mån)</label><input id="forsakring" type="number" min="0" step="50" value="0"></div>
+          <div><label for="maxpris">Max per månad</label><select id="maxpris" autocomplete="off"><option value="0">Inget tak</option><option value="3000">3 000 kr</option><option value="3500">3 500 kr</option><option value="4000">4 000 kr</option><option value="5000">5 000 kr</option><option value="6000">6 000 kr</option><option value="8000">8 000 kr</option></select></div>
+          <div><label for="mil">Körsträcka per år</label><select id="mil" autocomplete="off"><option value="1000">1 000 mil</option><option value="1500">1 500 mil</option><option value="2000">2 000 mil</option></select></div>
+          <div><label for="rackvidd">Räckvidd, elbil</label><select id="rackvidd" autocomplete="off"><option value="0">Alla</option><option value="300">Minst 300 km</option><option value="400">Minst 400 km</option><option value="500">Minst 500 km</option></select></div>
+          <div><label for="forsakring">Din försäkring (kr/mån)</label><input id="forsakring" type="number" inputmode="numeric" min="0" step="50" value="0" autocomplete="off"></div>
         </div>
       </details>
     </section>
-    <section class="summary" id="summary"></section>
+    <section class="summary" id="summary" aria-live="polite"></section>
     <h2 class="allarubrik">Alla Dacia-erbjudanden</h2>
     <section class="list" id="lista"></section>
     <button type="button" class="visamer" id="visaMer" hidden>Visa fler modeller</button>
-    <p class="villkor" id="villkor"><sup>1</sup> <b>Så läser du priserna:</b> Privatleasing i 36 månader utan kontantinsats, med den körsträcka som står i erbjudandet. Månadspriset inkluderar avi- och adminavgift och eventuell obligatorisk försäkring. Totalkostnaden inkluderar dessutom uppläggningsavgift och eventuell förhöjd första hyra. Fordonsskatt, din egen försäkring, övermil och onormalt slitage tillkommer. Många erbjudanden har rörlig ränta, så månadskostnaden kan ändras under avtalstiden. Erbjudandena gäller ofta ett begränsat antal bilar. Priserna kontrolleras varje dag mot märkenas och handlarnas egna sidor, men det är alltid handlarens avtal som gäller. Bilderna är vägledande.</p>
+    <p class="villkor" id="villkor"><sup>1</sup> <b>Så läser du priserna:</b> Privatleasing i 36 månader med den körsträcka som står i erbjudandet. Priset är den faktiska månadskostnaden: hyra, avi- och uppläggningsavgift, eventuell insats eller förhöjd första hyra och eventuell obligatorisk försäkring, delat på 36. Anger annonsen inga avgifter står det ”fråga handlaren”, och då är de inte med. Fordonsskatt, din egen försäkring, övermil och onormalt slitage tillkommer. Många erbjudanden har rörlig ränta, så månadskostnaden kan ändras under avtalstiden. Erbjudandena gäller ofta ett begränsat antal bilar. Priserna kontrolleras varje dag mot märkenas och handlarnas egna sidor, men det är alltid handlarens avtal som gäller. Bilderna är vägledande.</p>
     
   </main>
   <section class="block" id="marken">
     <div class="wrap">
       <h2>Andra märken</h2>
-      <div class="markegrid" id="markelankar"></div>
+      <div class="markegrid" id="markelankar"><a href="privatleasing-audi.html"><b>Audi</b><small>134 erbjudanden</small></a><a href="privatleasing-bmw.html"><b>BMW</b><small>47 erbjudanden</small></a><a href="privatleasing-byd.html"><b>BYD</b><small>40 erbjudanden</small></a><a href="privatleasing-citroen.html"><b>Citroën</b><small>103 erbjudanden</small></a><a href="privatleasing-cupra.html"><b>Cupra</b><small>46 erbjudanden</small></a><a href="privatleasing-dacia.html"><b>Dacia</b><small>78 erbjudanden</small></a><a href="privatleasing-dfsk.html"><b>DFSK</b><small>2 erbjudanden</small></a><a href="privatleasing-ds.html"><b>DS</b><small>9 erbjudanden</small></a><a href="privatleasing-ford.html"><b>Ford</b><small>64 erbjudanden</small></a><a href="privatleasing-honda.html"><b>Honda</b><small>3 erbjudanden</small></a><a href="privatleasing-hyundai.html"><b>Hyundai</b><small>254 erbjudanden</small></a><a href="privatleasing-kia.html"><b>Kia</b><small>372 erbjudanden</small></a><a href="privatleasing-leapmotor.html"><b>Leapmotor</b><small>85 erbjudanden</small></a><a href="privatleasing-lynk-co.html"><b>Lynk &amp; Co</b><small>1 erbjudande</small></a><a href="privatleasing-mazda.html"><b>Mazda</b><small>4 erbjudanden</small></a><a href="privatleasing-mercedes-benz.html"><b>Mercedes-Benz</b><small>53 erbjudanden</small></a><a href="privatleasing-mg.html"><b>MG</b><small>42 erbjudanden</small></a><a href="privatleasing-mini.html"><b>MINI</b><small>17 erbjudanden</small></a><a href="privatleasing-mitsubishi.html"><b>Mitsubishi</b><small>27 erbjudanden</small></a><a href="privatleasing-nissan.html"><b>Nissan</b><small>139 erbjudanden</small></a><a href="privatleasing-opel.html"><b>Opel</b><small>122 erbjudanden</small></a><a href="privatleasing-peugeot.html"><b>Peugeot</b><small>296 erbjudanden</small></a><a href="privatleasing-polestar.html"><b>Polestar</b><small>8 erbjudanden</small></a><a href="privatleasing-renault.html"><b>Renault</b><small>96 erbjudanden</small></a><a href="privatleasing-seat.html"><b>Seat</b><small>7 erbjudanden</small></a><a href="privatleasing-skoda.html"><b>Skoda</b><small>77 erbjudanden</small></a><a href="privatleasing-smart.html"><b>Smart</b><small>1 erbjudande</small></a><a href="privatleasing-subaru.html"><b>Subaru</b><small>2 erbjudanden</small></a><a href="privatleasing-suzuki.html"><b>Suzuki</b><small>5 erbjudanden</small></a><a href="privatleasing-tesla.html"><b>Tesla</b><small>5 erbjudanden</small></a><a href="privatleasing-toyota.html"><b>Toyota</b><small>75 erbjudanden</small></a><a href="privatleasing-volkswagen.html"><b>Volkswagen</b><small>220 erbjudanden</small></a><a href="privatleasing-volvo.html"><b>Volvo</b><small>66 erbjudanden</small></a><a href="privatleasing-xpeng.html"><b>XPENG</b><small>4 erbjudanden</small></a></div>
     </div>
   </section>
   <dialog id="konf" aria-labelledby="konfTitel">
@@ -114,7 +114,7 @@
   </section>
   <footer>Jämföra Privatleasing · priser kontrollerade 21 dec 2026 · nybilspriser från Skatteverket · bilder från biltillverkarna</footer>
 
-  <script src="samtycke.js?v=a33b552d"></script>
-  <script src="paket.js?v=a33b552d"></script>
+  <script src="samtycke.js?v=a354f02f"></script>
+  <script src="paket.js?v=a354f02f"></script>
 </body>
 </html>

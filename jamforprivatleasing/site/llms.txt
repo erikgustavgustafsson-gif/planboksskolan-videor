@@ -1,6 +1,6 @@
 # Jämföra Privatleasing
 
-> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 509 erbjudanden på 184 modeller från märken och handlare, kontrollerade varje natt (senast 21 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och avgifter på 36 månader delat på 36 – inte bara annonspriset.
+> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 504 erbjudanden på 184 modeller från märken och handlare, kontrollerade varje natt (senast 21 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och avgifter på 36 månader delat på 36 – inte bara annonspriset.
 
 Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten drivs av en enskild firma i Sverige och tar inte emot beställningar – besökaren går vidare till märkets eller handlarens erbjudande. Det är alltid säljarens avtal som gäller.
 
@@ -104,7 +104,7 @@ Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten dr
 - [Kia Picanto](https://jamforprivatleasing.se/privatleasing-kia-picanto.html): från 2 995 kr/mån, 17 erbjudanden
 - [Kia Seltos](https://jamforprivatleasing.se/privatleasing-kia-seltos.html): från 3 870 kr/mån, 27 erbjudanden
 - [Kia Sorento](https://jamforprivatleasing.se/privatleasing-kia-sorento.html): från 7 920 kr/mån, 8 erbjudanden
-- [Kia Sportage](https://jamforprivatleasing.se/privatleasing-kia-sportage.html): från 4 695 kr/mån, 50 erbjudanden
+- [Kia Sportage](https://jamforprivatleasing.se/privatleasing-kia-sportage.html): från 4 695 kr/mån, 49 erbjudanden
 - [Kia Stonic](https://jamforprivatleasing.se/privatleasing-kia-stonic.html): från 3 295 kr/mån, 17 erbjudanden
 - [Leapmotor B05](https://jamforprivatleasing.se/privatleasing-leapmotor-b05.html): från 4 899 kr/mån, 13 erbjudanden
 - [Leapmotor B10](https://jamforprivatleasing.se/privatleasing-leapmotor-b10.html): från 4 499 kr/mån, 16 erbjudanden
@@ -132,11 +132,11 @@ Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten dr
 - [Mercedes-Benz GLC](https://jamforprivatleasing.se/privatleasing-mercedes-benz-glc.html): från 8 079 kr/mån, 3 erbjudanden
 - [Mitsubishi Outlander](https://jamforprivatleasing.se/privatleasing-mitsubishi-outlander.html): från 3 999 kr/mån, 27 erbjudanden
 - [Nissan Ariya](https://jamforprivatleasing.se/privatleasing-nissan-ariya.html): från 6 603 kr/mån, 3 erbjudanden
-- [Nissan Juke](https://jamforprivatleasing.se/privatleasing-nissan-juke.html): från 2 986 kr/mån, 23 erbjudanden
+- [Nissan Juke](https://jamforprivatleasing.se/privatleasing-nissan-juke.html): från 2 986 kr/mån, 22 erbjudanden
 - [Nissan Leaf](https://jamforprivatleasing.se/privatleasing-nissan-leaf.html): från 3 995 kr/mån, 33 erbjudanden
 - [Nissan Micra](https://jamforprivatleasing.se/privatleasing-nissan-micra.html): från 3 895 kr/mån, 21 erbjudanden
-- [Nissan Qashqai](https://jamforprivatleasing.se/privatleasing-nissan-qashqai.html): från 2 995 kr/mån, 47 erbjudanden
-- [Nissan X-Trail](https://jamforprivatleasing.se/privatleasing-nissan-x-trail.html): från 4 582 kr/mån, 15 erbjudanden
+- [Nissan Qashqai](https://jamforprivatleasing.se/privatleasing-nissan-qashqai.html): från 2 995 kr/mån, 46 erbjudanden
+- [Nissan X-Trail](https://jamforprivatleasing.se/privatleasing-nissan-x-trail.html): från 4 582 kr/mån, 14 erbjudanden
 - [Opel Astra](https://jamforprivatleasing.se/privatleasing-opel-astra.html): från 4 999 kr/mån, 1 erbjudanden
 - [Opel Corsa](https://jamforprivatleasing.se/privatleasing-opel-corsa.html): från 5 999 kr/mån, 3 erbjudanden
 - [Opel Frontera](https://jamforprivatleasing.se/privatleasing-opel-frontera.html): från 2 899 kr/mån, 51 erbjudanden
@@ -190,7 +190,7 @@ Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten dr
 - [Toyota bZ4X Touring](https://jamforprivatleasing.se/privatleasing-toyota-bz4x-touring.html): från 6 295 kr/mån, 3 erbjudanden
 - [Volkswagen Golf](https://jamforprivatleasing.se/privatleasing-volkswagen-golf.html): från 2 595 kr/mån, 17 erbjudanden
 - [Volkswagen Golf Sportscombi](https://jamforprivatleasing.se/privatleasing-volkswagen-golf-sportscombi.html): från 3 595 kr/mån, 3 erbjudanden
-- [Volkswagen ID.3](https://jamforprivatleasing.se/privatleasing-volkswagen-id-3.html): från 3 995 kr/mån, 10 erbjudanden
+- [Volkswagen ID.3](https://jamforprivatleasing.se/privatleasing-volkswagen-id-3.html): från 3 995 kr/mån, 9 erbjudanden
 - [Volkswagen ID.4](https://jamforprivatleasing.se/privatleasing-volkswagen-id-4.html): från 5 195 kr/mån, 7 erbjudanden
 - [Volkswagen ID.7](https://jamforprivatleasing.se/privatleasing-volkswagen-id-7.html): från 6 495 kr/mån, 8 erbjudanden
 - [Volkswagen ID.7 Tourer](https://jamforprivatleasing.se/privatleasing-volkswagen-id-7-tourer.html): från 6 045 kr/mån, 12 erbjudanden
@@ -205,8 +205,8 @@ Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten dr
 - [Volkswagen Tayron](https://jamforprivatleasing.se/privatleasing-volkswagen-tayron.html): från 2 895 kr/mån, 24 erbjudanden
 - [Volkswagen Tiguan](https://jamforprivatleasing.se/privatleasing-volkswagen-tiguan.html): från 2 545 kr/mån, 28 erbjudanden
 - [Volvo EC40](https://jamforprivatleasing.se/privatleasing-volvo-ec40.html): från 5 195 kr/mån, 4 erbjudanden
-- [Volvo EX30](https://jamforprivatleasing.se/privatleasing-volvo-ex30.html): från 3 790 kr/mån, 29 erbjudanden
-- [Volvo EX30 Cross Country](https://jamforprivatleasing.se/privatleasing-volvo-ex30-cross-country.html): från 3 990 kr/mån, 3 erbjudanden
+- [Volvo EX30](https://jamforprivatleasing.se/privatleasing-volvo-ex30.html): från 3 790 kr/mån, 28 erbjudanden
+- [Volvo EX30 Cross Country](https://jamforprivatleasing.se/privatleasing-volvo-ex30-cross-country.html): från 3 990 kr/mån, 4 erbjudanden
 - [Volvo EX40](https://jamforprivatleasing.se/privatleasing-volvo-ex40.html): från 4 790 kr/mån, 18 erbjudanden
 - [Volvo EX60](https://jamforprivatleasing.se/privatleasing-volvo-ex60.html): från 8 995 kr/mån, 5 erbjudanden
 - [Volvo V60](https://jamforprivatleasing.se/privatleasing-volvo-v60.html): från 7 595 kr/mån, 1 erbjudanden

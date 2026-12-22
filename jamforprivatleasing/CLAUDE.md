@@ -127,4 +127,16 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - `tolkaVersion()` och `samordnaVersioner()` i kalla/app.js läser säljarens rubrik (`b.rubrik`) och annonsens adress och räknar ut drivmedel, utrustning (`niva`), batteri/motor (`motor`), `awd`, `vaxel`, kaross och säten. `b.modell` blir ett enhetligt namn. Bara det som står i annonsen används. Nya utrustningsnamn läggs till i `VNIVA` per märke, i rätt ordning (längre namn först).
 - Kombi/kupé som säljaren lagt under fel modell flyttas i början av MODELLER-loopen. Karosstyp per modell: `KAROSSMODELL` (vinner över `KAROSS`). Ny modell utan karosstyp hamnar inte i någon kategori – kontrollera med `ka` i site/erbjudanden.json.
 - Likadana bilar hos samma säljare till samma pris visas som ett kort ("6 likadana bilar").
+- **En bil = ett namn:** hästkrafter står i namnet bara när de skiljer versioner åt (annars som egen uppgift på kortet), växellåda bara på bensin/diesel (hybrider och laddhybrider är alltid automat, utom Suzuki). Peugeot och Citroën med elmotor skrivs e-3008, e-C3 Aircross.
+- Drivmedel som säljarna ofta skriver fel rättas i `tolkaVersion()`, med skälet i koden (Tayron R-Line SWE = laddhybrid, Volvo "Hybrid" = mildhybrid). Hos Hedin: "Hybrid" till exakt samma pris som en mildhybrid i samma modell räknas som mildhybriden.
+- Korttidsleasing och begagnat får namn, drivmedel och bild av samma regler i dump.js. json-filerna ändras aldrig.
+- Erbjudanden vars slutdatum har passerat tas bort i app.js (sista dagen räknas som giltig).
+- `verktyg/kontroll.py` körs sist i varje bygge och skriver `VARNING` i loggen (kaross, bild, pris under 60 % eller över 200 % av medianen, dubbla annonser, okänt drivmedel, dubblettmodeller, adress, slutdatum, kostnad). Gå igenom varningarna i den dagliga körningen. `verktyg/granska.py [modell]` listar hur rubrikerna har tolkats – kör den efter ändringar i `tolkaVersion()`.
+- Fordonsskatt visas med belopp bara för elbilar (360 kr/år, Transportstyrelsen, kontrollerat 22 dec 2026) och räknas aldrig in i rangordningen. Kontrollera beloppet vid årsskiftet.
+- `kampanjer.html` visar bara erbjudanden med känt nypris, så priset där kan vara ett annat erbjudande än det billigaste på modellsidan (t.ex. Dacia Sandero 2 078 mot 2 077 kr: aviavgift 60 mot 59 kr).
 - Byter en modell adress: lägg 301 i site/.htaccess, flytta historiken i prishistorik.json och lägg till namnet i `NAMNBYTEN` i site/bevaka.php.
+
+## Filter, adresser och säkerhet (22 dec 2026)
+- Filtren på listsidorna skrivs i adressen (`?q=&driv=&marke=&max=&mil=&rackvidd=&sort=&kaross=&lan=&visa=`), så att länkar går att dela och bakåtknappen fungerar. Sökningen (`sokTraff`) tål "id4", "ID.4", "citroen", "vw".
+- Byter en modell adress: lägg också till namnet i `BYTTNAMN` i kalla/app.js (gamla jämförelselänkar och sparade bilar). Skriver build.py "FEL I .HTACCESS" pekar en 301-regel bort från en sida som finns (slinga) eller till en som saknas – rätta före publicering.
+- `site/stil.css` byggs utan kommentarer och indrag. `site/bestall.php` är avstängd (`PA = false`) – påslagen kunde vem som helst skicka egen text från vår adress.

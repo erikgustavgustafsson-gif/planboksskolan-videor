@@ -6,8 +6,7 @@
   "driv": [
    "Bensin",
    "El",
-   "Laddhybrid",
-   "Hybrid"
+   "Laddhybrid"
   ]
  },
  "Dacia": {
@@ -49,14 +48,14 @@
   ]
  },
  "Kia": {
-  "n": 373,
+  "n": 372,
   "min": 2896,
   "mod": "EV2",
   "driv": [
    "El",
    "Bensin",
-   "Hybrid",
-   "Laddhybrid"
+   "Laddhybrid",
+   "Hybrid"
   ]
  },
  "MG": {
@@ -87,7 +86,7 @@
   ]
  },
  "Nissan": {
-  "n": 142,
+  "n": 139,
   "min": 2899,
   "mod": "Juke",
   "driv": [
@@ -263,8 +262,7 @@
   "driv": [
    "El",
    "Bensin",
-   "Laddhybrid",
-   "Hybrid"
+   "Laddhybrid"
   ]
  },
  "Suzuki": {
@@ -272,6 +270,7 @@
   "min": 3145,
   "mod": "Swift",
   "driv": [
+   "Bensin",
    "Hybrid",
    "El"
   ]
@@ -288,14 +287,13 @@
   ]
  },
  "Volkswagen": {
-  "n": 221,
+  "n": 220,
   "min": 2395,
   "mod": "T-Roc",
   "driv": [
    "Bensin",
    "El",
-   "Laddhybrid",
-   "Hybrid"
+   "Laddhybrid"
   ]
  },
  "Volvo": {
@@ -305,8 +303,7 @@
   "driv": [
    "El",
    "Laddhybrid",
-   "Bensin",
-   "Hybrid"
+   "Bensin"
   ]
  },
  "XPENG": {

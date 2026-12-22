@@ -201,6 +201,10 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const oppen = document.body.classList.toggle("menyoppen");
       menyKnapp.setAttribute("aria-expanded", oppen);
     };
+    if (menyKnapp) document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.body.classList.contains("menyoppen")) { document.body.classList.remove("menyoppen"); menyKnapp.setAttribute("aria-expanded", "false"); menyKnapp.focus(); }
+    });
+    const MJUK = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";   // ingen rullande rörelse för den som valt bort den
 
     /* ---------------------------------------------------------------
        BILAR – här ligger all data. En rad per bil.
@@ -3712,49 +3716,56 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     // Säljarna skriver samma bil på många sätt ("EV3 Plus FWD Long Range", "EV3 Long range plus"). Här läses rubriken och annonsens adress,
     // och alla får samma ordning på namnet. Bara sådant som står i annonsen används – vi gissar inte. Säljarens egen rubrik sparas i b.rubrik.
     const VNIVA = {   // [namn, mönster] i den ordning de provas. Texten är gemener med ett mellanslag mellan orden.
-      "Audi": [["S line", / s ?line /], ["Proline", / proline /]],
+      "Audi": [["S line", / s ?line /], ["Proline", / prol(ine)? /], ["Selection", / selection /]],
       "BMW": [["M Sport", / m ?sport /], ["Active", / active /]],
       "BYD": [["Excellence", / ex(c?)ell?ence /], ["Comfort", / comfort /], ["Design", / design /], ["Boost", / boost /], ["Active", / active /], ["Sport", / sport /]],
       "Citroën": [["Max", / max /], ["Plus", / plus /], ["You", / you /]],
-      "Cupra": [["VZ", / vz /], ["Endurance", / endurance /], ["Ultimate Edition", / ultimate /], ["Swedish Edition", / swedish /], ["Drive", / drive /], ["Plus", / plus /]],
+      "Cupra": [["VZ", / vz /], ["Endurance", / endurance /], ["Ultimate Edition", / ultimate /], ["Swedish Edition", / swedish /], ["Tribe Edition", / tribe /], ["Drive", / drive /], ["Plus", / plus /]],
       "Dacia": [["Essential", / essential /], ["Expression", / expression /], ["Journey", / journey /], ["Extreme", / extreme /]],
       "DS": [["Pallas", / pallas /]],
       "Ford": [["ST-Line X Black Edition", / black ed/], ["ST-Line X", / st ?line x /], ["ST-Line", / st ?line /], ["Nordic Edition", / nordic /], ["Premium", / premium /], ["Business", / business /], ["Titanium", / titanium /]],
-      "Hyundai": [["Calligraphy", / calligra[pg]h?p?y /], ["N Line", / n ?line /], ["Prime", / prime /], ["Advanced", / advanced? /], ["Trend", / trend /], ["Select", / select /], ["Essential", / essential /]],
+      "Honda": [["Advance", / advance /], ["Elegance", / elegance /], ["Sport", / sport /]],
+      "Hyundai": [["Calligraphy Black", / calligra[pg]h?p?y black /], ["Calligraphy", / calligra[pg]h?p?y\+? /], ["N Line", / n ?line /], ["Prime", / prime /], ["Advanced", / advanced? /], ["Trend", / trend /], ["Select", / select /], ["Essential", / essential /]],
       "Kia": [["GT-Line", / gt ?line /], ["X-Line", / x ?line /], ["Black Line", / black line /], ["GT", / gt /], ["Advance Plus", / advance plus /], ["Advance", / advanced? /], ["Action", / action /], ["Plus", / plus(paket)? /]],
-      "Leapmotor": [["ProMax", / promax /], ["Design", / design /]],
-      "Mercedes-Benz": [["Advanced", / advanced /], ["AMG Line", / amg( line)? /]],
+      "Leapmotor": [["Design", / design /], ["Life", / life /]],
+      "Lynk & Co": [["Core", / core /], ["More", / more /]],
+      "Mazda": [["Exclusive-Line", / exclusive ?line /], ["Prime-Line", / prime ?line /], ["Centre-Line", / cent(re|er) ?line /], ["Homura", / homura /], ["Takumi", / takumi /]],
+      "Mercedes-Benz": [["AMG Night Edition", / amg night /], ["Advanced", / advanced /], ["AMG Line", / amg( line)? /]],
       "MG": [["Luxury", / luxury /], ["Premium", / premium /], ["Comfort", / comfort /]],
-      "MINI": [["Blackyard", / blackyard /], ["Essential", / essential /]],
+      "MINI": [["Paul Smith", / paul smith /], ["Blackyard", / blackyard /], ["Essential", / essential /]],
       "Mitsubishi": [["Instyle", / instyle /], ["Intense", / intense /], ["Invite", / invite /]],
       "Nissan": [["Tekna+", / tekna ?(\+|plus) /], ["Tekna", / tekna /], ["N-Connecta", / n ?connecta /], ["N-Design", / n ?design /], ["N-Trek", / n ?trek /], ["Acenta Plus", / acenta ?(\+|plus) /], ["Acenta", / acenta /], ["Pulse", / pulse /], ["Evolve", / evolve /], ["Advance", / advance /], ["Engage", / engan?ge /], ["Visia", / visia /]],
       "Opel": [["GS", / gs /], ["Edition", / edition /]],
-      "Peugeot": [["GT Ultimate", / u(lti|lit)mate /], ["GT", / gt /], ["Allure", / allure /], ["Style", / style /], ["Edition", / edition /]],
+      "Peugeot": [["GT Ultimate", / u(lti|lit)mate /], ["GT Exclusive", / gt exclusive /], ["GT", / gt /], ["Allure", / allure /], ["Style", / style /], ["Edition", / edition /]],
       "Polestar": [["Performance", / performance /], ["Prime", / prime /], ["Pilot", / pilot /]],
       "Renault": [["Esprit Alpine", / esprit /], ["Atelier Alpine", / atelier /], ["Iconic", / iconic /], ["Techno", / techno /], ["Evolution", / evolution ?\+? /]],
       "Seat": [["FR", / fr /], ["Style", / style /], ["Reference", / reference /]],
       "Skoda": [["RS", / rs /], ["Monte Carlo", / monte carlo /], ["L&K", / (l k|l&k|laurin) /], ["Sportline", / sportline /], ["Selection", / selection /], ["Essence", / essence /]],
+      "Smart": [["Brabus", / brabus /]],
+      "Subaru": [["Touring+", / touring ?(\+|plus) /], ["Touring", / touring /]],
       "Suzuki": [["Select", / select /], ["Inclusive", / inclusive /]],
-      "Toyota": [["GR Sport", / gr ?sport /], ["Executive", / executive /], ["Style", / style /], ["Active", / active /]],
-      "Volkswagen": [["GTI", / gti /], ["GTX", / gtx /], ["GTE", / gte /], ["R-Line", / r ?line /], ["Style", / style /], ["Life", / life /], ["Trend", / trend /], ["Business", / business /]],
+      "Toyota": [["GR Sport", / gr ?sport /], ["Executive", / executive /], ["Style", / style /], ["Active", / active /], ["Play", / play /], ["Life", / life /]],
+      "Volkswagen": [["GTI Clubsport", / clubsport /], ["GTI", / gti /], ["GTX", / gtx /], ["GTE", / gte /], ["R-Line", / r ?line /], ["Style", / style /], ["Life", / life /], ["Trend", / trend /], ["Business", / business /]],
       "Volvo": [["Black Edition", / black edition /], ["Ultra", / ultra /], ["Plus", / plus /], ["Core", / core /]],
-      "XPENG": [["Performance", / performance /]]
+      "XPENG": [["Performance", / performance /]],
+      "Zeekr": [["Core", / core /], ["Privilege", / privilege /]]
     };
     const VHYBRID = /^toyota-(c-hr|yaris|yaris-cross|corolla|corolla-cross|corolla-touring-sports)$/;   // säljs bara som elhybrid
     const vtext = b => {
       const adr = b.bilweb ? b.url.split("/").pop().replace(/-(20\d\d)-[a-z]+(-\d+)?$/, "").replace(/-privatleas.*?(?=-|$)/, "-") : b.hedin ? b.url.split("pc-nc-").pop().replace(/-20\d\d$/, "") : "";
-      const n = t => " " + String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u200b]/g, "").replace(/dm-i/g, "dmi").replace(/e-?hybrid/g, "ehybrid").replace(/[^a-z0-9+&]+/g, " ").trim() + " ";
+      const n = t => " " + String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u200b]/g, "").replace(/dm-i/g, "dmi").replace(/(^|[^a-z])e-?hybrid/g, "$1ehybrid").replace(/[^a-z0-9+&]+/g, " ").trim() + " ";
       return [n(b.rubrik), (n(b.rubrik) + n(adr)).replace(/\s+/g, " ")];
     };
     const vkwh = t => { const m = t.match(/ (\d{2,3})(?: \d{1,2})? ?k(?:wh|hw) /) || t.match(/ ev(40|52|60|87) /); return m ? Number(m[1]) : 0; };
-    const vrack = t => / (long(e)? ?rang(e)?|longrange|lr|lrsm|lrdm|l range|ext(ended)? range|maximal rackvidd) /.test(t) ? "Long Range" : / (standard ?range|sr|srrwd|short range) /.test(t) ? "Standard Range" : "";
+    const vrack = t => / (long(e)? ?rang(e)?|longrange|lr|lrsm|lrdm|l range|ext(ended)?( range)?|maximal rackvidd) /.test(t) ? "Long Range" : / (standard ?range|sr|ev2 standard|srrwd|short range) /.test(t) ? "Standard Range" : "";
     function tolkaVersion(b) {
       if (b.rubrik == null) b.rubrik = b.modell;
       const [rub, t] = vtext(b), mk = b.marke, el = b.drivmedel === "El";
       // Drivmedel: rätta när annonsens egen text säger något annat än rubrikfältet
-      const phev = / (plug ?in|phev|laddhybrid|dmi|erev|tfsi ?e|xdrive ?\d\de|30e) /.test(t) || /^(Audi|Volkswagen|Skoda|Cupra|Seat)$/.test(mk) && / (ehybrid|\d* ?iv) /.test(t) || mk === "Volvo" && / t[68] /.test(t) || mk === "Mercedes-Benz" && / [a-z]*(250|300|350|450) ?e /.test(t)
-        || b.drivmedel === "Hybrid" && (mk === "Cupra" || /^volkswagen-(tiguan|passat)/.test(b.mkey)) && !/ (etsi|mhev|mild)/.test(t);   // de här säljs inte som vanlig elhybrid: "Hybrid" i annonsen är laddhybriden
-      const mild = / (mhev|mild ?hybrid|mildhybrid|etsi(150)?h?k?) /.test(t);
+      const phev = / (plug ?in|phev|laddhybrid|dmi|erev|tfsi ?e|xdrive ?\d\de|30e|[1-9][1-5]\d ?e(?= (xdrive|sedan|touring|m sport))) /.test(t) || b.mkey === "lynk-co-08" || /^(Audi|Volkswagen|Skoda|Cupra|Seat)$/.test(mk) && / (ehybrid|\d* ?iv) /.test(t) || mk === "Volvo" && / t[68] /.test(t) || mk === "Mercedes-Benz" && / [a-z]*(250|300|350|450) ?e /.test(t)
+        || b.mkey === "volkswagen-tayron" && / r ?line swe /.test(t) && !/ (etsi|mhev|mild|tdi)/.test(t)   // Tayron R-Line SWE Edition säljs som eHybrid (nypris 623 400 kr mot 457 900 kr för Life eTSI)
+        || b.drivmedel === "Hybrid" && (mk === "Cupra" || /^volkswagen-(tiguan|passat)/.test(b.mkey) || mk === "BMW" && / 30 xdrive /.test(t)) && !/ (etsi|mhev|mild)/.test(t);   // de här säljs inte som vanlig elhybrid: "Hybrid" i annonsen är laddhybriden
+      const mild = / (m ?hev|mild ?hybrid|mildhybrid|etsi\d*(h|hk)?) /.test(t) || b.drivmedel === "Hybrid" && (mk === "Volvo" || mk === "Suzuki" && (/swift/.test(b.mkey) || / 1 4t? /.test(t)));   // Volvo och Suzuki Swift/1.4T har bara mildhybrid utöver laddhybriden
       if (phev) b.drivmedel = "Laddhybrid";
       else if (mild) b.drivmedel = "Bensin";
       else if (b.drivmedel === "Laddhybrid" && / hybrid /.test(t) && /^(Opel|Peugeot|Citroën)$/.test(mk)) b.drivmedel = "Hybrid";
@@ -3767,22 +3778,30 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       if (b.niva === "GT" && mk === "Kia" && !/^kia-ev(6|9)$/.test(b.mkey)) b.niva = "GT-Line";
       if (/^dacia-sandero/.test(b.mkey) && / stepway /.test(t)) b.niva = "Stepway" + (b.niva ? " " + b.niva : "");
       // Batteri, räckvidd eller motor
-      b.kwh = b.drivmedel === "El" && mk !== "Skoda" ? vkwh(t) : 0; b.rack = b.drivmedel === "El" ? vrack(t) : ""; b.motorkod = ""; let m, awd = / (awd|4wd|4x4|4 ?motion|quattro|q quattro|x?drive ?all|all4|4? ?matic|4m|twin motor|dual( motor)?|e ?4orce|4drive|lrdm|fyrhjulsdrift|fyrhjulsdriven|allhjulsdrift) /.test(t) || / xdrive/.test(t) || mk === "Audi" && / q $/.test(rub);
+      b.kwh = b.drivmedel === "El" && mk !== "Skoda" ? vkwh(t) : 0; b.rack = b.drivmedel === "El" ? vrack(t) : ""; b.motorkod = ""; let m, awd = / (awd|4wd|4x4|4 ?motion|quattro|x?drive ?all|all4|4? ?matic\+?|4m|twin motor|dual( motor)?|e ?4orce|4drive|lrdm|fyrhjulsdrift|fyrhjulsdriven|allhjulsdrift) /.test(t) || / xdrive/.test(t) || mk === "Audi" && / q /.test(t)
+        || /^(volkswagen-id-(4|7|7-tourer|tiguan))$/.test(b.mkey) && / gtx /.test(t) || /^skoda-(enyaq-coupe|enyaq|kodiaq)$/.test(b.mkey) && / rs /.test(t) || / m135 /.test(t);   // de här versionerna finns bara med fyrhjulsdrift
       if (mk === "Skoda" && b.drivmedel === "El" && (m = t.match(/ (35|40|50|55|60|85|90)(x)? /))) { b.motorkod = m[1] + (m[2] || ""); if (m[2]) awd = true; }
-      else if (mk === "BMW" && (m = t.match(/ (m\d{3}|1[12]\d|[esx]drive ?\d\d[a-z]?|\d\de) /))) b.motorkod = m[1].replace(/^([esx])drive ?/, "$1Drive").replace(/^m/, "M");
+      else if (mk === "BMW" && (m = t.match(/ (m\d{3}|1[12]\d|[esx]drive ?\d\d[a-z]?|\d\de?(?= xdrive )|\d\de|[1-9][1-5]\d ?e(?= )) /))) b.motorkod = m[1].replace(/^(\d{3}) e$/, "$1e").replace(/^(\d\de?)$/, / \d\de? xdrive /.test(t) ? "$1 xDrive" : "$1").replace(/^([esx])drive ?/, "$1Drive").replace(/^m/, "M");
+      else if (mk === "Mercedes-Benz" && (m = t.match(/ amg [a-z]{1,3} ?(35|43|45|53|63) /))) { b.motorkod = "AMG " + m[1]; b.niva = ""; }
       else if (mk === "Mercedes-Benz" && (m = t.match(/ (?:[a-z]{1,3} ?)?(180|200|220|250|300|350|400|450|500|580)(?: ?(e|\+|plus))? /))) b.motorkod = m[1] + (m[2] && m[2] !== "e" ? "+" : b.drivmedel === "Laddhybrid" ? " e" : "");
       else if (mk === "MINI" && (m = t.match(/ (jcw|se|s|e) /))) b.motorkod = m[1].toUpperCase();
       else if (mk === "Volvo" && (m = t.match(/ (p6|p8|p10|p12|t6|t8|b4|b5) /))) b.motorkod = m[1].toUpperCase();
-      else if (/^volkswagen-id-7/.test(b.mkey) && b.niva !== "GTX" && (m = t.match(/ pro( s)? /))) b.motorkod = "Pro" + (m[1] ? " S" : "");
-      else if (b.mkey === "audi-q4-e-tron" && / performance /.test(t)) b.motorkod = "Performance";
-      if (mk === "Volvo" && b.motorkod === "P8") awd = true;
+      else if (/^volkswagen-id-7/.test(b.mkey) && b.niva !== "GTX" && (m = t.match(/ pro( s) /) || t.match(/ pro /))) b.motorkod = "Pro" + (m[1] ? " S" : "");
+      else if (/^(audi-q[46]-e-tron|hyundai-ioniq-9)$/.test(b.mkey) && / perf(orman(ce)?)? /.test(t)) b.motorkod = "Performance";
+      else if (mk === "Leapmotor" && / promax /.test(t)) b.motorkod = "ProMax";
+      if (mk === "Volvo" && /^(P8|P10|P12|T6|T8)$/.test(b.motorkod)) awd = true;
       b.awd = awd; b.tvahjul = !awd && / (fwd|rwd|2wd|bakhjulsdrift|framhjulsdrift|sdrive\w+|edrive\w+) /.test(t);
-      m = t.match(/ (\d{2,3}) ?(?:hk|hp) /); b.hk = m && Number(m[1]) > 60 ? Number(m[1]) : 0;
+      m = t.match(/ (?:etsi|tsi)?(\d{2,3}) ?(?:hk?|hp|hkl) /)
+        || b.drivmedel !== "El" && (/^(Opel|Peugeot|Citroën|Dacia|Renault|Toyota)$/.test(mk) && t.match(/ (?:hybrid|tce|puretech|pt|bluehdi|multimode) ?(1\d\d) /) || mk === "Dacia" && t.match(/ (1[015][05]) (?:e?xpression|extreme|hybrid|stepway|facelift) /)
+          || /^(Volkswagen|Skoda|Cupra|Seat)$/.test(mk) && (t.match(/ e?tsi ?(1[1-6][056]|2\d\d) /) || t.match(/ (1[1-6][056]) e?tsi /)) || mk === "Nissan" && t.match(/ (?:t|mhev|xtronic) (114|158) /));
+      b.hk = m && Number(m[1]) > 60 ? Number(m[1]) : 0;
+      if (!b.hk && mk === "Audi" && (m = t.match(/ (\d{3})(?: 00)? ?kw /))) b.hk = Math.round(Number(m[1]) * 1.35962);   // 220 kW = 299 hk
       // Växellåda (bara bilar med förbränningsmotor), kaross och antal säten
-      b.vaxel = b.drivmedel === "El" ? "" : / (manuell\w*|\dmt|mt\d) /.test(t) ? "Manuell" : / (automat\w*|aut|dct|\ddct|dsg|edc|e ?dcs\d?|amt|cvt|xtronic|s ?tronic|multimode) /.test(t) ? "Automat" : "";
-      m = t.match(/ ([4-7]) ?(?:alt \d ?)?(?:sits|sites|sate[sn]|sitsig|s) /); b.sits = m ? Number(m[1]) : 0;
-      const k = [["Sportback", / sportback /], ["Avant", / avant /], ["Touring", / touring /], ["Shooting Brake", / shooting /], ["Coupé", / coupe /], ["Sportswagon", / (sw|sportswagon) /]].find(([n, re]) => re.test(t) && !b.mnamn.includes(n));
-      b.karossnamn = k && !/^(DS)$/.test(mk) ? k[0] : (m = rub.match(/ ([35]) ?(?:d|dorrar\w*) /)) ? m[1] + "-dörrars" : "";
+      b.vaxel = b.drivmedel === "El" ? "" : /^(Hybrid|Laddhybrid)$/.test(b.drivmedel) && mk !== "Suzuki" ? "Automat" : / (manuell\w*|\dmt|mt\d) /.test(t) ? "Manuell" : / (automat\w*|auto?|at|dct|\ddct|dsg|e?dct|edc|e? ?d[cs][cs]\w*|tiptronic|tip tr|s tr|amt|cvt|xtronic|s ?tronic|multimode) /.test(t) ? "Automat" : "";
+      m = t.match(/ ([4-9]) ?(?:sits|sites|sate[sn]|sitsig|s) /); b.sits = m && !/ (\d (alt|eller) \d|finns som \d) /.test(t) ? Number(m[1]) : 0;
+      const k = [["Sportback", / sportback /], ["Urban", / urban /], ["Evo", / atto 3 evo /], ["Avant", / avant /], ["Touring", / touring /], ["Sports Tourer", / sports tourer /], ["Kombi", / e ?\d\d\d ?e? kombi /], ["Shooting Brake", / shooting /], ["Coupé", / coupe /], ["Sportswagon", / (sw|sportswagon) /]].find(([n, re]) => re.test(t) && !b.mnamn.includes(n));
+      b.karossnamn = k && !/^(DS|Subaru)$/.test(mk) ? k[0] : (m = rub.match(/ ([35]) ?(?:d|dorrar\w*) /)) ? m[1] + "-dörrars" : "";
+      if (/^(Avant|Touring|Sports Tourer|Kombi|Sportswagon)$/.test(b.karossnamn) && b.kaross !== "SUV") b.kaross = "Kombi";
     }
     // Batteriet i kWh när säljaren bara skriver "Long Range": används om andra annonser på samma modell anger båda, och bara ett värde förekommer
     function samordnaVersioner(g) {
@@ -3790,26 +3809,42 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const vanligast = Object.keys(antal).map(Number).sort((a, b) => antal[b] - antal[a]);
       g.forEach(b => { if (b.kwh) { const n = vanligast.find(v => Math.abs(v - b.kwh) <= 2); if (n) b.kwh = n; } });
       ["Long Range", "Standard Range"].forEach(r => { const v = [...new Set(g.filter(b => b.rack === r && b.kwh).map(b => b.kwh))]; if (v.length === 1) g.forEach(b => { if (b.rack === r && !b.kwh) b.kwh = v[0]; }); });
+      const kand = { "opel-frontera": { "Standard Range": 44, "Long Range": 54 }, "kia-ev4": { "Long Range": 81 } }[g[0].mkey];   // tillverkarens batteristorlekar där annonserna bara skriver räckviddsnamnet
+      if (kand) g.forEach(b => { if (b.rack && !b.kwh) b.kwh = kand[b.rack] || 0; });
       // Finns exakt två batterier på modellen är Long Range det större och Standard Range det mindre
       const bat = [...new Set(g.filter(b => b.kwh).map(b => b.kwh))].sort((x, y) => x - y);
       if (bat.length === 2) g.forEach(b => { if (!b.kwh && b.rack) b.kwh = b.rack === "Long Range" ? bat[1] : bat[0]; });
+      // Hästkrafter skrivs i namnet bara när de skiljer versioner åt – annars får samma bil två namn beroende på om säljaren skrev ut dem
+      const hkgr = {}; g.forEach(b => { if (b.hk) (hkgr[b.drivmedel + b.awd] = hkgr[b.drivmedel + b.awd] || new Set()).add(b.hk); });
+      const skiljer = b => { const v = [...(hkgr[b.drivmedel + b.awd] || [])].sort((x, y) => x - y); return v.length > 1 && v[v.length - 1] - v[0] > 5; };
+      const evNamn = (b, namn) => b.drivmedel === "El" && (b.marke === "Peugeot" && /^\d/.test(namn) || b.marke === "Citroën" && /^C\d/.test(namn)) ? "e-" + namn : namn;   // e-3008, e-C3 Aircross
       g.forEach(b => {
         b.batteri = /^Pro/.test(b.motorkod) ? "" : b.kwh ? b.kwh + " kWh" : b.rack;
         const grund = b.motorkod && b.batteri && !/^(P\d|Performance)/.test(b.motorkod) ? b.motorkod : b.batteri || b.motorkod;
         b.motor = grund;
         const drivn = b.drivmedel === "Laddhybrid" ? "laddhybrid" : b.drivmedel === "Hybrid" ? "hybrid" : b.drivmedel === "El" ? "elbil" : "", flerdriv = new Set(g.map(x => x.drivmedel)).size > 1;
-        b.modell = [b.mnamn, b.karossnamn, b.niva, b.motorkod, b.batteri, flerdriv ? drivn : "", b.awd ? "fyrhjulsdrift" : "", !b.motorkod && !b.batteri && b.hk ? b.hk + " hk" : "", b.vaxel.toLowerCase(), b.sits ? b.sits + "-sits" : ""].filter(Boolean).join(" ");
+        const grundnamn = evNamn(b, b.mnamn);
+        b.modell = [grundnamn, b.karossnamn, b.niva, b.motorkod, b.batteri, flerdriv && grundnamn === b.mnamn ? drivn : "", b.awd ? "fyrhjulsdrift" : "", !b.motorkod && !b.batteri && b.hk && skiljer(b) ? b.hk + " hk" : "", b.drivmedel === "Bensin" || b.drivmedel === "Diesel" ? b.vaxel.toLowerCase() : "", b.sits ? b.sits + "-sits" : ""].filter(Boolean).join(" ");
       });
+    }
+    // Kampanjer vars slutdatum enligt annonsen har passerat visas inte (sista dagen räknas som giltig)
+    {
+      const n = new Date(), idag = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+      for (let i = BILAR.length - 1; i >= 0; i--) if (BILAR[i].slutdatum && BILAR[i].slutdatum < idag) BILAR.splice(i, 1);
     }
     // Samma bil (samma annonsadress) två gånger: behåll den första
     { const sedda = new Set(); for (let i = 0; i < BILAR.length; i++) { const u = BILAR[i].url, id = (String(u).match(/kop-bil\/(\d+)|-(\d{5,})$/) || [])[0]; if (!id) continue; if (sedda.has(id)) { BILAR.splice(i--, 1); } else sedda.add(id); } }
     const MODELLER = {};
-    BILAR.forEach(b => {
+    // Rätt modell, namn, bild, kaross och version för ett erbjudande. Används också av dump.js för korttidsleasing och begagnat.
+    function namnge(b) {
       // Kombi och kupé som säljaren lagt under fel modell flyttas till sin egen sida
       const _t = (b.rubrik || b.modell) + " " + (b.bilweb ? b.url.split("/").pop() : "");
       if (b.marke === "Kia" && b.foto === "k4" && /\bsw|sportswagon|-kombi-/i.test(_t)) { b.foto = "k4sw"; b.mnamn = "K4 Sportswagon"; }
       if (b.marke === "Mercedes-Benz" && b.foto === "cla" && /shooting/i.test(_t)) { b.foto = "clasb"; b.mnamn = "CLA Shooting Brake"; }
       if (b.marke === "Skoda" && b.mnamn === "Octavia" && /combi|-kombi-/i.test(_t)) { b.foto = "octaviac"; b.mnamn = "Octavia Combi"; }
+      if (b.marke === "BYD" && b.mnamn === "ATTO 3" && /\bevo\b/i.test(_t)) b.foto = "atto3evo";
+      if (b.marke === "BYD" && /^seal 6$/i.test(b.mnamn || "") && /touring|-kombi-/i.test(_t)) b.foto = "seal6t";   // sidan heter Seal 6, men kombin har egen bild
+      if (b.marke === "Volvo" && b.foto === "ex30" && /cross[ -]?country/i.test(_t)) { b.foto = "ex30cc"; b.mnamn = "EX30 Cross Country"; }
       if (b.marke === "MG" && b.mnamn === "MG4" && /urban/i.test(_t)) b.foto = "mg4urban";
       if (b.marke === "Toyota" && b.foto === "corolla" && /touring|\bts\b|-kombi-/i.test(_t)) { b.foto = "corollats"; b.mnamn = "Corolla Touring Sports"; }
       if (b.marke === "Cupra" && /^leon$/i.test(b.mnamn || "") && /\bsp\b|sportstourer|-kombi-/i.test(_t)) { b.foto = "cupraleon"; b.mnamn = "Leon Sportstourer"; }
@@ -3817,10 +3852,17 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       b.mkey = slug(b.marke + " " + b.mnamn);
       b.kaross = KAROSSMODELL[b.mkey] || KAROSS[b.foto] || b.kaross || "";
       b.msida = "privatleasing-" + b.mkey + ".html";
-      b.lan = !b.lokal ? ["Hela Sverige"] : b.orter ? [...new Set(b.orter.map(o => LAN[o] || LANEXTRA[o] || o))] : ["Okänd ort"];
       tolkaVersion(b);
+    }
+    BILAR.forEach(b => {
+      namnge(b);
+      b.lan = !b.lokal ? ["Hela Sverige"] : b.orter ? [...new Set(b.orter.map(o => LAN[o] || LANEXTRA[o] || o))] : ["Okänd ort"];
       (MODELLER[b.mkey] = MODELLER[b.mkey] || []).push(b);
     });
+    // "Hybrid" utan närmare förklaring hos Hedin, till exakt samma pris som en mildhybrid/bensinbil i samma modell: det är mildhybriden
+    Object.values(MODELLER).forEach(g => g.filter(b => b.hedin && b.drivmedel === "Hybrid" && /^(Nissan|Kia)$/.test(b.marke) && !/hybrid|hev|e-?power|e-?4orce/i.test(b.rubrik)).forEach(b => {
+      if (g.some(x => x.hedin && x.drivmedel === "Bensin" && x.manad === b.manad && (!b.niva || x.niva === b.niva))) { b.drivmedel = "Bensin"; b.mild = true; b.vaxel = ""; }
+    }));
     Object.values(MODELLER).forEach(samordnaVersioner);
     // Erbjudanden utan egen bild lånar bild och karosstyp från samma modell
     Object.values(MODELLER).forEach(g => {
@@ -3894,11 +3936,27 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
 
     // Förval för listan: kategorisidor sätter data-driv/-tak/-kaross/-sort på <body>, och adressen kan ha ?q=&driv=&max=&kaross=&sort=
     const _qs = new URLSearchParams(location.search), _bd = document.body.dataset;
-    const FORVAL = { driv: _qs.get("driv") || _bd.driv || "", tak: Number(_qs.get("max") || _bd.tak) || 0, kaross: _qs.get("kaross") || _bd.kaross || "", lan: _qs.get("lan") || _bd.lan || "", sort: _qs.get("sort") || _bd.sort || "", q: _qs.get("q") || "" };
+    const FORVAL = { driv: _qs.get("driv") || _bd.driv || "", tak: Number(_qs.get("max") || _bd.tak) || 0, kaross: _qs.get("kaross") || _bd.kaross || "", lan: _qs.get("lan") || _bd.lan || "", sort: _qs.get("sort") || _bd.sort || "", q: _qs.get("q") || "",
+      marke: _qs.get("marke") || "", mil: _qs.get("mil") || "", rackvidd: _qs.get("rackvidd") || "" };
+    // Sökning som tål olika skrivsätt: "id4", "ID.4" och "id 4" är samma sak, liksom "citroen" och "Citroën"
+    const sokNorm = x => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9+]+/g, " ").trim();
+    const sokTat = x => sokNorm(x).replace(/ /g, "");
+    const SOKORD = { vw: "volkswagen", merca: "mercedes", elbil: "el", elbilar: "el", suvar: "suv", kombibil: "kombi" };
+    const SOKTEXT = new Map();
+    function sokTraff(b, fraga) {
+      const ord = sokNorm(fraga).split(" ").filter(Boolean).map(o => SOKORD[o] || o); if (!ord.length) return true;
+      let h = SOKTEXT.get(b.idx);
+      if (!h) { const n = sokNorm([b.marke, b.mnamn, b.modell, b.drivmedel, b.kaross || ""].join(" ")); h = { n: " " + n, t: n.replace(/ /g, "") }; SOKTEXT.set(b.idx, h); }
+      const tat = ord.join("");
+      return (tat.length > 2 && h.t.includes(tat)) || ord.every(o => o === "el" ? h.n.includes(" el ") || h.n.endsWith(" el") : h.n.includes(" " + o) || (o.length > 2 && h.t.includes(o)));
+    }
 
+    // Modeller som bytt adress (samma lista som 301-reglerna i site/.htaccess): gamla länkar och sparade bilar följer med
+    const BYTTNAMN = {"audi-a2":"audi-a2-e-tron","renault-4":"renault-4-e-tech","citroen-e-c3-aircross":"citroen-c3-aircross","byd-seal-u-dm-i":"byd-seal-u","audi-e-tron":"audi-q4-e-tron","ds-7-crossback":"ds-7","opel-mokka-e":"opel-mokka","nissan-juke-hybrid":"nissan-juke","peugeot-e-5008":"peugeot-5008","dacia-sandero-stepway":"dacia-sandero","byd-seal-6-dm-i-touring":"byd-seal-6","byd-seal-6-touring":"byd-seal-6","byd-atto-3-evo":"byd-atto-3","audi-a3":"audi-a3-sportback","mg-4-ev-urban":"mg-mg4","mini-cooper-s":"mini-cooper","ford-puma":"ford-puma-gen-e","mercedes-benz-c":"mercedes-benz-c-klass","skoda-superb":"skoda-superb-combi","alpine":"alpine-a290","opel-corsa-e":"opel-corsa","renault-scenic":"renault-scenic-e-tech","peugeot-e-3008":"peugeot-3008","renault-5":"renault-5-e-tech","toyota-aygo":"toyota-aygo-x","kia-sportage-plug-in-hybrid":"kia-sportage"};
+    const giltiga = l => [...new Set((Array.isArray(l) ? l : []).map(k => MODELLER[k] ? k : BYTTNAMN[k]).filter(k => MODELLER[k]))];
     // Jämför bilar sida vid sida: valda modeller sparas bara i webbläsaren (högst 4)
     const JMF = {
-      lista() { try { return JSON.parse(localStorage.getItem("jp_jamfor") || "[]").filter(k => MODELLER[k]); } catch (e) { return this._m || []; } },
+      lista() { try { return giltiga(JSON.parse(localStorage.getItem("jp_jamfor") || "[]")).slice(0, 4); } catch (e) { return this._m || []; } },
       spara(l) { this._m = l; try { localStorage.setItem("jp_jamfor", JSON.stringify(l)); } catch (e) {} },
       har(k) { return this.lista().includes(k); },
       vaxla(k) { let l = this.lista(); if (l.includes(k)) l = l.filter(x => x !== k); else { if (l.length >= 4) return false; l.push(k); } this.spara(l); return true; }
@@ -3937,9 +3995,32 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     const dagarKvar = d => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(d + "T00:00:00") - t) / 864e5); };
     // Fordonsskatt enligt Transportstyrelsens regler (2026): grundbelopp 360 kr/år + koldioxidbelopp; malus de tre första åren för bensin och diesel.
     // Vi har inte CO2-värdet per variant, så bara elbilens belopp anges exakt – övriga får regeln och ett räkneexempel.
-    const skattTxt = driv => driv === "El" ? "360 kr/år (grundbeloppet – elbilar har inga koldioxidutsläpp)."
+    const skattTxt = driv => driv === "El" ? "360 kr/år, alltså 30 kr/mån (grundbeloppet enligt Transportstyrelsen – elbilar har inga koldioxidutsläpp). Tillkommer utöver priset ovan om inget annat står."
       : driv === "Laddhybrid" ? "beror på bilens CO₂-värde. De flesta laddhybrider betalar bara grundbeloppet, 360 kr/år, enligt Transportstyrelsen – kontrollera värdet för den här versionen."
+      : driv === "Diesel" ? "beror på bilens CO₂-värde. De tre första åren gäller malus: 360 kr + 107 kr per gram över 75 g/km (132 kr/g över 125), plus miljö- och bränsletillägg för diesel. Fråga säljaren om bilens belopp."
       : "beror på bilens CO₂-värde. De tre första åren gäller malus: 360 kr + 107 kr per gram över 75 g/km (132 kr/g över 125). En bensinbil med 110 g/km betalar 4 105 kr/år. Fråga säljaren om bilens värde.";
+    // Filtren skrivs i adressen, så att sidan går att dela och bakåtknappen kommer tillbaka till samma lista
+    function sparaFilter() {
+      if (!lista || !/^https?:$/.test(location.protocol)) return;
+      const p = new URLSearchParams(), satt = (namn, el, std) => { if (el && el.value && el.value !== std) p.set(namn, el.value); };
+      if (sok && sok.value.trim()) p.set("q", sok.value.trim());
+      satt("driv", drivmedel, _bd.driv || "alla"); satt("marke", markeSel, "alla"); satt("max", maxpris, String(_bd.tak || 0)); satt("mil", mil, "1000"); satt("rackvidd", rackSel, "0"); satt("sort", sortera, STDSORT);
+      if (FORVAL.kaross && FORVAL.kaross !== _bd.kaross) p.set("kaross", FORVAL.kaross);
+      if (FORVAL.lan && FORVAL.lan !== _bd.lan) p.set("lan", FORVAL.lan);
+      if (antalVisas > STEGVIS) p.set("visa", antalVisas);
+      const q = p.toString().replace(/%2C/g, ",");
+      try { history.replaceState(history.state, "", location.pathname + (q ? "?" + q : "") + location.hash); } catch (e) {}
+    }
+    const STDSORT = _bd.sort || (sortera && sortera.options.length ? sortera.value : "");
+    function tryck(grupp, vald) { grupp.querySelectorAll("button").forEach(x => { x.classList.toggle("vald", vald(x)); x.setAttribute("aria-pressed", vald(x)); }); }
+    function rensaFilter() {
+      if (sok) sok.value = ""; if (drivmedel) drivmedel.value = _bd.driv || "alla"; if (markeSel) markeSel.value = "alla"; if (maxpris) maxpris.value = _bd.tak || "0";
+      if (mil) mil.value = "1000"; if (rackSel) rackSel.value = "0"; if (radieSel) radieSel.value = "0"; if (sortera && STDSORT) sortera.value = STDSORT;
+      FORVAL.kaross = _bd.kaross || ""; FORVAL.lan = _bd.lan || "";
+      if (chips) tryck(chips, x => x.dataset.v === (drivmedel ? drivmedel.value : "alla"));
+      antalVisas = STEGVIS; rita(); sparaFilter();
+    }
+    document.addEventListener("click", e => { if (e.target.closest("[data-rensafilter]")) { rensaFilter(); if (sok) sok.focus({ preventScroll: true }); } });
     // Hjälpfunktioner: 20865 -> "20 865 kr", 0.384 -> "38 %"
     const kr = n => n.toLocaleString("sv-SE") + " kr";
     const pct = x => Math.round(x * 100) + " %";
@@ -3973,11 +4054,12 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
 
       // 1) Räkna fram pris och andel för varje bil
       let rader = BILAR.map(bil => {
-        const m = manadFor(bil, valdMil);
+        // fler mil än annonsen: bara säljarens eget pris räknas (inte vid okänd körsträcka eller märkets tillägg på härledd körsträcka)
+        const m = valdMil > 1000 && (bil.milokand || (bil.milharledd && valdMil > bil.mil)) ? null : manadFor(bil, valdMil);
         const leasing = m == null ? null : m * 36 + bil.start + bil.forhojd;   // allt du betalar till leasingbolaget
         const total = leasing == null ? null : leasing + (bil.forsakring ?? forsMan) * 36;   // vissa märken har obligatorisk försäkring
         const andel = leasing != null && bil.nypris ? leasing / bil.nypris : null;
-        return { ...bil, m, total, andel, eff: leasing == null ? null : Math.round(leasing / 36) + (bil.forsakring || 0), idx: BILAR.indexOf(bil) };
+        return { ...bil, m, total, andel, eff: leasing == null ? null : Math.round(leasing / 36) + (bil.forsakring ?? forsMan), idx: BILAR.indexOf(bil) };
       });
 
       // 1b) Topp 5 överst: bästa erbjudandet per populär modell (räknas på alla bilar, oberoende av filtren)
@@ -3998,7 +4080,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         (SIDA !== "kampanjer" || (b.andel != null && b.andel < 0.45)) &&
         (!radie || !MINPLATS || !b.orter || avstand(b) <= radie) &&
         (!tillvalIn || tillvalIn.value === "alla" || (tillvalIn.value === "bygg" ? b.tillval === "alla" : b.tillval !== "alla")) &&
-        (b.marke + " " + b.mnamn + " " + b.modell).toLowerCase().includes(text)
+        (!text || sokTraff(b, text))
       );
 
       // 3) Sortera (bilar där något värde saknas hamnar sist)
@@ -4016,10 +4098,11 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         : s === "marke" ? (a.marke + a.mnamn).localeCompare(b.marke + b.mnamn, "sv") : (a.m ?? big) - (b.m ?? big);
       const modellRader = Object.values(grupper).map(g => {
         const kg = g.filter(x => !x.milokand);
-        const bill = [...(kg.length ? kg : g)].sort((a, b) => (a.total ?? big) - (b.total ?? big) || (a.m ?? big) - (b.m ?? big))[0];
+        const medpris = kg.filter(x => x.m != null);
+        const bill = [...(medpris.length ? medpris : kg.length ? kg : g)].sort((a, b) => (a.total ?? big) - (b.total ?? big) || (a.m ?? big) - (b.m ?? big))[0];
         const ok = g.filter(x => x.milokand && x.eff != null).map(x => x.eff), okl = ok.length ? Math.min(...ok) : null;
         return { ...bill, lagre: !bill.milokand && bill.eff != null && okl != null && okl < bill.eff ? okl : null, antal: g.length, handlare: new Set(g.map(x => x.kalla.split(/ \(|,/)[0])).size, maxm: Math.max(...g.map(x => x.m ?? 0)) };
-      }).sort(kmp);
+      }).sort((a, b) => (s === "marke" ? 0 : (a.milokand ? 1 : 0) - (b.milokand ? 1 : 0)) || kmp(a, b));   // okänd körsträcka kan inte bli billigast
 
       // 4) Sammanfattningen överst
       const minst = (lista, falt) => lista.filter(r => r[falt] != null).sort((a, b) => a[falt] - b[falt])[0];
@@ -4027,7 +4110,12 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const billigast = minst(rader.filter(r => !r.milokand), "total") || minst(rader, "total");
       const billigastEl = minst(rader.filter(r => r.drivmedel === "El"), "total");
       const namn = b => b ? helnamn(b.marke, b.modell) : "";
-      if (summary) summary.innerHTML = `<p class="antalrad">${modellRader.length ? `<b>${modellRader.length}</b> ${modellRader.length === 1 ? "modell" : "modeller"} · billigast först${s === "total" ? "" : ""}${rv ? ` · bara elbilar där annonsen anger minst ${rv} km räckvidd (WLTP) – annonser utan uppgift visas inte` : ""}` : ""}</p>`;
+      const sortTxt = { total: "billigast först", manad: "lägst månadshyra först", andel: "mest bil för pengarna först", marke: "i bokstavsordning" }[s] || "billigast först";
+      const aktiva = [text && `”${esc(sok.value.trim())}”`, drivmedel && drivmedel.value !== "alla" && drivmedel.value !== _bd.driv && esc(drivmedel.value), markeSel && markeSel.value !== "alla" && esc(markeSel.value),
+        FORVAL.kaross && FORVAL.kaross !== _bd.kaross && esc(FORVAL.kaross.split(",").join(", ")), FORVAL.lan && FORVAL.lan !== _bd.lan && esc(FORVAL.lan),
+        tak && tak !== Number(_bd.tak) && "högst " + kr(tak) + "/mån", valdMil > 1000 && valdMil.toLocaleString("sv-SE") + " mil/år", rv && `minst ${rv} km räckvidd`,
+        radieSel && radie && MINPLATS && `inom ${radie / 10} mil från ${esc(MINPLATS.text)}`].filter(Boolean);
+      if (summary) summary.innerHTML = `<p class="antalrad">${modellRader.length ? `<b>${modellRader.length}</b> ${modellRader.length === 1 ? "modell" : "modeller"} · ${sortTxt}` : "<b>0</b> modeller"}${aktiva.length ? ` · filter: ${aktiva.join(", ")} <button type="button" class="lanklik" data-rensafilter>Rensa filter</button>` : ""}${rv && modellRader.length ? `<br>Bara elbilar där annonsen anger räckvidd (WLTP) är med.` : ""}</p>`;
 
       // 5) Bygg ett kort per bil
       if (visaMer) {
@@ -4037,7 +4125,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       }
       lista.innerHTML = modellRader.slice(0, antalVisas).map((b, i) => {
         const bt = betyg(b.andel);
-        const visaRank = s !== "marke" && (s === "andel" ? b.andel != null : b.total != null);
+        const visaRank = s !== "marke" && !b.milokand && (s === "andel" ? b.andel != null : b.total != null);
         const ms = MODELLER[b.mkey] ? modellSammanfattning(b.mkey) : null;
         if (ms) { b.antal = ms.antal; b.handlare = ms.saljare; }
         const flera = b.antal > 1, handl = esc(b.kalla.split(/ \(|,/)[0]);
@@ -4048,13 +4136,13 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <div>
             <div class="brand">${visaRank ? `<span class="rank">#${i + 1}</span>` : ""}${b.marke}</div>
             <h3><a href="${b.msida}" style="color:inherit;text-decoration:none">${esc(helnamn(b.marke, b.mnamn))}</a></h3>
-            <p class="kortvariant">Billigast: ${esc(b.modell)}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
+            <p class="kortvariant">Billigast: ${esc(helnamn(b.marke, b.modell))}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
           </div>
           <div class="price">
             ${b.m != null
-              ? `<small class="fran">${flera ? "Från" : "Pris"}</small><div class="month">${kr(b.eff)}/mån<sup class="fn"><a href="#villkor">1</a></sup></div><div class="effpris${b.avgokand ? " obs" : ""}">${prisInnehall(b)}</div><div class="total">${kr(b.total)} totalt på 36 mån</div>`
-              : `<div class="month">${kr(b.manad)}/mån</div><div class="total">vid ${b.mil || "?"} mil/år · tillägg för ${valdMil} mil: fråga handlaren</div>`}
-            <div class="kortpiller"><span class="antalerb">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}${b.handlare > 1 ? ` · ${b.handlare} säljare` : ""}</span><span>36 mån</span><span>${b.milokand ? "Körsträcka: fråga handlaren" : (b.m != null ? valdMil : b.mil).toLocaleString("sv-SE") + " mil/år"}</span></div>
+              ? `<small class="fran">${flera ? "Från" : "Pris"}</small><div class="month">${kr(b.eff)}/mån<sup class="fn"><a href="#villkor">1</a></sup></div><div class="effpris${b.avgokand ? " obs" : ""}">${prisInnehall(b)}${forsMan && b.forsakring == null ? " · din försäkring inräknad" : ""}</div><div class="total">${kr(b.total)} totalt på 36 mån</div>`
+              : `<div class="month">${kr(b.manad)}/mån</div><div class="total">${b.milokand ? "Körsträckan står inte i annonsen" : `vid ${b.mil.toLocaleString("sv-SE")} mil/år`} · pris för ${valdMil.toLocaleString("sv-SE")} mil: fråga handlaren</div>`}
+            <div class="kortpiller"><span class="antalerb">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}${b.handlare > 1 ? ` · ${b.handlare} säljare` : ""}</span><span>36 mån</span><span>${b.milokand ? "Körsträcka: fråga handlaren" : (b.m != null ? Math.max(valdMil, b.mil) : b.mil).toLocaleString("sv-SE") + " mil/år"}</span></div>
             ${flera
               ? `<a class="cta" href="${b.msida}">Se alla ${b.antal} erbjudanden</a>`
               : `<a class="cta" href="${ut(b.url)}" target="_blank" rel="${rel(b.url)}">Till erbjudandet ↗</a><a class="ext" href="${b.msida}">Om ${esc(b.mnamn)} →</a>`}${arAff(b.url) ? `<small class="annons">Annonslänk</small>` : ""}
@@ -4080,7 +4168,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <div class="source">Nypris ${b.nypris ? kr(b.nypris) : "saknas"} · ${b.kalla} · villkor kontrollerade ${KONTROLL}</div>
           </details>`}
         </article>`;
-      }).join("") || "<p>Inga bilar matchar din sökning.</p>";
+      }).join("") || `<div class="ingatraff"><p><b>Inga bilar passar dina val.</b> Prova att ta bort något filter eller höja maxpriset.</p><button type="button" class="visamer" data-rensafilter>Rensa filter och visa alla</button></div>`;
     }
 
     // Bildkällor: en rad per foto. Licenserna kräver att fotografen nämns,
@@ -4524,14 +4612,14 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               <div class="tfran">Från<div class="tpris">${kr(b.eff != null ? b.eff : b.m)}<small>/mån</small><sup class="fn"><a href="#villkor">1</a></sup></div></div>
             </div>
             <div class="tchips"><span>36 månader</span><span>${b.milokand ? "Körsträcka: fråga handlaren" : b.mil.toLocaleString("sv-SE") + " mil/år"}</span>${b.forhojd ? `<span>${kr(b.forhojd)} vid start (inräknat)</span>` : ""}</div>
-            <div class="ttotal">${kr(b.total)} totalt · ${/\bvia\b/.test(b.kalla) ? "" : "hos "}${esc(b.kalla.split(/ \(|,/)[0])}${antal > 1 ? ` · billigast av ${antal}` : ""}</div>
+            <div class="ttotal">${kr(b.total)} totalt · ${/\bvia\b/.test(b.kalla.split(/ \(|,/)[0]) ? "" : "hos "}${esc(b.kalla.split(/ \(|,/)[0])}${antal > 1 ? ` · billigast av ${antal}` : ""}</div>
             <div class="tfot"><span></span><a class="cta" href="${b.msida}">${antal > 1 ? "Se erbjudanden" : "Se erbjudandet"}</a></div>
           </div>
         </article>`;
       }).join("");
     }
     if (document.getElementById("topp")) document.getElementById("topp").addEventListener("click", e => { const b = e.target.closest("button[data-bil]"); if (b) oppnaKonf(BILAR[Number(b.dataset.bil)]); });
-    if (document.getElementById("trust")) document.getElementById("trust").innerHTML = `<span>${BILAR.length} erbjudanden på ${Object.keys(MODELLER).length} modeller</span><span>Kontrollerat ${KONTROLL}</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span>`;
+    if (document.getElementById("trust")) document.getElementById("trust").innerHTML = `<span>${BILAR.length.toLocaleString("sv-SE")} erbjudanden på ${Object.keys(MODELLER).length} modeller</span><span>Kontrollerat ${KONTROLL}</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span>`;
     if (document.getElementById("fotforetag")) document.getElementById("fotforetag").innerHTML = [FORETAG.namn + " (enskild firma)", FORETAG.orgnr && "Org.nr " + FORETAG.orgnr, FORETAG.epost].filter(Boolean).map(esc).join("<br>");
     // ---------- Jämför handlare: alla erbjudanden på en modell, billigast först ----------
     const jamfor = document.getElementById("jamfor");
@@ -4613,6 +4701,9 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const tal = n => n.toLocaleString("sv-SE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const milTxt = n => n.toLocaleString("sv-SE") + " mil/år";
       const bast = kanda.length ? [...kanda].sort((a, b) => a.eff - b.eff)[0] : null;
+      const fokus = document.activeElement, fk = jamfor.contains(fokus) && fokus !== jamfor ? fokus : null;
+      const fNyckel = fk && fk.id ? "#" + fk.id : fk && ["driv", "niva", "mot", "krav", "mil", "lan"].filter(d => fk.dataset[d] != null).map(d => `button[data-${d}]`)[0];
+      const fNr = fNyckel ? [...jamfor.querySelectorAll(fNyckel)].indexOf(fk) : -1;
       jamfor.innerHTML = `
         <h2 class="jmfrub">${alla.length} ${alla.length === 1 ? "erbjudande" : "erbjudanden"} på ${esc(helnamn(b0.marke, b0.mnamn))}</h2>
         ${drivK.length > 1 || visaNiva || visaMot || kravK.length || milval.length > 1 ? `<div class="jmfversion ny">
@@ -4623,9 +4714,9 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           ${(() => { const delar = [visaMot && (motK.every(n => /kWh$|Range$/.test(n)) ? "batteri" : "motor"), kravN.awd && "fyrhjulsdrift", (kravN.Automat || kravN.Manuell) && "växellåda", milval.length > 1 && "körsträcka"].filter(Boolean);
             const aktiva = [jmfMot !== "Alla" && jmfMot, ...[...jmfKrav].map(k => KRAV[k][0]), jmfMil && jmfMil.toLocaleString("sv-SE") + " mil"].filter(Boolean);
             return delar.length || aktiva.length ? `<details class="vfler"${jmfValOppen ? " open" : ""}><summary>${aktiva.length ? "Valt: " + esc(aktiva.join(", ")) : "Välj " + delar.join(", ").replace(/, ([^,]*)$/, " eller $1")}</summary>` : "<div>"; })()}
-          ${visaMot ? `<p class="vsteg">${motK.every(n => /kWh$|Range$/.test(n)) ? "Batteri" : "Motor"}</p><div class="jmfregion vmot"><button type="button" data-mot="Alla" class="${jmfMot === "Alla" ? "vald" : ""}">Alla</button>${motK.map(n => `<button type="button" data-mot="${esc(n)}" class="${jmfMot === n ? "vald" : ""}">${esc(n)}</button>`).join("")}${motN["Övriga"] ? `<button type="button" data-mot="Övriga" class="${jmfMot === "Övriga" ? "vald" : ""}">Ej angiven</button>` : ""}</div>` : ""}
+          ${visaMot ? `<p class="vsteg">${motK.every(n => /kWh$|Range$/.test(n)) ? "Batteri" : "Motor"}</p><div class="jmfregion vmot"><button type="button" data-mot="Alla" class="${jmfMot === "Alla" ? "vald" : ""}" aria-pressed="${!!(jmfMot === "Alla")}">Alla</button>${motK.map(n => `<button type="button" data-mot="${esc(n)}" class="${jmfMot === n ? "vald" : ""}" aria-pressed="${!!(jmfMot === n)}">${esc(n)}</button>`).join("")}${motN["Övriga"] ? `<button type="button" data-mot="Övriga" class="${jmfMot === "Övriga" ? "vald" : ""}" aria-pressed="${!!(jmfMot === "Övriga")}">Ej angiven</button>` : ""}</div>` : ""}
           ${kravK.length ? `<p class="vsteg">Bara med</p><div class="jmfregion vkrav">${kravK.map(k => `<button type="button" data-krav="${k}" class="${jmfKrav.has(k) ? "vald" : ""}" aria-pressed="${jmfKrav.has(k)}">${KRAV[k][0]}</button>`).join("")}</div>` : ""}
-          ${milval.length > 1 ? `<p class="vsteg">Körsträcka per år</p><div class="chips vmil" id="jmfmil"><button type="button" data-mil="0" class="${!jmfMil ? "vald" : ""}">Annonsens</button>${milval.map(v => `<button type="button" data-mil="${v}" class="${jmfMil === v ? "vald" : ""}">${v.toLocaleString("sv-SE")} mil</button>`).join("")}</div>` : ""}
+          ${milval.length > 1 ? `<p class="vsteg">Körsträcka per år</p><div class="chips vmil" id="jmfmil"><button type="button" data-mil="0" class="${!jmfMil ? "vald" : ""}" aria-pressed="${!!(!jmfMil)}">Annonsens</button>${milval.map(v => `<button type="button" data-mil="${v}" class="${jmfMil === v ? "vald" : ""}" aria-pressed="${!!(jmfMil === v)}">${v.toLocaleString("sv-SE")} mil</button>`).join("")}</div>` : ""}
           ${visaMot || kravK.length || milval.length > 1 ? "</details>" : "</div>"}
           ${jmfDriv !== "Alla" || jmfNiva !== "Alla" || jmfMot !== "Alla" || jmfKrav.size ? `<p class="vvisar">Visar ${urval.length} av ${alla.length} erbjudanden. <button type="button" data-driv="Alla">Visa alla</button></p>` : ""}
         </div>` : ""}
@@ -4634,7 +4725,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <select id="jmfsort" aria-label="Sortera erbjudandena">
             <option value="manad">Lägsta faktiska månadskostnad</option><option value="total">Lägsta totalkostnad</option><option value="krmil">Lägsta pris per mil</option>${MINPLATS ? `<option value="nara">Närmast mig</option>` : ""}
           </select>
-          ${lankn.length > 1 ? `<div class="jmfregion"><span>Region:</span><button type="button" data-lan="Alla" class="${jmfRegion === "Alla" ? "vald" : ""}">Alla</button>${lankn.map(l => `<button type="button" data-lan="${esc(l)}" class="${jmfRegion === l ? "vald" : ""}">${esc(l)} <i>${lan[l]}</i></button>`).join("")}</div>` : ""}
+          ${lankn.length > 1 ? `<div class="jmfregion"><span>Region:</span><button type="button" data-lan="Alla" class="${jmfRegion === "Alla" ? "vald" : ""}" aria-pressed="${!!(jmfRegion === "Alla")}">Alla</button>${lankn.map(l => `<button type="button" data-lan="${esc(l)}" class="${jmfRegion === l ? "vald" : ""}" aria-pressed="${!!(jmfRegion === l)}">${esc(l)} <i>${lan[l]}</i></button>`).join("")}</div>` : ""}
           <div class="jmfforsfalt"><label for="jmffors">Din bilförsäkring, kr/mån <small>(valfritt – räknas in där den inte redan ingår)</small></label><input id="jmffors" type="number" inputmode="numeric" min="0" step="50" value="${jmfFors || ""}" placeholder="t.ex. 600"></div>
           </div>
         </details>
@@ -4656,7 +4747,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
                 <p class="jmfhandlare">${handlare}${ort && !handlare.includes(ort) ? `<span>${esc(ort)}</span>` : ""}${r.avst != null ? `<span>${tillMil(r.avst)} mil bort</span>` : ""}${r.likadana > 1 ? `<span>${r.likadana} likadana bilar</span>` : ""}</p>
               </div>
             </div>
-            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}${r.mild ? " (mildhybrid)" : ""}</span>${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}${r.avgokand ? `<span class="avgokand" title="Annonsen anger inga uppläggnings- eller aviavgifter">Avgifter: fråga handlaren</span>` : ""}</p>
+            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}${r.mild ? " (mildhybrid)" : ""}</span>${r.hk ? `<span>${r.hk} hk</span>` : ""}${r.drivmedel === "El" ? `<span title="Fordonsskatt för elbil: 360 kr per år (Transportstyrelsen). Inte inräknad i priset.">+ fordonsskatt 30 kr/mån (360 kr/år)</span>` : ""}${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}${r.avgokand ? `<span class="avgokand" title="Annonsen anger inga uppläggnings- eller aviavgifter">Avgifter: fråga handlaren</span>` : ""}</p>
             ${r.forhojd ? `<p class="jk-insats">${kr(r.forhojd)} av kostnaden betalas som insats vid start</p>` : ""}
             ${pos != null ? `<div class="jk-skala" role="img" aria-label="${billigast ? "Billigast" : pos >= 100 ? "Dyrast" : "Prisläge " + pos + " av 100"} bland erbjudandena på modellen"><i style="left:${pos}%"></i></div><p class="jk-skalatext"><span>Billigast</span><span>Dyrast</span></p>` : ""}
             ${(() => { const kvar = r.slutdatum ? dagarKvar(r.slutdatum) : null; const c = [
@@ -4704,6 +4795,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         <div class="jmfverktyg"><button type="button" class="sparaknapp ${arSparad(mk) ? "vald" : ""}" data-spara="${mk}" aria-pressed="${arSparad(mk)}">${arSparad(mk) ? "♥ Sparad på Mina sidor" : "♡ Spara bilen"}</button><button type="button" class="jmfval ${JMF.har(mk) ? "vald" : ""}" data-jmf="${mk}" aria-pressed="${JMF.har(mk)}">${JMF.har(mk) ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen"}</button><a href="rakna.html${bast ? `?leasing=${bast.m}&start=${bast.start + bast.forhojd}&ingar=${bast.ingar}&bil=${encodeURIComponent(helnamn(b0.marke, b0.mnamn))}` : ""}">Räkna på hela kostnaden →</a></div>`;
       if (typeof visaForsakring === "function") visaForsakring();   // försäkringsknapp/länk om en affiliatelänk finns
       document.getElementById("jmfsort").value = s;
+      if (fNyckel) { const l = jamfor.querySelectorAll(fNyckel), f = l[fNr] || l[0]; if (f) f.focus({ preventScroll: true }); }   // tangentbordet står kvar där man var
     }
     if (jamfor) {
       ritaJamfor();
@@ -4718,7 +4810,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         const nv = e.target.closest("button[data-niva]"); if (nv) { jmfNiva = nv.dataset.niva; jmfMot = "Alla"; jmfKrav.clear(); jmfVisa = 20; ritaJamfor(); return; }
         const kv = e.target.closest("button[data-krav]"); if (kv) { const k = kv.dataset.krav; if (jmfKrav.has(k)) jmfKrav.delete(k); else { if (k !== "awd") ["Automat", "Manuell"].forEach(x => jmfKrav.delete(x)); jmfKrav.add(k); } jmfVisa = 20; ritaJamfor(); return; }
         const mv = e.target.closest("button[data-mot]"); if (mv) { jmfMot = mv.dataset.mot; jmfVisa = 20; ritaJamfor(); return; }
-        if (e.target.id === "jmfmer") { jmfVisa += 20; ritaJamfor(); return; }
+        if (e.target.id === "jmfmer") { const forut = jmfVisa; jmfVisa += 20; ritaJamfor(); const n = jamfor.querySelectorAll(".jmfkort")[forut], a = n && n.querySelector(".cta"); if (a) a.focus({ preventScroll: true }); return; }
         const m = e.target.closest("#jmfmil button[data-mil]"); if (m) { jmfMil = Number(m.dataset.mil); ritaJamfor(); }
       });
       const bild = document.getElementById("jmfbild"), b0 = (MODELLER[document.body.dataset.modell] || [])[0];
@@ -4735,7 +4827,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     if (lhForm) lhForm.addEventListener("submit", async e => {
       e.preventDefault();
       const svar = lhForm.querySelector(".bevsvar"), knapp = lhForm.querySelector("button[type=submit]");
-      const visa = (t, ok) => { svar.hidden = false; svar.textContent = t; svar.className = "bevsvar " + (ok ? "ok" : "fel"); svar.scrollIntoView({ behavior: "smooth", block: "center" }); };
+      const visa = (t, ok) => { svar.hidden = false; svar.textContent = t; svar.className = "bevsvar " + (ok ? "ok" : "fel"); svar.scrollIntoView({ behavior: MJUK, block: "center" }); };
       const f = lhForm.elements;
       if (!(Number(f.budget.value) >= 1000)) return visa("Skriv hur mycket bilen högst får kosta per månad.", false);
       if (!f.lan.value) return visa("Välj vilket län du bor i.", false);
@@ -4796,7 +4888,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           // Inget passar: visa vad som krävs med samma val, eller med lösare val
           const hogre = urval(s, 1e9).sort((a, b) => a.eff - b.eff)[0];
           html += `<p class="direktsvar">Inget erbjudande passar alla dina val just nu.${hogre ? ` Med samma val börjar priserna på <b>${kr(hogre.eff)}/mån</b> (${esc(helnamn(hogre.marke, hogre.mnamn))}). Prova att höja budgeten.` : " Prova att välja fler storlekar eller drivmedel, eller hela Sverige."}</p></div>`;
-          rapport.innerHTML = html; rapport.hidden = false; rapport.scrollIntoView({ behavior: "smooth", block: "start" }); return;
+          rapport.innerHTML = html; rapport.hidden = false; rapport.scrollIntoView({ behavior: MJUK, block: "start" }); return;
         }
         const b0 = topp[0].bast;
         html += `<p class="direktsvar"><b>${modeller.length} ${modeller.length === 1 ? "modell" : "modeller"}</b> med ${passar.length} ${passar.length === 1 ? "erbjudande" : "erbjudanden"} passar dina val. ${s.v === "varde" ? "Mest bil för pengarna" : "Billigast"} är <b>${esc(helnamn(b0.marke, b0.mnamn))}</b> för <b>${kr(b0.eff)}/mån</b> hos ${esc(b0.kalla.split(/ \(|,/)[0])}.</p></div><ol class="mbllista">`;
@@ -4809,7 +4901,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               <p class="mblplats">#${i + 1} · ${esc(b.drivmedel)}${b.kaross ? " · " + esc(b.kaross) : ""}</p>
               <h3><a href="${b.msida}">${esc(helnamn(b.marke, b.mnamn))}</a></h3>
               <p class="mblpris"><b>${kr(b.eff)}/mån</b> ${prisInnehall(b)}</p>
-              <p class="mbldetalj">${esc(b.modell)} hos ${esc(b.kalla)}. Hyra ${kr(b.m)}/mån${avg ? `, ${esc(avg)}` : ""}. ${Math.max(b.mil, s.mil).toLocaleString("sv-SE")} mil/år ingår. Totalt ${kr(b.total)} på 36 månader.${s.v === "varde" && b.varde != null ? ` Du betalar ${Math.round(b.varde * 100)} % av nypriset.` : ""}</p>
+              <p class="mbldetalj">${esc(helnamn(b.marke, b.modell))} hos ${esc(b.kalla)}. Hyra ${kr(b.m)}/mån${avg ? `, ${esc(avg)}` : ""}. ${Math.max(b.mil, s.mil).toLocaleString("sv-SE")} mil/år ingår. Totalt ${kr(b.total)} på 36 månader.${s.v === "varde" && b.varde != null ? ` Du betalar ${Math.round(b.varde * 100)} % av nypriset.` : ""}</p>
               <div class="mblknappar"><a class="cta" href="${ut(b.url)}" target="_blank" rel="${rel(b.url)}">Till erbjudandet ↗</a>${fler ? `<a class="mblfler" href="${b.msida}">${fler} till inom budget${saljare > 1 ? ` hos ${saljare} säljare` : ""} →</a>` : ""}</div>${arAff(b.url) ? `<small class="annons">Annonslänk</small>` : ""}
             </div></li>`;
         }).join("") + "</ol>";
@@ -4824,8 +4916,8 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         html += `<p class="mblfot">Priserna kommer från märkenas och handlarnas egna erbjudanden, kontrollerade ${esc(KONTROLL)}. ${okand} erbjudanden där körsträckan inte står i annonsen är inte med. Ingen kan betala för att hamna högre.</p>
           <div class="mbldela"><button type="button" class="mbldelaknapp" id="mbldela">Kopiera länk till min topplista</button><button type="button" class="mbldelaknapp" onclick="window.print()">Spara som PDF</button></div>`;
         rapport.innerHTML = html; rapport.hidden = false;
-        document.getElementById("mbldela").addEventListener("click", e => { navigator.clipboard && navigator.clipboard.writeText(location.href).then(() => { e.target.textContent = "Länken är kopierad ✓"; }); });
-        rapport.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("mbldela").addEventListener("click", e => { (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => { e.target.textContent = "Länken är kopierad ✓"; }, () => { e.target.textContent = "Kopiera länken i adressfältet"; }); });
+        rapport.scrollIntoView({ behavior: MJUK, block: "start" });
       }
       mblForm.addEventListener("submit", e => {
         e.preventDefault();
@@ -4841,7 +4933,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     const sidavid = document.getElementById("sidavid");
     function ritaSidavid() {
       const q = new URLSearchParams(location.search).get("m");
-      if (q) JMF.spara(q.split(",").filter(k => MODELLER[k]).slice(0, 4));
+      if (q) { const nya = giltiga(q.toLowerCase().split(/[,\s]+/)).slice(0, 4); if (nya.length) JMF.spara(nya); }   // bara okända namn i länken: rör inte det besökaren redan valt
       const l = JMF.lista().filter(k => MODELLER[k]), tal = n => n.toLocaleString("sv-SE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const namn = k => helnamn(MODELLER[k][0].marke, MODELLER[k][0].mnamn);
       const alla = Object.keys(MODELLER).filter(k => !l.includes(k)).sort((a, b) => namn(a).localeCompare(namn(b), "sv"));
@@ -4880,7 +4972,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           ${rad("Försäkring", x => x.bast.forsakring ? "Ingår" : "Tillkommer")}
           ${rad("Nypris", x => x.bast.nypris ? kr(x.bast.nypris) : "Uppgift saknas")}
           ${rad("Billigast hos", x => esc(x.bast.kalla.split(/ \(|,/)[0]))}
-          ${rad("Erbjudanden", x => `${x.antal} st hos ${x.saljare} ${x.saljare === 1 ? "säljare" : "säljare"}`)}
+          ${rad("Erbjudanden", x => `${x.antal} st hos ${x.saljare} säljare`)}
           <div class="svrad svfot"><div class="svrub"></div>${d.map(x => `<div class="svcell"><a class="cta" href="${x.bast.msida}"><span class="svse">Se </span>${x.antal > 1 ? "erbjudanden" : "erbjudandet"}</a></div>`).join("")}</div>
         </div>
         ${l.length < 4 ? `<div class="svvalj">${val}</div>${snabb}` : `<p class="svmax">Du kan jämföra fyra bilar åt gången. Ta bort en för att lägga till en annan.</p>`}
@@ -4889,7 +4981,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     }
     if (sidavid) {
       ritaSidavid();
-      sidavid.addEventListener("change", e => { if (e.target.id === "svny" && e.target.value) { JMF.vaxla(e.target.value); history.replaceState(null, "", location.pathname); ritaSidavid(); } });
+      sidavid.addEventListener("change", e => { if (e.target.id === "svny" && e.target.value) { JMF.vaxla(e.target.value); history.replaceState(null, "", location.pathname); ritaSidavid(); const n = document.getElementById("svny"); if (n) n.focus({ preventScroll: true }); } });
       sidavid.addEventListener("click", e => {
         const b = e.target.closest("button[data-bort]"); if (b) { JMF.vaxla(b.dataset.bort); history.replaceState(null, "", location.pathname); ritaSidavid(); return; }
         const n = e.target.closest("button[data-lagg]"); if (n) { if (!JMF.lista().includes(n.dataset.lagg)) JMF.vaxla(n.dataset.lagg); history.replaceState(null, "", location.pathname); ritaSidavid(); return; }
@@ -4929,8 +5021,11 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
 
     // Kör rita() när något ändras, och en gång direkt när sidan laddas.
     [sok, drivmedel, mil, forsakring, sortera, markeSel, maxpris, rackSel].filter(Boolean)
-      .forEach(el => el.addEventListener("input", () => { antalVisas = STEGVIS; rita(); }));
-    if (visaMer) visaMer.onclick = () => { antalVisas += STEGVIS; rita(); };
+      .forEach(el => el.addEventListener("input", () => { antalVisas = STEGVIS; rita(); sparaFilter(); }));
+    if (visaMer) visaMer.onclick = () => {
+      const forut = antalVisas; antalVisas += STEGVIS; rita(); sparaFilter();
+      const ny = lista.children[forut] && lista.children[forut].querySelector("h3 a"); if (ny) ny.focus({ preventScroll: true });
+    };
 
     // "Nära dig": postnummer eller webbläsarens plats (bara efter kundens godkännande)
     const postIn = document.getElementById("postnr"), platsKnapp = document.getElementById("minPlats"), platsText = document.getElementById("plattext");
@@ -4964,8 +5059,8 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     const chips = document.getElementById("drivchips");
     if (chips && drivmedel) chips.addEventListener("click", e => {
       const b = e.target.closest("button[data-v]"); if (!b) return;
-      chips.querySelectorAll("button").forEach(x => x.classList.toggle("vald", x === b));
-      drivmedel.value = b.dataset.v; antalVisas = STEGVIS; rita();
+      tryck(chips, x => x === b);
+      drivmedel.value = b.dataset.v; antalVisas = STEGVIS; rita(); sparaFilter();
     });
 
     // Snabbval för tillval: alla / bygg din bil / färdiga erbjudanden
@@ -4977,7 +5072,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       tvChips.querySelectorAll("button").forEach(x => { const n = antal[x.dataset.v]; x.querySelector("small").textContent = n; if (!n && x.dataset.v !== "alla") x.hidden = true; });
       tvChips.addEventListener("click", e => {
         const b = e.target.closest("button[data-v]"); if (!b) return;
-        tvChips.querySelectorAll("button").forEach(x => x.classList.toggle("vald", x === b));
+        tryck(tvChips, x => x === b);
         tillvalIn.value = b.dataset.v; antalVisas = STEGVIS; rita();
       });
     }
@@ -4999,14 +5094,19 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     }
     // Antal bilar i rubriker som har data-antal
     document.querySelectorAll("[data-antal]").forEach(el => {
-      el.textContent = SIDMARKE ? BILAR.filter(b => b.marke === SIDMARKE).length : BILAR.length;
+      el.textContent = (SIDMARKE ? BILAR.filter(b => b.marke === SIDMARKE).length : BILAR.length).toLocaleString("sv-SE");
     });
     // Förval från kategorisidan eller adressen
     if (lista) {
       if (FORVAL.q && sok) sok.value = FORVAL.q;
-      if (FORVAL.driv && drivmedel) { drivmedel.value = FORVAL.driv; if (chips) chips.querySelectorAll("button").forEach(x => x.classList.toggle("vald", x.dataset.v === FORVAL.driv)); }
-      if (FORVAL.tak && maxpris) { if (![...maxpris.options].some(o => Number(o.value) === FORVAL.tak)) maxpris.add(new Option(kr(FORVAL.tak), FORVAL.tak)); maxpris.value = FORVAL.tak; }
-      if (FORVAL.sort && sortera) sortera.value = FORVAL.sort;
+      const valj = (el, v) => { if (el && v && [...el.options].some(o => o.value === String(v))) el.value = v; };   // okända värden i adressen hoppas över
+      if (drivmedel && FORVAL.driv && (!chips || [...chips.querySelectorAll("button")].some(x => x.dataset.v === FORVAL.driv))) drivmedel.value = FORVAL.driv;
+      if (chips && drivmedel) tryck(chips, x => x.dataset.v === drivmedel.value);
+      if (FORVAL.tak > 0 && maxpris) { if (![...maxpris.options].some(o => Number(o.value) === FORVAL.tak)) maxpris.add(new Option(kr(FORVAL.tak), FORVAL.tak)); maxpris.value = FORVAL.tak; }
+      valj(sortera, FORVAL.sort); valj(mil, FORVAL.mil); valj(rackSel, FORVAL.rackvidd);
+      if (markeSel && FORVAL.marke) { const o = [...markeSel.options].find(o => sokTat(o.value) === sokTat(FORVAL.marke)); if (o) markeSel.value = o.value; }
+      if (["marke", "max", "mil", "rackvidd"].some(n => _qs.has(n))) document.querySelectorAll("details.flerfilter").forEach(d => d.open = true);   // visa filtren som är valda
+      const v = Number(_qs.get("visa")) || 0; if (v > STEGVIS) antalVisas = Math.min(v, 600);
     }
     rita();
     jmfFalt();
@@ -5018,13 +5118,15 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       startSok.addEventListener("submit", e => {
         e.preventDefault();
         const t = startSok.q.value.trim(); if (!t) { location.href = "alla-bilar.html"; return; }
-        const k = Object.keys(MODELLER).find(k => (helnamn(MODELLER[k][0].marke, MODELLER[k][0].mnamn)).toLowerCase() === t.toLowerCase());
-        location.href = k ? MODELLER[k][0].msida : "alla-bilar.html?q=" + encodeURIComponent(t);
+        const tt = sokTat(t), nycklar = Object.keys(MODELLER), b0 = k => MODELLER[k][0];
+        const helt = nycklar.filter(k => sokTat(helnamn(b0(k).marke, b0(k).mnamn)) === tt), kort = nycklar.filter(k => sokTat(b0(k).mnamn) === tt);   // "id4" eller "ex30" går direkt till modellen
+        const k = helt[0] || (kort.length === 1 && kort[0]), m = [...new Set(BILAR.map(b => b.marke))].find(m => sokTat(m) === (tt === "vw" ? "volkswagen" : tt));
+        location.href = k ? b0(k).msida : m ? "privatleasing-" + slug(m) + ".html" : "alla-bilar.html?q=" + encodeURIComponent(t);
       });
     }
     // Siffror i löptext: <span data-tal="modeller|erbjudanden|saljare|kontroll">
     const _tal = { modeller: Object.keys(MODELLER).length, erbjudanden: BILAR.length, saljare: new Set(BILAR.map(b => b.kalla.split(/ \(|,/)[0])).size, kontroll: KONTROLL };
-    document.querySelectorAll("[data-tal]").forEach(el => { if (_tal[el.dataset.tal] != null) el.textContent = _tal[el.dataset.tal]; });
+    document.querySelectorAll("[data-tal]").forEach(el => { const x = _tal[el.dataset.tal]; if (x != null) el.textContent = typeof x === "number" ? x.toLocaleString("sv-SE") : x; });
   
     // "Visa fler frågor"
     if (document.getElementById("visaFler")) document.getElementById("visaFler").onclick = e => { document.getElementById("fragor").classList.add("visaalla"); e.target.remove(); };
@@ -5246,7 +5348,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       };
     }
     function msSparade(lista) {
-      const l = lista.filter(mk => MODELLER[mk]);
+      const l = giltiga(lista);
       if (!l.length) return KONTO.inloggad ? `<section class="mskort"><h2>Sparade bilar</h2><p>Du har inga sparade bilar än. Tryck på <b>♡ Spara bilen</b> på en bils sida.</p></section>` : "";
       return `<section class="mskort"><h2>Sparade bilar${KONTO.inloggad ? "" : " i den här webbläsaren"}</h2><div class="mssparade">${l.map(mk => {
         const sm = modellSammanfattning(mk), b = sm.bast;
