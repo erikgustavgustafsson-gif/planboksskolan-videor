@@ -2085,3 +2085,11 @@ html[data-tema="mork"] .indexfig { --index-yta: #17263B; --index-kant: #33455E; 
 .minaval > summary strong { display: block; font-size: 15px; margin-top: 2px; }
 .minaval > summary strong:empty { display: none; }
 @media (max-width: 620px) { .mvfalt { grid-template-columns: 1fr 1fr; } .mvfalt > div:first-child { grid-column: 1 / -1; } }
+html[data-tema] .startsok { position: relative; }
+.sokforslag { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: var(--t-kort); border: 1px solid var(--t-linje); border-radius: 12px; box-shadow: 0 12px 32px rgba(15,27,45,.28); text-align: left; }
+html[data-tema] .sokforslag a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; color: var(--t-text); text-decoration: none; font-size: 15px; line-height: 1.3; }
+.sokforslag b { font-weight: 600; }
+.sokforslag span { color: var(--t-dampad); font-size: 13.5px; white-space: nowrap; }
+html[data-tema] .sokforslag a:hover, html[data-tema] .sokforslag [aria-selected="true"] a { background: var(--t-yta); }
+.sokforslag [aria-selected="true"] a { outline: 2px solid var(--t-text); outline-offset: -2px; }
+.baralas { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -95,7 +95,7 @@ HERO = """<header class="hero foto">
     <div class="wrap herotext">
       <h1>Jämför privatleasing med hela kostnaden</h1>
       <p class="heroingress">Alla märkens och handlarnas erbjudanden. Vi räknar in insats och avgifter – och säger till när en annons inte anger dem.</p>
-      <form class="startsok" id="startsok" role="search"><input name="q" type="search" list="modellforslag" placeholder="Sök bil, t.ex. Volvo EX30" aria-label="Sök bil"><datalist id="modellforslag"></datalist><button type="submit">Jämför</button></form>
+      <form class="startsok" id="startsok" role="search"><input name="q" type="search" placeholder="Volvo EX30 eller suv under 4000" aria-label="Sök bil, till exempel Volvo EX30, suv under 4000 eller elbil Göteborg" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sokforslag" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Jämför</button><ul id="sokforslag" class="sokforslag" role="listbox" aria-label="Sökförslag" hidden></ul><span id="soksvar" class="baralas" role="status"></span></form>
       <nav class="herogenvagar" aria-label="Genvägar"><a href="billigaste-privatleasing.html">Billigast just nu</a><a href="privatleasing-elbil.html">Elbil</a><a href="privatleasing-suv.html">SUV</a><a href="privatleasing-kombi.html">Kombi</a><a href="privatleasing-familjebil.html">Familjebil</a><a href="privatleasing-smabil.html">Småbil</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="alla-bilar.html">Alla bilar</a></nav>
       <div class="trust" id="trust"></div>
     </div>

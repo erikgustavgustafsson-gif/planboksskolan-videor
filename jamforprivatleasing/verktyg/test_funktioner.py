@@ -11,7 +11,9 @@ ROT, KAT = pathlib.Path(__file__).resolve().parent.parent / "site", pathlib.Path
 shutil.rmtree(KAT, ignore_errors=True); shutil.copytree(ROT, KAT)
 class Tyst(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Tyst, directory=str(KAT)))
+class Srv(http.server.ThreadingHTTPServer):
+    def handle_error(self, *a): pass   # webbläsaren avbröt en hämtning
+srv = Srv(("127.0.0.1", PORT), functools.partial(Tyst, directory=str(KAT)))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 B = f"http://127.0.0.1:{PORT}/"
 fel, antal = [], 0
@@ -65,7 +67,28 @@ def mina_val(b):
     pg.evaluate("localStorage.setItem('jp_val','{trasig')"); ga(pg, "alla-bilar.html"); koll("trasigt minne ger standardval", "1 000 mil/år" in pg.locator("#mvtext").inner_text().replace("\xa0", " "))
     d = ny(b, 1280, "mork"); ga(d, "privatleasing-suv.html"); d.locator("#minaval summary").click(); bred(d, "lista dator"); foto(d, "funktioner-1-mina-val-dator-mork")
 
-TESTER = [mina_val]
+def sokning(b):
+    pg = ny(b); ga(pg, "./"); f = pg.locator("#startsok input")
+    adr = lambda t: pg.evaluate("t=>(f=>f[0]&&f[0].href)(sokForslag(t))", t)
+    for t, ska in [("suv under 4000", "alla-bilar.html?max=4000&kaross=SUV"), ("suv", "privatleasing-suv.html"), ("under 3 000 kr", "privatleasing-under-3000.html"), ("elbil göteborg", "alla-bilar.html?driv=El&lan=V%C3%A4stra+G%C3%B6taland"),
+                   ("7 sits", "alla-bilar.html?q=7+sits"), ("sju säten elbil", "alla-bilar.html?q=7+sits&driv=El"), ("volvo", "privatleasing-volvo.html"), ("vw", "privatleasing-volkswagen.html"), ("ex30", "privatleasing-volvo-ex30.html"),
+                   ("id4", "privatleasing-volkswagen-id-4.html"), ("peugeot 2008", "privatleasing-peugeot-2008.html"), ("kia kombi", "alla-bilar.html?marke=Kia&kaross=Kombi"), ("laddhybrid 1500 mil", "alla-bilar.html?driv=Laddhybrid&mil=1500")]:
+        koll("sökning: " + t, adr(t) == ska, adr(t))
+    koll("ingen träff ger inga förslag", pg.evaluate("sokForslag('zzzz').length+sokForslag('<img src=x>').length") == 0)
+    # antalet i förslaget = antalet i listan
+    for t in ("suv under 4000", "elbil göteborg", "7 sits", "kia kombi", "laddhybrid 1500 mil"):
+        ga(pg, "./"); info = pg.evaluate("t=>sokForslag(t)[0]", t); ga(pg, info["href"]); koll("antal stämmer: " + t, tal(info["info"]) == tal(pg.locator("#summary b").first.inner_text()), info)
+    # tangentbord och skärmläsare
+    ga(pg, "./"); f.click(); f.press_sequentially("tig"); koll("listan öppnas", f.get_attribute("aria-expanded") == "true" and pg.locator("#sokforslag").is_visible())
+    f.press("ArrowDown"); koll("pil ner markerar", f.get_attribute("aria-activedescendant") == "sf0" and pg.locator("#sf0").get_attribute("aria-selected") == "true")
+    f.press("Escape"); koll("Esc stänger och behåller texten", not pg.locator("#sokforslag").is_visible() and f.input_value() == "tig")
+    f.press("ArrowDown"); pg.wait_for_timeout(700); koll("skärmläsaren får antalet", "förslag" in pg.locator("#soksvar").inner_text()); f.press("Enter"); pg.wait_for_load_state(); koll("Enter öppnar förslaget", "tiguan" in pg.url, pg.url)
+    ga(pg, "./"); f.fill("suv under 4000"); bred(pg, "startsida med förslag"); foto(pg, "funktioner-2-sokforslag-mobil"); f.press("Enter"); pg.wait_for_load_state(); koll("Enter utan val använder filtren", "max=4000&kaross=SUV" in pg.url, pg.url)
+    ga(pg, "./"); f.fill("ioniq"); pg.locator("#sokforslag a").first.click(); pg.wait_for_load_state(); koll("klick öppnar modellen", "ioniq" in pg.url, pg.url)
+    ga(pg, "alla-bilar.html?q=suv under 4000"); koll("listans sökfält föreslår rätt filter", "SUV" in pg.locator(".ingatraff a").first.inner_text() if pg.locator(".ingatraff a").count() else False)
+    d = ny(b, 1280, "mork"); ga(d, "./"); d.locator("#startsok input").fill("volvo"); d.keyboard.press("ArrowDown"); foto(d, "funktioner-2-sokforslag-dator-mork")
+
+TESTER = [mina_val, sokning]
 if __name__ == "__main__":
     if BILD: BILD.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
