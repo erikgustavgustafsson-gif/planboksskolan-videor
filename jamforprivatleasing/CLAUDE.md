@@ -140,3 +140,9 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Filtren på listsidorna skrivs i adressen (`?q=&driv=&marke=&max=&mil=&rackvidd=&sort=&kaross=&lan=&visa=`), så att länkar går att dela och bakåtknappen fungerar. Sökningen (`sokTraff`) tål "id4", "ID.4", "citroen", "vw".
 - Byter en modell adress: lägg också till namnet i `BYTTNAMN` i kalla/app.js (gamla jämförelselänkar och sparade bilar). Skriver build.py "FEL I .HTACCESS" pekar en 301-regel bort från en sida som finns (slinga) eller till en som saknas – rätta före publicering.
 - `site/stil.css` byggs utan kommentarer och indrag. `site/bestall.php` är avstängd (`PA = false`) – påslagen kunde vem som helst skicka egen text från vår adress.
+
+## Annonsrutor (22 dec 2026)
+- `ANNONSER` i site/affiliate.js: en rad per kategori (forsakring, laddbox, elavtal, dack) med `namn` och `lank` (spårningslänk, https). Tomt = inget syns. Erik skickar länken, Claude klistrar in den och bygger om (koden ligger i paket.js, så det räcker inte att ändra affiliate.js på servern).
+- Platserna är `<div data-annons="kategori">` (ruta) och `<span data-annons-lank="kategori">` (textlänk) i build.py och app.js. Rutan är alltid märkt "Annons", har `rel="sponsored"` och är aldrig gul. Annonser ändrar aldrig ordning eller priser.
+- Klick räknas som `annons` i stat.php (visas i oversikt.php), aldrig som klick till en säljare.
+- Ingen kategori för lån eller kredit utan att Erik har tagit reda på vad Finansinspektionen kräver (ny konsumentkreditlag 20 nov 2026).

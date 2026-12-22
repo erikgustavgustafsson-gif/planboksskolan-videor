@@ -942,32 +942,60 @@ sidor["rakna.html"] = sida(
     aktiv="rakna.html", sida_typ="rakna", ld=[brod_ld(("rakna.html", "Räkna"))])
 
 # ---------- Bilförsäkring vid privatleasing ----------
+KF = "https://www.konsumenternas.se"   # Konsumenternas (oberoende vägledning) – sidorna nedan lästa 22 dec 2026
+_fing = sum(1 for b in BILAR if b["forsakring"])
 FORS_FR = [
-    ("Ingår försäkring i privatleasing?", "Ibland, men oftast inte. Det skiljer sig mellan erbjudanden, så kontrollera alltid vad som står i ditt leasingavtal. När försäkring ingår i ett erbjudande här på sajten står det på erbjudandet."),
-    ("Behöver jag helförsäkring när jag privatleasar?", "En helförsäkring består av halvförsäkring och vagnskadeförsäkring. De flesta nya bilar har tre års vagnskadegaranti, och då räcker det normalt med en halvförsäkring för att få ett skydd som motsvarar en helförsäkring. Leasingavtalet avgör vad som krävs."),
-    ("Vad är trafikförsäkring, halvförsäkring och helförsäkring?", "Trafikförsäkringen är obligatorisk och ersätter personskador och skador på annans egendom. Halvförsäkringen lägger till bland annat stöld, brand, glas, rättsskydd och maskinskada. Helförsäkringen lägger till vagnskada, alltså skador på din egen bil vid till exempel en krock."),
-    ("Vem äger bilen när jag privatleasar?", "Leasingbolaget äger bilen och du står som brukare. Det är du som tecknar och betalar försäkringen, om den inte ingår i avtalet."),
-    ("Måste jag ta märkesförsäkringen som handlaren erbjuder?", "Nej. Handlaren erbjuder ofta en märkesförsäkring, men du kan jämföra med andra försäkringsbolag. Kontrollera att försäkringen uppfyller kraven i leasingavtalet."),
-    ("Behöver jag leasingskydd eller självriskförsäkring?", "Det är frivilliga tilläggsförsäkringar som du inte måste ha för att privatleasa. De kan ersätta till exempel självrisk eller kostnader vid återlämning. Läs villkoren och jämför priset med vad du faktiskt får."),
+    ("Ingår försäkring i privatleasing?", f"Ibland, men oftast inte. Av de {kr(len(BILAR))[:-3]} erbjudanden vi jämför just nu har {_fing} en försäkring i priset. När det är så står det på erbjudandet. Kontrollera alltid vad ditt eget avtal säger."),
+    ("Behöver jag helförsäkring när jag privatleasar?", "En helförsäkring är en halvförsäkring plus vagnskadeförsäkring. Nya bilar har nästan alltid tre års vagnskadegaranti, och då räcker det normalt med en halvförsäkring. Leasingavtalet kan ställa egna krav, så läs det först."),
+    ("Vad är skillnaden mellan trafik-, halv- och helförsäkring?", "Trafikförsäkringen är obligatorisk. Den ersätter personskador och skador på andras egendom, men inte skador på bilen du kör. Halvförsäkringen lägger till bland annat stöld, brand, glas, maskinskada, räddning och rättsskydd. Helförsäkringen lägger till vagnskada, till exempel om du krockar eller kör av vägen."),
+    ("Vem ska teckna försäkringen på en leasad bil?", "Ingår den inte i avtalet är det du som väljer och tecknar den. Leasingbolaget äger bilen och du är brukare. Säg därför till försäkringsbolaget att bilen är leasad och vem som kör den mest. Fel uppgifter kan göra att du inte får ersättning."),
+    ("Måste jag ta försäkringen som handlaren erbjuder?", "Bara om den är ett krav i just det erbjudandet. Då räknar vi in den i den faktiska kostnaden. Annars kan du jämföra med andra bolag och välja själv, så länge försäkringen uppfyller leasingavtalets krav."),
+    ("Behöver jag leasingskydd eller självriskförsäkring?", "Det är tilläggsförsäkringar. Fråga om de är frivilliga, läs vad de ersätter och vad de inte ersätter, och jämför priset med vad du får."),
 ]
 sidor["bilforsakring-privatleasing.html"] = sida(
     "bilforsakring-privatleasing.html",
     "Bilförsäkring vid privatleasing – vad krävs och vad ingår?",
-    "Ingår försäkring i privatleasing? Behöver du helförsäkring? Så fungerar trafik-, halv- och helförsäkring, vagnskadegaranti och märkesförsäkring när du leasar en ny bil.",
-    sidhuvud("Bilförsäkring vid privatleasing", "Försäkringen ingår oftast inte i månadspriset. Här är det du behöver veta innan du skriver på.", brod((None, "Bilförsäkring vid privatleasing")))
-    + """
+    "Ingår försäkring i privatleasing? Räcker halvförsäkring? Så fungerar vagnskadegarantin, vad du ska fråga säljaren och hur du jämför försäkringar till en leasad bil.",
+    sidhuvud("Bilförsäkring vid privatleasing", "Försäkringen ingår oftast inte i månadspriset. Här är vad du behöver veta innan du skriver på.", brod((None, "Bilförsäkring vid privatleasing")))
+    + f"""
   <main class="wrap textsida" style="padding: 0 16px;">
     <h2>Det viktigaste i korthet</h2>
     <ul>
-      <li><b>Försäkringen ingår oftast inte</b> i privatleasingen. Kolla alltid vad ditt avtal säger.</li>
-      <li><b>Nya bilar har oftast tre års vagnskadegaranti.</b> Då räcker normalt en halvförsäkring för ett skydd som motsvarar en helförsäkring.</li>
-      <li><b>Du behöver inte ta handlarens märkesförsäkring.</b> Jämför med andra bolag, men se till att avtalets krav uppfylls.</li>
-      <li><b>Räkna med försäkringen</b> när du jämför. På varje modellsida kan du lägga till din försäkringskostnad, så räknas priserna om.</li>
+      <li><b>Försäkringen ingår oftast inte.</b> Kontrollera vad ditt avtal säger. Ingår den inte tecknar du den själv.</li>
+      <li><b>Halvförsäkring räcker normalt till en ny bil</b>, eftersom nya bilar nästan alltid har tre års vagnskadegaranti.</li>
+      <li><b>Garantin är inte samma sak som en försäkring.</b> Självrisken är ofta högre och tiden för att anmäla en skada kortare.</li>
+      <li><b>Räkna med försäkringen när du jämför bilar.</b> På modellsidorna kan du skriva in vad din försäkring kostar, så räknas priserna om.</li>
     </ul>
+    <h2>Så gör du</h2>
+    <ol>
+      <li><b>Läs avtalets krav.</b> Fråga säljaren om försäkring ingår, vilken nivå som krävs och vilken högsta självrisk du får ha.</li>
+      <li><b>Fråga om vagnskadegarantin.</b> Vilket bolag sköter den, hur hög är självrisken och hur snabbt måste en skada anmälas?</li>
+      <li><b>Ta reda på priset innan du skriver på.</b> Försäkringen kan kosta olika mycket för olika bilar. Be om pris på just den bil du tänker leasa.</li>
+      <li><b>Jämför innehållet, inte bara priset.</b> Titta på självrisk, vad som gäller för hyrbil och vägassistans, och vad som inte ersätts. Konsumenternas har en <a href="{KF}/forsakringar/fordonsforsakringar/bilforsakringar/" target="_blank" rel="noopener">oberoende jämförelse av bilförsäkringar</a>.</li>
+      <li><b>Se till att försäkringen gäller från dagen du hämtar bilen.</b> Trafikförsäkringen är obligatorisk.</li>
+    </ol>
     <div data-annons="forsakring"></div>
+    <h2>Vad täcker vad?</h2>
+    <div class="svrull"><table class="topptab">
+      <thead><tr><th>Skada</th><th>Trafik</th><th>Halv</th><th>Hel</th></tr></thead>
+      <tbody>
+        <tr><td>Personskador och andras egendom</td><td>Ja</td><td>Ja</td><td>Ja</td></tr>
+        <tr><td>Stöld, brand och glas</td><td>Nej</td><td>Ja</td><td>Ja</td></tr>
+        <tr><td>Maskinskada, räddning och rättsskydd</td><td>Nej</td><td>Oftast</td><td>Oftast</td></tr>
+        <tr><td>Skador på bilen när du krockar</td><td>Nej</td><td>Nej*</td><td>Ja</td></tr>
+      </tbody>
+    </table></div>
+    <p>* Har bilen vagnskadegaranti är det den som ersätter. Vad som ingår skiljer sig mellan bolagen, så läs villkoren.</p>
+    <h2>Vagnskadegarantin: det här missar många</h2>
+    <ul>
+      <li><b>Den gäller normalt i tre år</b> från bilens första registrering, inte från dagen då ditt avtal börjar. Är bilen redan registrerad, till exempel en demobil, kan garantin ta slut före leasingen. Då behöver du vagnskadeförsäkring för tiden som är kvar.</li>
+      <li><b>Självrisken är högre</b> än i en vanlig vagnskadeförsäkring, och moms tillkommer på den.</li>
+      <li><b>Anmäl skador direkt.</b> Tiden är ofta kort, ibland bara 30 dagar från skadan.</li>
+      <li><b>Den gäller bara i Sverige.</b> Ska du köra utomlands, fråga försäkringsbolaget vad som gäller där.</li>
+    </ul>
     <h2>Frågor och svar</h2>
-""" + "".join(f"    <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>\n" for q, a in FORS_FR) + """
-    <p style="color:var(--t-dampad);font-size:14px">Källor: Konsumenternas Försäkringsbyrå (konsumenternas.se) om bilförsäkringar och försäkring vid leasing. Det är alltid ditt leasingavtal och försäkringsvillkoren som gäller.</p>
+""" + "".join(f"    <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>\n" for q, a in FORS_FR) + f"""
+    <p style="color:var(--t-dampad);font-size:14px">Källor: Konsumenternas om <a href="{KF}/konsumentstod/fragor--svar/forsakringar/bilforsakringar/ovrigt/forsakring-vid-leasing/" target="_blank" rel="noopener">försäkring vid leasing</a>, <a href="{KF}/forsakringar/fordonsforsakringar/bilforsakringar/tillagg-och-garantier/" target="_blank" rel="noopener">vagnskadegaranti och tillägg</a>, <a href="{KF}/forsakringar/fordonsforsakringar/bilforsakringar/valja-bilforsakring/" target="_blank" rel="noopener">att välja bilförsäkring</a> och <a href="{KF}/forsakring/fordon/om-bilforsakringar/vad-ersatts/forsakrat-intresse-vem-ager-fordonet" target="_blank" rel="noopener">vem som ska teckna försäkringen</a>. Lästa 22 december 2026. Det här är allmän information. Ditt leasingavtal och försäkringens villkor gäller.</p>
   </main>""",
     sida_typ="guide",
     ld=[brod_ld(("bilforsakring-privatleasing.html", "Bilförsäkring vid privatleasing")),
@@ -1500,7 +1528,7 @@ _tema("privatleasing-elbilspremie.html",
     '<li><b>Ansökan:</b> mellan 18 mars 2026 och 30 juni 2029. Ansöker du före du skaffar bilen har du fyra månader på dig. Ansöker du efteråt måste det ske senast två månader efter att du skaffade elbilen.</li></ul>'
     f'<p>Källa: <a href="{NV_URL}" target="_blank" rel="noopener">Naturvårdsverket, Villkor för elbilspremien</a> (sidan granskad 5 juni 2026, kontrollerad av oss 22 dec 2026). Fler villkor finns där – läs dem innan du ansöker. Inkomstgränserna uppdateras en gång per år.</p></section>'
     + (f'<section class="topp10"><h2>Elbilar med månadshyra 1 800–4 600 kr</h2><p>Billigaste erbjudandet per modell där annonsens månadshyra ligger inom spannet. Det är Naturvårdsverket som avgör vilken månadskostnad som gäller för ditt avtal – kontrollera innan du skriver på. Priserna är utan premie.</p>'
-       f'{_tabell(_ep, [K_BIL, ("Månadshyra", lambda v, b: _nb(kr(b["manad"])) + "/mån"), K_SALJ, K_EFF], 20)}<p><a href="privatleasing-elbil.html">Se alla elbilar →</a></p></section>' if _ep else ""),
+       f'{_tabell(_ep, [K_BIL, ("Månadshyra", lambda v, b: _nb(kr(b["manad"])) + "/mån"), K_SALJ, K_EFF], 20)}<p><a href="privatleasing-elbil.html">Se alla elbilar →</a></p></section>' if _ep else "") + '<div data-annons="laddbox"></div><div data-annons="elavtal"></div>',
     [("Gäller elbilspremien privatleasing?", "Ja. Enligt Naturvårdsverket gäller stödet köp eller leasing av en elbil, både ny och begagnad. Vid leasing ska månadskostnaden vara 1 800–4 600 kronor."),
      ("Hur mycket får man?", "Totalt 46 800 kronor för ansökningar mellan 18 mars 2026 och 30 juni 2028, utbetalt varje månad under 36 månader. Hushåll med årsinkomst under 50 procent av medelinkomsten kan också få ett starttillägg."),
      ("Vem kan få elbilspremien?", "Du ska vara minst 18 år och bo i stödområdet, som är Sveriges landsbygdskommuner och områden som SCB klassar som landsbygd. Hushållets sammanlagda årsinkomst får vara högst 80 procent av medelinkomsten i Sverige. Alla villkor finns hos Naturvårdsverket."),
