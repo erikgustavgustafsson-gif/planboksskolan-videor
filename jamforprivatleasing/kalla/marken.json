@@ -1,12 +1,11 @@
 {
  "BMW": {
-  "n": 48,
+  "n": 47,
   "min": 2495,
   "mod": "1-serie",
   "driv": [
    "Bensin",
    "El",
-   "Hybrid",
    "Laddhybrid"
   ]
  },
@@ -42,21 +41,21 @@
   "min": 2395,
   "mod": "i20",
   "driv": [
-   "Hybrid",
    "Bensin",
    "El",
+   "Hybrid",
    "Laddhybrid"
   ]
  },
  "Kia": {
-  "n": 355,
+  "n": 354,
   "min": 2896,
   "mod": "EV2",
   "driv": [
    "El",
    "Bensin",
-   "Hybrid",
-   "Laddhybrid"
+   "Laddhybrid",
+   "Hybrid"
   ]
  },
  "MG": {
@@ -83,12 +82,11 @@
   "driv": [
    "Laddhybrid",
    "El",
-   "Hybrid",
    "Bensin"
   ]
  },
  "Nissan": {
-  "n": 142,
+  "n": 139,
   "min": 2899,
   "mod": "Juke",
   "driv": [
@@ -103,8 +101,8 @@
   "mod": "5 E-Tech",
   "driv": [
    "El",
-   "Hybrid",
    "Bensin",
+   "Hybrid",
    "Laddhybrid"
   ]
  },
@@ -131,7 +129,6 @@
   "driv": [
    "El",
    "Bensin",
-   "Hybrid",
    "Laddhybrid",
    "Diesel"
   ]
@@ -163,8 +160,7 @@
   "driv": [
    "El",
    "Bensin",
-   "Laddhybrid",
-   "Hybrid"
+   "Laddhybrid"
   ]
  },
  "DFSK": {
@@ -190,7 +186,7 @@
   "mod": "T03",
   "driv": [
    "El",
-   "Hybrid"
+   "Laddhybrid"
   ]
  },
  "Lynk & Co": {
@@ -266,7 +262,6 @@
   "driv": [
    "El",
    "Bensin",
-   "Hybrid",
    "Laddhybrid"
   ]
  },
@@ -275,6 +270,7 @@
   "min": 3145,
   "mod": "Swift",
   "driv": [
+   "Bensin",
    "Hybrid",
    "El"
   ]
@@ -291,12 +287,11 @@
   ]
  },
  "Volkswagen": {
-  "n": 221,
+  "n": 220,
   "min": 2395,
   "mod": "T-Roc",
   "driv": [
    "Bensin",
-   "Hybrid",
    "El",
    "Laddhybrid"
   ]
@@ -308,8 +303,7 @@
   "driv": [
    "El",
    "Laddhybrid",
-   "Bensin",
-   "Hybrid"
+   "Bensin"
   ]
  },
  "XPENG": {

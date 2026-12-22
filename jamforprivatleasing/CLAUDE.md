@@ -5,7 +5,7 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 ## Filer (flera sidor – inte en enda index.html)
 - `kalla/app.js` – **all bildata och logik**: listan `BILAR` (`B(marke, modell, foto, drivmedel, manad, mil, nypris, extra)`), `UTRUSTNING`, bildkällor i `FOTON`, `FRILAGDA`, orter i `ORTREGLER`, `const KONTROLL`, `const TOPP`, konfiguratorn.
 - `kalla/stil.css` – all stil. `kalla/build.py` – bygger alla sidor till `site/` (startsida, kampanjer, alla bilar, 20 märkessidor, guide, frågor, sitemap). `kalla/marken.json` – texter för märkessidorna. `kalla/original-index.html` – mall som build.py läser.
-- `site/` – den färdiga sidan (det som publiceras och laddas upp till Strato). `site/konfig.js` – tillval per bil, genereras av `verktyg/gen_vwfs.py` (+ Toyota-delen, se nedan). Övriga filer i `site/` (foretag.js, affiliate.js, bildkalla.js, stat.php, statistik.php, info-sidor, bilder/) redigeras direkt där.
+- `site/` – den färdiga sidan (det som publiceras och laddas upp till Strato). `site/konfig.js` – tillval per bil, genereras av `verktyg/gen_vwfs.py` (+ Toyota-delen, se nedan). Övriga filer i `site/` (foretag.js, affiliate.js, bildkalla.js, stat.php, statistik.php, bilder/) redigeras direkt där.
 - **Redigera aldrig `site/app.js`, `site/stil.css` eller de byggda html-sidorna för hand** – ändra i `kalla/` och kör `python3 kalla/build.py` (kopierar app.js och stil.css till site/).
 
 ## Fasta uppgifter
@@ -122,3 +122,49 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Startsidan länkas som `./` eller `/`, aldrig `index.html`.
 - **Lägre annons utan körsträcka:** från-priset bygger bara på annonser där körsträckan står. Finns en billigare annons utan körsträcka visas den som "Lägre annons" på modellsidan och i listorna. Den får aldrig bli från-pris eller Billigast. (I erbjudanden.json betyder `mo` = körsträckan är OKÄND.)
 - **Modellsidornas rubriker i Google (21 dec 2026):** "<namn> privatleasing – leasing från X kr/mån (månad)". Folk söker både "leasing" och "privatleasing". `helnamn()` ger "MG4", inte "MG MG4". MG 4 EV Urban och MG4 är samma sida (privatleasing-mg-mg4.html).
+
+## Versioner (22 dec 2026)
+- `tolkaVersion()` och `samordnaVersioner()` i kalla/app.js läser säljarens rubrik (`b.rubrik`) och annonsens adress och räknar ut drivmedel, utrustning (`niva`), batteri/motor (`motor`), `awd`, `vaxel`, kaross och säten. `b.modell` blir ett enhetligt namn. Bara det som står i annonsen används. Nya utrustningsnamn läggs till i `VNIVA` per märke, i rätt ordning (längre namn först).
+- Kombi/kupé som säljaren lagt under fel modell flyttas i början av MODELLER-loopen. Karosstyp per modell: `KAROSSMODELL` (vinner över `KAROSS`). Ny modell utan karosstyp hamnar inte i någon kategori – kontrollera med `ka` i site/erbjudanden.json.
+- Likadana bilar hos samma säljare till samma pris visas som ett kort ("6 likadana bilar").
+- **En bil = ett namn:** hästkrafter står i namnet bara när de skiljer versioner åt (annars som egen uppgift på kortet), växellåda bara på bensin/diesel (hybrider och laddhybrider är alltid automat, utom Suzuki). Peugeot och Citroën med elmotor skrivs e-3008, e-C3 Aircross.
+- Drivmedel som säljarna ofta skriver fel rättas i `tolkaVersion()`, med skälet i koden (Tayron R-Line SWE = laddhybrid, Volvo "Hybrid" = mildhybrid). Hos Hedin: "Hybrid" till exakt samma pris som en mildhybrid i samma modell räknas som mildhybriden.
+- Korttidsleasing och begagnat får namn, drivmedel och bild av samma regler i dump.js. json-filerna ändras aldrig.
+- Erbjudanden vars slutdatum har passerat tas bort i app.js (sista dagen räknas som giltig).
+- `verktyg/kontroll.py` körs sist i varje bygge och skriver `VARNING` i loggen (kaross, bild, pris under 60 % eller över 200 % av medianen, dubbla annonser, okänt drivmedel, dubblettmodeller, adress, slutdatum, kostnad). Gå igenom varningarna i den dagliga körningen. `verktyg/granska.py [modell]` listar hur rubrikerna har tolkats – kör den efter ändringar i `tolkaVersion()`.
+- Fordonsskatt visas med belopp bara för elbilar (360 kr/år, Transportstyrelsen, kontrollerat 22 dec 2026) och räknas aldrig in i rangordningen. Kontrollera beloppet vid årsskiftet.
+- `kampanjer.html` visar bara erbjudanden med känt nypris, så priset där kan vara ett annat erbjudande än det billigaste på modellsidan (t.ex. Dacia Sandero 2 078 mot 2 077 kr: aviavgift 60 mot 59 kr).
+- Byter en modell adress: lägg 301 i site/.htaccess, flytta historiken i prishistorik.json och lägg till namnet i `NAMNBYTEN` i site/bevaka.php.
+
+## Filter, adresser och säkerhet (22 dec 2026)
+- Filtren på listsidorna skrivs i adressen (`?q=&driv=&marke=&max=&mil=&rackvidd=&sort=&kaross=&lan=&visa=`), så att länkar går att dela och bakåtknappen fungerar. Sökningen (`sokTraff`) tål "id4", "ID.4", "citroen", "vw".
+- Byter en modell adress: lägg också till namnet i `BYTTNAMN` i kalla/app.js (gamla jämförelselänkar och sparade bilar). Skriver build.py "FEL I .HTACCESS" pekar en 301-regel bort från en sida som finns (slinga) eller till en som saknas – rätta före publicering.
+- `site/stil.css` byggs utan kommentarer och indrag. `site/bestall.php` är avstängd (`PA = false`) – påslagen kunde vem som helst skicka egen text från vår adress.
+
+## Synlighet och prisindex (22 dec 2026)
+- **Privatleasingindex** ligger på `prisandringar.html` (+ `privatleasingindex.csv`). `kalla/prisindex.json` fylls på vid varje bygge och ska alltid committas. Gamla dagar räknas aldrig om; radera aldrig filen. Bara modeller som finns båda dagarna jämförs, så nya källor flyttar inte indexet. Ändra inte starten (14 nov 2026 = 100).
+- Ändras modellindelningen (alias, kombi flyttas till egen modell) måste modellens gamla rader i prishistorik.json räknas om med den nya indelningen, annars visar indexet prisändringar som aldrig hänt. Gjort 22 dec 2026 för sju modeller (19–24 nov saknas för dem).
+- Försvinner ett helt märke byggs märkessidan som "inga erbjudanden just nu". Skriver build.py "GAMLA SIDOR SOM INTE BYGGS LÄNGRE" ligger en sida kvar med gamla priser: lägg en 301 eller bygg den.
+- Nya sidor: `forsta-forhojd-hyra.html`, `privatleasing-2000-mil.html` (2 000 och 3 000 mil, bara säljarens egna priser) och `privatleasing-sedan.html` (`SEDANER` i build.py – lägg till nya sedanmodeller där).
+- Märkessidorna har tabell över alla modeller och frågor i html:en (`marke_fakta()`). Svar om SUV, 7 säten, fyrhjulsdrift och drivmedel byggs av `urval_faq()`. Dela inte in SUV:ar i kompakt/mellan/stor utan en källa för bilarnas mått.
+- `billigast()` skriver själv ut när annonsen saknar avgifter. FAQPage på `fragor.html` byggs av den synliga texten.
+- `sida()` kortar långa titlar och beskrivningar. `robots.txt` släpper in sökmotorer och AI-tjänster – ta inte bort det.
+
+## Annonsrutor (22 dec 2026)
+- `ANNONSER` i site/affiliate.js: en rad per kategori (forsakring, laddbox, elavtal, dack) med `namn` och `lank` (spårningslänk, https). Tomt = inget syns. Erik skickar länken, Claude klistrar in den och bygger om (koden ligger i paket.js, så det räcker inte att ändra affiliate.js på servern).
+- Platserna är `<div data-annons="kategori">` (ruta) och `<span data-annons-lank="kategori">` (textlänk) i build.py och app.js. Rutan är alltid märkt "Annons", har `rel="sponsored"` och är aldrig gul. Annonser ändrar aldrig ordning eller priser.
+- Klick räknas som `annons` i stat.php (visas i oversikt.php), aldrig som klick till en säljare.
+- Ingen kategori för lån eller kredit utan att Erik har tagit reda på vad Finansinspektionen kräver (ny konsumentkreditlag 20 nov 2026).
+
+## Infosidor och utseende (22 dec 2026)
+- `om-oss.html`, `villkor.html`, `integritetspolicy.html` och `404.html` **byggs nu av build.py**. Texten ligger i `kalla/info/<sida>.html` (titel, beskrivning och rubrik i kommentarerna överst). Ändra där, aldrig i `site/`.
+- Sista avsnittet i `kalla/stil.css` ("HANTVERK") styr gemensamma marginaler, frågor, tabeller, bilkort, sidfot och infosidor. Gult används bara för det billigaste. Inga pilar i länktexter (build.py tar bort dem).
+
+## Mina val, smart sökning, frågor och dela (22 dec 2026)
+- **Räkna med dina val** (`MINAVAL` i build.py, `VAL` i app.js): körsträcka, försäkring och vinterhjul anges en gång, sparas bara i webbläsaren (`jp_val`) och gäller i listor, på modellsidor och i Jämför bilar. Fler mil räknas bara med säljarens eget pris; saknas det visas "fråga handlaren" och bilen får aldrig placering eller Billigast. Försäkring och vinterhjul är besökarens egna belopp: 0 kr där det ingår enligt annonsen, säljarens pris för vinterhjul går före. Fälten `mil` och `forsakring` ligger här, inte längre under "Fler filter".
+- `?mil=` i adressen gäller fortfarande (delade länkar) men ändrar inte det sparade valet.
+- **Smart sökning:** `tolkaFraga()` gör "suv under 4000", "elbil göteborg", "7 sits" till filter, `sokForslag()` ger listan på startsidan. Antalet i förslaget räknas med samma regler som `rita()` – ändras reglerna där, ändra också `fragaTraffar()`. Nya ord läggs i `tolkaFraga()`/`FYLLORD`. "7 sits" kräver att annonsen anger sju säten.
+- Sökningen rättar stavfel (`rattaOrd()`: bara ord utan siffror, bara när ett enda märke/modell/ort ligger nära), skickar "begagnad", "utan insats", "korttid" och "kampanj" till rätt sida (`AMNEN`) och föreslår närmaste sökning när inget passar (`narmaste()`). "Nollställ mina val" = `data-nollval`.
+- **Frågor att ställa:** `saljarFragor()` frågar bara om det som saknas i annonsen. Samma frågor läggs i det färdiga meddelandet i kontaktrutan. Frågerutan skickar inget själv.
+- **Dela:** `data-dela="modell|jamforelse|lista"`. Länken innehåller filter och körsträcka, aldrig plats eller belopp.
+- Tester: `python3 verktyg/test_funktioner.py` efter bygget (alla ska vara godkända).

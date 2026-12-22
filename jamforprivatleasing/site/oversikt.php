@@ -2,9 +2,10 @@
 // Jämföra Privatleasing – Eriks statistiköversikt. Öppna: oversikt.php?nyckel=DIN_NYCKEL
 // Här står bara en SHA-256-kontrollsumma av nyckeln, aldrig själva nyckeln – därför får filen ligga i det publika repot.
 const NYCKEL_SHA256 = '25ddbd2af0c08ffac804e2956e18934d17fd91364f07f43e7e3f8e396fde84fe';
+ini_set('display_errors', '0');
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
-$nyckel = (string)($_GET['nyckel'] ?? '');
+$nyckel = is_string($_GET['nyckel'] ?? null) ? $_GET['nyckel'] : '';
 // Samma nyckel som statistik.php fungerar också (den läses från statistik.php på servern, som inte finns i repot).
 preg_match("/NYCKEL\s*=\s*'([A-Za-z0-9]+)'/", (string)@file_get_contents(__DIR__ . '/statistik.php'), $_m);
 $ok = $nyckel !== '' && (hash_equals(NYCKEL_SHA256, hash('sha256', $nyckel)) || (!empty($_m[1]) && hash_equals($_m[1], $nyckel)));
@@ -18,12 +19,12 @@ if (isset($_GET['live'])) {   // "Just nu": besökare med aktivitet de senaste 3
   exit(json_encode(['antal' => $antal, 'sidor' => $sidor, 'kallor' => $kall], JSON_UNESCAPED_UNICODE));
 }
 
-$manad = preg_match('/^\d{4}-\d{2}$/', $_GET['m'] ?? '') ? $_GET['m'] : date('Y-m');
+$manad = preg_match('/^\d{4}-\d{2}$/', is_string($_GET['m'] ?? null) ? $_GET['m'] : '') ? $_GET['m'] : date('Y-m');
 $fil = __DIR__ . '/data/stat-' . $manad . '.json';
 $d = is_file($fil) ? (json_decode(file_get_contents($fil), true) ?: []) : [];
 $filer = glob(__DIR__ . '/data/stat-*.json') ?: []; rsort($filer);
 $dagar = $d['dagar'] ?? []; krsort($dagar);
-$H = ['visa' => 'Sidvisningar', 'utlank' => 'Klick till erbjudanden', 'kontakt-annons' => 'Klick till annonsen', 'kontaktruta' => 'Öppnade kontakt', 'kontakt-ring' => 'Ringde', 'kontakt-sms' => 'Sms', 'kontakt-mejl' => 'Mejl', 'kontakt-skickat' => 'Förfrågan skickad', 'sparad' => 'Sparade bilar'];
+$H = ['visa' => 'Sidvisningar', 'utlank' => 'Klick till erbjudanden', 'kontakt-annons' => 'Klick till annonsen', 'kontaktruta' => 'Öppnade kontakt', 'kontakt-ring' => 'Ringde', 'kontakt-sms' => 'Sms', 'kontakt-mejl' => 'Mejl', 'kontakt-skickat' => 'Förfrågan skickad', 'sparad' => 'Sparade bilar', 'annons' => 'Klick på annonser'];
 $sum = array_fill_keys(array_keys($H), 0);
 foreach ($dagar as $v) foreach ($sum as $k => $_) $sum[$k] += $v[$k] ?? 0;
 $idag = $dagar[date('Y-m-d')] ?? [];
@@ -90,7 +91,8 @@ h2{font-size:18px;margin:22px 0 4px}nav a{margin-right:10px;color:#0E2A47}@media
 <div><small>Besökare som klickat vidare</small><b><?= $n($klkSum) ?></b><i>i dag <?= $n($klk[date('Y-m-d')] ?? 0) ?></i></div>
 <div><small>Sidvisningar</small><b><?= $n($sum['visa']) ?></b><i>i dag <?= $n($idag['visa'] ?? 0) ?></i></div>
 <div><small>Klick till erbjudanden</small><b><?= $n($sum['utlank'] + $sum['kontakt-annons']) ?></b><i>i dag <?= $n(($idag['utlank'] ?? 0) + ($idag['kontakt-annons'] ?? 0)) ?></i></div>
-<div><small>Kontakt med säljare</small><b><?= $n($sum['kontakt-ring'] + $sum['kontakt-sms'] + $sum['kontakt-mejl'] + $sum['kontakt-skickat']) ?></b><i>ring, sms, mejl, förfrågan</i></div>
+<?php if ($sum['annons']): ?><div><small>Klick på annonser</small><b><?= $n($sum['annons']) ?></b><i>i dag <?= $n($idag['annons'] ?? 0) ?></i></div>
+<?php endif; ?><div><small>Kontakt med säljare</small><b><?= $n($sum['kontakt-ring'] + $sum['kontakt-sms'] + $sum['kontakt-mejl'] + $sum['kontakt-skickat']) ?></b><i>ring, sms, mejl, förfrågan</i></div>
 <?php $bevd = json_decode((string)@file_get_contents(__DIR__ . '/data/bevakning.json'), true)['bev'] ?? []; $bevOk = count(array_filter($bevd, fn($x) => !empty($x['ok']))); ?>
 <div><small>Prisbevakningar</small><b><?= $n($bevOk) ?></b><i>bekräftade · <?= $n(count($bevd) - $bevOk) ?> väntar · i dag <?= $n($idag['bevakning'] ?? 0) ?> nya</i></div>
 <div><small>Konton totalt</small><b><?= $n($kTot) ?></b><i>aktiva senaste 30 dagarna <?= $n($kAktiva) ?></i></div>

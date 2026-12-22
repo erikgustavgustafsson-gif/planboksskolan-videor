@@ -1,4 +1,22 @@
+# Alla får läsa och citera sidan, även AI-tjänster. Sammanfattning för AI: https://jamforprivatleasing.se/llms.txt
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
 Allow: /
 
 Sitemap: https://jamforprivatleasing.se/sitemap.xml

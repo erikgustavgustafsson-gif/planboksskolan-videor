@@ -1556,8 +1556,15 @@ html[data-tema="ljus"] .jmfversion { background: var(--t-yta); border-color: var
 html[data-tema="ljus"] .jmfversion .jmfvrub { color: var(--t-text); }
 /* Försäkringsruta (3 dec) */
 .forsruta { margin: 18px 0; }
-.forsknapp { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.forsknapp small { color: var(--t-dampad, #5B6478); font-size: 13px; }
+/* Annonsrutor (affiliate.js): syns bara när en länk är ifylld, alltid märkta "Annons", aldrig gula som det billigaste */
+[data-annons]:empty { display: none; }
+.annonsruta { grid-column: 1 / -1; display: grid; gap: 6px; justify-items: start; max-width: 760px; margin: 18px 0; padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--t-dampad, #5B6478); background: transparent; color: var(--t-text); }
+.jmflista .annonsruta { margin: 0; max-width: none; }
+html[data-tema] .annonsruta .annonsmarke { font-size: 13px; font-weight: 700; color: var(--t-text); border: 1px solid currentColor; border-radius: 6px; padding: 1px 8px; }
+html[data-tema] .annonsruta .annonsrub { font-size: 17px; color: var(--t-text) !important; }
+html[data-tema] .annonsruta p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--t-text); }
+html[data-tema] .annonsruta a.annonsknapp { display: inline-block; margin: 4px 0; padding: 10px 16px; border: 1.5px solid currentColor; border-radius: 10px; font-weight: 700; text-decoration: none; color: var(--t-text) !important; }
+html[data-tema] .annonsruta small { font-size: 13px; color: var(--t-dampad); }
 .forsinline { margin: 4px 0 14px; padding: 14px 16px; border-radius: 16px; background: var(--t-yta, #EEF3F7); border: 1px solid var(--t-linje, #D9E2EA); }
 .forsinline p { margin: 0 0 6px; }
 .jmfforsrad { margin: 8px 0 0; }
@@ -2017,3 +2024,277 @@ html[data-tema] .jmffalt small { color: #B7C4D6; }
 html[data-tema] section.info.modellfaq details { border: 0 !important; border-top: 1px solid var(--t-linje) !important; padding: 0; margin: 0; border-radius: 0; background: none; box-shadow: none; }
 html[data-tema] .modellfaq summary { padding: 13px 2px; font-weight: 600; font-size: 16px; line-height: 1.4; cursor: pointer; }
 html[data-tema] .modellfaq details p { margin: 0 2px 14px; font-size: 15px; line-height: 1.55; }
+
+/* Fler val på modellsidan: motor/batteri, fyrhjulsdrift, växellåda och körsträcka */
+.vfler { margin-top: 12px; border-top: 1px solid var(--t-linje); }
+.vfler > summary { padding: 12px 0 2px; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--t-text); }
+.jmfversion.ny > .vfler:first-child { margin-top: 0; border-top: 0; }
+.jmfversion.ny > .vfler:first-child > summary { padding-top: 2px; }
+.vkrav button[aria-pressed="true"]::before { content: "✓ "; }
+
+/* ---------- Tillgänglighet (22 dec 2026): kontrast minst 4,5:1, klickytor minst 40 px, synligt fokus, reducerad rörelse ---------- */
+html[data-tema="ljus"] .jk-fakta .jmfokand { color: #8A5200; }
+html[data-tema="ljus"] .jmfhist .ned { color: #076146; }
+html[data-tema="ljus"] .jmfhist .upp { color: #9A3F05; }
+html[data-tema] .startsok:focus-within { outline: 3px solid var(--t-mint); outline-offset: 2px; }
+.menyknapp { min-width: 40px; min-height: 40px; }
+.topptab .cta { display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; }
+.kallor summary, .jmfmerinfo summary, .vfler > summary, .svfardiga > summary, .car details > summary { min-height: 40px; box-sizing: border-box; padding-top: 10px; padding-bottom: 10px; }
+.faltnamn { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--t-dampad); }
+.summary .lanklik, .ingatraff .visamer { min-height: 40px; }
+@media (prefers-reduced-motion: reduce) { html[data-tema] *, html[data-tema] *::before, html[data-tema] *::after { animation: none !important; } }
+[hidden] { display: none !important; }
+/* Plats hålls åt det som ritas av koden, så att sidan inte hoppar när den laddas */
+#lista:empty, #sidavid:empty { min-height: 100vh; }
+#minasidor { min-height: 75vh; }
+.summary { min-height: 40px; }
+.topptab td .cta { min-height: 40px; }
+main details:not([class]) > summary { min-height: 40px; box-sizing: border-box; padding-top: 8px; padding-bottom: 8px; }
+
+/* Privatleasingindex (prisandringar.html) */
+.indexfig { margin: 16px 0; padding: 14px 12px 10px; background: var(--index-yta, #FFFFFF); border: 1px solid var(--index-kant, #D5DBE3); border-radius: 12px; }
+.indexfig figcaption { font-size: 13px; color: var(--index-text, #4A5768); }
+.topptab.utannr td:first-child { width: auto; min-width: 104px; color: var(--t-text); }
+.indexfig { max-width: 720px; }
+.indexsvg { display: block; width: 100%; height: auto; }
+.indexsvg text { font: 13px Inter, sans-serif; fill: var(--index-text, #4A5768); }
+.indexsvg .inu { font-weight: 700; font-size: 15px; fill: var(--index-linje, #0F1B2D); }
+.indexsvg .irut { stroke: var(--index-kant, #D5DBE3); stroke-width: 1; }
+.indexsvg .ibas { stroke: var(--index-text, #4A5768); stroke-width: 1; stroke-dasharray: 4 4; }
+.indexsvg .ilinje { fill: none; stroke: var(--index-linje, #0F1B2D); stroke-width: 2; stroke-linejoin: round; }
+.indexsvg .ipunkt { fill: var(--index-linje, #0F1B2D); }
+.indexmetod { margin: 14px 0; }
+.indexmetod summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+html[data-tema="mork"] .indexfig { --index-yta: #17263B; --index-kant: #33455E; --index-text: #B9C5D4; --index-linje: #FFFFFF; }
+@media (max-width: 560px) { .indexsvg text { font-size: 20px; } .indexsvg .inu { font-size: 22px; } }
+
+/* ==============================================================   HANTVERK (22 dec 2026): samma marginaler, rubriker, tabeller, frågor och kort på alla sidor
+   ===================================================================== */
+html[data-tema] main.wrap, html[data-tema] .kallor.wrap { padding-left: 16px !important; padding-right: 16px !important; box-sizing: border-box; }
+html[data-tema] main.wrap > h2, html[data-tema] main.wrap > section > h2, html[data-tema] section.block .wrap > h2, html[data-tema] section.topp .wrap > h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; letter-spacing: -.02em; }
+html[data-tema] main.wrap > h2 { margin: 36px 0 12px; }
+html[data-tema] main.wrap > h2:first-child { margin-top: 28px; }
+html[data-tema] .textsida > :is(p:not(.direktsvar), ul, ol:not(.beglista)), html[data-tema] main.wrap > section:not([class]) > :is(p, ul, ol) { max-width: 72ch; }
+html[data-tema] .textsida { padding-bottom: 32px; }
+@media (min-width: 900px) {
+  html[data-tema] main.wrap, html[data-tema] .kallor.wrap { padding-left: 32px !important; padding-right: 32px !important; }
+  html[data-tema] header.sidhuvud { padding: 24px 0 26px; }
+  html[data-tema] header.sidhuvud p { max-width: 72ch; }
+}
+
+/* Svaret överst på sidan: vitt kort utan färgad kant */
+html[data-tema] .direktsvar { background: var(--t-kort); border: 1px solid var(--t-linje); border-radius: 14px; padding: 14px 16px; margin: 20px 0 16px; max-width: none; }
+html[data-tema] .kollruta { border-left: 1px solid var(--t-linje); border-radius: 14px; }
+html[data-tema] .checklista { background: none; border: 0; }
+
+/* Utfällbara rader: en egen pil till höger i stället för webbläsarens svarta triangel */
+html[data-tema] :is(.flerfilter, .vfler, .jmffler, .jmfmerinfo, .kallor details, .begregler, .indexmetod, .faq details, .modellfaq details, main details:not([class])) > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+html[data-tema] :is(.flerfilter, .vfler, .jmffler, .jmfmerinfo, .kallor details, .begregler, .indexmetod, .faq details, .modellfaq details, main details:not([class])) > summary::-webkit-details-marker { display: none; }
+html[data-tema] :is(.flerfilter, .vfler, .jmffler, .jmfmerinfo, .kallor details, .begregler, .indexmetod, .faq details, .modellfaq details, main details:not([class])) > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .7; }
+html[data-tema] :is(.flerfilter, .vfler, .jmffler, .jmfmerinfo, .kallor details, .begregler, .indexmetod, .faq details, .modellfaq details, main details:not([class]))[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+html[data-tema] .ingargrid summary::after { display: grid; place-content: center; }
+
+/* Frågor och svar: raka rader, ingen ruta i rutan */
+html[data-tema] :is(.faq details, .textsida > details:not([class]), main.wrap > section > details:not([class]), section.block .wrap > details:not([class])) { background: none; border: 0; border-top: 1px solid var(--t-linje); border-radius: 0; margin: 0; padding: 0; max-width: 820px; }
+html[data-tema] :is(.faq details, .textsida > details:not([class]), main.wrap > section > details:not([class]), section.block .wrap > details:not([class])) > summary { padding: 14px 2px; font-size: 16px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+html[data-tema] :is(.faq details, .textsida > details:not([class]), main.wrap > section > details:not([class]), section.block .wrap > details:not([class])) > p { margin: 0 2px 16px; max-width: 70ch; line-height: 1.55; }
+
+/* Tabeller: första spalten får plats, siffror hålls ihop, läsbar i mörkt läge */
+html[data-tema] .topptab.utannr td:first-child { width: auto; min-width: 104px; color: var(--t-text); }
+html[data-tema] .topptab { font-variant-numeric: tabular-nums; }
+html[data-tema] .topptab td { padding-top: 11px; padding-bottom: 11px; }
+@media (min-width: 900px) { html[data-tema] .topptab { font-size: 15px; } html[data-tema] .topptab :is(th, td) { padding-left: 16px; padding-right: 16px; } html[data-tema] .topptab.utannr td:first-child { min-width: 220px; } }
+
+/* Listornas filter: två rader i mobilen */
+@media (max-width: 720px) {
+  html[data-tema] #alla > .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; margin: 14px 0 0; border-radius: 14px; }
+  html[data-tema] #alla > .katlankar + .controls, html[data-tema] .katlankar + main .controls { margin-top: 0; }
+  html[data-tema] .controls .sokfalt { grid-column: 1 / -1; }
+  html[data-tema] .controls :is(.sokfalt, .sorterafalt) > label, html[data-tema] .controls #drivrub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html[data-tema] .controls .sokfalt input { padding: 11px 14px; min-height: 44px; box-sizing: border-box; }
+  html[data-tema] .controls .sorterafalt { grid-column: 1; order: 3; }
+  html[data-tema] .controls .sorterafalt select { min-height: 44px; font-size: 14px; font-weight: 600; text-overflow: ellipsis; }
+  html[data-tema] .controls .hel:not(.narabox) { order: 2; min-width: 0; }
+  html[data-tema] #drivchips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+  html[data-tema] #drivchips::-webkit-scrollbar { display: none; }
+  html[data-tema] #drivchips button { flex: none; }
+  html[data-tema] .controls details.flerfilter { order: 4; grid-column: 2; border: 0; padding: 0; }
+  html[data-tema] .controls details.flerfilter[open] { grid-column: 1 / -1; }
+  html[data-tema] .controls details.flerfilter > summary { min-height: 44px; box-sizing: border-box; margin: 0; padding: 0 12px; border: 1px solid var(--t-faltlinje, var(--t-linje)); border-radius: 10px; }
+  html[data-tema] .controls details.flerfilter[open] > summary { margin-bottom: 10px; }
+}
+.filtervad { display: none; }
+@media (max-width: 720px) {
+  html[data-tema] .car .mantal span { display: none; }
+  html[data-tema] #alla > .summary { margin: 12px 0 0; min-height: 0; }
+  html[data-tema] #alla .list { margin-top: 10px; }
+}
+
+/* Bilkorten på dator: tre raka spalter, pris och knapp linjerar mellan korten */
+@media (min-width: 1100px) {
+  html[data-tema] #alla { grid-template-columns: 280px minmax(0, 1fr); column-gap: 28px; }
+  html[data-tema] #alla > .controls { max-height: none; overflow: visible; position: static; align-self: start; }
+  html[data-tema] #alla .allarubrik { font-size: 24px; margin: 16px 0 12px; }
+  html[data-tema] #alla > .summary { margin: 0; min-height: 0; grid-row: auto; }
+  html[data-tema] #alla .list { gap: 12px; }
+  html[data-tema] .car { grid-template-columns: 200px minmax(0, 1fr) 236px; grid-template-rows: auto 1fr; gap: 8px 22px; padding: 16px; align-items: stretch; }
+  html[data-tema] .car a.piclink { align-self: start; }
+  html[data-tema] .car .pic { width: 200px; height: 150px; }
+  html[data-tema] .car .elbadge, html[data-tema] .car .brand, html[data-tema] .car .kortpiller { display: none; }
+  html[data-tema] .car h3 { font-size: 21px; margin: 0; }
+  html[data-tema] .car .kortvariant { font-size: 14px; margin: 4px 0 0; }
+  html[data-tema] .car .mantal { display: block; font-size: 14px; font-weight: 600; margin: 6px 0 0; color: var(--t-text); }
+  html[data-tema] .car > .tags { margin: 0; align-self: end; }
+  html[data-tema] .car > .price { display: flex; flex-direction: column; align-items: flex-end; text-align: right; padding: 0 0 0 20px; border-left: 1px solid var(--t-linje); }
+  html[data-tema] .car .price .month { font-size: 27px; line-height: 1.1; white-space: nowrap; }
+  html[data-tema] .car .price .effpris, html[data-tema] .car .price .total { font-size: 13px; line-height: 1.4; margin: 2px 0 0; }
+  html[data-tema] .car .price .total { margin-bottom: 10px; }
+  html[data-tema] .car .price .cta { align-self: stretch; margin-top: auto; padding: 11px 12px; font-size: 15px; }
+  html[data-tema] .car .price .jmfval { align-self: stretch; margin: 4px 0 0; padding: 6px 0; min-height: 36px; border: 0; background: none; font-size: 13.5px; }
+  html[data-tema] .car .price .jmfval:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* Topp 5: alla fem syns på dator, lägre kort i mobilen */
+html[data-tema] .tkort .tplats { background: #0F1B2D; color: #fff; }
+html[data-tema] .tkort .tplats::before { content: none; }
+html[data-tema] .tkort .tversion { min-height: 0; }
+html[data-tema] .tkort .tfot .cta { padding: 11px 12px; font-size: 15px; border-radius: 10px; }
+html[data-tema] .tkort .tinner { padding: 14px; gap: 2px; }
+@media (max-width: 639px) { html[data-tema] .topplista { grid-auto-columns: 78%; } html[data-tema] .tkort .tbild { aspect-ratio: 16 / 10; } html[data-tema] .tkort .tnamn { font-size: 18px; } }
+@media (min-width: 1100px) {
+  html[data-tema] .topplista { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; overflow: visible; }
+  html[data-tema] .tkort .tnamn { font-size: 17px; }
+  html[data-tema] .tkort .tpris { font-size: 20px; }
+  html[data-tema] .sveptips { display: none; }
+}
+
+/* Modellsidan: tätare kort, avskiljare som aldrig blir hängande sist på raden */
+html[data-tema] .jk-fakta { overflow: hidden; gap: 4px 0; margin-top: 10px; line-height: 1.35; }
+html[data-tema] .jk-fakta span { padding: 0 9px; border-left: 1px solid var(--t-linje); margin-left: -1px; }
+html[data-tema] .jk-fakta { margin-left: -9px; }
+html[data-tema] .jk-fakta span:not(:last-child)::after { content: none; }
+html[data-tema] .jmfknappar { border-top: 0; padding-top: 0; margin-top: 12px; }
+html[data-tema] .jmfknappar .cta, html[data-tema] .jmfknappar .kontaktknapp { min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
+html[data-tema] .jmfmerinfo { margin: 10px 0 -8px; padding: 0; }
+html[data-tema] .jmfmerinfo[open] { margin-bottom: 0; }
+html[data-tema] .jmfkort { padding-bottom: 8px; }
+html[data-tema] .jmfchips { margin-top: 10px; }
+html[data-tema] .jmfversion.ny { padding-bottom: 6px; }
+html[data-tema] .jmfversion.ny .vfler > summary { padding: 8px 0; }
+html[data-tema] .jmffler { margin: 8px 0 12px; }
+html[data-tema] .jmffler > summary { padding: 10px 0; font-size: 15px; }
+html[data-tema] .jmfsida .jmfrub { margin: 14px 0 8px; }
+@media (max-width: 720px) {
+  html[data-tema] header.sidhuvud.modell { padding: 10px 0 12px; }
+  html[data-tema] .mhrad { margin-top: 6px; }
+  html[data-tema] header.sidhuvud.modell .mhfakta { margin-top: 8px; font-size: 12.5px; gap: 2px 10px; }
+  html[data-tema] .mhlagre { font-size: 12.5px !important; line-height: 1.4; margin-top: 8px; padding: 8px 10px; }
+  html[data-tema] .jmfversion.ny .vsteg { margin: 8px 0 4px; }
+  html[data-tema] .vflikar button { padding: 6px 11px; }
+}
+@media (min-width: 900px) { html[data-tema] .jmflista { align-items: stretch; gap: 12px; } html[data-tema] .jmfkort { display: flex; flex-direction: column; } html[data-tema] .jmfkort .jmfknappar { margin-top: auto; padding-top: 12px; } }
+
+/* Begagnat och korttid: låga kort med liten bild i mobilen */
+html[data-tema] .begkort { border-radius: 14px; }
+html[data-tema] .beglista { gap: 12px; }
+html[data-tema] .begsida .begsammanfattning { background: none; font-size: 15px; margin: 18px 0 10px; }
+html[data-tema] .begregler { background: none; border: 0; padding: 0; margin: 0 0 8px; max-width: 72ch; }
+html[data-tema] .begregler > summary { font-size: 15px; font-weight: 600; min-height: 40px; cursor: pointer; justify-content: flex-start; color: var(--t-text); }
+html[data-tema] .begpris b { font-family: "Bricolage", "Inter", sans-serif; font-weight: 800; letter-spacing: -.02em; font-size: 24px; }
+html[data-tema] .begpris .knapp { padding: 10px 18px; font-size: 15px; border-radius: 10px; }
+html[data-tema] .textsida ul.begfakta li { border-radius: 6px; padding: 2px 8px; }
+@media (max-width: 720px) {
+  html[data-tema] .begkort { grid-template-columns: 104px minmax(0, 1fr); gap: 10px 12px; padding: 12px; align-items: start; }
+  html[data-tema] .begbild { border-radius: 10px; overflow: hidden; align-self: start; }
+  html[data-tema] .begbild img { aspect-ratio: 4 / 3; height: auto; }
+  html[data-tema] .beginfo { padding: 0; }
+  html[data-tema] .beginfo h3 { margin: 0 0 4px; font-size: 17px; }
+  html[data-tema] .textsida ul.begfakta { gap: 0 10px; margin: 0; }
+  html[data-tema] .textsida ul.begfakta li { background: none; padding: 0; color: var(--t-dampad); }
+  html[data-tema] .textsida .begsaljare { grid-column: 1 / -1; margin: 4px 0 0; }
+  html[data-tema] .begpris { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 10px 0 0; border-top: 1px solid var(--t-linje); }
+  html[data-tema] .begpris > :not(.knapp) { grid-column: 1; }
+  html[data-tema] .begpris .knapp { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
+}
+
+/* Räkna och Mina sidor */
+html[data-tema] .raknare { box-shadow: none; border: 1px solid var(--t-linje); border-radius: 14px; }
+html[data-tema] :is(.raknare h2, .rform label, .minasidor h2) { color: var(--t-text); }
+@media (min-width: 700px) { html[data-tema] .rform { align-items: end; } }
+html[data-tema] #minasidor { min-height: 0; margin-bottom: 40px; }
+html[data-tema] #minasidor button:not(.lanklik) { border-radius: 10px; }
+
+/* Infosidorna (om oss, villkor, integritet, 404): samma topp och sidfot, bekväm radlängd */
+.infosida > * { max-width: 72ch; }
+html[data-tema] .infosida > h2 { font-size: 21px; margin: 28px 0 6px; }
+html[data-tema] .infosida :is(p, li) { font-size: 16px; line-height: 1.6; }
+html[data-tema] .infosida .kort { background: var(--t-kort); color: var(--t-text); border: 1px solid var(--t-linje); border-radius: 14px; padding: 16px 18px; line-height: 1.7; margin: 10px 0 0; box-sizing: border-box; }
+html[data-tema] .infosida .liten { font-size: 14px; color: var(--t-dampad); }
+
+/* Sidfoten: logotyp och fyra jämna spalter */
+html[data-tema] .sidfot { margin-top: 32px; padding: 36px 0 32px; }
+html[data-tema] .sidfot #fotforetag { display: block; margin-top: 12px; line-height: 1.6; }
+@media (min-width: 900px) { html[data-tema] .fotrad { grid-template-columns: 1.5fr repeat(4, 1fr); gap: 28px; } html[data-tema] .sidfot p { max-width: 24ch; } }
+@media (max-width: 700px) { html[data-tema] .fotrad > div:last-child { grid-column: auto; } html[data-tema] .sidfot #fotforetag { overflow-wrap: anywhere; } }
+
+/* Guide och frågor: samma vänsterkant som resten, dova stegsiffror (gult är bara för det billigaste) */
+html[data-tema] :is(section.steg2, section.ingar) { padding-left: 0; padding-right: 0; }
+html[data-tema] section.steg2 { background: transparent; padding-top: 28px; padding-bottom: 20px; }
+html[data-tema] section.ingar { padding-top: 24px; padding-bottom: 24px; }
+html[data-tema] .steg2 h2 { margin-bottom: 14px; }
+html[data-tema] section.steg2 .steglista li span { background: var(--t-text); color: var(--t-kort); box-shadow: none; border-radius: 50%; font-size: 14px; }
+@media (min-width: 900px) { html[data-tema] :is(section.steg2, section.ingar) > .wrap { padding-left: 32px; padding-right: 32px; } }
+html[data-tema] .faq details { max-width: none; }
+html[data-tema] .faq details:first-of-type { border-top: 0; }
+html[data-tema] .faq { padding-top: 6px; }
+html[data-tema] .minasidor :is(h2, h3) { color: var(--t-text); }
+html[data-tema="ljus"] .minasidor button.cta, html[data-tema="ljus"] .minasidor .knapp, html[data-tema="ljus"] #minasidor button[type="submit"] { background: var(--t-knapp); color: var(--t-knapptext); }
+html[data-tema] section.steg2 h2 { margin: 0 0 16px !important; }
+html[data-tema="mork"] .ingargrid details, html[data-tema="mork"] details.flerfilter { border-color: var(--t-linje) !important; }
+@media (min-width: 1100px) { html[data-tema] #alla > .controls .narad { grid-template-columns: 1fr; } html[data-tema] #alla > .controls .narad #minPlats { grid-row: auto; } }
+@media (max-width: 720px) { html[data-tema] .controls:has(.flerfilter[open]) .sorterafalt { grid-column: 1 / -1; } }
+=======
+/* ---------- Nya funktioner (22 dec 2026): mina val, sökförslag, frågor till säljaren, dela ---------- */
+.minaval { margin: 12px 0; background: var(--t-kort, #fff); color: var(--t-text); border: 1px solid var(--t-linje); border-radius: 12px; }
+.minaval > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; box-sizing: border-box; padding: 9px 14px; cursor: pointer; list-style: none; }
+.minaval > summary::-webkit-details-marker { display: none; }
+.minaval > summary b { display: block; font-size: 15px; }
+.minaval > summary #mvtext { font-size: 13.5px; color: var(--t-dampad); }
+.minaval > summary i { font-style: normal; font-weight: 600; font-size: 14px; text-decoration: underline; }
+.minaval[open] > summary i { visibility: hidden; }
+.mvfalt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 4px 14px 0; }
+.mvfalt label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--t-dampad); }
+.mvfalt select, .mvfalt input { width: 100%; min-height: 44px; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--t-linje); border-radius: 9px; background: var(--t-falt); color: var(--t-text); }
+.mvnot { margin: 10px 14px 12px; font-size: 13px; line-height: 1.5; color: var(--t-dampad); max-width: 75ch; }
+.mvsaknas { margin: 12px 0; font-size: 14.5px; line-height: 1.5; color: var(--t-text); }
+.minaval > summary #mvtext { display: block; line-height: 1.4; }
+.minaval > summary strong { display: block; font-size: 15px; margin-top: 2px; }
+.minaval > summary strong:empty { display: none; }
+@media (max-width: 620px) { .mvfalt { grid-template-columns: 1fr 1fr; } .mvfalt > div:first-child { grid-column: 1 / -1; } }
+html[data-tema] .startsok { position: relative; }
+.sokforslag { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: var(--t-kort); border: 1px solid var(--t-linje); border-radius: 12px; box-shadow: 0 12px 32px rgba(15,27,45,.28); text-align: left; }
+html[data-tema] .sokforslag a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; color: var(--t-text); text-decoration: none; font-size: 15px; line-height: 1.3; }
+.sokforslag b { font-weight: 600; }
+.sokforslag span { color: var(--t-dampad); font-size: 13.5px; white-space: nowrap; }
+html[data-tema] .sokforslag a:hover, html[data-tema] .sokforslag [aria-selected="true"] a { background: var(--t-yta); }
+.sokforslag [aria-selected="true"] a { outline: 2px solid var(--t-text); outline-offset: -2px; }
+.baralas { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-tema] header.hero.foto { overflow: visible; }   /* förslagslistan får sticka ut under sidhuvudet */
+.jmffragor { border-top: 1px solid var(--t-linje); margin-top: 10px; }
+.jmffragor > summary { min-height: 44px; box-sizing: border-box; padding: 11px 0; font-size: 14.5px; font-weight: 600; cursor: pointer; color: var(--t-text); }
+.jmffragor p, .jmffragor li { font-size: 14.5px; line-height: 1.5; color: var(--t-text); margin: 0 0 8px; }
+.jmffragor ol { margin: 0 0 12px; padding-left: 20px; }
+.fragknappar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+html[data-tema] .fragknappar > *, html[data-tema] .delaknapp { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 8px 14px; border: 1px solid var(--t-faltlinje); border-radius: 9px; background: var(--t-kort); color: var(--t-text); font: inherit; font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+
+/* Småfix efter sammanslagningen 22 dec */
+html[data-tema] .jmffragor > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+html[data-tema] .jmffragor > summary::-webkit-details-marker { display: none; }
+html[data-tema] .jmffragor > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .7; }
+html[data-tema] .jmffragor[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+html[data-tema="mork"] .faq details, html[data-tema="mork"] .modellfaq details { border-top-color: #22344A !important; }
+
+#minaval > [data-nollval] { margin: 0 14px 12px; min-height: 32px; }
+
+/* Rubriken "nära dig" på startsidan: luft ovanför så att den inte klistras mot kategorierna */
+.block .wrap > .katlankar + h2.ortrub { margin-top: 36px !important; }

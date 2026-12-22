@@ -3,10 +3,12 @@
 // Nyckeln står bara i statistik.php på servern (som inte finns i det publika repot) och läses därifrån.
 preg_match("/NYCKEL\s*=\s*'([A-Za-z0-9]+)'/", (string)@file_get_contents(__DIR__ . '/statistik.php'), $_m);
 define('NYCKEL', $_m[1] ?? '');
+ini_set('display_errors', '0');
 header('X-Robots-Tag: noindex');
-if (NYCKEL === '' || !hash_equals(NYCKEL, $_GET['nyckel'] ?? '')) { http_response_code(404); exit('Sidan finns inte.'); }
+header('Cache-Control: no-store');
+if (NYCKEL === '' || !hash_equals(NYCKEL, is_string($_GET['nyckel'] ?? null) ? $_GET['nyckel'] : '')) { http_response_code(404); exit('Sidan finns inte.'); }
 
-$manad = preg_match('/^\d{4}-\d{2}$/', $_GET['m'] ?? '') ? $_GET['m'] : date('Y-m');
+$manad = preg_match('/^\d{4}-\d{2}$/', is_string($_GET['m'] ?? null) ? $_GET['m'] : '') ? $_GET['m'] : date('Y-m');
 $fil = __DIR__ . '/data/stat-' . $manad . '.json';
 $d = is_file($fil) ? (json_decode(file_get_contents($fil), true) ?: []) : [];
 $dagar = $d['dagar'] ?? []; krsort($dagar);
