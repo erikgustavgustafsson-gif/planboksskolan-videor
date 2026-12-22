@@ -146,3 +146,6 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Platserna är `<div data-annons="kategori">` (ruta) och `<span data-annons-lank="kategori">` (textlänk) i build.py och app.js. Rutan är alltid märkt "Annons", har `rel="sponsored"` och är aldrig gul. Annonser ändrar aldrig ordning eller priser.
 - Klick räknas som `annons` i stat.php (visas i oversikt.php), aldrig som klick till en säljare.
 - Ingen kategori för lån eller kredit utan att Erik har tagit reda på vad Finansinspektionen kräver (ny konsumentkreditlag 20 nov 2026).
+
+## För bilhandlare (22 dec 2026)
+- `for-handlare.html` byggs av build.py och länkas i sidfoten. Inga priser och inga siffror om räckvidd; bara tal ur datan. Listningen är gratis och placeringen kan inte köpas.

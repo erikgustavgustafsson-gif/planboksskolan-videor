@@ -155,7 +155,7 @@ def sida(fil, titel, beskr, innehall, aktiv="", sida_typ="", marke="", ld=None, 
   <footer class="sidfot">
     <div class="wrap fotrad">
       <div><a class="logo" href="index.html" aria-label="Jämföra Privatleasing – till startsidan"><svg class="logomark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--lm-bg, #0F2138)"/><g transform="rotate(-35 32 32)"><circle cx="17" cy="32" r="9" fill="none" stroke="var(--lm-dot, #F5C431)" stroke-width="5.5"/><rect x="24" y="29" width="30" height="6" rx="3" fill="var(--lm-fg, #FFFFFF)"/><rect x="33" y="33" width="6" height="12" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="41" y="33" width="6" height="8.5" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="49" y="33" width="5" height="5" rx="2" fill="var(--lm-dot, #F5C431)"/></g></svg><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
-      <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a><a href="avsluta-privatleasing-i-fortid.html">Avsluta i förtid</a><a href="privatleasing-fast-manadskostnad.html">Fast eller rörlig avgift</a><a href="privatleasing-elbilspremie.html">Elbilspremien</a></div>
+      <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="for-handlare.html">För bilhandlare</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a><a href="avsluta-privatleasing-i-fortid.html">Avsluta i förtid</a><a href="privatleasing-fast-manadskostnad.html">Fast eller rörlig avgift</a><a href="privatleasing-elbilspremie.html">Elbilspremien</a></div>
       <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="min-basta-leasing.html">Min bästa leasing</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a><a href="prisandringar.html">Prisändringar</a><a href="privatleasing-slutar-snart.html">Kampanjer som slutar snart</a><a href="korttidsleasing.html">Korttidsleasing 12–24 mån</a><a href="privatleasing-familjebil.html">Privatleasing familjebil</a><a href="privatleasing-kampanj.html">Privatleasing kampanj</a><a href="privatleasing-utan-insats.html">Utan kontantinsats</a><a href="privatleasing-1500-mil.html">1 500 mil per år</a><a href="billigaste-elbilarna-att-privatleasa.html">Billigaste elbilarna</a></div>
       <div><b>Företag</b><span id="fotforetag"></span></div>
     </div>
@@ -986,7 +986,7 @@ sidor["bilforsakring-privatleasing.html"] = sida(
       </tbody>
     </table></div>
     <p>* Har bilen vagnskadegaranti är det den som ersätter. Vad som ingår skiljer sig mellan bolagen, så läs villkoren.</p>
-    <h2>Vagnskadegarantin: det här missar många</h2>
+    <h2>Vagnskadegarantin: bra att veta</h2>
     <ul>
       <li><b>Den gäller normalt i tre år</b> från bilens första registrering, inte från dagen då ditt avtal börjar. Är bilen redan registrerad, till exempel en demobil, kan garantin ta slut före leasingen. Då behöver du vagnskadeförsäkring för tiden som är kvar.</li>
       <li><b>Självrisken är högre</b> än i en vanlig vagnskadeförsäkring, och moms tillkommer på den.</li>
@@ -1030,6 +1030,60 @@ sidor["sa-jamfor-vi.html"] = sida(
     <p>Kampanjer ändras ofta. Stämmer inte ett pris med säljarens sida vill vi veta det: <a href="mailto:kontakt@jamforprivatleasing.se">kontakt@jamforprivatleasing.se</a>. Det är alltid säljarens avtal som gäller.</p>
   </main>""",
     sida_typ="metod", ld=[brod_ld(("sa-jamfor-vi.html", "Så jämför vi"))])
+
+# ---------- För bilhandlare ----------
+# Den första versionen togs bort 8 dec 2026 på Eriks begäran. Den här skrevs om 22 dec 2026: inga priser, inga löften om räckvidd, bara siffror ur datan.
+_utanmil, _utanavg = sum(1 for b in BILAR if b["milokand"]), sum(1 for b in BILAR if b.get("avgokand"))
+_tal = lambda n: kr(n)[:-3]
+_mejl = lambda amne: f'<a href="mailto:kontakt@jamforprivatleasing.se?subject={amne}">kontakt@jamforprivatleasing.se</a>'
+sidor["for-handlare.html"] = sida(
+    "for-handlare.html",
+    "För bilhandlare – så visas era erbjudanden | Jämföra Privatleasing",
+    "Så hamnar bilhandlares privatleasingerbjudanden i jämförelsen, så rättar ni en uppgift och så fungerar annonsering. Listningen är gratis och placeringen kan inte köpas.",
+    sidhuvud("För bilhandlare", "Vi listar privatleasing från märken och handlare gratis och skickar kunden vidare till er. Här står hur det fungerar och hur ni rättar en uppgift.", brod((None, "För bilhandlare")))
+    + f"""
+  <main class="wrap textsida" style="padding: 0 16px;">
+    <h2>Det här gör sidan</h2>
+    <p>Jämföra Privatleasing hjälper privatpersoner att jämföra vad en ny bil kostar att leasa. Just nu visar vi <b><span data-tal="erbjudanden">{_tal(ALLT['n'])}</span> erbjudanden</b> på <b><span data-tal="modeller">{ALLT['modeller']}</span> modeller</b> från <b><span data-tal="saljare">{ALLT['saljare']}</span> säljare</b>. Uppgifterna kommer från märkenas sidor och handlarnas egna annonser. Senaste kontroll: <span data-tal="kontroll">{KONTROLL}</span>.</p>
+    <p>Kunden går vidare till er annons eller kontaktar er med de uppgifter ni själva visar där. Avtalet tecknas hos er. Vi tar inte emot beställningar.</p>
+    <h2>Listningen är gratis</h2>
+    <ul>
+      <li><b>Ni betalar inget</b> för att era bilar är med, och inget när en kund går vidare till er.</li>
+      <li><b>Placeringen kan inte köpas.</b> Ordningen styrs av den faktiska månadskostnaden: hyra, insats och angivna avgifter utslagna på 36 månader. <a href="sa-jamfor-vi.html">Så räknar vi</a>.</li>
+      <li><b>Samma regler gäller alla</b>, även den som köper en annons.</li>
+    </ul>
+    <h2>Så visas era bilar rätt</h2>
+    <p>Vi tar med nya personbilar med privatleasing på 36 månader. Vi gissar aldrig. Saknas en uppgift i annonsen skriver vi att kunden får fråga er. Av erbjudandena just nu saknar {_tal(_utanmil)} körsträcka och {_tal(_utanavg)} uppgift om avgifter. Ett erbjudande utan körsträcka kan inte bli märkt "Billigast".</p>
+    <p>Skriv därför detta i annonsen:</p>
+    <ul>
+      <li>månadspris inklusive moms och avtalstid</li>
+      <li>antal mil per år och vad övermil kostar</li>
+      <li>insats eller förhöjd första hyra, uppläggningsavgift och aviavgift</li>
+      <li>om månadsavgiften är fast eller rörlig</li>
+      <li>om service, vinterhjul eller försäkring ingår</li>
+      <li>modell, version och utrustningsnivå</li>
+      <li>kampanjens sista dag, om det finns en</li>
+    </ul>
+    <h2>Rätta en uppgift</h2>
+    <ol>
+      <li><b>Rätta er egen annons först</b> om felet står där. Priserna hämtas därifrån igen vid nästa kontroll.</li>
+      <li><b>Stämmer annonsen men inte vår sida?</b> Mejla {_mejl("R%C3%A4tta%20en%20uppgift")} med länk till annonsen, vad som är fel och vad som ska stå.</li>
+      <li><b>Skriv gärna från företagets e-postadress</b>, så att vi ser att uppgiften kommer från er.</li>
+    </ol>
+    <p>Det går lika bra att rätta telefonnummer och e-postadress. Rättelser kostar inget.</p>
+    <h2>Se vilka besök ni får från oss</h2>
+    <p>Länkarna till era annonser är vanligtvis märkta med <b>utm_source=jamforprivatleasing</b>. Går länken till er egen webbplats kan ni se besöken i ert eget statistikverktyg. Vi räknar också klick per säljare, utan kakor. Mejla oss om ni vill veta antalet för er.</p>
+    <h2>Annonsera eller samarbeta</h2>
+    <p>Vi har ingen färdig prislista. Det här kan ni fråga om:</p>
+    <ul>
+      <li><b>En annonsruta</b>, till exempel på sidorna för de märken ni säljer. Den ligger utanför jämförelsen och märks "Annons".</li>
+      <li><b>Ersättning per klick eller förfrågan</b>, i stället för ett fast pris. Länkar vi får betalt för märks "Annonslänk".</li>
+    </ul>
+    <p>Det här säljer vi inte: en högre plats i listan, reklam som inte är märkt, ändrade uppgifter eller att en annan säljare tas bort.</p>
+    <h2>Kontakt</h2>
+    <p>Mejla {_mejl("Fr%C3%A5ga%20fr%C3%A5n%20bilhandlare")}. Skriv gärna vilka märken ni säljer och på vilka orter. Vem som driver sidan står på <a href="om-oss.html">Om oss</a>.</p>
+  </main>""",
+    sida_typ="metod", ld=[brod_ld(("for-handlare.html", "För bilhandlare"))])
 
 # ---------- Ortssidor: privatleasing nära dig (ett län per sida, döpt efter största orten) ----------
 for oslug, ort, lan, omrade in ORTSIDOR:
@@ -1730,10 +1784,6 @@ assert _block in _ht
 for _fr, _ti in re.findall(r"RewriteRule \^(privatleasing-[a-z0-9-]+)\\\.html\$ https://jamforprivatleasing\.se/(\S+) \[R=301", _ht):
     if _fr + ".html" in sidor or _ti not in sidor: print("FEL I .HTACCESS:", _fr, "->", _ti, "– ta bort eller rätta regeln")
 print("Texträttningar utan träff:", [k[:50] for k, v in _traff.items() if not v])
-# for-handlare.html togs bort 8 dec 2026 (Eriks beslut) – ligger kvar på servern, så den pekar till startsidan och indexeras inte.
-(UT / "for-handlare.html").write_text('<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-    '<link rel="canonical" href="' + DOMAN + '"><meta http-equiv="refresh" content="0; url=index.html"><title>Jämföra Privatleasing</title></head>'
-    '<body><p><a href="index.html">Till Jämföra Privatleasing</a></p></body></html>\n', encoding="utf-8")
 # stil.css utan kommentarer och indrag (mindre att hämta); källan i kalla/ är oförändrad
 _css = re.sub(r"/\*.*?\*/", "", (HIT / "stil.css").read_text(encoding="utf-8"), flags=re.S)
 (UT / "stil.css").write_text("\n".join(r.strip() for r in _css.splitlines() if r.strip()) + "\n", encoding="utf-8")
