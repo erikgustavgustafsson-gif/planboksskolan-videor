@@ -23,7 +23,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stil.css?v=81f5b94d">
+  <link rel="stylesheet" href="stil.css?v=9707732d">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jamforprivatleasing.se/#webbplats", "name": "Jämföra Privatleasing", "alternateName": "jamforprivatleasing.se", "url": "https://jamforprivatleasing.se/", "inLanguage": "sv-SE", "publisher": {"@id": "https://jamforprivatleasing.se/#organisation"}, "description": "Jämför privatleasing på nya bilar i Sverige med insats och angivna avgifter inräknade."}, {"@type": "Organization", "@id": "https://jamforprivatleasing.se/#organisation", "name": "Jämföra Privatleasing", "url": "https://jamforprivatleasing.se/", "logo": "https://jamforprivatleasing.se/bilder/app-ikon.png", "email": "kontakt@jamforprivatleasing.se"}]}</script>
 </head>
 <body data-sida="start">
@@ -40,7 +40,7 @@
     <div class="wrap herotext">
       <h1>Jämför privatleasing med hela kostnaden</h1>
       <p class="heroingress">Alla märkens och handlarnas erbjudanden. Vi räknar in insats och avgifter – och säger till när en annons inte anger dem.</p>
-      <form class="startsok" id="startsok" role="search"><input name="q" type="search" list="modellforslag" placeholder="Sök bil, t.ex. Volvo EX30" aria-label="Sök bil"><datalist id="modellforslag"></datalist><button type="submit">Jämför</button></form>
+      <form class="startsok" id="startsok" role="search"><input name="q" type="search" placeholder="Volvo EX30 eller suv under 4000" aria-label="Sök bil, till exempel Volvo EX30, suv under 4000 eller elbil Göteborg" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sokforslag" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Jämför</button><ul id="sokforslag" class="sokforslag" role="listbox" aria-label="Sökförslag" hidden></ul><span id="soksvar" class="baralas" role="status"></span></form>
       <nav class="herogenvagar" aria-label="Genvägar"><a href="billigaste-privatleasing.html">Billigast just nu</a><a href="privatleasing-elbil.html">Elbil</a><a href="privatleasing-suv.html">SUV</a><a href="privatleasing-kombi.html">Kombi</a><a href="privatleasing-familjebil.html">Familjebil</a><a href="privatleasing-smabil.html">Småbil</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="alla-bilar.html">Alla bilar</a></nav>
       <div class="trust" id="trust"><span>2 504 erbjudanden på 184 modeller</span><span>Kontrollerat 21 dec 2026</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span></div>
     </div>
@@ -167,15 +167,14 @@
         </ol>
       </div>
       <div class="ingarruta">
-        <h2>Vi räknar med <b>allt</b></h2>
+        <h2>Så räknar vi<b>allt</b></h2>
         <ul class="bocklista">
-          <li>Månadskostnad <b>i 36 månader</b></li>
-          <li>Uppläggningsavgift <b>inräknad</b></li>
-          <li>Avi- och adminavgift <b>inräknad</b></li>
-          <li>Förhöjd första hyra <b>inräknad</b></li>
-          <li>Obligatorisk försäkring <b>inräknad</b></li>
-          <li>Pris för fler mil <b>när det finns</b></li>
-          <li>Villkoren <b>kontrolleras varje dag</b></li>
+          <li>Månadshyran i <b>36 månader</b></li>
+          <li>Insats eller förhöjd första hyra <b>fördelas på alla månader</b></li>
+          <li>Uppläggnings- och aviavgift räknas med <b>när annonsen anger dem</b></li>
+          <li>Saknas avgifterna står det <b>"fråga handlaren"</b></li>
+          <li>Obligatorisk försäkring <b>räknas med</b></li>
+          <li>Pris för fler mil <b>när säljaren anger det</b></li>
         </ul>
       </div>
     </div>
@@ -198,12 +197,13 @@
   <footer class="sidfot">
     <div class="wrap fotrad">
       <div><a class="logo" href="./" aria-label="Jämföra Privatleasing – till startsidan"><svg class="logomark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--lm-bg, #0F2138)"/><g transform="rotate(-35 32 32)"><circle cx="17" cy="32" r="9" fill="none" stroke="var(--lm-dot, #F5C431)" stroke-width="5.5"/><rect x="24" y="29" width="30" height="6" rx="3" fill="var(--lm-fg, #FFFFFF)"/><rect x="33" y="33" width="6" height="12" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="41" y="33" width="6" height="8.5" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="49" y="33" width="5" height="5" rx="2" fill="var(--lm-dot, #F5C431)"/></g></svg><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
-      <div><b>Information</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="om-oss.html">Om oss och kontakt</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><a href="villkor.html">Användarvillkor</a><a href="fragor.html">Frågor &amp; svar</a><a href="avsluta-privatleasing-i-fortid.html">Avsluta i förtid</a><a href="forsta-forhojd-hyra.html">Första förhöjd hyra</a><a href="privatleasing-fast-manadskostnad.html">Fast eller rörlig avgift</a><a href="privatleasing-elbilspremie.html">Elbilspremien</a></div>
-      <div><b>Jämför</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="min-basta-leasing.html">Min bästa leasing</a><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="rakna.html">Räkna på kostnaden</a><a href="prisandringar.html">Prisindex och prisändringar</a><a href="privatleasing-slutar-snart.html">Kampanjer som slutar snart</a><a href="korttidsleasing.html">Korttidsleasing 12–24 mån</a><a href="privatleasing-familjebil.html">Privatleasing familjebil</a><a href="privatleasing-kampanj.html">Privatleasing kampanj</a><a href="privatleasing-utan-insats.html">Utan kontantinsats</a><a href="privatleasing-1500-mil.html">1 500 mil per år</a><a href="privatleasing-2000-mil.html">2 000 och 3 000 mil per år</a><a href="privatleasing-sedan.html">Privatleasing sedan</a><a href="billigaste-elbilarna-att-privatleasa.html">Billigaste elbilarna</a></div>
-      <div><b>Företag</b><span id="fotforetag"></span></div>
+      <div><b>Hitta bil</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="privatleasing-familjebil.html">Privatleasing familjebil</a><a href="privatleasing-sedan.html">Privatleasing sedan</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="billigaste-elbilarna-att-privatleasa.html">Billigaste elbilarna</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="korttidsleasing.html">Korttidsleasing 12–24 mån</a></div>
+      <div><b>Jämför och räkna</b><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="min-basta-leasing.html">Min bästa leasing</a><a href="rakna.html">Räkna på kostnaden</a><a href="prisandringar.html">Prisindex och prisändringar</a><a href="privatleasing-kampanj.html">Privatleasing kampanj</a><a href="privatleasing-slutar-snart.html">Kampanjer som slutar snart</a><a href="privatleasing-utan-insats.html">Utan kontantinsats</a><a href="privatleasing-1500-mil.html">1 500 mil per år</a><a href="privatleasing-2000-mil.html">2 000 och 3 000 mil per år</a></div>
+      <div><b>Bra att veta</b><a href="fragor.html">Frågor &amp; svar</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="forsta-forhojd-hyra.html">Första förhöjd hyra</a><a href="privatleasing-fast-manadskostnad.html">Fast eller rörlig avgift</a><a href="avsluta-privatleasing-i-fortid.html">Avsluta i förtid</a><a href="privatleasing-elbilspremie.html">Elbilspremien</a></div>
+      <div><b>Om sidan</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="om-oss.html">Om oss och kontakt</a><a href="villkor.html">Användarvillkor</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><span id="fotforetag"></span></div>
     </div>
   </footer>
-  <section class="wrap kallor" style="padding: 0 16px;">
+  <section class="wrap kallor">
     <details>
       <summary>Bildkällor</summary>
       <ul id="kallor"></ul>
@@ -211,7 +211,7 @@
   </section>
   <footer>Jämföra Privatleasing · priser kontrollerade 21 dec 2026 · nybilspriser från Skatteverket · bilder från biltillverkarna</footer>
 
-  <script src="samtycke.js?v=81f5b94d"></script>
-  <script src="paket.js?v=81f5b94d"></script>
+  <script src="samtycke.js?v=9707732d"></script>
+  <script src="paket.js?v=9707732d"></script>
 </body>
 </html>

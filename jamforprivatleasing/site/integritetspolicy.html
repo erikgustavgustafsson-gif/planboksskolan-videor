@@ -1,49 +1,47 @@
 <!DOCTYPE html>
+<!-- Jämföra Privatleasing – byggs av kalla/build.py. Stil: stil.css, logik: app.js, bilar och priser: i app.js (BILAR) och konfig.js. -->
 <html lang="sv" data-tema="ljus">
 <head>
   <script>try{var t=localStorage.getItem("jp_tema");if(t==="mork"||t==="ljus")document.documentElement.dataset.tema=t}catch(e){}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Integritetspolicy | Jämföra Privatleasing</title>
-<link rel="canonical" href="https://jamforprivatleasing.se/integritetspolicy.html">
   <meta name="description" content="Så behandlar Jämföra Privatleasing dina personuppgifter när du jämför privatleasing.">
+  <link rel="canonical" href="https://jamforprivatleasing.se/integritetspolicy.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:site_name" content="Jämföra Privatleasing">
+  <meta property="og:title" content="Integritetspolicy | Jämföra Privatleasing">
+  <meta property="og:description" content="Så behandlar Jämföra Privatleasing dina personuppgifter när du jämför privatleasing.">
+  <meta property="og:url" content="https://jamforprivatleasing.se/integritetspolicy.html">
+  <meta property="og:image" content="https://jamforprivatleasing.se/bilder/delning.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
-  <style>
-    @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url(fonts/inter.woff2) format("woff2"); }
-    :root { color-scheme: light; --navy: #0E2A47; --turkos: #2EC4B6; --muted: #5B6478; }
-    body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--navy); background: #F5F7FA; line-height: 1.6; }
-    nav { background: var(--navy); padding: 14px 16px; }
-    nav a { color: #fff; font-weight: 800; font-size: 20px; text-decoration: none; }
-    nav a span { color: var(--turkos); }
-    nav a.lg { display: inline-flex; align-items: center; gap: 10px; }
-    nav a.lg { border-left: 4px solid var(--turkos); padding-left: 12px; }
-    nav a.lg span { display: flex; flex-direction: column; color: #fff; font-weight: 300; font-size: 14px; line-height: 1.3; letter-spacing: .34em; text-transform: uppercase; white-space: nowrap; }
-    nav a.lg b { font-weight: 700; font-size: 14px; }
-    nav a.lg i { font-style: normal; }
-    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 60px; }
-    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 8px; }
-    h2 { font-size: 20px; margin: 28px 0 6px; }
-    p, li { color: #2A3B52; }
-    .liten { color: var(--muted); font-size: 14px; }
-    .kort { background: #fff; padding: 16px 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(14,42,71,.06); }
-    a { color: #1F7A6B; }
-    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 13px; }
-  /* Mörkt läge */
-    html[data-tema="mork"] { color-scheme: dark; }
-    html[data-tema="mork"] body { background: #07121D; color: #E9F0F6; }
-    html[data-tema="mork"] :is(h1, h2, h3, b, strong, label) { color: #F3F7FB; }
-    html[data-tema="mork"] :is(p, li, td, dd) { color: #C9D3E0; }
-    html[data-tema="mork"] .kort { background: #102033; box-shadow: none; border: 1px solid #22344A; }
-    html[data-tema="mork"] :is(main, footer) a:not(.knapp) { color: #4FD6C8; }
-    html[data-tema="mork"] :is(.liten, footer) { color: #9FB0C3; }
-    html[data-tema="mork"] :is(input, textarea, select) { background: #0B1827; color: #E9F0F6; border-color: #33455E; }
-  </style>
-  <script src="foretag.js"></script>
+  <link rel="apple-touch-icon" href="bilder/app-ikon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stil.css?v=9707732d">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://jamforprivatleasing.se/"}, {"@type": "ListItem", "position": 2, "name": "Integritetspolicy", "item": "https://jamforprivatleasing.se/integritetspolicy.html"}]}]}</script>
 </head>
-<body>
-  <nav><a href="/" class="lg" aria-label="Jämföra Privatleasing – till startsidan"><span><b>Jämföra</b> <i>privatleasing</i></span></a></nav>
-  <main>
-    <h1>Integritetspolicy</h1>
+<body data-sida="info">
+  <nav class="topnav">
+    <div class="wrap navrad">
+      <a class="logo" href="./" aria-label="Jämföra Privatleasing – till startsidan"><svg class="logomark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--lm-bg, #0F2138)"/><g transform="rotate(-35 32 32)"><circle cx="17" cy="32" r="9" fill="none" stroke="var(--lm-dot, #F5C431)" stroke-width="5.5"/><rect x="24" y="29" width="30" height="6" rx="3" fill="var(--lm-fg, #FFFFFF)"/><rect x="33" y="33" width="6" height="12" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="41" y="33" width="6" height="8.5" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="49" y="33" width="5" height="5" rx="2" fill="var(--lm-dot, #F5C431)"/></g></svg><span><b>Jämföra</b> <i>privatleasing</i></span></a>
+      <button type="button" class="temaknapp" id="temaKnapp" aria-label="Byt till mörkt läge" title="Byt till mörkt läge"><svg class="ikon-mane" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="currentColor"/></svg><svg class="ikon-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
+      <button type="button" class="menyknapp" id="menyKnapp" aria-label="Meny" aria-expanded="false">☰</button>
+      <div class="navlankar"><a href="./">Start</a><a href="kampanjer.html">Mest för pengarna</a><a href="alla-bilar.html">Alla bilar</a><a href="begagnad-privatleasing.html">Begagnat</a><a href="marken.html">Märken</a><a href="jamfor-bilar.html">Jämför bilar</a><a href="rakna.html">Räkna</a><a href="guide.html">Guide</a><a href="fragor.html">Frågor &amp; svar</a><a href="mina-sidor.html">Logga in</a></div>
+    </div>
+  </nav>
+
+  <header class="sidhuvud">
+    <div class="wrap"><div class="brodsmula"><a href="./">Start</a> › Integritetspolicy</div>
+      <h1>Integritetspolicy</h1>
+    </div>
+  </header>
+  <main class="wrap textsida infosida">
     <p class="liten">Senast ändrad 22 december 2026.</p>
     <h2>Personuppgiftsansvarig</h2>
     <div class="kort"><b data-f="varumarke"></b><br>
@@ -77,7 +75,7 @@
     <ul>
       <li><b>Din plats ("Nära dig"):</b> postnumret du skriver in, eller platsen webbläsaren delar om du säger ja. Avståndet till handlarna räknas ut i din webbläsare. Du tar bort den med "Ta bort plats".</li>
       <li><b>Bilar du valt att jämföra</b> sida vid sida, och bilar du sparat utan att vara inloggad. Loggar du in senare flyttas de sparade bilarna till ditt konto.</li>
-      <li><b>Försäkringsbeloppet</b> du fyller i på en modellsida, så att priserna kan räknas om.</li>
+      <li><b>Dina val för körsträcka, försäkring och vinterhjul</b> under "Räkna med dina val", så att priserna kan räknas om på alla sidor.</li>
     </ul>
     <p>Du tar bort allt genom att rensa webbplatsdata för sidan i webbläsaren.</p>
     <h2>Besöksstatistik utan kakor</h2>
@@ -90,14 +88,38 @@
     <h2>Dina rättigheter</h2>
     <p>Du har rätt att få veta vilka uppgifter vi har om dig, få dem rättade eller raderade och invända mot behandlingen. Kontakta oss på e-postadressen ovan. Är du missnöjd kan du klaga hos Integritetsskyddsmyndigheten (IMY), <a href="https://www.imy.se">imy.se</a>.</p>
   </main>
-  <footer><a href="./">Tillbaka till jämförelsen</a> · <a href="om-oss.html">Om oss</a> · <a href="integritetspolicy.html">Integritetspolicy</a> · <a href="#" data-kakor>Kakinställningar</a> · <a href="villkor.html">Villkor</a></footer>
-  <script src="samtycke.js"></script>
-  <script>
-    // Fyller i företagsuppgifterna från foretag.js där det står data-f="..."
-    document.querySelectorAll("[data-f]").forEach(el => {
-      const v = FORETAG[el.dataset.f];
-      if (v) el.textContent = v; else (el.closest(".valfri") || el).remove();
-    });
-  </script>
+  <dialog id="konf" aria-labelledby="konfTitel">
+    <div class="kh"><span class="klogo"><b>JÄMFÖRA</b><br>PRIVATLEASING</span><h2 id="konfTitel">Bygg din bil</h2><button type="button" id="konfStang" aria-label="Stäng">×</button></div>
+    <nav class="kprog" id="konfSteg" aria-label="Steg"></nav>
+    <div class="kgrid">
+      <aside class="kvisual" id="konfBild"></aside>
+      <div class="kpanel" id="konfPanel"><div class="kb" id="konfBody"></div></div>
+    </div>
+    <div class="kfot">
+      <div class="ksum" id="konfSum"></div>
+      <button type="button" class="tillbaka" id="konfBak">Tillbaka</button>
+      <button type="button" class="nasta" id="konfNasta">Fortsätt</button>
+    </div>
+  </dialog>
+
+  <footer class="sidfot">
+    <div class="wrap fotrad">
+      <div><a class="logo" href="./" aria-label="Jämföra Privatleasing – till startsidan"><svg class="logomark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--lm-bg, #0F2138)"/><g transform="rotate(-35 32 32)"><circle cx="17" cy="32" r="9" fill="none" stroke="var(--lm-dot, #F5C431)" stroke-width="5.5"/><rect x="24" y="29" width="30" height="6" rx="3" fill="var(--lm-fg, #FFFFFF)"/><rect x="33" y="33" width="6" height="12" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="41" y="33" width="6" height="8.5" rx="2" fill="var(--lm-fg, #FFFFFF)"/><rect x="49" y="33" width="5" height="5" rx="2" fill="var(--lm-dot, #F5C431)"/></g></svg><span><b>Jämföra</b> <i>privatleasing</i></span></a><p>Oberoende jämförelse av privatleasing på nya bilar i Sverige.</p></div>
+      <div><b>Hitta bil</b><a href="privatleasing-elbil.html">Privatleasing elbil</a><a href="privatleasing-suv.html">Privatleasing SUV</a><a href="privatleasing-familjebil.html">Privatleasing familjebil</a><a href="privatleasing-sedan.html">Privatleasing sedan</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="billigaste-privatleasing.html">Bästa privatleasingen</a><a href="billigaste-elbilarna-att-privatleasa.html">Billigaste elbilarna</a><a href="begagnad-privatleasing.html">Begagnad privatleasing</a><a href="korttidsleasing.html">Korttidsleasing 12–24 mån</a></div>
+      <div><b>Jämför och räkna</b><a href="jamfor-bilar.html">Jämför bilar sida vid sida</a><a href="min-basta-leasing.html">Min bästa leasing</a><a href="rakna.html">Räkna på kostnaden</a><a href="prisandringar.html">Prisindex och prisändringar</a><a href="privatleasing-kampanj.html">Privatleasing kampanj</a><a href="privatleasing-slutar-snart.html">Kampanjer som slutar snart</a><a href="privatleasing-utan-insats.html">Utan kontantinsats</a><a href="privatleasing-1500-mil.html">1 500 mil per år</a><a href="privatleasing-2000-mil.html">2 000 och 3 000 mil per år</a></div>
+      <div><b>Bra att veta</b><a href="fragor.html">Frågor &amp; svar</a><a href="bilforsakring-privatleasing.html">Bilförsäkring vid leasing</a><a href="forsta-forhojd-hyra.html">Första förhöjd hyra</a><a href="privatleasing-fast-manadskostnad.html">Fast eller rörlig avgift</a><a href="avsluta-privatleasing-i-fortid.html">Avsluta i förtid</a><a href="privatleasing-elbilspremie.html">Elbilspremien</a></div>
+      <div><b>Om sidan</b><a href="sa-jamfor-vi.html">Så jämför vi</a><a href="om-oss.html">Om oss och kontakt</a><a href="villkor.html">Användarvillkor</a><a href="integritetspolicy.html">Integritetspolicy</a><a href="#" data-kakor>Kakinställningar</a><span id="fotforetag"></span></div>
+    </div>
+  </footer>
+  <section class="wrap kallor">
+    <details>
+      <summary>Bildkällor</summary>
+      <ul id="kallor"></ul>
+    </details>
+  </section>
+  <footer>Jämföra Privatleasing · priser kontrollerade 21 dec 2026 · nybilspriser från Skatteverket · bilder från biltillverkarna</footer>
+
+  <script src="samtycke.js?v=9707732d"></script>
+  <script src="paket.js?v=9707732d"></script>
 </body>
 </html>

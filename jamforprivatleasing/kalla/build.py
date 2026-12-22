@@ -95,7 +95,7 @@ HERO = """<header class="hero foto">
     <div class="wrap herotext">
       <h1>Jämför privatleasing med hela kostnaden</h1>
       <p class="heroingress">Alla märkens och handlarnas erbjudanden. Vi räknar in insats och avgifter – och säger till när en annons inte anger dem.</p>
-      <form class="startsok" id="startsok" role="search"><input name="q" type="search" list="modellforslag" placeholder="Sök bil, t.ex. Volvo EX30" aria-label="Sök bil"><datalist id="modellforslag"></datalist><button type="submit">Jämför</button></form>
+      <form class="startsok" id="startsok" role="search"><input name="q" type="search" placeholder="Volvo EX30 eller suv under 4000" aria-label="Sök bil, till exempel Volvo EX30, suv under 4000 eller elbil Göteborg" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sokforslag" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Jämför</button><ul id="sokforslag" class="sokforslag" role="listbox" aria-label="Sökförslag" hidden></ul><span id="soksvar" class="baralas" role="status"></span></form>
       <nav class="herogenvagar" aria-label="Genvägar"><a href="billigaste-privatleasing.html">Billigast just nu</a><a href="privatleasing-elbil.html">Elbil</a><a href="privatleasing-suv.html">SUV</a><a href="privatleasing-kombi.html">Kombi</a><a href="privatleasing-familjebil.html">Familjebil</a><a href="privatleasing-smabil.html">Småbil</a><a href="privatleasing-under-3000.html">Under 3 000 kr/mån</a><a href="alla-bilar.html">Alla bilar</a></nav>
       <div class="trust" id="trust"></div>
     </div>
@@ -218,6 +218,16 @@ def sidhuvud(h1, text, brod=None):
   </header>"""
 
 
+# Besökarens egna val (körsträcka, försäkring, vinterhjul). Sparas i webbläsaren och gäller i listor, på modellsidor och i Jämför bilar.
+MINAVAL = """<details class="minaval" id="minaval"><summary><span><b>Räkna med dina val</b><span id="mvtext">1 000 mil/år · utan försäkring och vinterhjul</span><strong id="mvfran"></strong></span><i>Ändra</i></summary>
+      <div class="mvfalt">
+        <div><label for="mil">Så långt kör du per år</label><select id="mil" autocomplete="off"><option value="1000">1 000 mil</option><option value="1500">1 500 mil</option><option value="2000">2 000 mil</option><option value="2500">2 500 mil</option><option value="3000">3 000 mil</option></select></div>
+        <div><label for="forsakring">Din försäkring, kr/mån</label><input id="forsakring" type="number" inputmode="numeric" min="0" max="9999" step="50" placeholder="Räknas inte in" autocomplete="off"></div>
+        <div><label for="vhjul">Vinterhjul, kr/mån</label><input id="vhjul" type="number" inputmode="numeric" min="0" max="9999" step="50" placeholder="Räknas inte in" autocomplete="off"></div>
+      </div>
+      <p class="mvnot">Fler mil räknas bara med säljarens eget pris. Saknas det står det &quot;fråga handlaren&quot;, och bilen kan inte bli billigast. Dina belopp används inte där försäkring eller vinterhjul ingår enligt annonsen, och anger säljaren ett eget pris för vinterhjul gäller det. Valen sparas bara i din webbläsare.</p></details>"""
+
+
 def filter_html(med_marke=True):
     marke = '<div><label for="marke">Märke</label><select id="marke" autocomplete="off"><option value="alla">Alla märken</option></select></div>' if med_marke else ""
     tak = "".join(f'<option value="{v}">{kr(v)}</option>' for v in (3000, 3500, 4000, 5000, 6000, 8000))
@@ -232,7 +242,7 @@ def filter_html(med_marke=True):
         <div class="chips" id="drivchips" role="group" aria-labelledby="drivrub"><button type="button" class="vald" data-v="alla">Alla</button><button type="button" data-v="El">El</button><button type="button" data-v="Laddhybrid">Laddhybrid</button><button type="button" data-v="Hybrid">Hybrid</button><button type="button" data-v="Bensin">Bensin</button><button type="button" data-v="Diesel">Diesel</button></div>
         <input type="hidden" id="drivmedel" value="alla"></div>
       <input type="hidden" id="tillval" value="alla">
-      <details class="flerfilter"><summary>Fler filter<span class="filtervad">: plats, {"märke, " if med_marke else ""}maxpris, körsträcka, räckvidd</span></summary>
+      <details class="flerfilter"><summary>Fler filter<span class="filtervad">: plats, {"märke, " if med_marke else ""}maxpris, räckvidd</span></summary>
         <div class="hel narabox"><label for="postnr">Nära dig</label>
           <div class="narad">
             <input id="postnr" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Postnummer">
@@ -244,9 +254,7 @@ def filter_html(med_marke=True):
         <div class="rad">
           {marke}
           <div><label for="maxpris">Max per månad</label><select id="maxpris" autocomplete="off"><option value="0">Inget tak</option>{tak}</select></div>
-          <div><label for="mil">Körsträcka per år</label><select id="mil" autocomplete="off"><option value="1000">1 000 mil</option><option value="1500">1 500 mil</option><option value="2000">2 000 mil</option></select></div>
           <div><label for="rackvidd">Räckvidd, elbil</label><select id="rackvidd" autocomplete="off"><option value="0">Alla</option><option value="300">Minst 300 km</option><option value="400">Minst 400 km</option><option value="500">Minst 500 km</option></select></div>
-          <div><label for="forsakring">Din försäkring (kr/mån)</label><input id="forsakring" type="number" inputmode="numeric" min="0" step="50" value="0" autocomplete="off"></div>
         </div>
       </details>
     </section>"""
@@ -256,6 +264,7 @@ def lista_html(rubrik, med_marke=True, ejbil=True):
     return f"""
   <main class="wrap" style="padding: 0 16px;" id="alla">
     {filter_html(med_marke)}
+    {MINAVAL}
     <section class="summary" id="summary" aria-live="polite"></section>
     <h2 class="allarubrik">{rubrik}</h2>
     <section class="list" id="lista"></section>
@@ -957,7 +966,7 @@ sidor["jamfor-bilar.html"] = sida(
     "Jämför bilar sida vid sida – privatleasing | Jämföra Privatleasing",
     "Ställ två till fyra bilar bredvid varandra och jämför faktisk månadskostnad, totalpris, pris per mil, körsträcka och vad som ingår.",
     sidhuvud("Jämför bilar sida vid sida", "Välj två till fyra modeller. Vi ställer det billigaste erbjudandet på varje bil bredvid varandra och markerar vilken som är bäst på varje rad.", brod((None, "Jämför bilar")))
-    + '\n  <main class="wrap" style="padding: 0 16px;"><section id="sidavid"></section><section class="svfardiga"><h2 class="ortrub">Färdiga jämförelser</h2><div class="katlankar radbryt">'
+    + '\n  <main class="wrap" style="padding: 0 16px;">' + MINAVAL + '<section id="sidavid"></section><section class="svfardiga"><h2 class="ortrub">Färdiga jämförelser</h2><div class="katlankar radbryt">'
     + "".join(f'<a href="{parfil(p)}">{html.escape(MOD[p[0]][0]["marke"])} {html.escape(MOD[p[0]][0]["mnamn"])} eller {html.escape(MOD[p[1]][0]["marke"])} {html.escape(MOD[p[1]][0]["mnamn"])}</a>' for p in FASTA_PAR) + "</div></section></main>",
     aktiv="jamfor-bilar.html", sida_typ="jamforbilar", ld=[brod_ld(("jamfor-bilar.html", "Jämför bilar"))])
 
@@ -1365,6 +1374,7 @@ for key, lst in sorted(MOD.items()):
         modellhuvud(hel, marke, namn, mfil, st, bb)
         + f"""
   <main class="wrap jmfsida" style="padding: 0 16px;">
+    {MINAVAL}
     <section id="jamfor"><h2 class="jmfrub">{erb} på {hel}</h2><ol class="jmfstatisk">{statisk}</ol></section>
     <section class="kortom"><h2>Vad kostar {hel} att leasa?</h2><p class="direktsvar">{svar}</p></section>
     <section class="bevaka" id="bevaka">
