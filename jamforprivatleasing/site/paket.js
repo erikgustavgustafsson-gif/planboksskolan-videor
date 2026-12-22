@@ -57,24 +57,52 @@ function ut(url) {
 }
 function rel(url) { return arAff(url) ? "sponsored noopener" : "noopener"; }
 
-// ---- Bilförsäkring ----
-// När du blivit godkänd i ett försäkringsprogram: klistra in spårningslänken och namnet nedan.
-// Då visas knappen "Jämför bilförsäkring" (märkt Annons) på modellsidorna och på guiden. Tomt = ingen knapp.
-const FORSAKRING = { namn: "", lank: "" };
-function visaForsakring() {
-  if (!FORSAKRING.lank) return;
-  const ren = t => String(t || "").replace(/[<>&"]/g, "");
-  document.querySelectorAll("[data-forsakring]").forEach(el => {
-    if (el.dataset.klar) return; el.dataset.klar = "1";
-    const bil = el.dataset.forsakring;
-    el.innerHTML = '<p class="forsknapp"><a class="cta" href="' + FORSAKRING.lank + '" target="_blank" rel="sponsored noopener">Jämför bilförsäkring' + (bil ? " för " + ren(bil) : "") + ' ↗</a><small>Annons' + (FORSAKRING.namn ? " – " + ren(FORSAKRING.namn) : "") + '</small></p>';
-  });
-  document.querySelectorAll("[data-forsakring-lank]").forEach(el => {
-    if (el.dataset.klar) return; el.dataset.klar = "1";
-    el.innerHTML = ' · <a href="' + FORSAKRING.lank + '" target="_blank" rel="sponsored noopener">Jämför bilförsäkring ↗</a> <small>(Annons)</small>';
+// ---- Annonsrutor: en länk per kategori ----
+// Fyll i lank (spårningslänken från nätverket, måste börja med https://) och namn (annonsören som besökaren kommer till).
+// Rutan visas först när BÅDA är ifyllda, och är alltid märkt "Annons". Tomt = inget syns på sidan.
+// Efter ändring måste sidan byggas om (python3 kalla/build.py), för koden ligger i paket.js.
+//
+// Var rutorna visas:
+//   forsakring – modellsidorna (efter fjärde erbjudandet), försäkringssidan och Räkna
+//   laddbox    – elbilarnas modellsidor (under erbjudandena) och de tre elbilssidorna
+//   elavtal    – elbilspremien och billigaste elbilarna
+//   dack       – Räkna (vinterhjul)
+// En annons ändrar aldrig ordningen, priserna eller texterna i jämförelsen.
+const ANNONSER = {
+  forsakring: { namn: "", lank: "" },
+  laddbox:    { namn: "", lank: "" },
+  elavtal:    { namn: "", lank: "" },
+  dack:       { namn: "", lank: "" },
+};
+
+// ---- Behöver inte ändras nedanför ----
+const ANNONSTEXT = {
+  forsakring: ["Bilförsäkring", "Ingår försäkringen inte i leasingen behöver du teckna en själv. Kontrollera vad leasingavtalet kräver innan du väljer."],
+  laddbox: ["Laddbox hemma", "Parkerar du hos en hyresvärd eller förening? Fråga dem först om du får sätta upp en laddbox."],
+  elavtal: ["Elavtal", "Laddar du hemma påverkar elpriset vad bilen kostar att köra. Jämför med avtalet du har i dag."],
+  dack: ["Vinterhjul", "Fråga först vad säljaren tar för vinterhjul, och vilken storlek som är godkänd för bilen."],
+};
+function annonsFor(kat) {
+  const a = Object.prototype.hasOwnProperty.call(ANNONSER, kat) ? ANNONSER[kat] : null;
+  if (!a || !ANNONSTEXT[kat] || !String(a.namn || "").trim()) return null;
+  try { const u = new URL(String(a.lank || "").trim()); return u.protocol === "https:" ? { kat, namn: String(a.namn).trim(), lank: u.href, rubrik: ANNONSTEXT[kat][0], text: ANNONSTEXT[kat][1] } : null; } catch (e) { return null; }
+}
+// <div data-annons="forsakring"></div> blir en ruta, <span data-annons-lank="forsakring"></span> en kort textlänk
+function visaAnnonser() {
+  const ny = (tagg, klass, text) => { const e = document.createElement(tagg); if (klass) e.className = klass; if (text) e.textContent = text; return e; };
+  const lank = (a, klass, text) => { const l = ny("a", klass, text); l.href = a.lank; l.target = "_blank"; l.rel = "sponsored noopener"; return l; };
+  document.querySelectorAll("[data-annons], [data-annons-lank]").forEach(el => {
+    if (el.dataset.klar) return;
+    const kort = el.hasAttribute("data-annons-lank"), a = annonsFor(kort ? el.dataset.annonsLank : el.dataset.annons);
+    if (!a) return;
+    el.dataset.klar = "1";
+    if (kort) { el.append(" · ", lank(a, "", a.rubrik + " hos " + a.namn + " ↗"), " ", ny("small", "", "(Annons)")); return; }
+    el.classList.add("annonsruta"); el.setAttribute("role", "complementary"); el.setAttribute("aria-label", "Annons: " + a.namn);
+    el.append(ny("span", "annonsmarke", "Annons"), ny("b", "annonsrub", a.rubrik + " hos " + a.namn), ny("p", "", a.text),
+      lank(a, "annonsknapp", "Gå till " + a.namn + " ↗"), ny("small", "", "Vi kan få ersättning om du går vidare. Det påverkar inte jämförelsen."));
   });
 }
-document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", visaForsakring) : visaForsakring();
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", visaAnnonser) : visaAnnonser();
 
 ;
 // Bildkälla för bilarna.
@@ -190,7 +218,8 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     }
     // Kontot (Mina sidor) – fylls i av konto-delen längst ned när sidan laddat klart
     var KONTO = { inloggad: false, epost: "", namn: "", telefon: "", sparade: [], kontakter: [] }, KONTAKTRADER = {}, KONTAKTNR = 0;
-    document.addEventListener("click", e => { const a = e.target.closest('a[target="_blank"]'); if (a && !/wikimedia|creativecommons/.test(a.href)) { stat("utlank", utlankBil(a.href)); if (window.jpHandelse) jpHandelse("utlank", { saljare: a.hostname }); } });
+    document.addEventListener("click", e => { const a = e.target.closest('a[target="_blank"]'); if (a && a.closest("[data-annons], [data-annons-lank]")) { const el = a.closest("[data-annons], [data-annons-lank]"), kat = el.dataset.annons || el.dataset.annonsLank; stat("annons", { marke: "Annons", modell: kat }); if (window.jpHandelse) jpHandelse("annons", { kategori: kat }); }   // annonser räknas för sig, aldrig som klick till en säljare
+      else if (a && !/wikimedia|creativecommons/.test(a.href)) { stat("utlank", utlankBil(a.href)); if (window.jpHandelse) jpHandelse("utlank", { saljare: a.hostname }); } });
 
     // Gör ett märkesnamn till en adress: "Mercedes-Benz" -> "mercedes-benz", "Škoda" -> "skoda"
     function slug(t) { return t.replace(/\+/g, " plus ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
@@ -4781,19 +4810,20 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               </ul>` : ""}
               ${r.mer && !r.milokand && !r.milharledd ? `<p>Fler mil: ${Object.entries(r.mer).map(([k, v]) => `${milTxt(Number(k))} +${kr(v)}/mån`).join(" · ")}</p>` : ""}
               ${r.not ? `<p><b>Obs:</b> ${r.not}</p>` : ""}
-              ${r.forsakring ? "" : `<p class="jmfforsrad"><b>Försäkring ingår inte</b> – <a href="bilforsakring-privatleasing.html">vad behöver jag?</a><span data-forsakring-lank="${esc(helnamn(r.marke, r.mnamn))}"></span></p>`}
+              ${r.forsakring ? "" : `<p class="jmfforsrad"><b>Försäkring ingår inte</b> – <a href="bilforsakring-privatleasing.html">vad behöver jag?</a><span data-annons-lank="forsakring"></span></p>`}
               <p class="jmfskatt"><b>Fordonsskatt:</b> ${skattTxt(r.drivmedel)}</p>
               <p class="jmfskatt"><b>Avsluta i förtid:</b> hos flera finansbolag kostar det 40 % av de återstående avgifterna. <a href="guide.html#fortid">Se villkoren hos finansbolagen →</a></p>
               <p class="jmftillk">Tillkommer normalt: ${r.forsakring ? "" : "bilförsäkring, "}${r.vinterhjul === "i" ? "" : "vinterhjul, "}fordonsskatt (om inget annat står), drivmedel/el och eventuella övermil. Kontrollera alltid hos säljaren.</p>
               ${r.nypris && r.total != null ? `<p><a href="rakna.html?pris=${r.nypris}&leasing=${r.m}&start=${r.start + r.forhojd}${r.drivmedel === "El" ? "&skatt=360" : ""}${r.vinterpris ? "&hjul=" + r.vinterpris * 36 : ""}&bil=${encodeURIComponent(helnamn(r.marke, r.mnamn))}#kopa">Räkna: leasa eller köpa den här bilen? →</a></p>` : ""}
             </details>
-          </article>` + (ri === 3 && rader.length > 5 ? `<aside class="forsinline"><p><b>Glöm inte försäkringen.</b> Den ingår oftast inte i månadspriset. Nya bilar har oftast vagnskadegaranti, så en halvförsäkring räcker ofta. <a href="bilforsakring-privatleasing.html">Så fungerar det →</a></p><div data-forsakring="${esc(helnamn(b0.marke, b0.mnamn))}"></div></aside>` : "");
+          </article>` + (ri === 3 && rader.length > 5 ? `<aside class="forsinline"><p><b>Glöm inte försäkringen.</b> Den ingår oftast inte i månadspriset. Nya bilar har oftast vagnskadegaranti, så en halvförsäkring räcker ofta. <a href="bilforsakring-privatleasing.html">Så fungerar det →</a></p></aside>` : "") + (ri === Math.min(3, rader.length - 1) && rader.some(x => !x.forsakring) ? `<div data-annons="forsakring"></div>` : "");
         }).join("") || "<p>Inga erbjudanden i den regionen.</p>"}</div>
         ${rader.length > jmfVisa ? `<button type="button" class="visamer" id="jmfmer">Visa fler erbjudanden (${rader.length - jmfVisa} till)</button>` : ""}
         <p class="jmffot">${rader.some(r => r.milokand) ? "Står körsträckan inte i handlarens annons visar vi den inte och räknar inget pris per mil – fråga handlaren. Sådana erbjudanden kan inte bli märkta Billigast. " : ""}Priserna gäller 36 månader. Avi- och uppläggningsavgifter är inräknade i totalkostnad och kr/mil. Kontrollerat ${KONTROLL}.</p>
         ${histHtml(mk)}
+        ${rader.length && rader.every(r => r.drivmedel === "El") ? `<div data-annons="laddbox"></div>` : ""}
         <div class="jmfverktyg"><button type="button" class="sparaknapp ${arSparad(mk) ? "vald" : ""}" data-spara="${mk}" aria-pressed="${arSparad(mk)}">${arSparad(mk) ? "♥ Sparad på Mina sidor" : "♡ Spara bilen"}</button><button type="button" class="jmfval ${JMF.har(mk) ? "vald" : ""}" data-jmf="${mk}" aria-pressed="${JMF.har(mk)}">${JMF.har(mk) ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen"}</button><a href="rakna.html${bast ? `?leasing=${bast.m}&start=${bast.start + bast.forhojd}&ingar=${bast.ingar}&bil=${encodeURIComponent(helnamn(b0.marke, b0.mnamn))}` : ""}">Räkna på hela kostnaden →</a></div>`;
-      if (typeof visaForsakring === "function") visaForsakring();   // försäkringsknapp/länk om en affiliatelänk finns
+      if (typeof visaAnnonser === "function") visaAnnonser();   // annonsrutor – syns bara om affiliate.js har en länk
       document.getElementById("jmfsort").value = s;
       if (fNyckel) { const l = jamfor.querySelectorAll(fNyckel), f = l[fNr] || l[0]; if (f) f.focus({ preventScroll: true }); }   // tangentbordet står kvar där man var
     }

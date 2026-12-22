@@ -1,13 +1,25 @@
 # Jämföra Privatleasing
 
-> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 504 erbjudanden på 184 modeller från märken och handlare, kontrollerade varje natt (senast 21 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och avgifter på 36 månader delat på 36 – inte bara annonspriset.
+> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 504 erbjudanden på 184 modeller från märken och handlare, kontrollerade varje natt (senast 21 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
 
 Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten drivs av en enskild firma i Sverige och tar inte emot beställningar – besökaren går vidare till märkets eller handlarens erbjudande. Det är alltid säljarens avtal som gäller.
 
+## Snabba svar (21 dec 2026, faktisk kostnad på 36 månader)
+- Billigaste privatleasingen: Dacia Sandero för 2 077 kr/mån hos Hedin Automotive Kista
+- Billigaste elbilen: Skoda Epiq för 2 795 kr/mån hos Börjessons Bil i Alingsås (annonsen anger inga avgifter)
+- Billigaste laddhybriden: BYD Dolphin G för 3 290 kr/mån hos Bendt Bil AB (annonsen anger inga avgifter)
+- Billigaste SUV:en: Seat Arona för 2 295 kr/mån hos CUPRA Haninge Bilia (annonsen anger inga avgifter)
+- Billigaste kombin: Skoda Octavia Combi för 2 730 kr/mån hos Bilia Haninge Skoda (annonsen anger inga avgifter)
+- Billigaste småbilen: Dacia Sandero för 2 077 kr/mån hos Hedin Automotive Kista
+- Billigaste bilen med sju säten (enligt annonsen): Volkswagen Tayron för 2 995 kr/mån hos Din Bil / Volkswagen Backa (annonsen anger inga avgifter)
+
+Ange gärna datum när du citerar, priserna ändras ofta.
+
 ## Metod och data
 - [Så jämför vi](https://jamforprivatleasing.se/sa-jamfor-vi.html): metod, källor och hur sajten tjänar pengar
-- [Prisändringar](https://jamforprivatleasing.se/prisandringar.html): sänkta och höjda priser senaste 7 och 30 dagarna
+- [Privatleasingindex och prisändringar](https://jamforprivatleasing.se/prisandringar.html): prisindex sedan 14 november 2026, sänkta och höjda priser senaste 7 och 30 dagarna
 - [Alla modeller som CSV](https://jamforprivatleasing.se/privatleasingpriser.csv): lägsta, snitt och högsta faktiska kostnad, antal säljare och ändringar per modell (fri att använda med källhänvisning)
+- [Privatleasingindex som CSV](https://jamforprivatleasing.se/privatleasingindex.csv): index per kontrolldag (fri att använda med källhänvisning)
 
 ## Jämför
 - [Alla bilar](https://jamforprivatleasing.se/alla-bilar.html)
@@ -27,7 +39,54 @@ Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten dr
 - [Begagnad privatleasing](https://jamforprivatleasing.se/begagnad-privatleasing.html)
 - [Jämför bilar sida vid sida](https://jamforprivatleasing.se/jamfor-bilar.html)
 - [Räkna: hela kostnaden och leasa eller köpa](https://jamforprivatleasing.se/rakna.html)
-- [Guide och checklista](https://jamforprivatleasing.se/guide.html)
+- [Kampanjer just nu](https://jamforprivatleasing.se/privatleasing-kampanj.html)
+- [Utan kontantinsats](https://jamforprivatleasing.se/privatleasing-utan-insats.html)
+- [1 500 mil per år](https://jamforprivatleasing.se/privatleasing-1500-mil.html)
+- [2 000 mil per år](https://jamforprivatleasing.se/privatleasing-2000-mil.html)
+- [Sedan](https://jamforprivatleasing.se/privatleasing-sedan.html)
+- [Första förhöjd hyra](https://jamforprivatleasing.se/forsta-forhojd-hyra.html)
+- [Billigaste elbilarna](https://jamforprivatleasing.se/billigaste-elbilarna-att-privatleasa.html)
+- [Fast månadskostnad](https://jamforprivatleasing.se/privatleasing-fast-manadskostnad.html)
+- [Elbilspremien](https://jamforprivatleasing.se/privatleasing-elbilspremie.html)
+- [Avsluta i förtid](https://jamforprivatleasing.se/avsluta-privatleasing-i-fortid.html)
+- [Guide: så funkar privatleasing, vad ingår och checklista](https://jamforprivatleasing.se/guide.html)
+- [Frågor och svar](https://jamforprivatleasing.se/fragor.html)
+
+## Märken
+- [Privatleasing Audi](https://jamforprivatleasing.se/privatleasing-audi.html)
+- [Privatleasing BMW](https://jamforprivatleasing.se/privatleasing-bmw.html)
+- [Privatleasing BYD](https://jamforprivatleasing.se/privatleasing-byd.html)
+- [Privatleasing Citroën](https://jamforprivatleasing.se/privatleasing-citroen.html)
+- [Privatleasing Cupra](https://jamforprivatleasing.se/privatleasing-cupra.html)
+- [Privatleasing Dacia](https://jamforprivatleasing.se/privatleasing-dacia.html)
+- [Privatleasing DFSK](https://jamforprivatleasing.se/privatleasing-dfsk.html)
+- [Privatleasing DS](https://jamforprivatleasing.se/privatleasing-ds.html)
+- [Privatleasing Ford](https://jamforprivatleasing.se/privatleasing-ford.html)
+- [Privatleasing Honda](https://jamforprivatleasing.se/privatleasing-honda.html)
+- [Privatleasing Hyundai](https://jamforprivatleasing.se/privatleasing-hyundai.html)
+- [Privatleasing Kia](https://jamforprivatleasing.se/privatleasing-kia.html)
+- [Privatleasing Leapmotor](https://jamforprivatleasing.se/privatleasing-leapmotor.html)
+- [Privatleasing Lynk & Co](https://jamforprivatleasing.se/privatleasing-lynk-co.html)
+- [Privatleasing Mazda](https://jamforprivatleasing.se/privatleasing-mazda.html)
+- [Privatleasing Mercedes-Benz](https://jamforprivatleasing.se/privatleasing-mercedes-benz.html)
+- [Privatleasing MG](https://jamforprivatleasing.se/privatleasing-mg.html)
+- [Privatleasing MINI](https://jamforprivatleasing.se/privatleasing-mini.html)
+- [Privatleasing Mitsubishi](https://jamforprivatleasing.se/privatleasing-mitsubishi.html)
+- [Privatleasing Nissan](https://jamforprivatleasing.se/privatleasing-nissan.html)
+- [Privatleasing Opel](https://jamforprivatleasing.se/privatleasing-opel.html)
+- [Privatleasing Peugeot](https://jamforprivatleasing.se/privatleasing-peugeot.html)
+- [Privatleasing Polestar](https://jamforprivatleasing.se/privatleasing-polestar.html)
+- [Privatleasing Renault](https://jamforprivatleasing.se/privatleasing-renault.html)
+- [Privatleasing Seat](https://jamforprivatleasing.se/privatleasing-seat.html)
+- [Privatleasing Skoda](https://jamforprivatleasing.se/privatleasing-skoda.html)
+- [Privatleasing Smart](https://jamforprivatleasing.se/privatleasing-smart.html)
+- [Privatleasing Subaru](https://jamforprivatleasing.se/privatleasing-subaru.html)
+- [Privatleasing Suzuki](https://jamforprivatleasing.se/privatleasing-suzuki.html)
+- [Privatleasing Tesla](https://jamforprivatleasing.se/privatleasing-tesla.html)
+- [Privatleasing Toyota](https://jamforprivatleasing.se/privatleasing-toyota.html)
+- [Privatleasing Volkswagen](https://jamforprivatleasing.se/privatleasing-volkswagen.html)
+- [Privatleasing Volvo](https://jamforprivatleasing.se/privatleasing-volvo.html)
+- [Privatleasing XPENG](https://jamforprivatleasing.se/privatleasing-xpeng.html)
 
 ## Modeller (lägsta faktiska kostnad, 21 dec 2026)
 - [Audi A2 e-tron](https://jamforprivatleasing.se/privatleasing-audi-a2-e-tron.html): från 4 667 kr/mån, 13 erbjudanden
