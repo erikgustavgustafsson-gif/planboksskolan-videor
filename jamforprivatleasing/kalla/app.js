@@ -3853,7 +3853,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     const dagarKvar = d => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(d + "T00:00:00") - t) / 864e5); };
     // Fordonsskatt enligt Transportstyrelsens regler (2026): grundbelopp 360 kr/år + koldioxidbelopp; malus de tre första åren för bensin och diesel.
     // Vi har inte CO2-värdet per variant, så bara elbilens belopp anges exakt – övriga får regeln och ett räkneexempel.
-    const skattTxt = driv => driv === "El" ? "360 kr/år (grundbeloppet – elbilar har inga koldioxidutsläpp)."
+    const skattTxt = driv => driv === "El" ? "360 kr/år, alltså 30 kr/mån (grundbeloppet enligt Transportstyrelsen – elbilar har inga koldioxidutsläpp). Tillkommer utöver priset ovan om inget annat står."
       : driv === "Laddhybrid" ? "beror på bilens CO₂-värde. De flesta laddhybrider betalar bara grundbeloppet, 360 kr/år, enligt Transportstyrelsen – kontrollera värdet för den här versionen."
       : "beror på bilens CO₂-värde. De tre första åren gäller malus: 360 kr + 107 kr per gram över 75 g/km (132 kr/g över 125). En bensinbil med 110 g/km betalar 4 105 kr/år. Fråga säljaren om bilens värde.";
     // Hjälpfunktioner: 20865 -> "20 865 kr", 0.384 -> "38 %"
@@ -4572,7 +4572,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
                 <p class="jmfhandlare">${handlare}${ort && !handlare.includes(ort) ? `<span>${esc(ort)}</span>` : ""}${r.avst != null ? `<span>${tillMil(r.avst)} mil bort</span>` : ""}${r.likadana > 1 ? `<span>${r.likadana} likadana bilar</span>` : ""}</p>
               </div>
             </div>
-            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}${r.mild ? " (mildhybrid)" : ""}</span>${r.hk ? `<span>${r.hk} hk</span>` : ""}${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}${r.avgokand ? `<span class="avgokand" title="Annonsen anger inga uppläggnings- eller aviavgifter">Avgifter: fråga handlaren</span>` : ""}</p>
+            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}${r.mild ? " (mildhybrid)" : ""}</span>${r.hk ? `<span>${r.hk} hk</span>` : ""}${r.drivmedel === "El" ? `<span title="Fordonsskatt för elbil: 360 kr per år (Transportstyrelsen). Inte inräknad i priset.">+ fordonsskatt 30 kr/mån (360 kr/år)</span>` : ""}${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}${r.avgokand ? `<span class="avgokand" title="Annonsen anger inga uppläggnings- eller aviavgifter">Avgifter: fråga handlaren</span>` : ""}</p>
             ${r.forhojd ? `<p class="jk-insats">${kr(r.forhojd)} av kostnaden betalas som insats vid start</p>` : ""}
             ${pos != null ? `<div class="jk-skala" role="img" aria-label="${billigast ? "Billigast" : pos >= 100 ? "Dyrast" : "Prisläge " + pos + " av 100"} bland erbjudandena på modellen"><i style="left:${pos}%"></i></div><p class="jk-skalatext"><span>Billigast</span><span>Dyrast</span></p>` : ""}
             ${(() => { const kvar = r.slutdatum ? dagarKvar(r.slutdatum) : null; const c = [

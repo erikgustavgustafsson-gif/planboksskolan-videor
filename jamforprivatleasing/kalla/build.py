@@ -1140,7 +1140,7 @@ for key, lst in sorted(MOD.items()):
            + (f" Det dyraste av de {st['n']} erbjudandena kostar {kr(st['max'])} per månad." if st["n"] > 1 else "")),
           (f"Vad ingår när jag leasar {hnamn}?",
            ("Service ingår i " + ("alla" if all(b["service"] for b in lst) else "en del av") + " erbjudandena här. " if any(b["service"] for b in lst) else "")
-           + "Försäkring, vinterhjul och fordonsskatt tillkommer oftast. På varje erbjudande står vad som ingår, och under \"Hela kostnaden och villkor\" ser du alla avgifter."),
+           + "Försäkring, vinterhjul och fordonsskatt tillkommer oftast. " + ("Fordonsskatten för en elbil är 360 kr per år, alltså 30 kr per månad, enligt Transportstyrelsen. " if all(b["drivmedel"] == "El" for b in lst) else "") + "På varje erbjudande står vad som ingår, och under \"Hela kostnaden och villkor\" ser du alla avgifter."),
           (f"Var hämtar jag bilen?",
            "Märkets egna erbjudanden gäller i hela Sverige och hämtas hos närmaste märkeshandlare. Handlarnas erbjudanden hämtas på orten som står på erbjudandet. Välj region för att se det som finns nära dig.")]
     for _mil in (1500, 2000):
@@ -1710,3 +1710,8 @@ for fil in [f for f in sidor if f not in ("mina-sidor.html", "leasinghjalp.html"
 (UT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rader) + "\n</urlset>\n", encoding="utf-8")
 ai_skriv_filer()   # llms.txt och manifest.json (ai-schema)
 print(len(sidor), "sidor byggda:", ", ".join(sidor))
+# Datakontroll: varnar i loggen men stoppar aldrig bygget
+try:
+    import sys; sys.dont_write_bytecode = True; sys.path.insert(0, str(HIT.parent / "verktyg"))
+    import kontroll; kontroll.kontrollera(DATA)
+except Exception as fel: print("Datakontrollen kunde inte köras:", fel)
