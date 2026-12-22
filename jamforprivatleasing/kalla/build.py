@@ -945,7 +945,7 @@ for fil, h1, ord_, forval, villkor_f, intro in KATEGORIER:
         sidhuvud(html.escape(h1), intro, brod(("alla-bilar.html", "Alla bilar"), (None, html.escape(h1))))
         + f'\n  <div class="wrap" style="padding:0 16px"><p class="direktsvar">{svar}</p>{KATLANKAR}</div>'
         + lista_html(f"{html.escape(h1)} – billigast först", ejbil=False)
-        + f'\n  <div class="wrap" style="padding:0 16px">{extra}{faqhtml}{CHECKLISTA}</div>',
+        + f'\n  <div class="wrap" style="padding:0 16px">{extra}{'<div data-annons="laddbox"></div>' if fil == "privatleasing-elbil.html" else ""}{faqhtml}{CHECKLISTA}</div>',
         aktiv="alla-bilar.html", sida_typ="kategori", forval=forval,
         ld=[brod_ld(("alla-bilar.html", "Alla bilar"), (fil, h1))] + ([faqld] if faqld else []) + [ai_itemlist_ld(fil, h1, urval)])
 
@@ -1086,6 +1086,7 @@ sidor["rakna.html"] = sida(
       </div>
       <div class="rsvar" id="rSvar"></div>
     </section>
+    <div data-annons="forsakring"></div>
     <section class="raknare" id="kopa">
       <h2>2. Leasa eller köpa?</h2>
       <p><span class="raknabil"></span>Vi jämför tre års leasing med att köpa samma bil på lån och sälja den efter tre år.</p>
@@ -1100,37 +1101,66 @@ sidor["rakna.html"] = sida(
       </div>
       <div class="rsvar" id="kSvar"></div>
     </section>
+    <div data-annons="dack"></div>
     {CHECKLISTA}
   </main>""",
     aktiv="rakna.html", sida_typ="rakna", ld=[brod_ld(("rakna.html", "Räkna"))])
 
 # ---------- Bilförsäkring vid privatleasing ----------
+KF = "https://www.konsumenternas.se"   # Konsumenternas (oberoende vägledning) – sidorna nedan lästa 22 dec 2026
+_fing = sum(1 for b in BILAR if b["forsakring"])
 FORS_FR = [
-    ("Ingår försäkring i privatleasing?", "Ibland, men oftast inte. Det skiljer sig mellan erbjudanden, så kontrollera alltid vad som står i ditt leasingavtal. När försäkring ingår i ett erbjudande här på sajten står det på erbjudandet."),
-    ("Behöver jag helförsäkring när jag privatleasar?", "En helförsäkring består av halvförsäkring och vagnskadeförsäkring. De flesta nya bilar har tre års vagnskadegaranti, och då räcker det normalt med en halvförsäkring för att få ett skydd som motsvarar en helförsäkring. Leasingavtalet avgör vad som krävs."),
-    ("Vad är trafikförsäkring, halvförsäkring och helförsäkring?", "Trafikförsäkringen är obligatorisk och ersätter personskador och skador på annans egendom. Halvförsäkringen lägger till bland annat stöld, brand, glas, rättsskydd och maskinskada. Helförsäkringen lägger till vagnskada, alltså skador på din egen bil vid till exempel en krock."),
-    ("Vem äger bilen när jag privatleasar?", "Leasingbolaget äger bilen och du står som brukare. Det är du som tecknar och betalar försäkringen, om den inte ingår i avtalet."),
-    ("Måste jag ta märkesförsäkringen som handlaren erbjuder?", "Nej. Handlaren erbjuder ofta en märkesförsäkring, men du kan jämföra med andra försäkringsbolag. Kontrollera att försäkringen uppfyller kraven i leasingavtalet."),
-    ("Behöver jag leasingskydd eller självriskförsäkring?", "Det är frivilliga tilläggsförsäkringar som du inte måste ha för att privatleasa. De kan ersätta till exempel självrisk eller kostnader vid återlämning. Läs villkoren och jämför priset med vad du faktiskt får."),
+    ("Ingår försäkring i privatleasing?", f"Ibland, men oftast inte. Av de {kr(len(BILAR))[:-3]} erbjudanden vi jämför just nu har {_fing} en försäkring i priset. När det är så står det på erbjudandet. Kontrollera alltid vad ditt eget avtal säger."),
+    ("Behöver jag helförsäkring när jag privatleasar?", "En helförsäkring är en halvförsäkring plus vagnskadeförsäkring. Nya bilar har nästan alltid tre års vagnskadegaranti, och då räcker det normalt med en halvförsäkring. Leasingavtalet kan ställa egna krav, så läs det först."),
+    ("Vad är skillnaden mellan trafik-, halv- och helförsäkring?", "Trafikförsäkringen är obligatorisk. Den ersätter personskador och skador på andras egendom, men inte skador på bilen du kör. Halvförsäkringen lägger till bland annat stöld, brand, glas, maskinskada, räddning och rättsskydd. Helförsäkringen lägger till vagnskada, till exempel om du krockar eller kör av vägen."),
+    ("Vem ska teckna försäkringen på en leasad bil?", "Ingår den inte i avtalet är det du som väljer och tecknar den. Leasingbolaget äger bilen och du är brukare. Säg därför till försäkringsbolaget att bilen är leasad och vem som kör den mest. Fel uppgifter kan göra att du inte får ersättning."),
+    ("Måste jag ta försäkringen som handlaren erbjuder?", "Bara om den är ett krav i just det erbjudandet. Då räknar vi in den i den faktiska kostnaden. Annars kan du jämföra med andra bolag och välja själv, så länge försäkringen uppfyller leasingavtalets krav."),
+    ("Behöver jag leasingskydd eller självriskförsäkring?", "Det är tilläggsförsäkringar. Fråga om de är frivilliga, läs vad de ersätter och vad de inte ersätter, och jämför priset med vad du får."),
 ]
 sidor["bilforsakring-privatleasing.html"] = sida(
     "bilforsakring-privatleasing.html",
     "Bilförsäkring vid privatleasing – vad krävs och vad ingår?",
-    "Ingår försäkring i privatleasing? Behöver du helförsäkring? Så fungerar trafik-, halv- och helförsäkring, vagnskadegaranti och märkesförsäkring när du leasar en ny bil.",
-    sidhuvud("Bilförsäkring vid privatleasing", "Försäkringen ingår oftast inte i månadspriset. Här är det du behöver veta innan du skriver på.", brod((None, "Bilförsäkring vid privatleasing")))
-    + """
+    "Ingår försäkring i privatleasing? Räcker halvförsäkring? Så fungerar vagnskadegarantin, vad du ska fråga säljaren och hur du jämför försäkringar till en leasad bil.",
+    sidhuvud("Bilförsäkring vid privatleasing", "Försäkringen ingår oftast inte i månadspriset. Här är vad du behöver veta innan du skriver på.", brod((None, "Bilförsäkring vid privatleasing")))
+    + f"""
   <main class="wrap textsida" style="padding: 0 16px;">
     <h2>Det viktigaste i korthet</h2>
     <ul>
-      <li><b>Försäkringen ingår oftast inte</b> i privatleasingen. Kolla alltid vad ditt avtal säger.</li>
-      <li><b>Nya bilar har oftast tre års vagnskadegaranti.</b> Då räcker normalt en halvförsäkring för ett skydd som motsvarar en helförsäkring.</li>
-      <li><b>Du behöver inte ta handlarens märkesförsäkring.</b> Jämför med andra bolag, men se till att avtalets krav uppfylls.</li>
-      <li><b>Räkna med försäkringen</b> när du jämför. På varje modellsida kan du lägga till din försäkringskostnad, så räknas priserna om.</li>
+      <li><b>Försäkringen ingår oftast inte.</b> Kontrollera vad ditt avtal säger. Ingår den inte tecknar du den själv.</li>
+      <li><b>Halvförsäkring räcker normalt till en ny bil</b>, eftersom nya bilar nästan alltid har tre års vagnskadegaranti.</li>
+      <li><b>Garantin är inte samma sak som en försäkring.</b> Självrisken är ofta högre och tiden för att anmäla en skada kortare.</li>
+      <li><b>Räkna med försäkringen när du jämför bilar.</b> På modellsidorna kan du skriva in vad din försäkring kostar, så räknas priserna om.</li>
     </ul>
-    <div data-forsakring=""></div>
+    <h2>Så gör du</h2>
+    <ol>
+      <li><b>Läs avtalets krav.</b> Fråga säljaren om försäkring ingår, vilken nivå som krävs och vilken högsta självrisk du får ha.</li>
+      <li><b>Fråga om vagnskadegarantin.</b> Vilket bolag sköter den, hur hög är självrisken och hur snabbt måste en skada anmälas?</li>
+      <li><b>Ta reda på priset innan du skriver på.</b> Försäkringen kan kosta olika mycket för olika bilar. Be om pris på just den bil du tänker leasa.</li>
+      <li><b>Jämför innehållet, inte bara priset.</b> Titta på självrisk, vad som gäller för hyrbil och vägassistans, och vad som inte ersätts. Konsumenternas har en <a href="{KF}/forsakringar/fordonsforsakringar/bilforsakringar/" target="_blank" rel="noopener">oberoende jämförelse av bilförsäkringar</a>.</li>
+      <li><b>Se till att försäkringen gäller från dagen du hämtar bilen.</b> Trafikförsäkringen är obligatorisk.</li>
+    </ol>
+    <div data-annons="forsakring"></div>
+    <h2>Vad täcker vad?</h2>
+    <div class="svrull"><table class="topptab">
+      <thead><tr><th>Skada</th><th>Trafik</th><th>Halv</th><th>Hel</th></tr></thead>
+      <tbody>
+        <tr><td>Personskador och andras egendom</td><td>Ja</td><td>Ja</td><td>Ja</td></tr>
+        <tr><td>Stöld, brand och glas</td><td>Nej</td><td>Ja</td><td>Ja</td></tr>
+        <tr><td>Maskinskada, räddning och rättsskydd</td><td>Nej</td><td>Oftast</td><td>Oftast</td></tr>
+        <tr><td>Skador på bilen när du krockar</td><td>Nej</td><td>Nej*</td><td>Ja</td></tr>
+      </tbody>
+    </table></div>
+    <p>* Har bilen vagnskadegaranti är det den som ersätter. Vad som ingår skiljer sig mellan bolagen, så läs villkoren.</p>
+    <h2>Vagnskadegarantin: bra att veta</h2>
+    <ul>
+      <li><b>Den gäller normalt i tre år</b> från bilens första registrering, inte från dagen då ditt avtal börjar. Är bilen redan registrerad, till exempel en demobil, kan garantin ta slut före leasingen. Då behöver du vagnskadeförsäkring för tiden som är kvar.</li>
+      <li><b>Självrisken är högre</b> än i en vanlig vagnskadeförsäkring, och moms tillkommer på den.</li>
+      <li><b>Anmäl skador direkt.</b> Tiden är ofta kort, ibland bara 30 dagar från skadan.</li>
+      <li><b>Den gäller bara i Sverige.</b> Ska du köra utomlands, fråga försäkringsbolaget vad som gäller där.</li>
+    </ul>
     <h2>Frågor och svar</h2>
-""" + "".join(f"    <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>\n" for q, a in FORS_FR) + """
-    <p style="color:var(--t-dampad);font-size:14px">Källor: Konsumenternas Försäkringsbyrå (konsumenternas.se) om bilförsäkringar och försäkring vid leasing. Det är alltid ditt leasingavtal och försäkringsvillkoren som gäller.</p>
+""" + "".join(f"    <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>\n" for q, a in FORS_FR) + f"""
+    <p style="color:var(--t-dampad);font-size:14px">Källor: Konsumenternas om <a href="{KF}/konsumentstod/fragor--svar/forsakringar/bilforsakringar/ovrigt/forsakring-vid-leasing/" target="_blank" rel="noopener">försäkring vid leasing</a>, <a href="{KF}/forsakringar/fordonsforsakringar/bilforsakringar/tillagg-och-garantier/" target="_blank" rel="noopener">vagnskadegaranti och tillägg</a>, <a href="{KF}/forsakringar/fordonsforsakringar/bilforsakringar/valja-bilforsakring/" target="_blank" rel="noopener">att välja bilförsäkring</a> och <a href="{KF}/forsakring/fordon/om-bilforsakringar/vad-ersatts/forsakrat-intresse-vem-ager-fordonet" target="_blank" rel="noopener">vem som ska teckna försäkringen</a>. Lästa 22 december 2026. Det här är allmän information. Ditt leasingavtal och försäkringens villkor gäller.</p>
   </main>""",
     sida_typ="guide",
     ld=[brod_ld(("bilforsakring-privatleasing.html", "Bilförsäkring vid privatleasing")),
@@ -1160,13 +1190,67 @@ sidor["sa-jamfor-vi.html"] = sida(
     <h2>När vi inte vet</h2>
     <p>Står körsträckan inte i handlarens annons gissar vi inte. Då står det "Körsträcka: fråga handlaren", vi räknar inget pris per mil och erbjudandet kan inte bli märkt Billigast. Saknas uppgift om service står det "fråga säljaren".</p>
     <h2>Hur vi tjänar pengar</h2>
-    <p>Jämföra Privatleasing är oberoende. Vissa länkar till säljare kan vara annonslänkar – då står det "Annonslänk" vid knappen, och vi kan få ersättning om du går vidare. <b>Ingen kan betala för att hamna högre upp.</b> Ordningen bestäms bara av priset.</p>
+    <p>Jämföra Privatleasing är oberoende. Tjänsten är gratis för dig. Vissa länkar till säljare kan vara annonslänkar, och då står det "Annonslänk" vid knappen. Det kan också finnas rutor märkta "Annons" för sådant som hör till bilen, till exempel försäkring, laddbox eller vinterhjul. Går du vidare via en sådan länk kan vi få ersättning. Det kostar dig inget extra. <b>Ingen kan betala för att hamna högre upp.</b> Ordningen bestäms bara av priset.</p>
     <h2>Citera oss</h2>
     <p>Du får använda våra siffror om du anger källa och datum. På sidan <a href="prisandringar.html">Privatleasingindex och prisändringar</a> finns alla modeller och indexet som filer att ladda ner.</p>
     <h2>Hittar du ett fel?</h2>
     <p>Kampanjer ändras ofta. Stämmer inte ett pris med säljarens sida vill vi veta det: <a href="mailto:kontakt@jamforprivatleasing.se">kontakt@jamforprivatleasing.se</a>. Det är alltid säljarens avtal som gäller.</p>
   </main>""",
     sida_typ="metod", ld=[brod_ld(("sa-jamfor-vi.html", "Så jämför vi"))])
+
+# ---------- För bilhandlare ----------
+# Den första versionen togs bort 8 dec 2026 på Eriks begäran. Den här skrevs om 22 dec 2026: inga priser, inga löften om räckvidd, bara siffror ur datan.
+_utanmil, _utanavg = sum(1 for b in BILAR if b["milokand"]), sum(1 for b in BILAR if b.get("avgokand"))
+_tal = lambda n: kr(n)[:-3]
+_mejl = lambda amne: f'<a href="mailto:kontakt@jamforprivatleasing.se?subject={amne}">kontakt@jamforprivatleasing.se</a>'
+sidor["for-handlare.html"] = sida(
+    "for-handlare.html",
+    "För bilhandlare – så visas era erbjudanden | Jämföra Privatleasing",
+    "Så hamnar bilhandlares privatleasingerbjudanden i jämförelsen, så rättar ni en uppgift och så fungerar annonsering. Listningen är gratis och placeringen kan inte köpas.",
+    sidhuvud("För bilhandlare", "Vi listar privatleasing från märken och handlare gratis och skickar kunden vidare till er. Här står hur det fungerar och hur ni rättar en uppgift.", brod((None, "För bilhandlare")))
+    + f"""
+  <main class="wrap textsida" style="padding: 0 16px;">
+    <h2>Det här gör sidan</h2>
+    <p>Jämföra Privatleasing hjälper privatpersoner att jämföra vad en ny bil kostar att leasa. Just nu visar vi <b><span data-tal="erbjudanden">{_tal(ALLT['n'])}</span> erbjudanden</b> på <b><span data-tal="modeller">{ALLT['modeller']}</span> modeller</b> från <b><span data-tal="saljare">{ALLT['saljare']}</span> säljare</b>. Uppgifterna kommer från märkenas sidor och handlarnas egna annonser. Senaste kontroll: <span data-tal="kontroll">{KONTROLL}</span>.</p>
+    <p>Kunden går vidare till er annons eller kontaktar er med de uppgifter ni själva visar där. Avtalet tecknas hos er. Vi tar inte emot beställningar.</p>
+    <h2>Listningen är gratis</h2>
+    <ul>
+      <li><b>Ni betalar inget</b> för att era bilar är med, och inget när en kund går vidare till er.</li>
+      <li><b>Placeringen kan inte köpas.</b> Ordningen styrs av den faktiska månadskostnaden: hyra, insats och angivna avgifter utslagna på 36 månader. <a href="sa-jamfor-vi.html">Så räknar vi</a>.</li>
+      <li><b>Samma regler gäller alla</b>, även den som köper en annons.</li>
+    </ul>
+    <h2>Så visas era bilar rätt</h2>
+    <p>Vi tar med nya personbilar med privatleasing på 36 månader. Vi gissar aldrig. Saknas en uppgift i annonsen skriver vi att kunden får fråga er. Av erbjudandena just nu saknar {_tal(_utanmil)} körsträcka och {_tal(_utanavg)} uppgift om avgifter. Ett erbjudande utan körsträcka kan inte bli märkt "Billigast".</p>
+    <p>Skriv därför detta i annonsen:</p>
+    <ul>
+      <li>månadspris inklusive moms och avtalstid</li>
+      <li>antal mil per år och vad övermil kostar</li>
+      <li>insats eller förhöjd första hyra, uppläggningsavgift och aviavgift</li>
+      <li>om månadsavgiften är fast eller rörlig</li>
+      <li>om service, vinterhjul eller försäkring ingår</li>
+      <li>modell, version och utrustningsnivå</li>
+      <li>kampanjens sista dag, om det finns en</li>
+    </ul>
+    <h2>Rätta en uppgift</h2>
+    <ol>
+      <li><b>Rätta er egen annons först</b> om felet står där. Priserna hämtas därifrån igen vid nästa kontroll.</li>
+      <li><b>Stämmer annonsen men inte vår sida?</b> Mejla {_mejl("R%C3%A4tta%20en%20uppgift")} med länk till annonsen, vad som är fel och vad som ska stå.</li>
+      <li><b>Skriv gärna från företagets e-postadress</b>, så att vi ser att uppgiften kommer från er.</li>
+    </ol>
+    <p>Det går lika bra att rätta telefonnummer och e-postadress. Rättelser kostar inget.</p>
+    <h2>Se vilka besök ni får från oss</h2>
+    <p>Länkarna till era annonser är vanligtvis märkta med <b>utm_source=jamforprivatleasing</b>. Går länken till er egen webbplats kan ni se besöken i ert eget statistikverktyg. Vi räknar också klick per säljare, utan kakor. Mejla oss om ni vill veta antalet för er.</p>
+    <h2>Annonsera eller samarbeta</h2>
+    <p>Vi har ingen färdig prislista. Det här kan ni fråga om:</p>
+    <ul>
+      <li><b>En annonsruta</b>, till exempel på sidorna för de märken ni säljer. Den ligger utanför jämförelsen och märks "Annons".</li>
+      <li><b>Ersättning per klick eller förfrågan</b>, i stället för ett fast pris. Länkar vi får betalt för märks "Annonslänk".</li>
+    </ul>
+    <p>Det här säljer vi inte: en högre plats i listan, reklam som inte är märkt, ändrade uppgifter eller att en annan säljare tas bort.</p>
+    <h2>Kontakt</h2>
+    <p>Mejla {_mejl("Fr%C3%A5ga%20fr%C3%A5n%20bilhandlare")}. Skriv gärna vilka märken ni säljer och på vilka orter. Vem som driver sidan står på <a href="om-oss.html">Om oss</a>.</p>
+  </main>""",
+    sida_typ="metod", ld=[brod_ld(("for-handlare.html", "För bilhandlare"))])
 
 # ---------- Ortssidor: privatleasing nära dig (ett län per sida, döpt efter största orten) ----------
 for oslug, ort, lan, omrade in ORTSIDOR:
@@ -1749,7 +1833,7 @@ if _el:
         '<p>Ändring 30 dagar = skillnad i modellens lägsta faktiska kostnad mot för en månad sedan. "Ny" betyder att modellen inte fanns hos oss då.</p></section>'
         '<section class="info alla"><h2>Så räknade vi</h2><p>Faktisk kostnad = allt du betalar till säljaren på 36 månader – hyra, insats eller förhöjd första hyra, uppläggningsavgift och aviavgift – delat på 36. Vi tar bara med nya bilar, 36 månaders avtal och erbjudanden där körsträckan står i annonsen. Försäkring, vinterhjul och fordonsskatt ingår oftast inte. <a href="sa-jamfor-vi.html">Hela metoden →</a></p>'
         '<p><b>Fri att citera</b> med länk till Jämföra Privatleasing. Alla modeller finns också som <a href="privatleasingpriser.csv" download>CSV-fil</a>.</p></section>'
-        '<p><a href="privatleasing-elbil.html">Se alla elbilar, billigast först →</a></p>',
+        '<p><a href="privatleasing-elbil.html">Se alla elbilar, billigast först →</a></p><div data-annons="laddbox"></div><div data-annons="elavtal"></div>',
         [("Vilken elbil är billigast att privatleasa just nu?", f"I {MANAD} är det {_eb['marke']} {_eb['mnamn']}, från {kr(_ev)}/mån med insats och angivna avgifter inräknade, hos {SALJARE(_eb)}."),
          ("Varför skiljer sig era priser från annonsernas?", "Vi räknar in insats och avgifter, utslagna på 36 månader. Annonsens månadspris visar bara hyran."),
          ("Ingår försäkring och vinterhjul?", "Oftast inte. När något ingår står det på erbjudandet."),
@@ -1774,7 +1858,7 @@ _tema("privatleasing-elbilspremie.html",
     '<li><b>Ansökan:</b> mellan 18 mars 2026 och 30 juni 2029. Ansöker du före du skaffar bilen har du fyra månader på dig. Ansöker du efteråt måste det ske senast två månader efter att du skaffade elbilen.</li></ul>'
     f'<p>Källa: <a href="{NV_URL}" target="_blank" rel="noopener">Naturvårdsverket, Villkor för elbilspremien</a> (sidan granskad 5 juni 2026, kontrollerad av oss 22 dec 2026). Fler villkor finns där – läs dem innan du ansöker. Inkomstgränserna uppdateras en gång per år.</p></section>'
     + (f'<section class="topp10"><h2>Elbilar med månadshyra 1 800–4 600 kr</h2><p>Billigaste erbjudandet per modell där annonsens månadshyra ligger inom spannet. Det är Naturvårdsverket som avgör vilken månadskostnad som gäller för ditt avtal – kontrollera innan du skriver på. Priserna är utan premie.</p>'
-       f'{_tabell(_ep, [K_BIL, ("Månadshyra", lambda v, b: _nb(kr(b["manad"])) + "/mån"), K_SALJ, K_EFF], 20)}<p><a href="privatleasing-elbil.html">Se alla elbilar →</a></p></section>' if _ep else ""),
+       f'{_tabell(_ep, [K_BIL, ("Månadshyra", lambda v, b: _nb(kr(b["manad"])) + "/mån"), K_SALJ, K_EFF], 20)}<p><a href="privatleasing-elbil.html">Se alla elbilar →</a></p></section>' if _ep else "") + '<div data-annons="laddbox"></div><div data-annons="elavtal"></div>',
     [("Gäller elbilspremien privatleasing?", "Ja. Enligt Naturvårdsverket gäller stödet köp eller leasing av en elbil, både ny och begagnad. Vid leasing ska månadskostnaden vara 1 800–4 600 kronor."),
      ("Hur mycket får man?", "Totalt 46 800 kronor för ansökningar mellan 18 mars 2026 och 30 juni 2028, utbetalt varje månad under 36 månader. Hushåll med årsinkomst under 50 procent av medelinkomsten kan också få ett starttillägg."),
      ("Vem kan få elbilspremien?", "Du ska vara minst 18 år och bo i stödområdet, som är Sveriges landsbygdskommuner och områden som SCB klassar som landsbygd. Hushållets sammanlagda årsinkomst får vara högst 80 procent av medelinkomsten i Sverige. Alla villkor finns hos Naturvårdsverket."),
@@ -1989,10 +2073,6 @@ assert _block in _ht
 for _fr, _ti in re.findall(r"RewriteRule \^(privatleasing-[a-z0-9-]+)\\\.html\$ https://jamforprivatleasing\.se/(\S+) \[R=301", _ht):
     if _fr + ".html" in sidor or _ti not in sidor: print("FEL I .HTACCESS:", _fr, "->", _ti, "– ta bort eller rätta regeln")
 print("Texträttningar utan träff:", [k[:50] for k, v in _traff.items() if not v])
-# for-handlare.html togs bort 8 dec 2026 (Eriks beslut) – ligger kvar på servern, så den pekar till startsidan och indexeras inte.
-(UT / "for-handlare.html").write_text('<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-    '<link rel="canonical" href="' + DOMAN + '"><meta http-equiv="refresh" content="0; url=index.html"><title>Jämföra Privatleasing</title></head>'
-    '<body><p><a href="index.html">Till Jämföra Privatleasing</a></p></body></html>\n', encoding="utf-8")
 # stil.css utan kommentarer och indrag (mindre att hämta); källan i kalla/ är oförändrad
 _css = re.sub(r"/\*.*?\*/", "", (HIT / "stil.css").read_text(encoding="utf-8"), flags=re.S)
 (UT / "stil.css").write_text("\n".join(r.strip() for r in _css.splitlines() if r.strip()) + "\n", encoding="utf-8")
