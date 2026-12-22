@@ -5,6 +5,12 @@
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
 
+// AVSTÄNGD: sajten tar inte emot beställningar och ingen sida använder skriptet (ren jämförelsesajt sedan 11 nov 2026).
+// Påslaget skulle vem som helst kunna skicka egen text härifrån till valfri e-postadress genom bekräftelsemejlet.
+// Sätt PA till true bara om formuläret börjar användas igen, och ta då bort kundens text ur bekräftelsen.
+const PA = false;
+if (!PA) { http_response_code(410); echo json_encode(['success' => false, 'message' => 'Vi tar inte emot beställningar. Kontakta säljaren via annonsen.'], JSON_UNESCAPED_UNICODE); exit; }
+
 const TILL = 'bestallning@jamforprivatleasing.se';
 const FRAN = 'bestallning@jamforprivatleasing.se';
 const MAX_PER_TIMME = 40;          // skydd mot missbruk (räknas för hela sidan, inga IP-adresser sparas)

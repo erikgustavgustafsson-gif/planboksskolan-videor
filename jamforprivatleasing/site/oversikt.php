@@ -2,9 +2,10 @@
 // Jämföra Privatleasing – Eriks statistiköversikt. Öppna: oversikt.php?nyckel=DIN_NYCKEL
 // Här står bara en SHA-256-kontrollsumma av nyckeln, aldrig själva nyckeln – därför får filen ligga i det publika repot.
 const NYCKEL_SHA256 = '25ddbd2af0c08ffac804e2956e18934d17fd91364f07f43e7e3f8e396fde84fe';
+ini_set('display_errors', '0');
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
-$nyckel = (string)($_GET['nyckel'] ?? '');
+$nyckel = is_string($_GET['nyckel'] ?? null) ? $_GET['nyckel'] : '';
 // Samma nyckel som statistik.php fungerar också (den läses från statistik.php på servern, som inte finns i repot).
 preg_match("/NYCKEL\s*=\s*'([A-Za-z0-9]+)'/", (string)@file_get_contents(__DIR__ . '/statistik.php'), $_m);
 $ok = $nyckel !== '' && (hash_equals(NYCKEL_SHA256, hash('sha256', $nyckel)) || (!empty($_m[1]) && hash_equals($_m[1], $nyckel)));
@@ -18,7 +19,7 @@ if (isset($_GET['live'])) {   // "Just nu": besökare med aktivitet de senaste 3
   exit(json_encode(['antal' => $antal, 'sidor' => $sidor, 'kallor' => $kall], JSON_UNESCAPED_UNICODE));
 }
 
-$manad = preg_match('/^\d{4}-\d{2}$/', $_GET['m'] ?? '') ? $_GET['m'] : date('Y-m');
+$manad = preg_match('/^\d{4}-\d{2}$/', is_string($_GET['m'] ?? null) ? $_GET['m'] : '') ? $_GET['m'] : date('Y-m');
 $fil = __DIR__ . '/data/stat-' . $manad . '.json';
 $d = is_file($fil) ? (json_decode(file_get_contents($fil), true) ?: []) : [];
 $filer = glob(__DIR__ . '/data/stat-*.json') ?: []; rsort($filer);

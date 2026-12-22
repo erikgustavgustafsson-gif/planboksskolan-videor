@@ -1,7 +1,8 @@
 <?php
 // Skickar alla adresser i sitemap.xml till IndexNow (Bing, DuckDuckGo, Ecosia, Yandex m.fl.) – gratis snabbindexering.
 // Öppna https://jamforprivatleasing.se/indexnow.php?k=addd4b77d576202b9419a55f efter varje uppladdning.
-if (!isset($_GET['k']) || !hash_equals('addd4b77d576202b9419a55f', $_GET['k'])) { http_response_code(404); exit; }
+ini_set('display_errors', '0');
+if (!is_string($_GET['k'] ?? null) || !hash_equals('addd4b77d576202b9419a55f', $_GET['k'])) { http_response_code(404); exit; }
 header('Content-Type: text/plain; charset=utf-8');
 $xml = @file_get_contents(__DIR__ . '/sitemap.xml');
 if (!$xml) { echo "Hittar inte sitemap.xml"; exit; }

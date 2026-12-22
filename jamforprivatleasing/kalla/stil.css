@@ -2024,3 +2024,22 @@ html[data-tema] .modellfaq details p { margin: 0 2px 14px; font-size: 15px; line
 .jmfversion.ny > .vfler:first-child { margin-top: 0; border-top: 0; }
 .jmfversion.ny > .vfler:first-child > summary { padding-top: 2px; }
 .vkrav button[aria-pressed="true"]::before { content: "✓ "; }
+
+/* ---------- Tillgänglighet (22 dec 2026): kontrast minst 4,5:1, klickytor minst 40 px, synligt fokus, reducerad rörelse ---------- */
+html[data-tema="ljus"] .jk-fakta .jmfokand { color: #8A5200; }
+html[data-tema="ljus"] .jmfhist .ned { color: #076146; }
+html[data-tema="ljus"] .jmfhist .upp { color: #9A3F05; }
+html[data-tema] .startsok:focus-within { outline: 3px solid var(--t-mint); outline-offset: 2px; }
+.menyknapp { min-width: 40px; min-height: 40px; }
+.topptab .cta { display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; }
+.kallor summary, .jmfmerinfo summary, .vfler > summary, .svfardiga > summary, .car details > summary { min-height: 40px; box-sizing: border-box; padding-top: 10px; padding-bottom: 10px; }
+.faltnamn { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--t-dampad); }
+.summary .lanklik, .ingatraff .visamer { min-height: 40px; }
+@media (prefers-reduced-motion: reduce) { html[data-tema] *, html[data-tema] *::before, html[data-tema] *::after { animation: none !important; } }
+[hidden] { display: none !important; }
+/* Plats hålls åt det som ritas av koden, så att sidan inte hoppar när den laddas */
+#lista:empty, #sidavid:empty { min-height: 100vh; }
+#minasidor { min-height: 75vh; }
+.summary { min-height: 40px; }
+.topptab td .cta { min-height: 40px; }
+main details:not([class]) > summary { min-height: 40px; box-sizing: border-box; padding-top: 8px; padding-bottom: 8px; }
