@@ -100,7 +100,7 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 
 ## IndexNow (gratis snabbindexering hos Bing, DuckDuckGo, Ecosia m.fl., från 19 nov 2026)
 - `site/57ef8e3003528ddc515d27fd5530262d.txt` är nyckelfilen och `site/indexnow.php` skickar alla adresser i sitemap.xml. Ta inte bort dem.
-- Efter varje uppladdning till Strato: öppna `https://jamforprivatleasing.se/indexnow.php?k=addd4b77d576202b9419a55f` (svaret ska vara 200 eller 202).
+- Efter varje uppladdning till Strato: öppna `https://jamforprivatleasing.se/indexnow.php?k=addd4b77d576202b9419a55f` (svaret ska vara 200 eller 202). Ge alltid Erik båda länkarna vid varje uppladdning, i ordning: 1. uppdateringslänken, 2. indexeringslänken. (Erik, 22 dec 2026)
 
 ## Leasinghjälp (12 dec 2026, Eriks betaltjänst – gratis pilot just nu)
 - `leasinghjalp.html` (byggs av build.py) + `site/leasinghjalp.php`: kunden fyller i behov, uppdraget sparas i `data/leasinghjalp/` på servern (aldrig i repot) och mejlas till kontakt@. Erik öppnar arbetsverktyget `leasinghjalp.php?nyckel=…`, väljer tre alternativ ur `site/erbjudanden.json` (byggs av build.py), får färdiga mejl till handlarna och skickar rapporten (`leasinghjalp.php?r=<token>`).
