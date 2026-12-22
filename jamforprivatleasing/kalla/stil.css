@@ -2295,3 +2295,6 @@ html[data-tema] .jmffragor[open] > summary::after { transform: rotate(-135deg); 
 html[data-tema="mork"] .faq details, html[data-tema="mork"] .modellfaq details { border-top-color: #22344A !important; }
 
 #minaval > [data-nollval] { margin: 0 14px 12px; min-height: 32px; }
+
+/* Rubriken "nära dig" på startsidan: luft ovanför så att den inte klistras mot kategorierna */
+.block .wrap > .katlankar + h2.ortrub { margin-top: 36px !important; }
