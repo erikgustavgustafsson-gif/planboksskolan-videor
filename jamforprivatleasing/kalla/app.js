@@ -3808,6 +3808,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     const maxpris = document.getElementById("maxpris");
     const rackSel = document.getElementById("rackvidd");   // räckvidd enligt annonsen (bara elbilar)
     const visaMer = document.getElementById("visaMer");
+    const vhjulIn = document.getElementById("vhjul");
     const radieSel = document.getElementById("radie");
     const tillvalIn = document.getElementById("tillval");
     const STEGVIS = 12;            // så många bilar visas åt gången
@@ -3829,6 +3830,24 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const tat = ord.join("");
       return (tat.length > 2 && h.t.includes(tat)) || ord.every(o => o === "el" ? h.n.includes(" el ") || h.n.endsWith(" el") : h.n.includes(" " + o) || (o.length > 2 && h.t.includes(o)));
     }
+
+    // ---------- Mina val: körsträcka, försäkring och vinterhjul som besökaren anger en gång ----------
+    // Sparas bara i webbläsaren (jp_val) och gäller i listorna, på modellsidorna och i Jämför bilar.
+    // Fler mil räknas bara med säljarens eget pris. Försäkring och vinterhjul är besökarens egna belopp och används bara där annonsen inte själv anger något.
+    const VALMIL = [1000, 1500, 2000, 2500, 3000], belopp = x => Math.min(9999, Math.max(0, Math.round(Number(x)) || 0));
+    const VAL = { mil: 1000, fors: 0, hjul: 0 };
+    function lasVal() {
+      let v = {}; try { v = JSON.parse(localStorage.getItem("jp_val") || "null") || { fors: localStorage.getItem("jp_fors") }; } catch (e) {}   // jp_fors = det äldre försäkringsfältet
+      VAL.mil = VALMIL.includes(Number(v.mil)) ? Number(v.mil) : 1000; VAL.fors = belopp(v.fors); VAL.hjul = belopp(v.hjul);
+    }
+    lasVal();
+    function sparaVal() { try { localStorage.setItem("jp_val", JSON.stringify(VAL)); localStorage.removeItem("jp_fors"); } catch (e) {} }
+    // Ingår vinterhjul? "i" = ja, "t" = tillkommer, "" = står inte. Rubriken och annonsens adress räknas också ("inkl vinterhjul").
+    const hjulLage = b => b.vinterhjul || (/(\bink[l.]*|\bfria)[ \-&a-zåäö]{0,14}vinterhjul|vinterhjul[ \-&a-zåäö]{0,16}ing[aå]r/i.test((b.rubrik || "") + " " + (b.bilweb ? b.url.split("/").pop() : "")) ? "i" : b.hedin ? "t" : "");
+    const hjulKost = b => !VAL.hjul || hjulLage(b) === "i" ? 0 : b.vinterpris || VAL.hjul;
+    const forsKost = b => b.forsakring ? 0 : VAL.fors;          // det som läggs till – obligatorisk försäkring ligger redan i priset
+    const milTal = n => n.toLocaleString("sv-SE") + " mil/år";
+    const valTillagg = () => [VAL.fors && `försäkring ${VAL.fors.toLocaleString("sv-SE")} kr`, VAL.hjul && `vinterhjul ${VAL.hjul.toLocaleString("sv-SE")} kr`].filter(Boolean);
 
     // Modeller som bytt adress (samma lista som 301-reglerna i site/.htaccess): gamla länkar och sparade bilar följer med
     const BYTTNAMN = {"audi-a2":"audi-a2-e-tron","renault-4":"renault-4-e-tech","citroen-e-c3-aircross":"citroen-c3-aircross","byd-seal-u-dm-i":"byd-seal-u","audi-e-tron":"audi-q4-e-tron","ds-7-crossback":"ds-7","opel-mokka-e":"opel-mokka","nissan-juke-hybrid":"nissan-juke","peugeot-e-5008":"peugeot-5008","dacia-sandero-stepway":"dacia-sandero","byd-seal-6-dm-i-touring":"byd-seal-6","byd-seal-6-touring":"byd-seal-6","byd-atto-3-evo":"byd-atto-3","audi-a3":"audi-a3-sportback","mg-4-ev-urban":"mg-mg4","mini-cooper-s":"mini-cooper","ford-puma":"ford-puma-gen-e","mercedes-benz-c":"mercedes-benz-c-klass","skoda-superb":"skoda-superb-combi","alpine":"alpine-a290","opel-corsa-e":"opel-corsa","renault-scenic":"renault-scenic-e-tech","peugeot-e-3008":"peugeot-3008","renault-5":"renault-5-e-tech","toyota-aygo":"toyota-aygo-x","kia-sportage-plug-in-hybrid":"kia-sportage"};
@@ -3883,7 +3902,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       if (!lista || !/^https?:$/.test(location.protocol)) return;
       const p = new URLSearchParams(), satt = (namn, el, std) => { if (el && el.value && el.value !== std) p.set(namn, el.value); };
       if (sok && sok.value.trim()) p.set("q", sok.value.trim());
-      satt("driv", drivmedel, _bd.driv || "alla"); satt("marke", markeSel, "alla"); satt("max", maxpris, String(_bd.tak || 0)); satt("mil", mil, "1000"); satt("rackvidd", rackSel, "0"); satt("sort", sortera, STDSORT);
+      satt("driv", drivmedel, _bd.driv || "alla"); satt("marke", markeSel, "alla"); satt("max", maxpris, String(_bd.tak || 0)); if (FORVAL.mil) satt("mil", mil, "1000"); satt("rackvidd", rackSel, "0"); satt("sort", sortera, STDSORT);
       if (FORVAL.kaross && FORVAL.kaross !== _bd.kaross) p.set("kaross", FORVAL.kaross);
       if (FORVAL.lan && FORVAL.lan !== _bd.lan) p.set("lan", FORVAL.lan);
       if (antalVisas > STEGVIS) p.set("visa", antalVisas);
@@ -3894,7 +3913,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     function tryck(grupp, vald) { grupp.querySelectorAll("button").forEach(x => { x.classList.toggle("vald", vald(x)); x.setAttribute("aria-pressed", vald(x)); }); }
     function rensaFilter() {
       if (sok) sok.value = ""; if (drivmedel) drivmedel.value = _bd.driv || "alla"; if (markeSel) markeSel.value = "alla"; if (maxpris) maxpris.value = _bd.tak || "0";
-      if (mil) mil.value = "1000"; if (rackSel) rackSel.value = "0"; if (radieSel) radieSel.value = "0"; if (sortera && STDSORT) sortera.value = STDSORT;
+      if (rackSel) rackSel.value = "0"; if (radieSel) radieSel.value = "0"; if (sortera && STDSORT) sortera.value = STDSORT;
       FORVAL.kaross = _bd.kaross || ""; FORVAL.lan = _bd.lan || "";
       if (chips) tryck(chips, x => x.dataset.v === (drivmedel ? drivmedel.value : "alla"));
       antalVisas = STEGVIS; rita(); sparaFilter();
@@ -3929,16 +3948,16 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     function rita() {
       const text = sok ? sok.value.trim().toLowerCase() : "";
       const valdMil = mil ? Number(mil.value) : 1000;
-      const forsMan = forsakring ? Math.max(0, Number(forsakring.value) || 0) : 0;   // minusbelopp räknas som 0
 
       // 1) Räkna fram pris och andel för varje bil
       let rader = BILAR.map(bil => {
         // fler mil än annonsen: bara säljarens eget pris räknas (inte vid okänd körsträcka eller märkets tillägg på härledd körsträcka)
         const m = valdMil > 1000 && (bil.milokand || (bil.milharledd && valdMil > bil.mil)) ? null : manadFor(bil, valdMil);
         const leasing = m == null ? null : m * 36 + bil.start + bil.forhojd;   // allt du betalar till leasingbolaget
-        const total = leasing == null ? null : leasing + (bil.forsakring ?? forsMan) * 36;   // vissa märken har obligatorisk försäkring
+        const tillagg = (bil.forsakring || 0) + forsKost(bil) + hjulKost(bil);   // obligatorisk försäkring (vissa märken) + besökarens egna val
+        const total = leasing == null ? null : leasing + tillagg * 36;
         const andel = leasing != null && bil.nypris ? leasing / bil.nypris : null;
-        return { ...bil, m, total, andel, eff: leasing == null ? null : Math.round(leasing / 36) + (bil.forsakring ?? forsMan), idx: BILAR.indexOf(bil) };
+        return { ...bil, m, total, andel, eff: leasing == null ? null : Math.round(leasing / 36) + tillagg, idx: BILAR.indexOf(bil) };
       });
 
       // 1b) Topp 5 överst: bästa erbjudandet per populär modell (räknas på alla bilar, oberoende av filtren)
@@ -3992,9 +4011,11 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const sortTxt = { total: "billigast först", manad: "lägst månadshyra först", andel: "mest bil för pengarna först", marke: "i bokstavsordning" }[s] || "billigast först";
       const aktiva = [text && `”${esc(sok.value.trim())}”`, drivmedel && drivmedel.value !== "alla" && drivmedel.value !== _bd.driv && esc(drivmedel.value), markeSel && markeSel.value !== "alla" && esc(markeSel.value),
         FORVAL.kaross && FORVAL.kaross !== _bd.kaross && esc(FORVAL.kaross.split(",").join(", ")), FORVAL.lan && FORVAL.lan !== _bd.lan && esc(FORVAL.lan),
-        tak && tak !== Number(_bd.tak) && "högst " + kr(tak) + "/mån", valdMil > 1000 && valdMil.toLocaleString("sv-SE") + " mil/år", rv && `minst ${rv} km räckvidd`,
+        tak && tak !== Number(_bd.tak) && "högst " + kr(tak) + "/mån", rv && `minst ${rv} km räckvidd`,
         radieSel && radie && MINPLATS && `inom ${radie / 10} mil från ${esc(MINPLATS.text)}`].filter(Boolean);
-      if (summary) summary.innerHTML = `<p class="antalrad">${modellRader.length ? `<b>${modellRader.length}</b> ${modellRader.length === 1 ? "modell" : "modeller"} · ${sortTxt}` : "<b>0</b> modeller"}${aktiva.length ? ` · filter: ${aktiva.join(", ")} <button type="button" class="lanklik" data-rensafilter>Rensa filter</button>` : ""}${rv && modellRader.length ? `<br>Bara elbilar där annonsen anger räckvidd (WLTP) är med.` : ""}</p>`;
+      const utanPris = valdMil > 1000 ? modellRader.filter(r => r.m == null).length : 0;
+      const medVal = b => [forsKost(b) && "din försäkring", hjulKost(b) && "vinterhjul"].filter(Boolean).join(" och ");
+      if (summary) summary.innerHTML = `<p class="antalrad">${modellRader.length ? `<b>${modellRader.length}</b> ${modellRader.length === 1 ? "modell" : "modeller"} · ${sortTxt}` : "<b>0</b> modeller"}${aktiva.length ? ` · filter: ${aktiva.join(", ")} <button type="button" class="lanklik" data-rensafilter>Rensa filter</button>` : ""}${rv && modellRader.length ? `<br>Bara elbilar där annonsen anger räckvidd (WLTP) är med.` : ""}${utanPris ? `<br>${modellRader.length - utanPris} av modellerna har pris för ${milTal(valdMil)}. Övriga visas sist – där anger ingen säljare det priset.` : ""}</p>`;
 
       // 5) Bygg ett kort per bil
       if (visaMer) {
@@ -4015,11 +4036,11 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <div>
             <div class="brand">${visaRank ? `<span class="rank">#${i + 1}</span>` : ""}${b.marke}</div>
             <h3><a href="${b.msida}" style="color:inherit;text-decoration:none">${esc(helnamn(b.marke, b.mnamn))}</a></h3>
-            <p class="kortvariant">Billigast: ${esc(helnamn(b.marke, b.modell))}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
+            <p class="kortvariant">${b.m == null ? "Annons" : "Billigast"}: ${esc(helnamn(b.marke, b.modell))}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
           </div>
           <div class="price">
             ${b.m != null
-              ? `<small class="fran">${flera ? "Från" : "Pris"}</small><div class="month">${kr(b.eff)}/mån<sup class="fn"><a href="#villkor">1</a></sup></div><div class="effpris${b.avgokand ? " obs" : ""}">${prisInnehall(b)}${forsMan && b.forsakring == null ? " · din försäkring inräknad" : ""}</div><div class="total">${kr(b.total)} totalt på 36 mån</div>`
+              ? `<small class="fran">${flera ? "Från" : "Pris"}</small><div class="month">${kr(b.eff)}/mån<sup class="fn"><a href="#villkor">1</a></sup></div><div class="effpris${b.avgokand ? " obs" : ""}">${prisInnehall(b)}${medVal(b) ? ` · även ${medVal(b)}` : ""}</div><div class="total">${kr(b.total)} totalt på 36 mån</div>`
               : `<div class="month">${kr(b.manad)}/mån</div><div class="total">${b.milokand ? "Körsträckan står inte i annonsen" : `vid ${b.mil.toLocaleString("sv-SE")} mil/år`} · pris för ${valdMil.toLocaleString("sv-SE")} mil: fråga handlaren</div>`}
             <div class="kortpiller"><span class="antalerb">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}${b.handlare > 1 ? ` · ${b.handlare} säljare` : ""}</span><span>36 mån</span><span>${b.milokand ? "Körsträcka: fråga handlaren" : (b.m != null ? Math.max(valdMil, b.mil) : b.mil).toLocaleString("sv-SE") + " mil/år"}</span></div>
             ${flera
@@ -4502,13 +4523,12 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     if (document.getElementById("fotforetag")) document.getElementById("fotforetag").innerHTML = [FORETAG.namn + " (enskild firma)", FORETAG.orgnr && "Org.nr " + FORETAG.orgnr, FORETAG.epost].filter(Boolean).map(esc).join("<br>");
     // ---------- Jämför handlare: alla erbjudanden på en modell, billigast först ----------
     const jamfor = document.getElementById("jamfor");
-    let jmfRegion = "Alla", jmfMil = 0, jmfFors = 0, jmfVisa = 20, jmfDriv = "Alla", jmfNiva = "Alla", jmfMot = "Alla";
+    let jmfRegion = "Alla", jmfMil = VAL.mil > 1000 ? VAL.mil : 0, jmfVisa = 20, jmfDriv = "Alla", jmfNiva = "Alla", jmfMot = "Alla";
     let jmfValOppen = false;
     const jmfKrav = new Set();   // "awd", "Automat", "Manuell"
     const KRAV = { awd: ["Fyrhjulsdrift", r => r.awd], Automat: ["Automat", r => r.vaxel === "Automat"], Manuell: ["Manuell", r => r.vaxel === "Manuell"] };
     // Utrustning, motor och växellåda räknas ut per erbjudande i tolkaVersion()/samordnaVersioner() ovan
     const niva = r => r.niva || "", motor = r => r.motor || "";
-    try { jmfFors = Number(localStorage.getItem("jp_fors")) || 0; } catch (e) {}
     const MAN = ["jan", "feb", "mars", "apr", "maj", "juni", "juli", "aug", "sep", "okt", "nov", "dec"];
     const datumKort = d => { const [, m, dag] = d.split("-"); return Number(dag) + " " + MAN[Number(m) - 1]; };
     // Prishistorik: lägsta faktiska månadskostnad per dag (prishistorik.js, fylls på av den dagliga kontrollen)
@@ -4531,14 +4551,14 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       if (!grund.length) { jamfor.innerHTML = `<p>Just nu finns inga erbjudanden på den här modellen. <a href="alla-bilar.html">Se alla bilar →</a></p>`; return; }
       // Körsträckor som går att välja: de som minst ett erbjudande har pris för
       const milval = [...new Set(grund.filter(b => !b.milokand).flatMap(b => [b.mil, ...(b.milharledd ? [] : Object.keys(b.mer || {}).map(Number))]))].sort((a, b) => a - b);
+      if (jmfMil && jmfMil === VAL.mil && !milval.includes(jmfMil)) milval.push(jmfMil), milval.sort((a, b) => a - b);   // besökarens egen körsträcka visas alltid, även när ingen säljare anger pris för den
       if (!milval.includes(jmfMil)) jmfMil = 0;
       const alla = grund.map(bil => {
         const vald = jmfMil || bil.mil;
         const pm = bil.milokand ? (jmfMil ? null : bil.manad + bil.adm) : (bil.milharledd && vald > bil.mil ? null : manadFor(bil, vald));   // härledd körsträcka: vi lånar inte märkets tillägg för fler mil   // null = säljaren har inget pris för den körsträckan
-        const fors = bil.forsakring || jmfFors;
         const m = pm == null ? null : pm + (bil.forsakring || 0);
         const total = m == null ? null : m * 36 + bil.start + bil.forhojd;
-        const medfors = total == null ? null : total + (bil.forsakring ? 0 : jmfFors * 36);
+        const medfors = total == null ? null : total + (forsKost(bil) + hjulKost(bil)) * 36;
         const ingar = bil.milokand ? null : Math.max(bil.mil, vald);
         return { ...bil, m, total, medfors, ingar, eff: medfors == null ? null : medfors / 36, krmil: total == null || bil.milokand ? null : medfors / (ingar * 3),
           andel: total != null && bil.nypris && !jmfMil ? (total - (bil.forsakring || 0) * 36) / bil.nypris : null, avst: avstand(bil) };
@@ -4599,27 +4619,26 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           ${visaMot || kravK.length || milval.length > 1 ? "</details>" : "</div>"}
           ${jmfDriv !== "Alla" || jmfNiva !== "Alla" || jmfMot !== "Alla" || jmfKrav.size ? `<p class="vvisar">Visar ${urval.length} av ${alla.length} erbjudanden. <button type="button" data-driv="Alla">Visa alla</button></p>` : ""}
         </div>` : ""}
-        <details class="jmffler"${jmfFlerOppen ? " open" : ""}><summary>Sortera, region och försäkring</summary>
+        <details class="jmffler"${jmfFlerOppen ? " open" : ""}><summary>Sortera och välj region</summary>
           <div class="jmfkontroll">
           <select id="jmfsort" aria-label="Sortera erbjudandena">
             <option value="manad">Lägsta faktiska månadskostnad</option><option value="total">Lägsta totalkostnad</option><option value="krmil">Lägsta pris per mil</option>${MINPLATS ? `<option value="nara">Närmast mig</option>` : ""}
           </select>
           ${lankn.length > 1 ? `<div class="jmfregion"><span>Region:</span><button type="button" data-lan="Alla" class="${jmfRegion === "Alla" ? "vald" : ""}" aria-pressed="${!!(jmfRegion === "Alla")}">Alla</button>${lankn.map(l => `<button type="button" data-lan="${esc(l)}" class="${jmfRegion === l ? "vald" : ""}" aria-pressed="${!!(jmfRegion === l)}">${esc(l)} <i>${lan[l]}</i></button>`).join("")}</div>` : ""}
-          <div class="jmfforsfalt"><label for="jmffors">Din bilförsäkring, kr/mån <small>(valfritt – räknas in där den inte redan ingår)</small></label><input id="jmffors" type="number" inputmode="numeric" min="0" step="50" value="${jmfFors || ""}" placeholder="t.ex. 600"></div>
           </div>
         </details>
         ${jmfRegion !== "Alla" && jmfRegion !== "Hela Sverige" && rader.some(r => r.lan[0] === "Hela Sverige") ? `<p class="jmfnot">Erbjudanden som gäller i hela Sverige visas också – de hämtas hos närmaste märkeshandlare.</p>` : ""}
+        ${jmfMil && rader.some(r => r.m == null) ? `<p class="mvsaknas">${rader.some(r => r.m != null) ? `${rader.filter(r => r.m != null).length} av ${rader.length} erbjudanden har pris för ${milTal(jmfMil)}. Övriga visas sist.` : `Ingen säljare anger pris för ${milTal(jmfMil)} här. Fråga säljaren vad det kostar.`} <button type="button" class="lanklik" data-mil="0">Visa annonsernas körsträcka</button></p>` : ""}
         <div class="jmflista">${rader.slice(0, jmfVisa).map((r, ri) => {
           const billigast = lagst != null && r.eff === lagst && !r.milokand, handlare = esc(r.kalla.split(/ \(|,/)[0]);
           const plats = !r.lokal ? "Hela Sverige – hämtas hos närmaste märkeshandlare" : r.orter ? r.orter.slice(0, 3).join(", ") + (r.orter.length > 3 ? " m.fl." : "") + (r.lan.length === 1 && !r.orter.includes(r.lan[0]) ? ", " + r.lan[0] : "") : "Lokal handlare – fråga var bilen hämtas";
-          const extra = r.forhojd || r.start || r.adm || r.forsakring || (jmfFors && r.total != null);
           const milrad = r.milokand ? `<b class="jmfokand">Körsträcka: fråga handlaren</b>` : milTxt(r.ingar) + (r.milharledd ? " (som märkets kampanj)" : "") + (jmfMil && r.ingar > jmfMil ? ` – mer än du behöver` : "");
           const hogstEff = kanda.length ? Math.max(...kanda.map(x => x.eff)) : null;
           const pos = r.eff != null && !r.milokand && hogstEff > lagst ? Math.round((r.eff - lagst) / (hogstEff - lagst) * 100) : null;
           const ort = !r.lokal ? "Hela Sverige" : r.orter ? r.orter[0] + (r.orter.length > 1 ? " m.fl." : "") : "";
           return `<article class="jmfkort ${billigast ? "bast" : ""}">
             <div class="jk-huvud">
-              <div class="jk-pris">${r.m == null ? `<b class="jmfsaknas">Pris saknas</b><span>för ${milTxt(jmfMil)} – fråga säljaren</span>` : r.eff != null && Math.round(r.eff) !== r.m ? `<b>${Math.round(r.eff).toLocaleString("sv-SE")}</b><small>kr/mån</small><span class="jk-annons">${kr(r.m)} + ${[r.forhojd && "insats", (r.start || r.adm) && "avgifter", !r.forsakring && jmfFors && "försäkring"].filter(Boolean).join(", ")}</span>` : `<b>${r.m.toLocaleString("sv-SE")}</b><small>kr/mån</small>`}</div>
+              <div class="jk-pris">${r.m == null ? `<b class="jmfsaknas">Pris saknas</b><span>för ${milTxt(jmfMil)} – fråga säljaren</span>` : r.eff != null && Math.round(r.eff) !== r.m ? `<b>${Math.round(r.eff).toLocaleString("sv-SE")}</b><small>kr/mån</small><span class="jk-annons">${kr(r.m)} + ${[r.forhojd && "insats", (r.start || r.adm) && "avgifter", forsKost(r) && "försäkring", hjulKost(r) && "vinterhjul"].filter(Boolean).join(", ")}</span>` : `<b>${r.m.toLocaleString("sv-SE")}</b><small>kr/mån</small>`}</div>
               <div class="jk-vem">
                 ${billigast ? `<span class="jk-skylt">Billigast</span>` : r.typ === "Märket" ? `<span class="jk-markets">Märkets eget pris</span>` : ""}
                 <h3>${esc(helnamn(r.marke, r.modell))}</h3>
@@ -4649,7 +4668,8 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
                 ${r.start ? `<tr><td>Uppläggningsavgift</td><td>${kr(r.start)}</td></tr>` : ""}
                 ${r.avgokand ? `<tr><td>Uppläggnings- och aviavgift</td><td>Framgår inte av annonsen – fråga handlaren</td></tr>` : ""}
                 ${r.forhojd ? `<tr><td>Insats / förhöjd första hyra</td><td>${kr(r.forhojd)}</td></tr>` : ""}
-                ${!r.forsakring && jmfFors && r.total != null ? `<tr><td>Din försäkring</td><td>${kr(jmfFors)} × 36</td></tr>` : ""}
+                ${forsKost(r) && r.total != null ? `<tr><td>Försäkring (ditt belopp)</td><td>${kr(forsKost(r))} × 36</td></tr>` : ""}
+                ${hjulKost(r) && r.total != null ? `<tr><td>Vinterhjul (${r.vinterpris ? "säljarens pris" : "ditt belopp"})</td><td>${kr(hjulKost(r))} × 36</td></tr>` : ""}
                 <tr class="sum"><td>Totalt på 36 månader</td><td>${r.medfors == null ? "–" : kr(r.medfors)}</td></tr>
                 ${r.nypris ? `<tr><td>Bilens nypris</td><td>${kr(r.nypris)}</td></tr>` : ""}
               </table>
@@ -4675,6 +4695,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         <div class="jmfverktyg"><button type="button" class="sparaknapp ${arSparad(mk) ? "vald" : ""}" data-spara="${mk}" aria-pressed="${arSparad(mk)}">${arSparad(mk) ? "♥ Sparad på Mina sidor" : "♡ Spara bilen"}</button><button type="button" class="jmfval ${JMF.har(mk) ? "vald" : ""}" data-jmf="${mk}" aria-pressed="${JMF.har(mk)}">${JMF.har(mk) ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen"}</button><a href="rakna.html${bast ? `?leasing=${bast.m}&start=${bast.start + bast.forhojd}&ingar=${bast.ingar}&bil=${encodeURIComponent(helnamn(b0.marke, b0.mnamn))}` : ""}">Räkna på hela kostnaden →</a></div>`;
       if (typeof visaAnnonser === "function") visaAnnonser();   // annonsrutor – syns bara om affiliate.js har en länk
       document.getElementById("jmfsort").value = s;
+      { const f = document.getElementById("mvfran"); if (f) f.textContent = lagst != null && (jmfMil || VAL.fors || VAL.hjul) ? `Från ${kr(Math.round(lagst))}/mån med dina val` : ""; }
       if (fNyckel) { const l = jamfor.querySelectorAll(fNyckel), f = l[fNr] || l[0]; if (f) f.focus({ preventScroll: true }); }   // tangentbordet står kvar där man var
     }
     if (jamfor) {
@@ -4682,7 +4703,6 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       jamfor.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("jmffler")) jmfFlerOppen = e.target.open; else if (e.target.classList && e.target.classList.contains("vfler")) jmfValOppen = e.target.open; }, true);
       jamfor.addEventListener("change", e => {
         if (e.target.id === "jmfsort") ritaJamfor();
-        if (e.target.id === "jmffors") { jmfFors = Math.max(0, Number(e.target.value) || 0); try { localStorage.setItem("jp_fors", String(jmfFors)); } catch (err) {} ritaJamfor(); }
       });
       jamfor.addEventListener("click", e => {
         const l = e.target.closest("button[data-lan]"); if (l) { jmfRegion = l.dataset.lan; jmfVisa = 20; ritaJamfor(); return; }
@@ -4691,7 +4711,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         const kv = e.target.closest("button[data-krav]"); if (kv) { const k = kv.dataset.krav; if (jmfKrav.has(k)) jmfKrav.delete(k); else { if (k !== "awd") ["Automat", "Manuell"].forEach(x => jmfKrav.delete(x)); jmfKrav.add(k); } jmfVisa = 20; ritaJamfor(); return; }
         const mv = e.target.closest("button[data-mot]"); if (mv) { jmfMot = mv.dataset.mot; jmfVisa = 20; ritaJamfor(); return; }
         if (e.target.id === "jmfmer") { const forut = jmfVisa; jmfVisa += 20; ritaJamfor(); const n = jamfor.querySelectorAll(".jmfkort")[forut], a = n && n.querySelector(".cta"); if (a) a.focus({ preventScroll: true }); return; }
-        const m = e.target.closest("#jmfmil button[data-mil]"); if (m) { jmfMil = Number(m.dataset.mil); ritaJamfor(); }
+        const m = e.target.closest("button[data-mil]"); if (m) { jmfMil = Number(m.dataset.mil); const nytt = jmfMil || 1000; if (VALMIL.includes(nytt)) { VAL.mil = nytt; sparaVal(); visaVal(); } ritaJamfor(); }
       });
       const bild = document.getElementById("jmfbild"), b0 = (MODELLER[document.body.dataset.modell] || [])[0];
       if (bild && b0 && b0.foto) bild.innerHTML = `<img src="${bildUrl(b0, "", 900)}" alt="${esc(helnamn(b0.marke, b0.mnamn))}" width="960" height="600">`;
@@ -4827,8 +4847,9 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <div class="svvalj">${val}</div>${snabb}</div>`;
         return;
       }
-      // Billigaste faktiska kostnad om man kör 1 500 mil/år – bara där säljaren själv anger priset för den körsträckan
-      const vid1500 = k => { const v = (MODELLER[k] || []).filter(b => !b.milokand && !(b.milharledd && b.mil < 1500)).map(b => { const p = manadFor(b, 1500); return p == null ? null : Math.round(((p + (b.forsakring || 0)) * 36 + b.start + b.forhojd) / 36); }).filter(x => x != null); return v.length ? Math.min(...v) : null; };
+      // Billigaste faktiska kostnad med besökarens egna val (utan val: 1 500 mil/år) – bara där säljaren själv anger priset för den körsträckan
+      const egnaVal = VAL.mil > 1000 || VAL.fors || VAL.hjul, radMil = egnaVal ? VAL.mil : 1500;
+      const vid1500 = k => { const v = (MODELLER[k] || []).filter(b => !b.milokand && !(b.milharledd && b.mil < radMil)).map(b => { const p = manadFor(b, radMil); return p == null ? null : Math.round(((p + (b.forsakring || 0) + forsKost(b) + hjulKost(b)) * 36 + b.start + b.forhojd) / 36); }).filter(x => x != null); return v.length ? Math.min(...v) : null; };
       const d = l.map(k => ({ k, ...modellSammanfattning(k), m1500: vid1500(k) }));
       const minst = f => { const v = d.map(f).filter(v => v != null); return v.length ? Math.min(...v) : null; };
       const l1500 = minst(x => x.m1500), lEff = minst(x => x.bast.eff), lKrmil = minst(x => x.bast.krmil), lStart = minst(x => x.bast.forhojd + x.bast.start), lTot = minst(x => x.bast.total);
@@ -4844,7 +4865,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           ${rad("Betalas vid start", x => kr(x.bast.forhojd + x.bast.start), x => x.bast.forhojd + x.bast.start === lStart && unik(y => y.bast.forhojd + y.bast.start, lStart))}
           ${rad("Totalt på 36 månader", x => kr(x.bast.total), x => x.bast.total === lTot && unik(y => y.bast.total, lTot))}
           ${rad("Körsträcka som ingår", x => x.bast.milokand ? "Fråga handlaren" : x.bast.mil.toLocaleString("sv-SE") + " mil/år")}
-          ${rad("Kostnad med 1 500 mil/år", x => x.m1500 == null ? "Fråga säljaren" : kr(x.m1500), x => x.m1500 != null && x.m1500 === l1500 && unik(y => y.m1500, l1500), "Billigaste erbjudandet där säljaren anger priset")}
+          ${rad(egnaVal ? "Kostnad med dina val" : "Kostnad med 1 500 mil/år", x => x.m1500 == null ? "Fråga säljaren" : kr(x.m1500), x => x.m1500 != null && x.m1500 === l1500 && unik(y => y.m1500, l1500), egnaVal ? [milTal(radMil), ...valTillagg()].join(", ") : "Billigaste erbjudandet där säljaren anger priset")}
           ${rad("Pris per mil", x => x.bast.krmil == null ? "–" : tal(x.bast.krmil) + " kr", x => x.bast.krmil != null && x.bast.krmil === lKrmil && unik(y => y.bast.krmil, lKrmil))}
           ${rad("Drivmedel", x => esc(x.bast.drivmedel))}
           ${rad("Kaross", x => esc(x.bast.kaross || "–"))}
@@ -4900,8 +4921,20 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     }
 
     // Kör rita() när något ändras, och en gång direkt när sidan laddas.
-    [sok, drivmedel, mil, forsakring, sortera, markeSel, maxpris, rackSel].filter(Boolean)
+    [sok, drivmedel, sortera, markeSel, maxpris, rackSel].filter(Boolean)
       .forEach(el => el.addEventListener("input", () => { antalVisas = STEGVIS; rita(); sparaFilter(); }));
+    // Rutan "Räkna med dina val" (MINAVAL i build.py)
+    function visaVal() {
+      const t = document.getElementById("mvtext"); if (!t) return;
+      if (mil) mil.value = String(VAL.mil); if (forsakring) forsakring.value = VAL.fors || ""; if (vhjulIn) vhjulIn.value = VAL.hjul || "";
+      t.textContent = [milTal(mil ? Number(mil.value) : VAL.mil), ...(valTillagg().length ? valTillagg() : ["utan försäkring och vinterhjul"])].join(" · ");
+    }
+    function ritaOm() { if (lista) { antalVisas = STEGVIS; rita(); sparaFilter(); } if (jamfor) { jmfMil = VAL.mil > 1000 ? VAL.mil : 0; ritaJamfor(); } if (sidavid) ritaSidavid(); }
+    [mil, forsakring, vhjulIn].filter(Boolean).forEach(el => el.addEventListener("change", () => {
+      VAL.mil = Number(mil.value); VAL.fors = belopp(forsakring.value); VAL.hjul = belopp(vhjulIn.value); sparaVal(); visaVal(); ritaOm();
+    }));
+    window.addEventListener("pageshow", e => { if (e.persisted) { lasVal(); visaVal(); ritaOm(); } });   // bakåtknappen: valen kan ha ändrats på en annan sida
+    visaVal();
     if (visaMer) visaMer.onclick = () => {
       const forut = antalVisas; antalVisas += STEGVIS; rita(); sparaFilter();
       const ny = lista.children[forut] && lista.children[forut].querySelector("h3 a"); if (ny) ny.focus({ preventScroll: true });
@@ -4983,9 +5016,9 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       if (drivmedel && FORVAL.driv && (!chips || [...chips.querySelectorAll("button")].some(x => x.dataset.v === FORVAL.driv))) drivmedel.value = FORVAL.driv;
       if (chips && drivmedel) tryck(chips, x => x.dataset.v === drivmedel.value);
       if (FORVAL.tak > 0 && maxpris) { if (![...maxpris.options].some(o => Number(o.value) === FORVAL.tak)) maxpris.add(new Option(kr(FORVAL.tak), FORVAL.tak)); maxpris.value = FORVAL.tak; }
-      valj(sortera, FORVAL.sort); valj(mil, FORVAL.mil); valj(rackSel, FORVAL.rackvidd);
+      valj(sortera, FORVAL.sort); if (FORVAL.mil) { valj(mil, FORVAL.mil); const t = document.getElementById("mvtext"); if (t) t.textContent = t.textContent.replace(/^.*?mil\/år/, milTal(Number(mil.value))); } valj(rackSel, FORVAL.rackvidd);
       if (markeSel && FORVAL.marke) { const o = [...markeSel.options].find(o => sokTat(o.value) === sokTat(FORVAL.marke)); if (o) markeSel.value = o.value; }
-      if (["marke", "max", "mil", "rackvidd"].some(n => _qs.has(n))) document.querySelectorAll("details.flerfilter").forEach(d => d.open = true);   // visa filtren som är valda
+      if (["marke", "max", "rackvidd"].some(n => _qs.has(n))) document.querySelectorAll("details.flerfilter").forEach(d => d.open = true);   // visa filtren som är valda
       const v = Number(_qs.get("visa")) || 0; if (v > STEGVIS) antalVisas = Math.min(v, 600);
     }
     rita();

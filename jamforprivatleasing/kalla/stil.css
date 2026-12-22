@@ -2067,3 +2067,21 @@ main details:not([class]) > summary { min-height: 40px; box-sizing: border-box; 
 .indexmetod summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 html[data-tema="mork"] .indexfig { --index-yta: #17263B; --index-kant: #33455E; --index-text: #B9C5D4; --index-linje: #FFFFFF; }
 @media (max-width: 560px) { .indexsvg text { font-size: 20px; } .indexsvg .inu { font-size: 22px; } }
+
+/* ---------- Nya funktioner (22 dec 2026): mina val, sökförslag, frågor till säljaren, dela ---------- */
+.minaval { margin: 12px 0; background: var(--t-kort, #fff); color: var(--t-text); border: 1px solid var(--t-linje); border-radius: 12px; }
+.minaval > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; box-sizing: border-box; padding: 9px 14px; cursor: pointer; list-style: none; }
+.minaval > summary::-webkit-details-marker { display: none; }
+.minaval > summary b { display: block; font-size: 15px; }
+.minaval > summary #mvtext { font-size: 13.5px; color: var(--t-dampad); }
+.minaval > summary i { font-style: normal; font-weight: 600; font-size: 14px; text-decoration: underline; }
+.minaval[open] > summary i { visibility: hidden; }
+.mvfalt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 4px 14px 0; }
+.mvfalt label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--t-dampad); }
+.mvfalt select, .mvfalt input { width: 100%; min-height: 44px; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--t-linje); border-radius: 9px; background: var(--t-falt); color: var(--t-text); }
+.mvnot { margin: 10px 14px 12px; font-size: 13px; line-height: 1.5; color: var(--t-dampad); max-width: 75ch; }
+.mvsaknas { margin: 12px 0; font-size: 14.5px; line-height: 1.5; color: var(--t-text); }
+.minaval > summary #mvtext { display: block; line-height: 1.4; }
+.minaval > summary strong { display: block; font-size: 15px; margin-top: 2px; }
+.minaval > summary strong:empty { display: none; }
+@media (max-width: 620px) { .mvfalt { grid-template-columns: 1fr 1fr; } .mvfalt > div:first-child { grid-column: 1 / -1; } }
