@@ -9,6 +9,7 @@
 //  POST a=skicka {saljare, mkey, bil, pris, url, text, namn, telefon} -> mejlar förfrågan till säljaren (bara inloggad, adressen hämtas från saljare.js här på servern)
 //  POST a=uppgifter {namn, telefon} · a=spara {mkey, av} · a=sparalista {mkeys} · a=kontakt {...} · a=ut · a=radera
 // Allt sparas i data/konto/ (mappen är stängd för besökare). Inget av detta finns i det publika GitHub-repot förutom den här koden.
+ini_set('display_errors', '0');   // PHP-fel ska till serverns logg, aldrig ut till besökaren
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -64,12 +65,14 @@ function med_fil($fil, $fn, $tom = []) {      // läser JSON, låter $fn ändra 
   flock($fp, LOCK_EX);
   $d = json_decode(stream_get_contents($fp) ?: '', true); if (!is_array($d)) $d = $tom;
   $r = $fn($d);
-  ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode($d, JSON_UNESCAPED_UNICODE)); fflush($fp); flock($fp, LOCK_UN); fclose($fp);
+  $ut = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+  if ($ut !== false) { ftruncate($fp, 0); rewind($fp); fwrite($fp, $ut); fflush($fp); }   // går det inte att koda behålls den gamla filen
+  flock($fp, LOCK_UN); fclose($fp);
   return $r;
 }
 function anv_id($epost) { return substr(hash_hmac('sha256', strtolower(trim($epost)), HEMLIG), 0, 32); }
 function anv_fil($id) { return $GLOBALS['mapp'] . '/anv/' . preg_replace('/[^a-f0-9]/', '', $id) . '.json'; }
-function ren($s, $max) { $s = trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$s)); return mb_substr($s, 0, $max); }
+function ren($s, $max) { $s = trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', is_scalar($s) ? (string)$s : '') ?? ''); return mb_substr($s, 0, $max); }
 function ip_hash() { return substr(hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '', HEMLIG), 0, 16); }
 function https() { return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'); }
 function satt_kaka($varde, $sek) {
@@ -94,7 +97,11 @@ function session() {
   if (!$s || !file_exists(anv_fil($s['id']))) return null;
   return ['id' => $s['id'], 'h' => $h];
 }
-function las_anv($id) { $d = json_decode((string)@file_get_contents(anv_fil($id)), true); return is_array($d) ? $d : null; }
+function las_anv($id) {   // läses under lås, så att vi aldrig får en halvskriven fil
+  $fp = @fopen(anv_fil($id), 'r'); if (!$fp) return null;
+  flock($fp, LOCK_SH); $d = json_decode((string)stream_get_contents($fp), true); flock($fp, LOCK_UN); fclose($fp);
+  return is_array($d) ? $d : null;
+}
 function andra_anv($id, $fn) { return med_fil(anv_fil($id), function (&$d) use ($fn) { $d['senast'] = time(); return $fn($d); }); }
 function stada() {   // rensar gamla länkar, sessioner och inaktiva konton (körs ibland)
   $nu = time();
@@ -103,11 +110,14 @@ function stada() {   // rensar gamla länkar, sessioner och inaktiva konton (kö
   foreach (glob($GLOBALS['mapp'] . '/anv/*.json') ?: [] as $f) { $a = json_decode((string)@file_get_contents($f), true); if (is_array($a) && ($a['senast'] ?? 0) < $nu - 86400 * INAKTIV_DAGAR) @unlink($f); }
 }
 
+foreach ([&$_GET, &$_COOKIE] as &$_in) foreach ($_in as $_k => $_v) if (!is_string($_v)) unset($_in[$_k]);
+unset($_in);
 $a = $_GET['a'] ?? $_POST['a'] ?? '';
 $metod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $in = [];
 if ($metod === 'POST') {
   $in = json_decode(file_get_contents('php://input') ?: '', true); if (!is_array($in)) $in = $_POST;
+  foreach ($in as $_k => $_v) if (!is_scalar($_v) && $_k !== 'mkeys') unset($in[$_k]);   // bara vanliga fält, inga listor
   $a = $in['a'] ?? $a;
   // Skydd mot förfalskade anrop från andra sajter: alla POST utom inloggningsknappen måste ha vårt eget huvud
   if ($a !== 'in' && $a !== 'installning' && ($_SERVER['HTTP_X_JP'] ?? '') !== '1') svar(['ok' => false, 'fel' => 'Ogiltigt anrop.'], 403);
@@ -274,6 +284,7 @@ $s = session();
 if ($a === 'jag') {
   if (!$s) svar(['inloggad' => false, 'metoder' => metoder()]);
   $u = las_anv($s['id']);
+  if (!$u || empty($u['epost'])) svar(['inloggad' => false, 'metoder' => metoder()]);
   svar(['inloggad' => true, 'epost' => $u['epost'], 'namn' => $u['namn'] ?? '', 'telefon' => $u['telefon'] ?? '', 'sparade' => $u['sparade'] ?? [], 'kontakter' => array_reverse($u['kontakter'] ?? [])]);
 }
 if ($metod !== 'POST') { if ($a === '') { header('Location: ' . SAJT . 'mina-sidor.html', true, 302); exit; } svar(['ok' => false, 'fel' => 'Okänt anrop.'], 400); }
@@ -295,7 +306,7 @@ if ($a === 'spara') {           // spara eller ta bort en modell
   svar(['ok' => true, 'sparade' => $l]);
 }
 if ($a === 'sparalista') {      // slår ihop bilar som sparats i webbläsaren innan man loggade in
-  $nya = array_slice(array_filter(array_map(fn($x) => preg_replace('/[^a-z0-9-]/', '', strtolower((string)$x)), (array)($in['mkeys'] ?? [])), fn($x) => $x !== '' && strlen($x) <= 80), 0, MAX_SPARADE);
+  $nya = array_slice(array_filter(array_map(fn($x) => preg_replace('/[^a-z0-9-]/', '', strtolower(is_scalar($x) ? (string)$x : '')), (array)($in['mkeys'] ?? [])), fn($x) => $x !== '' && strlen($x) <= 80), 0, MAX_SPARADE);
   $l = andra_anv($s['id'], function (&$d) use ($nya) { $d['sparade'] = array_slice(array_values(array_unique(array_merge($d['sparade'] ?? [], $nya))), 0, MAX_SPARADE); return $d['sparade']; });
   svar(['ok' => true, 'sparade' => $l]);
 }

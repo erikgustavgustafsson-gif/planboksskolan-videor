@@ -12,6 +12,10 @@ const PILOT_MAX = 20;
 const INBJUDAN_SHA256 = '58e765ca8597700e0b7c52689b7f7858d005607f2594818841bb1e5c32d97117';   // testperiod: bara den som har inbjudningslänken kan beställa
 const NYCKEL_SHA256 = '25ddbd2af0c08ffac804e2956e18934d17fd91364f07f43e7e3f8e396fde84fe';
 $MAPP = __DIR__ . '/data/leasinghjalp';
+ini_set('display_errors', '0');   // PHP-fel ska till serverns logg, aldrig ut till besökaren
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD') exit;   // länkkontroller ska inte radera något
+foreach ([&$_GET, &$_POST, &$_REQUEST] as &$_in) foreach ($_in as $_k => $_v) if (!is_string($_v) && !in_array($_k, ['k', 'd', 'mast'], true)) unset($_in[$_k]);   // bara bilsort, drivmedel och krav får vara listor
+unset($_in);
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
 
@@ -25,7 +29,12 @@ function e($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); }
 function kr($n) { return number_format((float)$n, 0, ',', ' ') . ' kr'; }
 function svar($ok, $text) { header('Content-Type: application/json; charset=utf-8'); echo json_encode(['success' => $ok, 'message' => $text], JSON_UNESCAPED_UNICODE); exit; }
 function las($fil) { return is_file($fil) ? (json_decode((string)file_get_contents($fil), true) ?: null) : null; }
-function skriv($fil, $d) { @mkdir(dirname($fil), 0750, true); file_put_contents($fil, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX); }
+function skriv($fil, $d) {
+  @mkdir(dirname($fil), 0750, true);
+  if (!file_exists(__DIR__ . '/data/.htaccess')) @file_put_contents(__DIR__ . '/data/.htaccess', "Require all denied\nDeny from all\n");
+  $ut = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE);
+  return $ut !== false && file_put_contents($fil, $ut, LOCK_EX) !== false;
+}
 function admin_ok() {
   $n = (string)($_REQUEST['nyckel'] ?? '');
   preg_match("/NYCKEL\s*=\s*'([A-Za-z0-9]+)'/", (string)@file_get_contents(__DIR__ . '/statistik.php'), $m);
@@ -95,7 +104,7 @@ if (isset($_GET['r'])) {
     $tot = $man * 36 + $a['st'] + $a['ins'];
     $h .= '<div class="kort alt"><div>' . ($a['f'] ? '<img src="' . SAJT . 'bilder/' . e($a['f']) . '-480.webp" alt="' . e($a['mk'] . ' ' . $a['mn']) . '">' : '') . '</div><div>'
         . '<p class="liten">Alternativ ' . ($i + 1) . '</p><h2 style="margin:0 0 4px">' . e($a['mk'] . ' ' . $a['v']) . '</h2>'
-        . '<p style="margin:0 0 8px"><span class="gul">' . kr(round($tot / 36)) . '/mån</span> allt inräknat på 36 månader' . ($a['offert'] ? ' (enligt offert)' : '') . '</p>'
+        . '<p style="margin:0 0 8px"><span class="gul">' . kr(round($tot / 36)) . '/mån</span> ' . ($a['ao'] && !$a['offert'] ? 'på 36 månader, utan uppläggnings- och aviavgift (står inte i annonsen)' : 'på 36 månader, med insats och avgifter till säljaren inräknade') . ($a['offert'] ? ' (enligt offert)' : '') . '</p>'
         . '<table><tr><td>Säljare</td><td>' . e($a['s']) . ($a['ort'] ? ', ' . e($a['ort']) : '') . '</td></tr>'
         . '<tr><td>Månadshyra</td><td>' . kr($man) . '</td></tr>'
         . ($a['st'] ? '<tr><td>Uppläggningsavgift</td><td>' . kr($a['st']) . '</td></tr>' : '')
@@ -122,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['atgard'])) {
     'paket' => ($_POST['paket'] ?? '') === 'premium' ? 'premium' : 'bas',
     'budget' => (int)($_POST['budget'] ?? 0), 'insats' => max(0, (int)($_POST['insats'] ?? 0)),
     'mil' => in_array((int)($_POST['mil'] ?? 0), [1000, 1500, 2000, 2500, 3000], true) ? (int)$_POST['mil'] : 1000,
-    'saten' => in_array((int)($_POST['saten'] ?? 5), [4, 5, 7], true) ? (int)$_POST['saten'] : 5,
+    'saten' => in_array((int)($_POST['saten'] ?? 5), [4, 5, 7], true) ? (int)($_POST['saten'] ?? 5) : 5,
     'utrymme' => in_array($_POST['utrymme'] ?? '', ['litet', 'normalt', 'stort'], true) ? $_POST['utrymme'] : 'normalt',
     'k' => $lista('k', ['Småbil', 'Halvkombi/sedan', 'Kombi', 'SUV']), 'd' => $lista('d', ['El', 'Laddhybrid', 'Hybrid', 'Bensin', 'Diesel']),
     'ladd' => in_array($_POST['ladd'] ?? '', ['ja', 'nej', 'vet'], true) ? $_POST['ladd'] : 'vet',
@@ -142,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['atgard'])) {
   if ($antal >= 3) svar(false, 'Du har redan skickat flera förfrågningar i dag. Mejla ' . FRAN . ' om du vill ändra något.');
   $ko = count(alla($MAPP)) >= PILOT_MAX;
   $u += ['id' => date('ymd') . '-' . bin2hex(random_bytes(3)), 'skapad' => time(), 'status' => $ko ? 'kö' : 'ny', 'radtoken' => bin2hex(random_bytes(16)), 'spar' => $spar, 'rapport' => ''];
-  skriv($MAPP . '/u-' . $u['id'] . '.json', $u);
+  if (!skriv($MAPP . '/u-' . $u['id'] . '.json', $u)) svar(false, 'Det gick inte att spara just nu. Försök igen om en stund, eller mejla ' . FRAN . '.');
   $txt = ''; foreach (behov_text($u) as $k => $v) $txt .= $k . ': ' . $v . "\n";
   mejl(FRAN, 'Leasinghjälp: nytt uppdrag (' . ($u['paket'] === 'premium' ? 'Premium' : 'Bas') . ') från ' . $u['namn'],
        "Nytt uppdrag $u[id]" . ($ko ? ' – piloten är full, står i kö' : '') . "\n\n$txt\nKund: $u[namn], $u[epost]" . ($u['telefon'] ? ", $u[telefon]" : '')
