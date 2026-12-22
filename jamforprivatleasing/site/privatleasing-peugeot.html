@@ -23,7 +23,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stil.css?v=9707732d">
+  <link rel="stylesheet" href="stil.css?v=0c742902">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://jamforprivatleasing.se/"}, {"@type": "ListItem", "position": 2, "name": "Märken", "item": "https://jamforprivatleasing.se/marken.html"}, {"@type": "ListItem", "position": 3, "name": "Privatleasing Peugeot", "item": "https://jamforprivatleasing.se/privatleasing-peugeot.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vad kostar det att privatleasa Peugeot?", "acceptedAnswer": {"@type": "Answer", "text": "Från 2 499 kr/mån i faktisk kostnad på 36 månader. Det gäller Peugeot 2008 hos J BIL Kristianstad. Vi jämför 296 erbjudanden på 6 modeller från 26 säljare. Kontrollerat 21 dec 2026."}}, {"@type": "Question", "name": "Vilken Peugeot är billigast per drivmedel?", "acceptedAnswer": {"@type": "Answer", "text": "El: Peugeot e-2008 för 3 899 kr/mån hos J BIL Kristianstad (annonsen anger inga avgifter); Laddhybrid: Peugeot 3008 för 4 999 kr/mån hos J BIL Kristianstad (annonsen anger inga avgifter); Hybrid: Peugeot 2008 för 2 699 kr/mån hos J Bil Sätra (annonsen anger inga avgifter); Bensin: Peugeot 2008 för 2 499 kr/mån hos J BIL Kristianstad (annonsen anger inga avgifter). Kontrollerat 21 dec 2026."}}, {"@type": "Question", "name": "Kan man privatleasa Peugeot utan insats?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, alla 296 erbjudanden vi hittar är utan insats. Kontrollerat 21 dec 2026."}}, {"@type": "Question", "name": "Vad kostar Peugeot med 1 500 mil per år?", "acceptedAnswer": {"@type": "Answer", "text": "Från 2 499 kr/mån för Peugeot 2008 hos Deluxe Bil AB, enligt säljarens eget pris för minst 1 500 mil per år. Kontrollerat 21 dec 2026."}}]}, {"@type": "ItemList", "name": "Privatleasing Peugeot – billigast först, december 2026", "url": "https://jamforprivatleasing.se/privatleasing-peugeot.html", "numberOfItems": 6, "itemListOrder": "https://schema.org/ItemListOrderAscending", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://jamforprivatleasing.se/privatleasing-peugeot-2008.html", "name": "Peugeot 2008 – från 2 499 kr/mån"}, {"@type": "ListItem", "position": 2, "url": "https://jamforprivatleasing.se/privatleasing-peugeot-208.html", "name": "Peugeot 208 – från 2 699 kr/mån"}, {"@type": "ListItem", "position": 3, "url": "https://jamforprivatleasing.se/privatleasing-peugeot-3008.html", "name": "Peugeot 3008 – från 3 099 kr/mån"}, {"@type": "ListItem", "position": 4, "url": "https://jamforprivatleasing.se/privatleasing-peugeot-408.html", "name": "Peugeot 408 – från 3 299 kr/mån"}, {"@type": "ListItem", "position": 5, "url": "https://jamforprivatleasing.se/privatleasing-peugeot-5008.html", "name": "Peugeot 5008 – från 3 299 kr/mån"}, {"@type": "ListItem", "position": 6, "url": "https://jamforprivatleasing.se/privatleasing-peugeot-e-2008.html", "name": "Peugeot e-2008 – från 3 899 kr/mån"}]}]}</script>
 </head>
 <body data-sida="marke" data-marke="Peugeot">
@@ -75,7 +75,8 @@
         <div><label for="forsakring">Din försäkring, kr/mån</label><input id="forsakring" type="number" inputmode="numeric" min="0" max="9999" step="50" placeholder="Räknas inte in" autocomplete="off"></div>
         <div><label for="vhjul">Vinterhjul, kr/mån</label><input id="vhjul" type="number" inputmode="numeric" min="0" max="9999" step="50" placeholder="Räknas inte in" autocomplete="off"></div>
       </div>
-      <p class="mvnot">Fler mil räknas bara med säljarens eget pris. Saknas det står det &quot;fråga handlaren&quot;, och bilen kan inte bli billigast. Dina belopp används inte där försäkring eller vinterhjul ingår enligt annonsen, och anger säljaren ett eget pris för vinterhjul gäller det. Valen sparas bara i din webbläsare.</p></details>
+      <p class="mvnot">Fler mil räknas bara med säljarens eget pris. Saknas det står det &quot;fråga handlaren&quot;, och bilen kan inte bli billigast. Dina belopp används inte där försäkring eller vinterhjul ingår enligt annonsen, och anger säljaren ett eget pris för vinterhjul gäller det. Valen sparas bara i din webbläsare.</p>
+      <button type="button" class="lanklik" data-nollval hidden>Nollställ mina val</button></details>
     <section class="summary" id="summary" aria-live="polite"></section>
     <h2 class="allarubrik">Alla Peugeot-erbjudanden</h2>
     <section class="list" id="lista"></section>
@@ -121,7 +122,7 @@
   </section>
   <footer>Jämföra Privatleasing · priser kontrollerade 21 dec 2026 · nybilspriser från Skatteverket · bilder från biltillverkarna</footer>
 
-  <script src="samtycke.js?v=9707732d"></script>
-  <script src="paket.js?v=9707732d"></script>
+  <script src="samtycke.js?v=0c742902"></script>
+  <script src="paket.js?v=0c742902"></script>
 </body>
 </html>
