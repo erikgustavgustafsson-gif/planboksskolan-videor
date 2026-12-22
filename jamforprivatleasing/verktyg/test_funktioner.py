@@ -77,7 +77,7 @@ def sokning(b):
     for t, r in (("volksvagen golf", "q=golf&marke=Volkswagen"), ("skoda elrok", "q=elroq"), ("4000", "under-4000"), ("begagnad", "begagnad-privatleasing"), ("utan insats", "utan-insats"), ("elbil 24 månader", "korttidsleasing")):
         x = pg.evaluate("t=>{const a=amne(t);return a?a.href:fragaAdress(tolkaFraga(t))}", t); koll("sökning: " + t, r in x, x)
     koll("stavning: okända ord ändras inte", pg.evaluate("['porsche','svart','kyrkhult','xc40'].every(o=>rattaOrd(o)===o)"))
-    koll("inga träffar ger närmaste sökning", pg.evaluate("(narmaste('polestar 2')||{}).href") == "privatleasing-polestar.html")
+    koll("inga träffar ger närmaste sökning", pg.evaluate("(narmaste('polestar 9')||{}).href") == "privatleasing-polestar.html")
     koll("ingen träff ger inga förslag", pg.evaluate("sokForslag('zzzz').length+sokForslag('<img src=x>').length") == 0)
     # antalet i förslaget = antalet i listan
     for t in ("suv under 4000", "elbil göteborg", "7 sits", "kia kombi", "laddhybrid 1500 mil"):

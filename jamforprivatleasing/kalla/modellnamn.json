@@ -264,10 +264,20 @@
 "Capri",
 "SUV"
 ],
+"ford-capri-ev": [
+"Ford",
+"Capri EV",
+""
+],
 "ford-explorer": [
 "Ford",
 "Explorer",
 "SUV"
+],
+"ford-explorer-ev": [
+"Ford",
+"Explorer EV",
+""
 ],
 "ford-kuga": [
 "Ford",
@@ -439,6 +449,11 @@
 "01",
 "SUV"
 ],
+"lynk-co-02": [
+"Lynk & Co",
+"02",
+"SUV"
+],
 "lynk-co-08": [
 "Lynk & Co",
 "08",
@@ -462,6 +477,11 @@
 "mazda-cx-60": [
 "Mazda",
 "CX-60",
+"SUV"
+],
+"mazda-cx-6e": [
+"Mazda",
+"CX-6e",
 "SUV"
 ],
 "mercedes-benz-a-klass": [
@@ -842,6 +862,16 @@
 "suzuki-e-vitara": [
 "Suzuki",
 "e Vitara",
+"SUV"
+],
+"suzuki-evitara": [
+"Suzuki",
+"eVitara",
+""
+],
+"suzuki-s-cross": [
+"Suzuki",
+"S-Cross",
 "SUV"
 ],
 "suzuki-swift": [

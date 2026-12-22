@@ -644,7 +644,7 @@ def topp_html():
 def heropanel_html():
     """Startsidans prislista: billigaste erbjudandet per modell, med känd körsträcka och kända avgifter, billigast först."""
     bast = {}
-    for b in sorted((b for b in BILAR if not b["milokand"] and not b.get("avgokand") and b.get("eff")), key=lambda b: b["eff"]):
+    for b in sorted((b for b in BILAR if not b["milokand"] and not b.get("avgokand") and not b.get("insatsokand") and b.get("eff")), key=lambda b: b["eff"]):
         bast.setdefault(b["mkey"], b)
     rader = list(bast.values())[:6]
     li = "".join(f'<li><a href="privatleasing-{b["mkey"]}.html"><span class="hnr">{i + 1}</span><span class="hnamn"><b>{html.escape(b["marke"])} {html.escape(b["mnamn"])}</b><small>{html.escape(SALJARE(b))}</small></span><span class="hpris">{kr(b["eff"])[:-3]}<small>kr/mån</small></span></a></li>' for i, b in enumerate(rader))
@@ -652,7 +652,7 @@ def heropanel_html():
             + f'<ol>{li}</ol><a class="tavlamer" href="billigaste-privatleasing.html">Hela listan</a></aside>')
 def avtalsexempel_html():
     """Två verkliga erbjudanden där det lägre annonspriset blir dyrare när insatsen räknas in. Tomt om datan inte har något sådant par."""
-    k = [b for b in BILAR if not b["milokand"] and not b.get("avgokand") and b["mil"] == 1000]
+    k = [b for b in BILAR if not b["milokand"] and not b.get("avgokand") and not b.get("insatsokand") and b["mil"] == 1000]
     for a in sorted((b for b in k if b["forhojd"]), key=lambda b: b["manad"]):
         q = [b for b in k if not b["forhojd"] and not b.get("insatsokand") and b["manad"] > a["manad"] and b["eff"] < a["eff"] and b["kaross"] == a["kaross"]]
         if not q: continue

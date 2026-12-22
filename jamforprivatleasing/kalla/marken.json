@@ -11,7 +11,7 @@
   ]
  },
  "Dacia": {
-  "n": 147,
+  "n": 151,
   "min": 1890,
   "mod": "Sandero",
   "driv": [
@@ -20,7 +20,7 @@
   ]
  },
  "Ford": {
-  "n": 72,
+  "n": 84,
   "min": 3495,
   "mod": "Puma Gen-E",
   "driv": [
@@ -38,7 +38,7 @@
   ]
  },
  "Hyundai": {
-  "n": 288,
+  "n": 292,
   "min": 2395,
   "mod": "i20",
   "driv": [
@@ -49,7 +49,7 @@
   ]
  },
  "Kia": {
-  "n": 304,
+  "n": 321,
   "min": 2695,
   "mod": "Picanto",
   "driv": [
@@ -98,7 +98,7 @@
   ]
  },
  "Renault": {
-  "n": 161,
+  "n": 193,
   "min": 2990,
   "mod": "Clio",
   "driv": [
@@ -117,7 +117,7 @@
   ]
  },
  "Subaru": {
-  "n": 6,
+  "n": 9,
   "min": 5995,
   "mod": "Uncharted",
   "driv": [
@@ -133,7 +133,7 @@
   ]
  },
  "Audi": {
-  "n": 156,
+  "n": 167,
   "min": 2595,
   "mod": "A3 Sportback",
   "driv": [
@@ -163,9 +163,9 @@
   ]
  },
  "Cupra": {
-  "n": 93,
-  "min": 2670,
-  "mod": "Terramar",
+  "n": 103,
+  "min": 2575,
+  "mod": "Formentor",
   "driv": [
    "El",
    "Bensin",
@@ -189,6 +189,24 @@
    "Laddhybrid"
   ]
  },
+ "Lynk & Co": {
+  "n": 7,
+  "min": 3895,
+  "mod": "02",
+  "driv": [
+   "Laddhybrid",
+   "El"
+  ]
+ },
+ "Mazda": {
+  "n": 7,
+  "min": 5695,
+  "mod": "CX-60",
+  "driv": [
+   "Laddhybrid",
+   "El"
+  ]
+ },
  "Mitsubishi": {
   "n": 12,
   "min": 2999,
@@ -210,7 +228,7 @@
   ]
  },
  "Peugeot": {
-  "n": 117,
+  "n": 119,
   "min": 2399,
   "mod": "2008",
   "driv": [
@@ -222,7 +240,7 @@
   ]
  },
  "Polestar": {
-  "n": 160,
+  "n": 166,
   "min": 5495,
   "mod": "2",
   "driv": [
@@ -230,7 +248,7 @@
   ]
  },
  "Seat": {
-  "n": 10,
+  "n": 12,
   "min": 2695,
   "mod": "Ibiza",
   "driv": [
@@ -238,7 +256,7 @@
   ]
  },
  "Skoda": {
-  "n": 88,
+  "n": 102,
   "min": 2395,
   "mod": "Kamiq",
   "driv": [
@@ -249,11 +267,13 @@
   ]
  },
  "Suzuki": {
-  "n": 1,
+  "n": 9,
   "min": 2795,
   "mod": "Swift",
   "driv": [
-   "Bensin"
+   "Hybrid",
+   "Bensin",
+   "El"
   ]
  },
  "Toyota": {
@@ -267,7 +287,7 @@
   ]
  },
  "Volkswagen": {
-  "n": 194,
+  "n": 211,
   "min": 1995,
   "mod": "Polo",
   "driv": [
@@ -277,8 +297,8 @@
   ]
  },
  "Volvo": {
-  "n": 118,
-  "min": 3695,
+  "n": 143,
+  "min": 3690,
   "mod": "EX30",
   "driv": [
    "El",
@@ -286,7 +306,7 @@
   ]
  },
  "XPENG": {
-  "n": 7,
+  "n": 8,
   "min": 4995,
   "mod": "L03",
   "driv": [

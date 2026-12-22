@@ -79,6 +79,9 @@ def modell(marke, m, rub):
     if marke == "Nissan": x = re.match(r"(ariya|juke|leaf|micra|qashqai|x-trail)", L); return {"x-trail": "X-Trail"}.get(x.group(1), x.group(1).title()) if x else M
     if marke == "DS": x = re.search(r"\b(3|4|7|9|n°?8)\b", L); return x.group(1) if x else M
     if marke == "Leapmotor": return M.split()[0].upper()
+    if marke == "Suzuki" and re.match(r"e-? ?vitara", L): return "e Vitara"
+    if marke == "Mazda": return re.sub(r"(?i)^(cx)-?(\d+)(e?)\b.*", lambda x: f"CX-{x.group(2)}{x.group(3).lower()}", M)
+    if marke == "Ford": M = re.sub(r"\s+EV\b.*", "", M)
     if marke in ("Mitsubishi", "Suzuki", "Honda", "Subaru", "Ford"): return re.sub(r"\s+(hybrid|plug-in|phev|invite|intense|instyle|adventure|touring)\b.*", "", M, flags=re.I)
     return M
 
