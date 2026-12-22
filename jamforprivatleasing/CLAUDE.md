@@ -32,7 +32,7 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 1. **Kontrollera varje övrigt erbjudande** i `BILAR` (kalla/app.js) via dess `url`. Använd WebFetch, WebSearch eller Higgsfield-sandlådan (`mcp__Higgsfield__sandbox_exec`, Playwright via `NODE_PATH=$(npm root -g)`). Starta en ny webbläsare per URL.
    - Stämmer månadspris, 36 mån, mil/år, förhöjd första hyra, uppläggnings- och aviavgift?
    - Har kampanjen gått ut? Leta upp det nya priset; finns det inget, ta bort bilen.
-   - Når du inte en sida: leta i andra källor (återförsäljare, Hedin, Leasabil, Bilmånsson, Wayke, bilweb.se, märkets pressrum). Gissa aldrig.
+   - Når du inte en sida: leta i andra källor (återförsäljare, Hedin, märkets pressrum). Gissa aldrig.
    - **Lokala erbjudanden:** är `kalla` en ny handlare/ort, lägg till orten i `ORT` och en regel i `ORTREGLER` i app.js (annars visas "fråga var bilen hämtas").
 2. **Nypris** ska alltid finnas. Källor: märkets prislista/konfigurator → pressmeddelande → Skatteverkets nybilspriser → motortidningar.
 3. **Nya modeller:** VW, Kia, Volvo, Škoda, Mercedes-Benz och Tesla ska ha alla modeller som erbjuds med privatleasing.
@@ -44,12 +44,12 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 
 ## Begagnad privatleasing (från 5 dec 2026, på Eriks begäran)
 - Egen sida `begagnad-privatleasing.html` (i menyn som "Begagnat"). Begagnade bilar blandas **aldrig** in i listorna, modellsidorna, prishistoriken eller rangordningen för nya bilar.
-- Data: `kalla/begagnad.json`, skapas varje natt av `verktyg/gen_bilweb2.py` av Bilweb-annonser som är äldre årsmodell eller har gått mer än 100 mil. Ändra aldrig filen för hand; build.py bygger sidan av den.
+- Data: `kalla/begagnad.json`, skapas varje natt av `verktyg/gen_direkt.py` av handlarnas egna annonser som är äldre årsmodell eller har gått mer än 100 mil. Ändra aldrig filen för hand; build.py bygger sidan av den.
 - Regler (i gen-skriptet): avtalstid 12, 24 eller 36 mån och den måste stå uttryckligen i annonsen (annars hoppas annonsen över), verifierat leasingpris, inget billån eller företagsleasing, annons högst 180 dagar, samma säljare + variant + pris + avtalstid = ett erbjudande. Årsmodell, mätarställning och körsträcka visas som de står i annonsen – gissas aldrig. Faktisk kostnad = hyra + insats/avtalstid.
-- Rapportera antalet begagnade erbjudanden i den dagliga rapporten. Blir det 0 trots att Bilweb gav över 1 000 rader för nya bilar: behåll gårdagens begagnad.json och skriv det i rapporten.
+- Rapportera antalet begagnade erbjudanden i den dagliga rapporten. Blir det 0 trots att källorna gav över 1 000 rader för nya bilar: behåll gårdagens begagnad.json och skriv det i rapporten.
 
 ## Villkor ur annonserna, korttidsleasing och nya sidor (16 dec 2026, Eriks beslut)
-- `gen_bilweb2.py` läser nu ur annonstexten: kampanjens slutdatum, vinterhjul (ingår/tillkommer + kr/mån) och fast/rörlig avgift. De ligger som 16:e argument i `BW(...)` (`{"t": "ÅÅÅÅ-MM-DD", "v": "i"/"t", "vp": kr/mån, "a": "f"/"r", "r": räckvidd km}` eller `null`). Räckvidden används bara för elbilar (filtret "Räckvidd, elbil" och etiketten på erbjudandet). Bara det som står uttryckligen – gissa aldrig.
+- (Historik, Bilweb används inte längre.) `gen_bilweb2.py` läste ur annonstexten: kampanjens slutdatum, vinterhjul (ingår/tillkommer + kr/mån) och fast/rörlig avgift. De ligger som 16:e argument i `BW(...)` (`{"t": "ÅÅÅÅ-MM-DD", "v": "i"/"t", "vp": kr/mån, "a": "f"/"r", "r": räckvidd km}` eller `null`). Räckvidden används bara för elbilar (filtret "Räckvidd, elbil" och etiketten på erbjudandet). Bara det som står uttryckligen – gissa aldrig.
 - Bilwebs pris för fler mil och övermil (15:e argumentet) används nu på modellsidorna och i Jämför bilar (raden "Kostnad med 1 500 mil/år").
 - **Korttidsleasing:** nya bilar på 12 eller 24 månader skrivs till `kalla/korttid.json` och visas bara på `korttidsleasing.html`. De blandas aldrig in i 36-månadersjämförelsen, rangordningen eller prishistoriken.
 - Nya sidor som byggs automatiskt: `privatleasing-familjebil.html`, `prisandringar.html` (+ `privatleasingpriser.csv`), `privatleasing-slutar-snart.html`, `korttidsleasing.html`. Publicera dem tillsammans med övriga ändrade filer.

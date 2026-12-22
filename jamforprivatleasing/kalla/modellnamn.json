@@ -264,20 +264,10 @@
 "Capri",
 "SUV"
 ],
-"ford-capri-ev": [
-"Ford",
-"Capri EV",
-""
-],
 "ford-explorer": [
 "Ford",
 "Explorer",
 "SUV"
-],
-"ford-explorer-ev": [
-"Ford",
-"Explorer EV",
-""
 ],
 "ford-kuga": [
 "Ford",
@@ -864,11 +854,6 @@
 "e Vitara",
 "SUV"
 ],
-"suzuki-evitara": [
-"Suzuki",
-"eVitara",
-""
-],
 "suzuki-s-cross": [
 "Suzuki",
 "S-Cross",
@@ -1033,11 +1018,6 @@
 "Volkswagen",
 "Tiguan",
 "SUV"
-],
-"volvo-c40": [
-"Volvo",
-"C40",
-""
 ],
 "volvo-ec40": [
 "Volvo",
