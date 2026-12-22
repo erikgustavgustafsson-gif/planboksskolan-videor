@@ -4086,7 +4086,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         radieSel && radie && MINPLATS && `inom ${radie / 10} mil från ${esc(MINPLATS.text)}`].filter(Boolean);
       const utanPris = valdMil > 1000 ? modellRader.filter(r => r.m == null).length : 0;
       const medVal = b => [forsKost(b) && "din försäkring", hjulKost(b) && "vinterhjul"].filter(Boolean).join(" och ");
-      if (summary) summary.innerHTML = `<p class="antalrad">${modellRader.length ? `<b>${modellRader.length}</b> ${modellRader.length === 1 ? "modell" : "modeller"} · ${sortTxt}` : "<b>0</b> modeller"}${aktiva.length ? ` · filter: ${aktiva.join(", ")} <button type="button" class="lanklik" data-rensafilter>Rensa filter</button>` : ""}${rv && modellRader.length ? `<br>Bara elbilar där annonsen anger räckvidd (WLTP) är med.` : ""}${utanPris ? `<br>${modellRader.length - utanPris} av modellerna har pris för ${milTal(valdMil)}. Övriga visas sist – där anger ingen säljare det priset.` : ""}</p>`;
+      if (summary) summary.innerHTML = `<p class="antalrad">${modellRader.length ? `<b>${modellRader.length}</b> ${modellRader.length === 1 ? "modell" : "modeller"} · ${sortTxt}` : "<b>0</b> modeller"}${aktiva.length ? ` · filter: ${aktiva.join(", ")} <button type="button" class="lanklik" data-rensafilter>Rensa filter</button>` : ""}${modellRader.length ? ` <button type="button" class="lanklik" data-dela="lista">Dela listan</button>` : ""}${rv && modellRader.length ? `<br>Bara elbilar där annonsen anger räckvidd (WLTP) är med.` : ""}${utanPris ? `<br>${modellRader.length - utanPris} av modellerna har pris för ${milTal(valdMil)}. Övriga visas sist – där anger ingen säljare det priset.` : ""}</p>`;
 
       // 5) Bygg ett kort per bil
       if (visaMer) {
@@ -4731,6 +4731,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
             <div class="jmfknappar">
               ${saljarKontakt(r) ? `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till annonsen ↗</a><button type="button" class="kontaktknapp" data-kontakt="${kontaktId(r)}">Kontakta säljaren</button>` : `<a class="cta" href="${ut(r.url)}" target="_blank" rel="${rel(r.url)}">Till erbjudandet ↗</a>`}${arAff(r.url) ? `<small class="annons">Annonslänk</small>` : ""}
             </div>
+            ${(n => n ? `<details class="jmffragor" data-fragor="${kontaktId(r)}"><summary>${n === 1 ? "1 fråga" : n + " frågor"} att ställa till säljaren</summary><div></div></details>` : "")(saljarFragor(r).length)}
             <details class="jmfmerinfo"><summary>Hela kostnaden och villkoren</summary>
               <table>
                 <tr><td>Månadshyra${jmfMil && !r.milokand && r.m != null && r.ingar === jmfMil && jmfMil > r.mil ? ` (${milTxt(jmfMil)})` : ""}</td><td>${r.m == null ? "–" : kr(r.m - r.adm - (r.forsakring || 0)) + " × 36"}</td></tr>
@@ -4763,7 +4764,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         <p class="jmffot">${rader.some(r => r.milokand) ? "Står körsträckan inte i handlarens annons visar vi den inte och räknar inget pris per mil – fråga handlaren. Sådana erbjudanden kan inte bli märkta Billigast. " : ""}Priserna gäller 36 månader. Avi- och uppläggningsavgifter är inräknade i totalkostnad och kr/mil. Kontrollerat ${KONTROLL}.</p>
         ${histHtml(mk)}
         ${rader.length && rader.every(r => r.drivmedel === "El") ? `<div data-annons="laddbox"></div>` : ""}
-        <div class="jmfverktyg"><button type="button" class="sparaknapp ${arSparad(mk) ? "vald" : ""}" data-spara="${mk}" aria-pressed="${arSparad(mk)}">${arSparad(mk) ? "♥ Sparad på Mina sidor" : "♡ Spara bilen"}</button><button type="button" class="jmfval ${JMF.har(mk) ? "vald" : ""}" data-jmf="${mk}" aria-pressed="${JMF.har(mk)}">${JMF.har(mk) ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen"}</button><a href="rakna.html${bast ? `?leasing=${bast.m}&start=${bast.start + bast.forhojd}&ingar=${bast.ingar}&bil=${encodeURIComponent(helnamn(b0.marke, b0.mnamn))}` : ""}">Räkna på hela kostnaden →</a></div>`;
+        <div class="jmfverktyg"><button type="button" class="delaknapp" data-dela="modell">Dela sidan</button><button type="button" class="sparaknapp ${arSparad(mk) ? "vald" : ""}" data-spara="${mk}" aria-pressed="${arSparad(mk)}">${arSparad(mk) ? "♥ Sparad på Mina sidor" : "♡ Spara bilen"}</button><button type="button" class="jmfval ${JMF.har(mk) ? "vald" : ""}" data-jmf="${mk}" aria-pressed="${JMF.har(mk)}">${JMF.har(mk) ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen"}</button><a href="rakna.html${bast ? `?leasing=${bast.m}&start=${bast.start + bast.forhojd}&ingar=${bast.ingar}&bil=${encodeURIComponent(helnamn(b0.marke, b0.mnamn))}` : ""}">Räkna på hela kostnaden →</a></div>`;
       if (typeof visaAnnonser === "function") visaAnnonser();   // annonsrutor – syns bara om affiliate.js har en länk
       document.getElementById("jmfsort").value = s;
       { const f = document.getElementById("mvfran"); if (f) f.textContent = lagst != null && (jmfMil || VAL.fors || VAL.hjul) ? `Från ${kr(Math.round(lagst))}/mån med dina val` : ""; }
@@ -4949,7 +4950,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
         </div>
         ${l.length < 4 ? `<div class="svvalj">${val}</div>${snabb}` : `<p class="svmax">Du kan jämföra fyra bilar åt gången. Ta bort en för att lägga till en annan.</p>`}
         <p class="jmffot">Vi jämför det billigaste erbjudandet med känd körsträcka på varje modell. Kostnad per månad = allt du betalar till säljaren på 36 månader (hyra, insats och avgifter) delat på 36. Grön ruta = bäst på raden. Kontrollerat ${KONTROLL}.</p>
-        <p class="svdela"><button type="button" class="lanklik" id="svlank">Kopiera länk till jämförelsen</button></p>`;
+        <p class="svdela"><button type="button" class="delaknapp" data-dela="jamforelse">Dela jämförelsen</button></p>`;
     }
     if (sidavid) {
       ritaSidavid();
@@ -4957,7 +4958,6 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       sidavid.addEventListener("click", e => {
         const b = e.target.closest("button[data-bort]"); if (b) { JMF.vaxla(b.dataset.bort); history.replaceState(null, "", location.pathname); ritaSidavid(); return; }
         const n = e.target.closest("button[data-lagg]"); if (n) { if (!JMF.lista().includes(n.dataset.lagg)) JMF.vaxla(n.dataset.lagg); history.replaceState(null, "", location.pathname); ritaSidavid(); return; }
-        if (e.target.id === "svlank") { const u = location.origin + location.pathname + "?m=" + JMF.lista().join(","); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => e.target.textContent = "✓ Länken är kopierad", () => { history.replaceState(null, "", "?m=" + JMF.lista().join(",")); e.target.textContent = "Länken står nu i adressfältet"; }); }
       });
     }
 
@@ -5214,8 +5214,57 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     function kontaktText(r, namn, tel) {
       const pris = r.manad ? `${kr(r.manad)}/mån` : "";
       return `Hej!\n\nJag är intresserad av er ${r.marke} ${r.modell}${pris ? " för " + pris : ""} (36 mån, ${r.milokand ? "körsträcka enligt er annons" : r.mil.toLocaleString("sv-SE") + " mil/år"}).\n` +
-        `Annons: ${r.url}\n\nFinns bilen kvar, och kan ni skicka ett avtalsförslag med allt som ingår?\n\nMvh\n${namn || ""}${tel ? "\n" + tel : ""}`.trimEnd();
+        `Annons: ${r.url}\n\nFinns bilen kvar, och kan ni skicka ett avtalsförslag med allt som ingår?${fragLista(r) ? "\n\nJag undrar också:\n" + fragLista(r) : ""}\n\nMvh\n${namn || ""}${tel ? "\n" + tel : ""}`.trimEnd();
     }
+    // Frågor om det som inte står i annonsen – skapas ur samma uppgifter som visas på kortet
+    function saljarFragor(r) {
+      const f = [], vill = VAL.mil > 1000 ? VAL.mil : 0, hj = hjulLage(r);
+      if (r.milokand) f.push(vill ? `Hur många mil per år ingår, och vad blir månadskostnaden med ${milTal(vill)}?` : "Hur många mil per år ingår i priset?");
+      else if (vill && (manadFor(r, vill) == null || (r.milharledd && vill > r.mil))) f.push(`Vad blir månadskostnaden med ${milTal(vill)}?`);
+      if (r.avgokand) f.push("Tillkommer uppläggningsavgift eller aviavgift, och hur stora är de?");
+      if (r.service == null) f.push("Ingår service i månadskostnaden?");
+      if (!hj) f.push("Ingår vinterhjul? Om inte, vad kostar de per månad?"); else if (hj === "t" && !r.vinterpris) f.push("Vad kostar vinterhjul per månad?");
+      if (!r.avgtyp) f.push("Är månadsavgiften fast under hela avtalet, eller kan den höjas?");
+      if (!r.overmil && !/övermil/i.test(r.not || "")) f.push("Vad kostar varje mil om jag kör mer än avtalet?");
+      return f;
+    }
+    const fragLista = r => saljarFragor(r).map((x, i) => `${i + 1}. ${x}`).join("\n");
+    function fragText(r) {
+      return `Hej!\n\nJag är intresserad av er ${helnamn(r.marke, r.modell)}${r.manad ? " för " + kr(r.manad) + "/mån" : ""} (privatleasing 36 mån).\nAnnons: ${r.url}\n\nInnan jag bestämmer mig undrar jag:\n${fragLista(r)}\n\nMvh`;
+    }
+    const smsLank = (tel, text) => `sms:${tel}${/iPhone|iPad/.test(navigator.userAgent) ? "&" : "?"}body=${encodeURIComponent(text)}`;
+    const mejlLank = (epost, r, text) => `mailto:${epost || ""}?subject=${encodeURIComponent("Privatleasing " + helnamn(r.marke, r.modell))}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;
+    async function kopieraText(t) {
+      try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+      const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;top:0;opacity:0"; document.body.appendChild(a); a.select();   // äldre webbläsare
+      let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); return ok;
+    }
+    document.addEventListener("toggle", e => {   // rutan fylls först när den öppnas
+      const d = e.target; if (!d.matches || !d.matches("details.jmffragor") || !d.open) return;
+      const r = KONTAKTRADER[d.dataset.fragor], k = saljarKontakt(r) || {}, ruta = d.querySelector("div"), text = fragText(r);
+      ruta.innerHTML = `<p>Det här står inte i annonsen. Skicka frågorna från din egen mejl eller telefon – vi skickar inget.</p><ol>${saljarFragor(r).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+        <div class="fragknappar"><button type="button" data-fragkopiera>Kopiera frågorna</button><a data-fragsatt="mejl" href="${esc(mejlLank(k.epost, r, text))}">Öppna i mejl</a>${arMobil(k.tel) ? `<a data-fragsatt="sms" href="${esc(smsLank(k.tel, text))}">Öppna i sms</a>` : ""}</div><p class="fragsvar" role="status"></p>`;
+      ruta.querySelector("[data-fragkopiera]").onclick = async () => { ruta.querySelector(".fragsvar").textContent = await kopieraText(text) ? "Kopierat. Klistra in i ett mejl eller sms till säljaren." : "Det gick inte att kopiera. Markera frågorna och kopiera själv."; };
+      ruta.querySelectorAll("[data-fragsatt]").forEach(a => a.addEventListener("click", () => stat("kontakt-" + a.dataset.fragsatt, r)));
+    }, true);
+
+    // ---------- Dela en modell, en jämförelse eller en lista ----------
+    // Telefonens delningsruta om den finns, annars kopieras länken. Plats och belopp följer aldrig med i länken.
+    async function dela(knapp, titel, adress) {
+      const u = new URL(adress, location.href).href;
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ title: titel, url: u }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+      const ok = await kopieraText(u), forr = knapp.dataset.forr || (knapp.dataset.forr = knapp.textContent);
+      if (!ok) { window.prompt("Kopiera länken:", u); return; }
+      knapp.textContent = "Länken är kopierad"; setTimeout(() => { knapp.textContent = forr; }, 3000);
+    }
+    document.addEventListener("click", e => {
+      const b = e.target.closest("button[data-dela]"); if (!b) return;
+      const milDel = VAL.mil > 1000 ? VAL.mil : 0;
+      if (b.dataset.dela === "modell") { const m = MODELLER[document.body.dataset.modell][0]; dela(b, helnamn(m.marke, m.mnamn) + " – jämför privatleasing", location.pathname); }
+      else if (b.dataset.dela === "jamforelse") dela(b, "Jämförelse av privatleasing", location.pathname + "?m=" + JMF.lista().join(","));
+      else { const p = new URLSearchParams(location.search); ["visa", "mil"].forEach(n => p.delete(n)); const m = mil ? Number(mil.value) : milDel; if (m > 1000) p.set("mil", m); const q = p.toString().replace(/%2C/g, ","); dela(b, document.title, location.pathname + (q ? "?" + q : "")); }
+    });
+
     function kontaktRuta() {
       let d = document.getElementById("kontaktruta");
       if (!d) {

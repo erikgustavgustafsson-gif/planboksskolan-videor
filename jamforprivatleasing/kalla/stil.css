@@ -2093,3 +2093,10 @@ html[data-tema] .sokforslag a { display: flex; justify-content: space-between; a
 html[data-tema] .sokforslag a:hover, html[data-tema] .sokforslag [aria-selected="true"] a { background: var(--t-yta); }
 .sokforslag [aria-selected="true"] a { outline: 2px solid var(--t-text); outline-offset: -2px; }
 .baralas { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-tema] header.hero.foto { overflow: visible; }   /* förslagslistan får sticka ut under sidhuvudet */
+.jmffragor { border-top: 1px solid var(--t-linje); margin-top: 10px; }
+.jmffragor > summary { min-height: 44px; box-sizing: border-box; padding: 11px 0; font-size: 14.5px; font-weight: 600; cursor: pointer; color: var(--t-text); }
+.jmffragor p, .jmffragor li { font-size: 14.5px; line-height: 1.5; color: var(--t-text); margin: 0 0 8px; }
+.jmffragor ol { margin: 0 0 12px; padding-left: 20px; }
+.fragknappar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+html[data-tema] .fragknappar > *, html[data-tema] .delaknapp { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 8px 14px; border: 1px solid var(--t-faltlinje); border-radius: 9px; background: var(--t-kort); color: var(--t-text); font: inherit; font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer; }

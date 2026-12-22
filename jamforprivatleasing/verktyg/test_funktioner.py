@@ -87,8 +87,32 @@ def sokning(b):
     ga(pg, "./"); f.fill("ioniq"); pg.locator("#sokforslag a").first.click(); pg.wait_for_load_state(); koll("klick öppnar modellen", "ioniq" in pg.url, pg.url)
     ga(pg, "alla-bilar.html?q=suv under 4000"); koll("listans sökfält föreslår rätt filter", "SUV" in pg.locator(".ingatraff a").first.inner_text() if pg.locator(".ingatraff a").count() else False)
     d = ny(b, 1280, "mork"); ga(d, "./"); d.locator("#startsok input").fill("volvo"); d.keyboard.press("ArrowDown"); foto(d, "funktioner-2-sokforslag-dator-mork")
+    koll("hela förslagslistan syns", d.evaluate("(()=>{const r=document.querySelector('#sokforslag').lastElementChild.getBoundingClientRect(),e=document.elementFromPoint(r.left+30,r.top+20);return !!(e&&e.closest('#sokforslag'))})()"))
 
-TESTER = [mina_val, sokning]
+def fragor(b):
+    pg = ny(b, permissions=["clipboard-read", "clipboard-write"]); ga(pg, "alla-bilar.html")
+    ut = pg.evaluate("""()=>{const f=[];BILAR.forEach(r=>{const t=saljarFragor(r).join(' ');
+      if(!!r.milokand!==/Hur många mil per år ingår/.test(t))f.push('mil '+r.url); if(!!r.avgokand!==/uppläggningsavgift/.test(t))f.push('avgift '+r.url);
+      if((r.service==null)!==/Ingår service/.test(t))f.push('service '+r.url); if((r.vinterhjul==='i'||r.vinterpris)&&/vinterhjul/i.test(t))f.push('hjul '+r.url); if(r.overmil&&/kör mer/.test(t))f.push('övermil '+r.url);
+      if(/undefined|null|NaN/.test(fragText(r)+kontaktText(r,'','')))f.push('text '+r.url)});return f}""")
+    koll("bara frågor om det som saknas i annonsen", not ut, ut[:3])
+    k = pg.evaluate("Object.keys(MODELLER).find(k=>MODELLER[k].length>3&&MODELLER[k].every(b=>b.milokand||b.avgokand)&&MODELLER[k].some(b=>arMobil((saljarKontakt(b)||{}).tel)))") or "kia-ev3"
+    ga(pg, f"privatleasing-{k}.html"); ruta = pg.locator(".jmffragor").first; n = tal(ruta.locator("summary").inner_text()); ruta.locator("summary").click(); pg.wait_for_timeout(100)
+    koll("antalet frågor stämmer", ruta.locator("li").count() == n and n > 0); ruta.locator("[data-fragkopiera]").click(); pg.wait_for_timeout(150)
+    t = pg.evaluate("navigator.clipboard.readText()"); koll("frågorna kopieras", "undrar jag:" in t and f"{n}. " in t and "Annons: https://" in t, t); koll("besked om kopieringen", "Kopierat" in ruta.locator(".fragsvar").inner_text())
+    koll("mejllänk", (ruta.locator("[data-fragsatt=mejl]").get_attribute("href") or "").startswith("mailto:")); bred(pg, "frågor"); foto(pg, "funktioner-3-fragor-mobil", ".jmfkort")
+    d = ny(b, 1280, "mork"); ga(d, f"privatleasing-{k}.html"); d.locator(".jmffragor summary").first.click(); d.wait_for_timeout(100); foto(d, "funktioner-3-fragor-dator-mork", ".jmfkort")
+
+def delning(b):
+    pg = ny(b, 1280, permissions=["clipboard-read", "clipboard-write"]); las = lambda: pg.evaluate("navigator.clipboard.readText()")
+    ga(pg, "alla-bilar.html?driv=El&visa=24"); pg.evaluate("localStorage.setItem('jp_val','{\"mil\":1500,\"fors\":600}')"); ga(pg, "alla-bilar.html?driv=El&visa=24")
+    pg.locator("[data-dela=lista]").click(); pg.wait_for_timeout(150); koll("listans länk har filter och mil men inga belopp", las() == B + "alla-bilar.html?driv=El&mil=1500", las()); foto(pg, "funktioner-4-dela-lista-dator")
+    ga(pg, "privatleasing-kia-ev3.html?utm_source=x"); pg.locator("[data-dela=modell]").click(); pg.wait_for_timeout(150); koll("modellens länk är ren", las() == B + "privatleasing-kia-ev3.html", las())
+    ga(pg, "jamfor-bilar.html?m=kia-ev3,volvo-ex30"); pg.locator("[data-dela=jamforelse]").click(); pg.wait_for_timeout(150); koll("jämförelsens länk", las().endswith("?m=kia-ev3,volvo-ex30"), las())
+    m = ny(b, 390, "mork", has_touch=True, is_mobile=True); m.add_init_script("navigator.share=d=>{window.delat=d;return Promise.resolve()}"); ga(m, "privatleasing-kia-ev3.html")
+    m.locator("[data-dela=modell]").click(); koll("telefonens delningsruta används", m.evaluate("window.delat&&window.delat.url") == B + "privatleasing-kia-ev3.html"); bred(m, "modellsida mobil"); foto(m, "funktioner-4-dela-modell-mobil-mork")
+
+TESTER = [mina_val, sokning, fragor, delning]
 if __name__ == "__main__":
     if BILD: BILD.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:

@@ -153,3 +153,11 @@ Sidan hette tidigare Leasingkollen. **Använd aldrig namnet Leasingkollen eller 
 - Platserna är `<div data-annons="kategori">` (ruta) och `<span data-annons-lank="kategori">` (textlänk) i build.py och app.js. Rutan är alltid märkt "Annons", har `rel="sponsored"` och är aldrig gul. Annonser ändrar aldrig ordning eller priser.
 - Klick räknas som `annons` i stat.php (visas i oversikt.php), aldrig som klick till en säljare.
 - Ingen kategori för lån eller kredit utan att Erik har tagit reda på vad Finansinspektionen kräver (ny konsumentkreditlag 20 nov 2026).
+
+## Mina val, smart sökning, frågor och dela (22 dec 2026)
+- **Räkna med dina val** (`MINAVAL` i build.py, `VAL` i app.js): körsträcka, försäkring och vinterhjul anges en gång, sparas bara i webbläsaren (`jp_val`) och gäller i listor, på modellsidor och i Jämför bilar. Fler mil räknas bara med säljarens eget pris; saknas det visas "fråga handlaren" och bilen får aldrig placering eller Billigast. Försäkring och vinterhjul är besökarens egna belopp: 0 kr där det ingår enligt annonsen, säljarens pris för vinterhjul går före. Fälten `mil` och `forsakring` ligger här, inte längre under "Fler filter".
+- `?mil=` i adressen gäller fortfarande (delade länkar) men ändrar inte det sparade valet.
+- **Smart sökning:** `tolkaFraga()` gör "suv under 4000", "elbil göteborg", "7 sits" till filter, `sokForslag()` ger listan på startsidan. Antalet i förslaget räknas med samma regler som `rita()` – ändras reglerna där, ändra också `fragaTraffar()`. Nya ord läggs i `tolkaFraga()`/`FYLLORD`. "7 sits" kräver att annonsen anger sju säten.
+- **Frågor att ställa:** `saljarFragor()` frågar bara om det som saknas i annonsen. Samma frågor läggs i det färdiga meddelandet i kontaktrutan. Frågerutan skickar inget själv.
+- **Dela:** `data-dela="modell|jamforelse|lista"`. Länken innehåller filter och körsträcka, aldrig plats eller belopp.
+- Tester: `python3 verktyg/test_funktioner.py` efter bygget (alla ska vara godkända).
