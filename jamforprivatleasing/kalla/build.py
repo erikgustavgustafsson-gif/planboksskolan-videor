@@ -779,7 +779,7 @@ for fil, h1, ord_, forval, villkor_f, intro in KATEGORIER:
         sidhuvud(html.escape(h1), intro, brod(("alla-bilar.html", "Alla bilar"), (None, html.escape(h1))))
         + f'\n  <div class="wrap" style="padding:0 16px"><p class="direktsvar">{svar}</p>{KATLANKAR}</div>'
         + lista_html(f"{html.escape(h1)} – billigast först", ejbil=False)
-        + f'\n  <div class="wrap" style="padding:0 16px">{extra}{faqhtml}{CHECKLISTA}</div>',
+        + f'\n  <div class="wrap" style="padding:0 16px">{extra}{'<div data-annons="laddbox"></div>' if fil == "privatleasing-elbil.html" else ""}{faqhtml}{CHECKLISTA}</div>',
         aktiv="alla-bilar.html", sida_typ="kategori", forval=forval,
         ld=[brod_ld(("alla-bilar.html", "Alla bilar"), (fil, h1))] + ([faqld] if faqld else []) + [ai_itemlist_ld(fil, h1, urval)])
 
@@ -920,6 +920,7 @@ sidor["rakna.html"] = sida(
       </div>
       <div class="rsvar" id="rSvar"></div>
     </section>
+    <div data-annons="forsakring"></div>
     <section class="raknare" id="kopa">
       <h2>2. Leasa eller köpa?</h2>
       <p><span class="raknabil"></span>Vi jämför tre års leasing med att köpa samma bil på lån och sälja den efter tre år.</p>
@@ -934,6 +935,7 @@ sidor["rakna.html"] = sida(
       </div>
       <div class="rsvar" id="kSvar"></div>
     </section>
+    <div data-annons="dack"></div>
     {CHECKLISTA}
   </main>""",
     aktiv="rakna.html", sida_typ="rakna", ld=[brod_ld(("rakna.html", "Räkna"))])
@@ -961,7 +963,7 @@ sidor["bilforsakring-privatleasing.html"] = sida(
       <li><b>Du behöver inte ta handlarens märkesförsäkring.</b> Jämför med andra bolag, men se till att avtalets krav uppfylls.</li>
       <li><b>Räkna med försäkringen</b> när du jämför. På varje modellsida kan du lägga till din försäkringskostnad, så räknas priserna om.</li>
     </ul>
-    <div data-forsakring=""></div>
+    <div data-annons="forsakring"></div>
     <h2>Frågor och svar</h2>
 """ + "".join(f"    <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>\n" for q, a in FORS_FR) + """
     <p style="color:var(--t-dampad);font-size:14px">Källor: Konsumenternas Försäkringsbyrå (konsumenternas.se) om bilförsäkringar och försäkring vid leasing. Det är alltid ditt leasingavtal och försäkringsvillkoren som gäller.</p>
@@ -993,9 +995,8 @@ sidor["sa-jamfor-vi.html"] = sida(
     </ul>
     <h2>När vi inte vet</h2>
     <p>Står körsträckan inte i handlarens annons gissar vi inte. Då står det "Körsträcka: fråga handlaren", vi räknar inget pris per mil och erbjudandet kan inte bli märkt Billigast. Saknas uppgift om service står det "fråga säljaren".</p>
-    <h2>Betyget</h2>
     <h2>Hur vi tjänar pengar</h2>
-    <p>Jämföra Privatleasing är oberoende. Vissa länkar till säljare kan vara annonslänkar – då står det "Annonslänk" vid knappen, och vi kan få ersättning om du går vidare. <b>Ingen kan betala för att hamna högre upp.</b> Ordningen bestäms bara av priset.</p>
+    <p>Jämföra Privatleasing är oberoende. Tjänsten är gratis för dig. Vissa länkar till säljare kan vara annonslänkar, och då står det "Annonslänk" vid knappen. Det kan också finnas rutor märkta "Annons" för sådant som hör till bilen, till exempel försäkring, laddbox eller vinterhjul. Går du vidare via en sådan länk kan vi få ersättning. Det kostar dig inget extra. <b>Ingen kan betala för att hamna högre upp.</b> Ordningen bestäms bara av priset.</p>
     <h2>Hittar du ett fel?</h2>
     <p>Kampanjer ändras ofta. Stämmer inte ett pris med säljarens sida vill vi veta det: <a href="mailto:kontakt@jamforprivatleasing.se">kontakt@jamforprivatleasing.se</a>. Det är alltid säljarens avtal som gäller.</p>
   </main>""",
@@ -1473,7 +1474,7 @@ if _el:
         '<p>Ändring 30 dagar = skillnad i modellens lägsta faktiska kostnad mot för en månad sedan. "Ny" betyder att modellen inte fanns hos oss då.</p></section>'
         '<section class="info alla"><h2>Så räknade vi</h2><p>Faktisk kostnad = allt du betalar till säljaren på 36 månader – hyra, insats eller förhöjd första hyra, uppläggningsavgift och aviavgift – delat på 36. Vi tar bara med nya bilar, 36 månaders avtal och erbjudanden där körsträckan står i annonsen. Försäkring, vinterhjul och fordonsskatt ingår oftast inte. <a href="sa-jamfor-vi.html">Hela metoden →</a></p>'
         '<p><b>Fri att citera</b> med länk till Jämföra Privatleasing. Alla modeller finns också som <a href="privatleasingpriser.csv" download>CSV-fil</a>.</p></section>'
-        '<p><a href="privatleasing-elbil.html">Se alla elbilar, billigast först →</a></p>',
+        '<p><a href="privatleasing-elbil.html">Se alla elbilar, billigast först →</a></p><div data-annons="laddbox"></div><div data-annons="elavtal"></div>',
         [("Vilken elbil är billigast att privatleasa just nu?", f"I {MANAD} är det {_eb['marke']} {_eb['mnamn']}, från {kr(_ev)}/mån med insats och angivna avgifter inräknade, hos {SALJARE(_eb)}."),
          ("Varför skiljer sig era priser från annonsernas?", "Vi räknar in insats och avgifter, utslagna på 36 månader. Annonsens månadspris visar bara hyran."),
          ("Ingår försäkring och vinterhjul?", "Oftast inte. När något ingår står det på erbjudandet."),
