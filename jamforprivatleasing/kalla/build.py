@@ -1344,7 +1344,7 @@ for key, lst in sorted(MOD.items()):
             _mt = f"{_mil:,}".replace(",", " ")
             fr.insert(1 if _mil == 1500 else len(fr) - 2, (f"Vad kostar {hnamn} med {_mt} mil per år?",
                 f"Från {kr(_p[0][0])} per månad hos {SALJARE(_p[0][1])}, i faktisk kostnad på 36 månader. Det bygger på säljarens eget pris för minst {_mt} mil per år."))
-    _h = [x for x in _FHIST.get(key, []) if (ai_kdatum() - datetime.date.fromisoformat(x[0])).days >= 21]
+    _h = [x for x in _FHIST.get(key, []) if x[0] >= "2026-12-22" and (ai_kdatum() - datetime.date.fromisoformat(x[0])).days >= 21]
     if _h:
         _f = _h[-1]; _dat = datetime.date.fromisoformat(_f[0]); _skill = st["min"] - _f[1]
         fr.append((f"Har priset på {hnamn} ändrats?",
@@ -1398,6 +1398,9 @@ for key, lst in sorted(MOD.items()):
         ld=[brod_ld(("marken.html", "Märken"), (mfil, f"Privatleasing {marke}"), (fil, f"{marke} {namn}")), faqld, ai_produkt_ld(fil, lst, st)], bild=bb["foto"] or "")
 
 # ---------- Prishistorik: lägsta faktiska månadskostnad per modell och kontrolldag ----------
+# Källbyte: från den här dagen kommer handlarnas priser direkt från dem själva. Priser före och efter går inte att jämföra,
+# så prisändringar räknas bara inom samma källa och indexet fortsätter från gårdagens nivå.
+KALLBYTE = "2026-12-22"
 # kalla/prishistorik.json fylls på vid varje bygge med dagens värde (datum = KONTROLL i app.js). Ändra aldrig filen för hand.
 _km = {"jan": 1, "feb": 2, "mar": 3, "mars": 3, "apr": 4, "maj": 5, "jun": 6, "juni": 6, "jul": 7, "juli": 7, "aug": 8, "sep": 9, "sept": 9, "okt": 10, "nov": 11, "dec": 12}
 _d, _m, _y = KONTROLL.split()
@@ -1414,14 +1417,14 @@ for key in [k for k in HIST if k not in MOD]:
     if not HIST[key]: del HIST[key]
 HISTFIL.write_text(json.dumps(HIST, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (UT / "prishistorik.js").write_text("// Genereras av kalla/build.py – lägsta faktiska månadskostnad per modell och dag\nconst PRISHIST = "
-    + json.dumps({k: [[d, v] for d, v, *_ in h] for k, h in HIST.items() if k in MOD}, separators=(",", ":")) + ";\n", encoding="utf-8")
+    + json.dumps({k: [[d, v] for d, v, *_ in h if d >= KALLBYTE] for k, h in HIST.items() if k in MOD}, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 # ---------- Prisändringar och prisspridning (dec 2026) ----------
 # Ur prishistoriken: lägsta faktiska månadskostnad per modell nu jämfört med för en vecka och en månad sedan,
 # och spridningen mellan säljarna per modell. Allt räknas ur datan – inga siffror skrivs för hand.
 def _hist_vid(key, dagar):
     mal = (datetime.date.fromisoformat(KDATUM) - datetime.timedelta(days=dagar)).isoformat()
-    tidigare = [x for x in HIST.get(key, []) if x[0] <= mal]
+    tidigare = [x for x in HIST.get(key, []) if x[0] <= mal and (x[0] >= KALLBYTE or KDATUM < KALLBYTE)]
     return tidigare[-1] if tidigare else None
 def _andringar(dagar):
     ut = []
@@ -1464,6 +1467,7 @@ _dagar = sorted({d for h in _hd.values() for d in h if d >= INDEXSTART})
 for _i, _dag in enumerate(_dagar):
     if _dag in PINDEX: continue
     if _i == 0: PINDEX[_dag] = [100.0, sum(1 for h in _hd.values() if _dag in h), 0]; continue
+    if _dag == KALLBYTE: PINDEX[_dag] = [PINDEX[_dagar[_i - 1]][0], sum(1 for h in _hd.values() if _dag in h and _dagar[_i - 1] in h), 0]; continue
     _f = _dagar[_i - 1]; _kv = [h[_dag] / h[_f] for h in _hd.values() if _dag in h and _f in h]
     PINDEX[_dag] = [round(PINDEX[_f][0] * math.exp(sum(map(math.log, _kv)) / len(_kv)), 4), len(_kv), sum(1 for q in _kv if q != 1)]
 PINDEX = dict(sorted(PINDEX.items()))
@@ -1521,7 +1525,7 @@ sidor["prisandringar.html"] = sida(
     + f'<section class="topp10"><h2>Billigare senaste månaden</h2>{_andtab(_sank30)}</section>'
     + f'<section class="topp10"><h2>Dyrare senaste månaden</h2>{_andtab(_hoj30)}</section>'
     + f'<section class="topp10"><h2>Störst skillnad mellan säljarna</h2><p>Samma modell kan kosta väldigt olika hos olika säljare. Här är modellerna med störst skillnad mellan billigaste och dyraste erbjudandet (minst tre säljare), i faktisk kostnad. Varianten och utrustningen kan skilja – jämför på modellsidan.</p><div class="svrull"><table class="topptab"><thead><tr><th>Bil</th><th>Säljare</th><th>Billigast</th><th>Dyrast</th><th>Skillnad/mån</th></tr></thead><tbody>{_sprrad}</tbody></table></div></section>'
-    + '<section class="info alla"><h2>Så räknar vi</h2><p>Vi jämför det billigaste erbjudandet på varje modell i faktisk kostnad: hyra, avgifter och insats på 36 månader, delat på 36. Priset på en modell ändras när en säljare ändrar sitt pris, men också när ett erbjudande tillkommer eller försvinner. Klicka på bilen för att se alla erbjudanden och prishistoriken.</p>'
+    + '<section class="info alla"><h2>Så räknar vi</h2><p>Vi jämför det billigaste erbjudandet på varje modell i faktisk kostnad: hyra, avgifter och insats på 36 månader, delat på 36. Priset på en modell ändras när en säljare ändrar sitt pris, men också när ett erbjudande tillkommer eller försvinner. Klicka på bilen för att se alla erbjudanden och prishistoriken.</p><p>Den 22 december 2026 började vi hämta priserna direkt från handlarnas egna sidor. Ändringar räknas därför från den dagen, och indexet fortsätter från samma nivå.</p>'
     + '</section><section class="info alla" id="anvand-siffrorna"><h2>Använd siffrorna</h2><p>Siffrorna och diagrammet får användas fritt, även i tidningar och kommersiellt, om du anger källan ”Jämföra Privatleasing” och gärna länkar till jamforprivatleasing.se. Ange datumet, eftersom priserna ändras.</p>'
     '<ul><li><a href="privatleasingpriser.csv" download>Alla modeller (CSV)</a>: lägsta, snitt och högsta pris, antal säljare och ändringar på 7 och 30 dagar.</li><li><a href="privatleasingindex.csv" download>Privatleasingindex per dag (CSV)</a>: index, antal modeller och antal ändrade priser.</li></ul><p>Frågor om siffrorna: <a href="mailto:kontakt@jamforprivatleasing.se">kontakt@jamforprivatleasing.se</a>.</p></section>'
     + '</div>',
