@@ -73,7 +73,7 @@ def modell(marke, m, rub):
         n = M.split()[0].upper(); n = "EC40" if n == "C40" else n; return "EX30 Cross Country" if n == "EX30" and har("cross country") else n
     if marke == "Polestar": return re.match(r"\d", M).group(0) if re.match(r"\d", M) else M
     if marke == "BYD":
-        x = re.match(r"(atto \d|seal u|seal \d|seal|sealion \d|dolphin g|dolphin surf|dolphin|tang|han)", L); n = x.group(1).title() if x else M; return n.replace("Atto", "ATTO")
+        x = re.match(r"(atto \d|sealion \d|seal u|seal \d|seal|dolphin g|dolphin surf|dolphin|tang|han)", L); n = x.group(1).title() if x else M; return n.replace("Atto", "ATTO")
     if marke == "MG": x = re.search(r"(?:^|mg|mgs?)\s*(s\d|4|5|zs|hs)\b", L); n = x.group(1).upper() if x else M; return "MG4" if n == "4" else n
     if marke == "MINI": return "Countryman" if "countryman" in L else "Aceman" if "aceman" in L else "Cabrio" if "cabrio" in L else "Cooper"
     if marke == "Nissan": x = re.match(r"(ariya|juke|leaf|micra|qashqai|x-trail)", L); return {"x-trail": "X-Trail"}.get(x.group(1), x.group(1).title()) if x else M
