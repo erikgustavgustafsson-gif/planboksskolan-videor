@@ -225,7 +225,8 @@ MINAVAL = """<details class="minaval" id="minaval"><summary><span><b>Räkna med 
         <div><label for="forsakring">Din försäkring, kr/mån</label><input id="forsakring" type="number" inputmode="numeric" min="0" max="9999" step="50" placeholder="Räknas inte in" autocomplete="off"></div>
         <div><label for="vhjul">Vinterhjul, kr/mån</label><input id="vhjul" type="number" inputmode="numeric" min="0" max="9999" step="50" placeholder="Räknas inte in" autocomplete="off"></div>
       </div>
-      <p class="mvnot">Fler mil räknas bara med säljarens eget pris. Saknas det står det &quot;fråga handlaren&quot;, och bilen kan inte bli billigast. Dina belopp används inte där försäkring eller vinterhjul ingår enligt annonsen, och anger säljaren ett eget pris för vinterhjul gäller det. Valen sparas bara i din webbläsare.</p></details>"""
+      <p class="mvnot">Fler mil räknas bara med säljarens eget pris. Saknas det står det &quot;fråga handlaren&quot;, och bilen kan inte bli billigast. Dina belopp används inte där försäkring eller vinterhjul ingår enligt annonsen, och anger säljaren ett eget pris för vinterhjul gäller det. Valen sparas bara i din webbläsare.</p>
+      <button type="button" class="lanklik" data-nollval hidden>Nollställ mina val</button></details>"""
 
 
 def filter_html(med_marke=True):
@@ -1189,7 +1190,7 @@ sidor["sa-jamfor-vi.html"] = sida(
     <p>Ett annonspris kan till exempel gömma en insats på 30 000 kr, en uppläggningsavgift och en aviavgift varje månad. Därför rangordnar vi efter <b>faktisk månadskostnad</b>: allt du betalar till säljaren på 36 månader – hyra, insats eller förhöjd första hyra, uppläggningsavgift, aviavgift och obligatorisk försäkring – delat på 36.</p>
     <p>Försäkring, vinterhjul, fordonsskatt och drivmedel ingår sällan i priset. När något av det ingår står det på erbjudandet. På varje modellsida kan du lägga till din egen försäkring och välja din körsträcka, så räknas priserna om.</p>
     <h2>Var erbjudandena kommer ifrån</h2>
-    <p>Just nu jämför vi <b><span data-tal="erbjudanden">{ALLT['n']}</span> erbjudanden</b> på <b><span data-tal="modeller">{ALLT['modeller']}</span> modeller</b> från <b><span data-tal="saljare">{ALLT['saljare']}</span> säljare</b>. Uppgifterna hämtas från märkenas egna sidor och från handlarnas annonser, och kontrolleras varje dag. Senaste kontroll: <span data-tal="kontroll">{KONTROLL}</span>.</p>
+    <p>Just nu jämför vi <b><span data-tal="erbjudanden">{heltal(ALLT['n'])}</span> erbjudanden</b> på <b><span data-tal="modeller">{ALLT['modeller']}</span> modeller</b> från <b><span data-tal="saljare">{ALLT['saljare']}</span> säljare</b>. Uppgifterna hämtas från märkenas egna sidor och från handlarnas annonser, och kontrolleras varje dag. Senaste kontroll: <span data-tal="kontroll">{KONTROLL}</span>.</p>
     <h2>Det här tar vi inte med</h2>
     <ul>
       <li><b>Företagsleasing</b> och priser utan moms.</li>
@@ -1406,6 +1407,10 @@ for key, lst in MOD.items():
     rad = [KDATUM, stats(lst)["min"], len(lst)]
     h = [x for x in HIST.get(key, []) if x[0] != KDATUM] + [rad]
     HIST[key] = sorted(h)[-120:]
+# Har en bil flyttats till en annan modell sedan förra bygget samma dag ska dagens värde inte ligga kvar på den gamla (gav en modell för mycket i indexet)
+for key in [k for k in HIST if k not in MOD]:
+    HIST[key] = [x for x in HIST[key] if x[0] != KDATUM]
+    if not HIST[key]: del HIST[key]
 HISTFIL.write_text(json.dumps(HIST, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (UT / "prishistorik.js").write_text("// Genereras av kalla/build.py – lägsta faktiska månadskostnad per modell och dag\nconst PRISHIST = "
     + json.dumps({k: [[d, v] for d, v, *_ in h] for k, h in HIST.items() if k in MOD}, separators=(",", ":")) + ";\n", encoding="utf-8")
@@ -1513,6 +1518,7 @@ sidor["prisandringar.html"] = sida(
     + f'<section class="topp10"><h2>Billigare senaste veckan</h2>{_andtab(_sank7)}</section>'
     + f'<section class="topp10"><h2>Dyrare senaste veckan</h2>{_andtab(_hoj7)}</section>'
     + f'<section class="topp10"><h2>Billigare senaste månaden</h2>{_andtab(_sank30)}</section>'
+    + f'<section class="topp10"><h2>Dyrare senaste månaden</h2>{_andtab(_hoj30)}</section>'
     + f'<section class="topp10"><h2>Störst skillnad mellan säljarna</h2><p>Samma modell kan kosta väldigt olika hos olika säljare. Här är modellerna med störst skillnad mellan billigaste och dyraste erbjudandet (minst tre säljare), i faktisk kostnad. Varianten och utrustningen kan skilja – jämför på modellsidan.</p><div class="svrull"><table class="topptab"><thead><tr><th>Bil</th><th>Säljare</th><th>Billigast</th><th>Dyrast</th><th>Skillnad/mån</th></tr></thead><tbody>{_sprrad}</tbody></table></div></section>'
     + '<section class="info alla"><h2>Så räknar vi</h2><p>Vi jämför det billigaste erbjudandet på varje modell i faktisk kostnad: hyra, avgifter och insats på 36 månader, delat på 36. Priset på en modell ändras när en säljare ändrar sitt pris, men också när ett erbjudande tillkommer eller försvinner. Klicka på bilen för att se alla erbjudanden och prishistoriken.</p>'
     + '</section><section class="info alla" id="anvand-siffrorna"><h2>Använd siffrorna</h2><p>Siffrorna och diagrammet får användas fritt, även i tidningar och kommersiellt, om du anger källan ”Jämföra Privatleasing” och gärna länkar till jamforprivatleasing.se. Ange datumet, eftersom priserna ändras.</p>'
