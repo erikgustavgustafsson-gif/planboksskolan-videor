@@ -183,7 +183,7 @@ def modellhuvud(hel, marke, namn, mfil, st, bb):
     if bb["milokand"]: vad = "Annonsen anger inte körsträckan – fråga handlaren."
     # Finns en billigare annons som inte anger körsträckan? Visa den bredvid från-priset, men låt den aldrig bli från-priset (den går inte att jämföra).
     okb = min((b for b in MOD[bb["mkey"]] if b["milokand"] and b["eff"]), key=lambda b: b["eff"], default=None)
-    lagre = (f'<p class="mhlagre"><b>Lägre annons: {kr(okb["eff"])}/mån</b> för {html.escape(okb["modell"])} hos {html.escape(SALJARE(okb))}. {"Körsträcka och avgifter står" if okb.get("avgokand") else "Körsträckan står"} inte i annonsen – fråga säljaren innan du jämför.</p>'
+    lagre = (f'<p class="mhlagre"><b>Lägre annons: {kr(okb["eff"])}/mån</b> för {html.escape(helnamn(okb["marke"], okb["modell"]))} hos {html.escape(SALJARE(okb))}. {"Körsträcka och avgifter står" if okb.get("avgokand") else "Körsträckan står"} inte i annonsen – fråga säljaren innan du jämför.</p>'
              if okb and not bb["milokand"] and okb["eff"] < st["min"] else "")
     return f"""
   <header class="sidhuvud modell{'' if bild else ' utanbild'}">
@@ -636,7 +636,7 @@ sidor["kampanjer.html"] = sida(
     f"Privatleasing kampanjer {MANAD} – mest bil för pengarna",
     "Märkenas och handlarnas privatleasingerbjudanden jämförda mot bilens nypris. Här visas bilarna där du betalar under 45 % av nypriset på 36 månader. Kontrolleras varje dag.",
     sidhuvud("Privatleasing kampanjer – mest bil för pengarna",
-             "Bilarna där du betalar minst i förhållande till bilens nypris – under 45 % på 36 månader, med insats och angivna avgifter inräknade. Vi tar inte betalt av säljarna, så ordningen bestäms bara av priset. <a href=\"privatleasing-kampanj.html\">Alla kampanjer just nu →</a> · <a href=\"privatleasing-slutar-snart.html\">Kampanjer som slutar snart →</a>",
+             "Bilarna där du betalar minst i förhållande till bilens nypris – under 45 % på 36 månader, med insats och angivna avgifter inräknade. Vi tar inte betalt av säljarna, så ordningen bestäms bara av priset. Listan visar bara erbjudanden där vi vet bilens nypris, så samma modell kan finnas till ett annat pris på modellsidan. <a href=\"privatleasing-kampanj.html\">Alla kampanjer just nu →</a> · <a href=\"privatleasing-slutar-snart.html\">Kampanjer som slutar snart →</a>",
              brod((None, "Mest för pengarna")))
     + lista_html("Lägst andel av nypriset", ejbil=True),   # Topp 5 (mest leasade) visas bara på startsidan
     aktiv="kampanjer.html", sida_typ="kampanjer", ld=[brod_ld(("kampanjer.html", "Mest för pengarna"))])
@@ -1130,7 +1130,7 @@ for key, lst in sorted(MOD.items()):
     rutor = (f'<div class="jmfstats"><div><small>Lägst</small><b>{kr(st["min"])}</b></div><div><small>Erbjudanden</small><b>{st["n"]}</b></div>'
              f'<div><small>Säljare</small><b>{st["saljare"]}</b></div></div>') if st["n"] > 1 else ""
     statisk = "".join(
-        f'<li><b>{kr(b["m"])}/mån</b> – {html.escape(b["marke"])} {html.escape(b["modell"])}, {html.escape(SALJARE(b))}'
+        f'<li><b>{kr(b["m"])}/mån</b> – {html.escape(helnamn(b["marke"], b["modell"]))}, {html.escape(SALJARE(b))}'
         f'{", " + html.escape(b["ort"]) if b["ort"] else ""} · {"körsträcka: fråga handlaren" if b["milokand"] else f"""{b["mil"]:,}""".replace(",", " ") + " mil/år"}</li>'
         for b in sorted(lst, key=lambda b: (b["milokand"], b["eff"])))
     # Vanliga frågor om modellen – svaren bygger bara på datan ovan
@@ -1140,7 +1140,7 @@ for key, lst in sorted(MOD.items()):
            + (f" Det dyraste av de {st['n']} erbjudandena kostar {kr(st['max'])} per månad." if st["n"] > 1 else "")),
           (f"Vad ingår när jag leasar {hnamn}?",
            ("Service ingår i " + ("alla" if all(b["service"] for b in lst) else "en del av") + " erbjudandena här. " if any(b["service"] for b in lst) else "")
-           + "Försäkring, vinterhjul och fordonsskatt tillkommer oftast. På varje erbjudande står vad som ingår, och under \"Hela kostnaden och villkor\" ser du alla avgifter."),
+           + "Försäkring, vinterhjul och fordonsskatt tillkommer oftast. " + ("Fordonsskatten för en elbil är 360 kr per år, alltså 30 kr per månad, enligt Transportstyrelsen. " if all(b["drivmedel"] == "El" for b in lst) else "") + "På varje erbjudande står vad som ingår, och under \"Hela kostnaden och villkor\" ser du alla avgifter."),
           (f"Var hämtar jag bilen?",
            "Märkets egna erbjudanden gäller i hela Sverige och hämtas hos närmaste märkeshandlare. Handlarnas erbjudanden hämtas på orten som står på erbjudandet. Välj region för att se det som finns nära dig.")]
     for _mil in (1500, 2000):
@@ -1360,7 +1360,7 @@ def _vid1500(b):
     if b["mil"] >= 1500: p, till = b["manad"] + b["adm"], 0
     elif not b["milharledd"] and b.get("mer") and b["mer"].get("1500") is not None: till = b["mer"]["1500"]; p = b["manad"] + till + b["adm"]
     else: return None
-    return round(((p + b["forsakring"]) * 36 + b["start"] + b["forhojd"]) / 36), till
+    return int(((p + b["forsakring"]) * 36 + b["start"] + b["forhojd"]) / 36 + 0.5), till   # avrundas som i app.js
 _m15 = []
 for b in BILAR:
     x = _vid1500(b)
@@ -1519,23 +1519,24 @@ except ImportError:
 
 # ---------- Begagnad privatleasing (egen lista – blandas aldrig med de nya bilarna) ----------
 # Data: kalla/begagnad.json, skapas av verktyg/gen_bilweb2.py varje natt. Ändra aldrig för hand.
-_BEGF = HIT / "begagnad.json"
-BEG = json.loads(_BEGF.read_text(encoding="utf-8")) if _BEGF.exists() else {"datum": "", "erbjudanden": []}
+# Namn, drivmedel och bild sätts av dump.js med samma regler som för de nya bilarna.
+BEG = DATA["begagnat"]
 def _beg_kort(r):
-    eff = round(r["manad"] + r["insats"] / r["manader"])
-    namn = f'{r["marke"]} {r["modell"]}'
+    eff = int(r["manad"] + r["insats"] / r["manader"] + 0.5)
+    namn = helnamn(r["marke"], r["modell"])
+    version = re.sub("^" + re.escape(r["modell"]) + r"\s*", "", r["namn"], flags=re.I)
     bild = (f'<img src="bilder/{r["foto"]}-480.webp" alt="{html.escape(namn)}" width="480" height="360" loading="lazy" decoding="async">'
             if r["foto"] and (UT / "bilder" / f'{r["foto"]}-480.webp').exists() else f'<span class="begnamnruta">{html.escape(namn)}</span>')
     fakta = [f'Årsmodell {r["ar"]}' if r["ar"] else "Årsmodell: fråga handlaren",
              "Ny bil" if "villkor" in r else f'{r["matare"]:,} mil på mätaren'.replace(",", " ") if r["matare"] is not None else "Mätarställning: fråga handlaren",
-             r["drivmedel"], f'{r["manader"]} månaders avtal',
+             r["drivmedel"] + (" (mildhybrid)" if r["mild"] else ""), f'{r["manader"]} månaders avtal',
              f'{r["mil"]:,} mil/år ingår'.replace(",", " ") if r["mil"] else "Körsträcka: fråga handlaren"]
     insats = f'<span class="beginsats">+ {kr(r["insats"])} i insats</span>' if r["insats"] else '<span class="beginsats">Ingen insats</span>'
     plats = html.escape(r["saljare"]) + (f', {html.escape(r["ort"])}' if r["ort"] and r["ort"] not in r["saljare"] else "")
     return f"""      <li class="begkort" data-manader="{r['manader']}">
         <div class="begbild">{bild}</div>
         <div class="beginfo">
-          <h3>{html.escape(namn)}{f" <small>{html.escape(r[chr(110)+chr(97)+chr(109)+chr(110)])}</small>" if len(r["namn"]) > 3 and r["namn"].lower() != r["modell"].lower() else ""}</h3>
+          <h3>{html.escape(namn)}{f" <small>{html.escape(version)}</small>" if version else ""}</h3>
           <ul class="begfakta">{"".join(f"<li>{html.escape(x)}</li>" for x in fakta)}</ul>
           <p class="begsaljare">{plats} · annons uppdaterad {html.escape(r["datum"])}</p>
         </div>
@@ -1576,13 +1577,8 @@ sidor["begagnad-privatleasing.html"] = sida(
 # ---------- Korttidsleasing: nya bilar på 12 eller 24 månader (dec 2026, Eriks beslut) ----------
 # Data: kalla/korttid.json, skapas av verktyg/gen_bilweb2.py varje natt. Blandas aldrig in i 36-månadersjämförelsen,
 # eftersom faktisk kostnad på olika avtalstider inte går att rangordna rakt av.
-_KTF = HIT / "korttid.json"
-KT = json.loads(_KTF.read_text(encoding="utf-8")) if _KTF.exists() else {"datum": "", "erbjudanden": []}
+KT = DATA["korttid"]   # samma namn- och bildregler som för de nya bilarna, se dump.js
 _kt = KT["erbjudanden"]
-for _r in _kt:   # bild från modellen om den finns hos oss (samma märke och modellnamn)
-    if not _r["foto"]:
-        _m = MOD.get(slug(_r["marke"] + " " + _r["modell"]))
-        if _m: _r["foto"] = next((b["foto"] for b in _m if b["foto"]), None)
 _ktn = {n: sum(1 for r in _kt if r["manader"] == n) for n in (12, 24)}
 KT_FR = [
     ("Vad är korttidsleasing?", "Privatleasing med kortare avtal än de vanliga 36 månaderna, oftast 12 eller 24 månader. Du binder dig kortare tid, men månadshyran är oftast högre än på 36 månader."),
@@ -1714,3 +1710,8 @@ for fil in [f for f in sidor if f not in ("mina-sidor.html", "leasinghjalp.html"
 (UT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rader) + "\n</urlset>\n", encoding="utf-8")
 ai_skriv_filer()   # llms.txt och manifest.json (ai-schema)
 print(len(sidor), "sidor byggda:", ", ".join(sidor))
+# Datakontroll: varnar i loggen men stoppar aldrig bygget
+try:
+    import sys; sys.dont_write_bytecode = True; sys.path.insert(0, str(HIT.parent / "verktyg"))
+    import kontroll; kontroll.kontrollera(DATA)
+except Exception as fel: print("Datakontrollen kunde inte köras:", fel)

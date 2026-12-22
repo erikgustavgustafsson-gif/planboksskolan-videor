@@ -3590,49 +3590,56 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     // Säljarna skriver samma bil på många sätt ("EV3 Plus FWD Long Range", "EV3 Long range plus"). Här läses rubriken och annonsens adress,
     // och alla får samma ordning på namnet. Bara sådant som står i annonsen används – vi gissar inte. Säljarens egen rubrik sparas i b.rubrik.
     const VNIVA = {   // [namn, mönster] i den ordning de provas. Texten är gemener med ett mellanslag mellan orden.
-      "Audi": [["S line", / s ?line /], ["Proline", / proline /]],
+      "Audi": [["S line", / s ?line /], ["Proline", / prol(ine)? /], ["Selection", / selection /]],
       "BMW": [["M Sport", / m ?sport /], ["Active", / active /]],
       "BYD": [["Excellence", / ex(c?)ell?ence /], ["Comfort", / comfort /], ["Design", / design /], ["Boost", / boost /], ["Active", / active /], ["Sport", / sport /]],
       "Citroën": [["Max", / max /], ["Plus", / plus /], ["You", / you /]],
-      "Cupra": [["VZ", / vz /], ["Endurance", / endurance /], ["Ultimate Edition", / ultimate /], ["Swedish Edition", / swedish /], ["Drive", / drive /], ["Plus", / plus /]],
+      "Cupra": [["VZ", / vz /], ["Endurance", / endurance /], ["Ultimate Edition", / ultimate /], ["Swedish Edition", / swedish /], ["Tribe Edition", / tribe /], ["Drive", / drive /], ["Plus", / plus /]],
       "Dacia": [["Essential", / essential /], ["Expression", / expression /], ["Journey", / journey /], ["Extreme", / extreme /]],
       "DS": [["Pallas", / pallas /]],
       "Ford": [["ST-Line X Black Edition", / black ed/], ["ST-Line X", / st ?line x /], ["ST-Line", / st ?line /], ["Nordic Edition", / nordic /], ["Premium", / premium /], ["Business", / business /], ["Titanium", / titanium /]],
-      "Hyundai": [["Calligraphy", / calligra[pg]h?p?y /], ["N Line", / n ?line /], ["Prime", / prime /], ["Advanced", / advanced? /], ["Trend", / trend /], ["Select", / select /], ["Essential", / essential /]],
+      "Honda": [["Advance", / advance /], ["Elegance", / elegance /], ["Sport", / sport /]],
+      "Hyundai": [["Calligraphy Black", / calligra[pg]h?p?y black /], ["Calligraphy", / calligra[pg]h?p?y\+? /], ["N Line", / n ?line /], ["Prime", / prime /], ["Advanced", / advanced? /], ["Trend", / trend /], ["Select", / select /], ["Essential", / essential /]],
       "Kia": [["GT-Line", / gt ?line /], ["X-Line", / x ?line /], ["Black Line", / black line /], ["GT", / gt /], ["Advance Plus", / advance plus /], ["Advance", / advanced? /], ["Action", / action /], ["Plus", / plus(paket)? /]],
-      "Leapmotor": [["ProMax", / promax /], ["Design", / design /]],
-      "Mercedes-Benz": [["Advanced", / advanced /], ["AMG Line", / amg( line)? /]],
+      "Leapmotor": [["Design", / design /], ["Life", / life /]],
+      "Lynk & Co": [["Core", / core /], ["More", / more /]],
+      "Mazda": [["Exclusive-Line", / exclusive ?line /], ["Prime-Line", / prime ?line /], ["Centre-Line", / cent(re|er) ?line /], ["Homura", / homura /], ["Takumi", / takumi /]],
+      "Mercedes-Benz": [["AMG Night Edition", / amg night /], ["Advanced", / advanced /], ["AMG Line", / amg( line)? /]],
       "MG": [["Luxury", / luxury /], ["Premium", / premium /], ["Comfort", / comfort /]],
-      "MINI": [["Blackyard", / blackyard /], ["Essential", / essential /]],
+      "MINI": [["Paul Smith", / paul smith /], ["Blackyard", / blackyard /], ["Essential", / essential /]],
       "Mitsubishi": [["Instyle", / instyle /], ["Intense", / intense /], ["Invite", / invite /]],
       "Nissan": [["Tekna+", / tekna ?(\+|plus) /], ["Tekna", / tekna /], ["N-Connecta", / n ?connecta /], ["N-Design", / n ?design /], ["N-Trek", / n ?trek /], ["Acenta Plus", / acenta ?(\+|plus) /], ["Acenta", / acenta /], ["Pulse", / pulse /], ["Evolve", / evolve /], ["Advance", / advance /], ["Engage", / engan?ge /], ["Visia", / visia /]],
       "Opel": [["GS", / gs /], ["Edition", / edition /]],
-      "Peugeot": [["GT Ultimate", / u(lti|lit)mate /], ["GT", / gt /], ["Allure", / allure /], ["Style", / style /], ["Edition", / edition /]],
+      "Peugeot": [["GT Ultimate", / u(lti|lit)mate /], ["GT Exclusive", / gt exclusive /], ["GT", / gt /], ["Allure", / allure /], ["Style", / style /], ["Edition", / edition /]],
       "Polestar": [["Performance", / performance /], ["Prime", / prime /], ["Pilot", / pilot /]],
       "Renault": [["Esprit Alpine", / esprit /], ["Atelier Alpine", / atelier /], ["Iconic", / iconic /], ["Techno", / techno /], ["Evolution", / evolution ?\+? /]],
       "Seat": [["FR", / fr /], ["Style", / style /], ["Reference", / reference /]],
       "Skoda": [["RS", / rs /], ["Monte Carlo", / monte carlo /], ["L&K", / (l k|l&k|laurin) /], ["Sportline", / sportline /], ["Selection", / selection /], ["Essence", / essence /]],
+      "Smart": [["Brabus", / brabus /]],
+      "Subaru": [["Touring+", / touring ?(\+|plus) /], ["Touring", / touring /]],
       "Suzuki": [["Select", / select /], ["Inclusive", / inclusive /]],
-      "Toyota": [["GR Sport", / gr ?sport /], ["Executive", / executive /], ["Style", / style /], ["Active", / active /]],
-      "Volkswagen": [["GTI", / gti /], ["GTX", / gtx /], ["GTE", / gte /], ["R-Line", / r ?line /], ["Style", / style /], ["Life", / life /], ["Trend", / trend /], ["Business", / business /]],
+      "Toyota": [["GR Sport", / gr ?sport /], ["Executive", / executive /], ["Style", / style /], ["Active", / active /], ["Play", / play /], ["Life", / life /]],
+      "Volkswagen": [["GTI Clubsport", / clubsport /], ["GTI", / gti /], ["GTX", / gtx /], ["GTE", / gte /], ["R-Line", / r ?line /], ["Style", / style /], ["Life", / life /], ["Trend", / trend /], ["Business", / business /]],
       "Volvo": [["Black Edition", / black edition /], ["Ultra", / ultra /], ["Plus", / plus /], ["Core", / core /]],
-      "XPENG": [["Performance", / performance /]]
+      "XPENG": [["Performance", / performance /]],
+      "Zeekr": [["Core", / core /], ["Privilege", / privilege /]]
     };
     const VHYBRID = /^toyota-(c-hr|yaris|yaris-cross|corolla|corolla-cross|corolla-touring-sports)$/;   // säljs bara som elhybrid
     const vtext = b => {
       const adr = b.bilweb ? b.url.split("/").pop().replace(/-(20\d\d)-[a-z]+(-\d+)?$/, "").replace(/-privatleas.*?(?=-|$)/, "-") : b.hedin ? b.url.split("pc-nc-").pop().replace(/-20\d\d$/, "") : "";
-      const n = t => " " + String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u200b]/g, "").replace(/dm-i/g, "dmi").replace(/e-?hybrid/g, "ehybrid").replace(/[^a-z0-9+&]+/g, " ").trim() + " ";
+      const n = t => " " + String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u200b]/g, "").replace(/dm-i/g, "dmi").replace(/(^|[^a-z])e-?hybrid/g, "$1ehybrid").replace(/[^a-z0-9+&]+/g, " ").trim() + " ";
       return [n(b.rubrik), (n(b.rubrik) + n(adr)).replace(/\s+/g, " ")];
     };
     const vkwh = t => { const m = t.match(/ (\d{2,3})(?: \d{1,2})? ?k(?:wh|hw) /) || t.match(/ ev(40|52|60|87) /); return m ? Number(m[1]) : 0; };
-    const vrack = t => / (long(e)? ?rang(e)?|longrange|lr|lrsm|lrdm|l range|ext(ended)? range|maximal rackvidd) /.test(t) ? "Long Range" : / (standard ?range|sr|srrwd|short range) /.test(t) ? "Standard Range" : "";
+    const vrack = t => / (long(e)? ?rang(e)?|longrange|lr|lrsm|lrdm|l range|ext(ended)?( range)?|maximal rackvidd) /.test(t) ? "Long Range" : / (standard ?range|sr|ev2 standard|srrwd|short range) /.test(t) ? "Standard Range" : "";
     function tolkaVersion(b) {
       if (b.rubrik == null) b.rubrik = b.modell;
       const [rub, t] = vtext(b), mk = b.marke, el = b.drivmedel === "El";
       // Drivmedel: rätta när annonsens egen text säger något annat än rubrikfältet
-      const phev = / (plug ?in|phev|laddhybrid|dmi|erev|tfsi ?e|xdrive ?\d\de|30e) /.test(t) || /^(Audi|Volkswagen|Skoda|Cupra|Seat)$/.test(mk) && / (ehybrid|\d* ?iv) /.test(t) || mk === "Volvo" && / t[68] /.test(t) || mk === "Mercedes-Benz" && / [a-z]*(250|300|350|450) ?e /.test(t)
-        || b.drivmedel === "Hybrid" && (mk === "Cupra" || /^volkswagen-(tiguan|passat)/.test(b.mkey)) && !/ (etsi|mhev|mild)/.test(t);   // de här säljs inte som vanlig elhybrid: "Hybrid" i annonsen är laddhybriden
-      const mild = / (mhev|mild ?hybrid|mildhybrid|etsi(150)?h?k?) /.test(t);
+      const phev = / (plug ?in|phev|laddhybrid|dmi|erev|tfsi ?e|xdrive ?\d\de|30e|[1-9][1-5]\d ?e(?= (xdrive|sedan|touring|m sport))) /.test(t) || b.mkey === "lynk-co-08" || /^(Audi|Volkswagen|Skoda|Cupra|Seat)$/.test(mk) && / (ehybrid|\d* ?iv) /.test(t) || mk === "Volvo" && / t[68] /.test(t) || mk === "Mercedes-Benz" && / [a-z]*(250|300|350|450) ?e /.test(t)
+        || b.mkey === "volkswagen-tayron" && / r ?line swe /.test(t) && !/ (etsi|mhev|mild|tdi)/.test(t)   // Tayron R-Line SWE Edition säljs som eHybrid (nypris 623 400 kr mot 457 900 kr för Life eTSI)
+        || b.drivmedel === "Hybrid" && (mk === "Cupra" || /^volkswagen-(tiguan|passat)/.test(b.mkey) || mk === "BMW" && / 30 xdrive /.test(t)) && !/ (etsi|mhev|mild)/.test(t);   // de här säljs inte som vanlig elhybrid: "Hybrid" i annonsen är laddhybriden
+      const mild = / (m ?hev|mild ?hybrid|mildhybrid|etsi\d*(h|hk)?) /.test(t) || b.drivmedel === "Hybrid" && (mk === "Volvo" || mk === "Suzuki" && (/swift/.test(b.mkey) || / 1 4t? /.test(t)));   // Volvo och Suzuki Swift/1.4T har bara mildhybrid utöver laddhybriden
       if (phev) b.drivmedel = "Laddhybrid";
       else if (mild) b.drivmedel = "Bensin";
       else if (b.drivmedel === "Laddhybrid" && / hybrid /.test(t) && /^(Opel|Peugeot|Citroën)$/.test(mk)) b.drivmedel = "Hybrid";
@@ -3645,22 +3652,30 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       if (b.niva === "GT" && mk === "Kia" && !/^kia-ev(6|9)$/.test(b.mkey)) b.niva = "GT-Line";
       if (/^dacia-sandero/.test(b.mkey) && / stepway /.test(t)) b.niva = "Stepway" + (b.niva ? " " + b.niva : "");
       // Batteri, räckvidd eller motor
-      b.kwh = b.drivmedel === "El" && mk !== "Skoda" ? vkwh(t) : 0; b.rack = b.drivmedel === "El" ? vrack(t) : ""; b.motorkod = ""; let m, awd = / (awd|4wd|4x4|4 ?motion|quattro|q quattro|x?drive ?all|all4|4? ?matic|4m|twin motor|dual( motor)?|e ?4orce|4drive|lrdm|fyrhjulsdrift|fyrhjulsdriven|allhjulsdrift) /.test(t) || / xdrive/.test(t) || mk === "Audi" && / q $/.test(rub);
+      b.kwh = b.drivmedel === "El" && mk !== "Skoda" ? vkwh(t) : 0; b.rack = b.drivmedel === "El" ? vrack(t) : ""; b.motorkod = ""; let m, awd = / (awd|4wd|4x4|4 ?motion|quattro|x?drive ?all|all4|4? ?matic\+?|4m|twin motor|dual( motor)?|e ?4orce|4drive|lrdm|fyrhjulsdrift|fyrhjulsdriven|allhjulsdrift) /.test(t) || / xdrive/.test(t) || mk === "Audi" && / q /.test(t)
+        || /^(volkswagen-id-(4|7|7-tourer|tiguan))$/.test(b.mkey) && / gtx /.test(t) || /^skoda-(enyaq-coupe|enyaq|kodiaq)$/.test(b.mkey) && / rs /.test(t) || / m135 /.test(t);   // de här versionerna finns bara med fyrhjulsdrift
       if (mk === "Skoda" && b.drivmedel === "El" && (m = t.match(/ (35|40|50|55|60|85|90)(x)? /))) { b.motorkod = m[1] + (m[2] || ""); if (m[2]) awd = true; }
-      else if (mk === "BMW" && (m = t.match(/ (m\d{3}|1[12]\d|[esx]drive ?\d\d[a-z]?|\d\de) /))) b.motorkod = m[1].replace(/^([esx])drive ?/, "$1Drive").replace(/^m/, "M");
+      else if (mk === "BMW" && (m = t.match(/ (m\d{3}|1[12]\d|[esx]drive ?\d\d[a-z]?|\d\de?(?= xdrive )|\d\de|[1-9][1-5]\d ?e(?= )) /))) b.motorkod = m[1].replace(/^(\d{3}) e$/, "$1e").replace(/^(\d\de?)$/, / \d\de? xdrive /.test(t) ? "$1 xDrive" : "$1").replace(/^([esx])drive ?/, "$1Drive").replace(/^m/, "M");
+      else if (mk === "Mercedes-Benz" && (m = t.match(/ amg [a-z]{1,3} ?(35|43|45|53|63) /))) { b.motorkod = "AMG " + m[1]; b.niva = ""; }
       else if (mk === "Mercedes-Benz" && (m = t.match(/ (?:[a-z]{1,3} ?)?(180|200|220|250|300|350|400|450|500|580)(?: ?(e|\+|plus))? /))) b.motorkod = m[1] + (m[2] && m[2] !== "e" ? "+" : b.drivmedel === "Laddhybrid" ? " e" : "");
       else if (mk === "MINI" && (m = t.match(/ (jcw|se|s|e) /))) b.motorkod = m[1].toUpperCase();
       else if (mk === "Volvo" && (m = t.match(/ (p6|p8|p10|p12|t6|t8|b4|b5) /))) b.motorkod = m[1].toUpperCase();
-      else if (/^volkswagen-id-7/.test(b.mkey) && b.niva !== "GTX" && (m = t.match(/ pro( s)? /))) b.motorkod = "Pro" + (m[1] ? " S" : "");
-      else if (b.mkey === "audi-q4-e-tron" && / performance /.test(t)) b.motorkod = "Performance";
-      if (mk === "Volvo" && b.motorkod === "P8") awd = true;
+      else if (/^volkswagen-id-7/.test(b.mkey) && b.niva !== "GTX" && (m = t.match(/ pro( s) /) || t.match(/ pro /))) b.motorkod = "Pro" + (m[1] ? " S" : "");
+      else if (/^(audi-q[46]-e-tron|hyundai-ioniq-9)$/.test(b.mkey) && / perf(orman(ce)?)? /.test(t)) b.motorkod = "Performance";
+      else if (mk === "Leapmotor" && / promax /.test(t)) b.motorkod = "ProMax";
+      if (mk === "Volvo" && /^(P8|P10|P12|T6|T8)$/.test(b.motorkod)) awd = true;
       b.awd = awd; b.tvahjul = !awd && / (fwd|rwd|2wd|bakhjulsdrift|framhjulsdrift|sdrive\w+|edrive\w+) /.test(t);
-      m = t.match(/ (\d{2,3}) ?(?:hk|hp) /); b.hk = m && Number(m[1]) > 60 ? Number(m[1]) : 0;
+      m = t.match(/ (?:etsi|tsi)?(\d{2,3}) ?(?:hk?|hp|hkl) /)
+        || b.drivmedel !== "El" && (/^(Opel|Peugeot|Citroën|Dacia|Renault|Toyota)$/.test(mk) && t.match(/ (?:hybrid|tce|puretech|pt|bluehdi|multimode) ?(1\d\d) /) || mk === "Dacia" && t.match(/ (1[015][05]) (?:e?xpression|extreme|hybrid|stepway|facelift) /)
+          || /^(Volkswagen|Skoda|Cupra|Seat)$/.test(mk) && (t.match(/ e?tsi ?(1[1-6][056]|2\d\d) /) || t.match(/ (1[1-6][056]) e?tsi /)) || mk === "Nissan" && t.match(/ (?:t|mhev|xtronic) (114|158) /));
+      b.hk = m && Number(m[1]) > 60 ? Number(m[1]) : 0;
+      if (!b.hk && mk === "Audi" && (m = t.match(/ (\d{3})(?: 00)? ?kw /))) b.hk = Math.round(Number(m[1]) * 1.35962);   // 220 kW = 299 hk
       // Växellåda (bara bilar med förbränningsmotor), kaross och antal säten
-      b.vaxel = b.drivmedel === "El" ? "" : / (manuell\w*|\dmt|mt\d) /.test(t) ? "Manuell" : / (automat\w*|aut|dct|\ddct|dsg|edc|e ?dcs\d?|amt|cvt|xtronic|s ?tronic|multimode) /.test(t) ? "Automat" : "";
-      m = t.match(/ ([4-7]) ?(?:alt \d ?)?(?:sits|sites|sate[sn]|sitsig|s) /); b.sits = m ? Number(m[1]) : 0;
-      const k = [["Sportback", / sportback /], ["Avant", / avant /], ["Touring", / touring /], ["Shooting Brake", / shooting /], ["Coupé", / coupe /], ["Sportswagon", / (sw|sportswagon) /]].find(([n, re]) => re.test(t) && !b.mnamn.includes(n));
-      b.karossnamn = k && !/^(DS)$/.test(mk) ? k[0] : (m = rub.match(/ ([35]) ?(?:d|dorrar\w*) /)) ? m[1] + "-dörrars" : "";
+      b.vaxel = b.drivmedel === "El" ? "" : /^(Hybrid|Laddhybrid)$/.test(b.drivmedel) && mk !== "Suzuki" ? "Automat" : / (manuell\w*|\dmt|mt\d) /.test(t) ? "Manuell" : / (automat\w*|auto?|at|dct|\ddct|dsg|e?dct|edc|e? ?d[cs][cs]\w*|tiptronic|tip tr|s tr|amt|cvt|xtronic|s ?tronic|multimode) /.test(t) ? "Automat" : "";
+      m = t.match(/ ([4-9]) ?(?:sits|sites|sate[sn]|sitsig|s) /); b.sits = m && !/ (\d (alt|eller) \d|finns som \d) /.test(t) ? Number(m[1]) : 0;
+      const k = [["Sportback", / sportback /], ["Urban", / urban /], ["Evo", / atto 3 evo /], ["Avant", / avant /], ["Touring", / touring /], ["Sports Tourer", / sports tourer /], ["Kombi", / e ?\d\d\d ?e? kombi /], ["Shooting Brake", / shooting /], ["Coupé", / coupe /], ["Sportswagon", / (sw|sportswagon) /]].find(([n, re]) => re.test(t) && !b.mnamn.includes(n));
+      b.karossnamn = k && !/^(DS|Subaru)$/.test(mk) ? k[0] : (m = rub.match(/ ([35]) ?(?:d|dorrar\w*) /)) ? m[1] + "-dörrars" : "";
+      if (/^(Avant|Touring|Sports Tourer|Kombi|Sportswagon)$/.test(b.karossnamn) && b.kaross !== "SUV") b.kaross = "Kombi";
     }
     // Batteriet i kWh när säljaren bara skriver "Long Range": används om andra annonser på samma modell anger båda, och bara ett värde förekommer
     function samordnaVersioner(g) {
@@ -3668,26 +3683,42 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       const vanligast = Object.keys(antal).map(Number).sort((a, b) => antal[b] - antal[a]);
       g.forEach(b => { if (b.kwh) { const n = vanligast.find(v => Math.abs(v - b.kwh) <= 2); if (n) b.kwh = n; } });
       ["Long Range", "Standard Range"].forEach(r => { const v = [...new Set(g.filter(b => b.rack === r && b.kwh).map(b => b.kwh))]; if (v.length === 1) g.forEach(b => { if (b.rack === r && !b.kwh) b.kwh = v[0]; }); });
+      const kand = { "opel-frontera": { "Standard Range": 44, "Long Range": 54 }, "kia-ev4": { "Long Range": 81 } }[g[0].mkey];   // tillverkarens batteristorlekar där annonserna bara skriver räckviddsnamnet
+      if (kand) g.forEach(b => { if (b.rack && !b.kwh) b.kwh = kand[b.rack] || 0; });
       // Finns exakt två batterier på modellen är Long Range det större och Standard Range det mindre
       const bat = [...new Set(g.filter(b => b.kwh).map(b => b.kwh))].sort((x, y) => x - y);
       if (bat.length === 2) g.forEach(b => { if (!b.kwh && b.rack) b.kwh = b.rack === "Long Range" ? bat[1] : bat[0]; });
+      // Hästkrafter skrivs i namnet bara när de skiljer versioner åt – annars får samma bil två namn beroende på om säljaren skrev ut dem
+      const hkgr = {}; g.forEach(b => { if (b.hk) (hkgr[b.drivmedel + b.awd] = hkgr[b.drivmedel + b.awd] || new Set()).add(b.hk); });
+      const skiljer = b => { const v = [...(hkgr[b.drivmedel + b.awd] || [])].sort((x, y) => x - y); return v.length > 1 && v[v.length - 1] - v[0] > 5; };
+      const evNamn = (b, namn) => b.drivmedel === "El" && (b.marke === "Peugeot" && /^\d/.test(namn) || b.marke === "Citroën" && /^C\d/.test(namn)) ? "e-" + namn : namn;   // e-3008, e-C3 Aircross
       g.forEach(b => {
         b.batteri = /^Pro/.test(b.motorkod) ? "" : b.kwh ? b.kwh + " kWh" : b.rack;
         const grund = b.motorkod && b.batteri && !/^(P\d|Performance)/.test(b.motorkod) ? b.motorkod : b.batteri || b.motorkod;
         b.motor = grund;
         const drivn = b.drivmedel === "Laddhybrid" ? "laddhybrid" : b.drivmedel === "Hybrid" ? "hybrid" : b.drivmedel === "El" ? "elbil" : "", flerdriv = new Set(g.map(x => x.drivmedel)).size > 1;
-        b.modell = [b.mnamn, b.karossnamn, b.niva, b.motorkod, b.batteri, flerdriv ? drivn : "", b.awd ? "fyrhjulsdrift" : "", !b.motorkod && !b.batteri && b.hk ? b.hk + " hk" : "", b.vaxel.toLowerCase(), b.sits ? b.sits + "-sits" : ""].filter(Boolean).join(" ");
+        const grundnamn = evNamn(b, b.mnamn);
+        b.modell = [grundnamn, b.karossnamn, b.niva, b.motorkod, b.batteri, flerdriv && grundnamn === b.mnamn ? drivn : "", b.awd ? "fyrhjulsdrift" : "", !b.motorkod && !b.batteri && b.hk && skiljer(b) ? b.hk + " hk" : "", b.drivmedel === "Bensin" || b.drivmedel === "Diesel" ? b.vaxel.toLowerCase() : "", b.sits ? b.sits + "-sits" : ""].filter(Boolean).join(" ");
       });
+    }
+    // Kampanjer vars slutdatum enligt annonsen har passerat visas inte (sista dagen räknas som giltig)
+    {
+      const n = new Date(), idag = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+      for (let i = BILAR.length - 1; i >= 0; i--) if (BILAR[i].slutdatum && BILAR[i].slutdatum < idag) BILAR.splice(i, 1);
     }
     // Samma bil (samma annonsadress) två gånger: behåll den första
     { const sedda = new Set(); for (let i = 0; i < BILAR.length; i++) { const u = BILAR[i].url, id = (String(u).match(/kop-bil\/(\d+)|-(\d{5,})$/) || [])[0]; if (!id) continue; if (sedda.has(id)) { BILAR.splice(i--, 1); } else sedda.add(id); } }
     const MODELLER = {};
-    BILAR.forEach(b => {
+    // Rätt modell, namn, bild, kaross och version för ett erbjudande. Används också av dump.js för korttidsleasing och begagnat.
+    function namnge(b) {
       // Kombi och kupé som säljaren lagt under fel modell flyttas till sin egen sida
       const _t = (b.rubrik || b.modell) + " " + (b.bilweb ? b.url.split("/").pop() : "");
       if (b.marke === "Kia" && b.foto === "k4" && /\bsw|sportswagon|-kombi-/i.test(_t)) { b.foto = "k4sw"; b.mnamn = "K4 Sportswagon"; }
       if (b.marke === "Mercedes-Benz" && b.foto === "cla" && /shooting/i.test(_t)) { b.foto = "clasb"; b.mnamn = "CLA Shooting Brake"; }
       if (b.marke === "Skoda" && b.mnamn === "Octavia" && /combi|-kombi-/i.test(_t)) { b.foto = "octaviac"; b.mnamn = "Octavia Combi"; }
+      if (b.marke === "BYD" && b.mnamn === "ATTO 3" && /\bevo\b/i.test(_t)) b.foto = "atto3evo";
+      if (b.marke === "BYD" && /^seal 6$/i.test(b.mnamn || "") && /touring|-kombi-/i.test(_t)) b.foto = "seal6t";   // sidan heter Seal 6, men kombin har egen bild
+      if (b.marke === "Volvo" && b.foto === "ex30" && /cross[ -]?country/i.test(_t)) { b.foto = "ex30cc"; b.mnamn = "EX30 Cross Country"; }
       if (b.marke === "MG" && b.mnamn === "MG4" && /urban/i.test(_t)) b.foto = "mg4urban";
       if (b.marke === "Toyota" && b.foto === "corolla" && /touring|\bts\b|-kombi-/i.test(_t)) { b.foto = "corollats"; b.mnamn = "Corolla Touring Sports"; }
       if (b.marke === "Cupra" && /^leon$/i.test(b.mnamn || "") && /\bsp\b|sportstourer|-kombi-/i.test(_t)) { b.foto = "cupraleon"; b.mnamn = "Leon Sportstourer"; }
@@ -3695,10 +3726,17 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       b.mkey = slug(b.marke + " " + b.mnamn);
       b.kaross = KAROSSMODELL[b.mkey] || KAROSS[b.foto] || b.kaross || "";
       b.msida = "privatleasing-" + b.mkey + ".html";
-      b.lan = !b.lokal ? ["Hela Sverige"] : b.orter ? [...new Set(b.orter.map(o => LAN[o] || LANEXTRA[o] || o))] : ["Okänd ort"];
       tolkaVersion(b);
+    }
+    BILAR.forEach(b => {
+      namnge(b);
+      b.lan = !b.lokal ? ["Hela Sverige"] : b.orter ? [...new Set(b.orter.map(o => LAN[o] || LANEXTRA[o] || o))] : ["Okänd ort"];
       (MODELLER[b.mkey] = MODELLER[b.mkey] || []).push(b);
     });
+    // "Hybrid" utan närmare förklaring hos Hedin, till exakt samma pris som en mildhybrid/bensinbil i samma modell: det är mildhybriden
+    Object.values(MODELLER).forEach(g => g.filter(b => b.hedin && b.drivmedel === "Hybrid" && /^(Nissan|Kia)$/.test(b.marke) && !/hybrid|hev|e-?power|e-?4orce/i.test(b.rubrik)).forEach(b => {
+      if (g.some(x => x.hedin && x.drivmedel === "Bensin" && x.manad === b.manad && (!b.niva || x.niva === b.niva))) { b.drivmedel = "Bensin"; b.mild = true; b.vaxel = ""; }
+    }));
     Object.values(MODELLER).forEach(samordnaVersioner);
     // Erbjudanden utan egen bild lånar bild och karosstyp från samma modell
     Object.values(MODELLER).forEach(g => {
@@ -3815,7 +3853,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     const dagarKvar = d => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(d + "T00:00:00") - t) / 864e5); };
     // Fordonsskatt enligt Transportstyrelsens regler (2026): grundbelopp 360 kr/år + koldioxidbelopp; malus de tre första åren för bensin och diesel.
     // Vi har inte CO2-värdet per variant, så bara elbilens belopp anges exakt – övriga får regeln och ett räkneexempel.
-    const skattTxt = driv => driv === "El" ? "360 kr/år (grundbeloppet – elbilar har inga koldioxidutsläpp)."
+    const skattTxt = driv => driv === "El" ? "360 kr/år, alltså 30 kr/mån (grundbeloppet enligt Transportstyrelsen – elbilar har inga koldioxidutsläpp). Tillkommer utöver priset ovan om inget annat står."
       : driv === "Laddhybrid" ? "beror på bilens CO₂-värde. De flesta laddhybrider betalar bara grundbeloppet, 360 kr/år, enligt Transportstyrelsen – kontrollera värdet för den här versionen."
       : "beror på bilens CO₂-värde. De tre första åren gäller malus: 360 kr + 107 kr per gram över 75 g/km (132 kr/g över 125). En bensinbil med 110 g/km betalar 4 105 kr/år. Fråga säljaren om bilens värde.";
     // Hjälpfunktioner: 20865 -> "20 865 kr", 0.384 -> "38 %"
@@ -3926,7 +3964,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
           <div>
             <div class="brand">${visaRank ? `<span class="rank">#${i + 1}</span>` : ""}${b.marke}</div>
             <h3><a href="${b.msida}" style="color:inherit;text-decoration:none">${esc(helnamn(b.marke, b.mnamn))}</a></h3>
-            <p class="kortvariant">Billigast: ${esc(b.modell)}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
+            <p class="kortvariant">Billigast: ${esc(helnamn(b.marke, b.modell))}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
           </div>
           <div class="price">
             ${b.m != null
@@ -4534,7 +4572,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
                 <p class="jmfhandlare">${handlare}${ort && !handlare.includes(ort) ? `<span>${esc(ort)}</span>` : ""}${r.avst != null ? `<span>${tillMil(r.avst)} mil bort</span>` : ""}${r.likadana > 1 ? `<span>${r.likadana} likadana bilar</span>` : ""}</p>
               </div>
             </div>
-            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}${r.mild ? " (mildhybrid)" : ""}</span>${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}${r.avgokand ? `<span class="avgokand" title="Annonsen anger inga uppläggnings- eller aviavgifter">Avgifter: fråga handlaren</span>` : ""}</p>
+            <p class="jk-fakta"><span>36 mån</span><span>${milrad}</span><span>${esc(r.drivmedel)}${r.mild ? " (mildhybrid)" : ""}</span>${r.hk ? `<span>${r.hk} hk</span>` : ""}${r.drivmedel === "El" ? `<span title="Fordonsskatt för elbil: 360 kr per år (Transportstyrelsen). Inte inräknad i priset.">+ fordonsskatt 30 kr/mån (360 kr/år)</span>` : ""}${r.krmil == null ? "" : `<span>${tal(r.krmil)} kr/mil</span>`}${r.avgokand ? `<span class="avgokand" title="Annonsen anger inga uppläggnings- eller aviavgifter">Avgifter: fråga handlaren</span>` : ""}</p>
             ${r.forhojd ? `<p class="jk-insats">${kr(r.forhojd)} av kostnaden betalas som insats vid start</p>` : ""}
             ${pos != null ? `<div class="jk-skala" role="img" aria-label="${billigast ? "Billigast" : pos >= 100 ? "Dyrast" : "Prisläge " + pos + " av 100"} bland erbjudandena på modellen"><i style="left:${pos}%"></i></div><p class="jk-skalatext"><span>Billigast</span><span>Dyrast</span></p>` : ""}
             ${(() => { const kvar = r.slutdatum ? dagarKvar(r.slutdatum) : null; const c = [
@@ -4687,7 +4725,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
               <p class="mblplats">#${i + 1} · ${esc(b.drivmedel)}${b.kaross ? " · " + esc(b.kaross) : ""}</p>
               <h3><a href="${b.msida}">${esc(helnamn(b.marke, b.mnamn))}</a></h3>
               <p class="mblpris"><b>${kr(b.eff)}/mån</b> ${prisInnehall(b)}</p>
-              <p class="mbldetalj">${esc(b.modell)} hos ${esc(b.kalla)}. Hyra ${kr(b.m)}/mån${avg ? `, ${esc(avg)}` : ""}. ${Math.max(b.mil, s.mil).toLocaleString("sv-SE")} mil/år ingår. Totalt ${kr(b.total)} på 36 månader.${s.v === "varde" && b.varde != null ? ` Du betalar ${Math.round(b.varde * 100)} % av nypriset.` : ""}</p>
+              <p class="mbldetalj">${esc(helnamn(b.marke, b.modell))} hos ${esc(b.kalla)}. Hyra ${kr(b.m)}/mån${avg ? `, ${esc(avg)}` : ""}. ${Math.max(b.mil, s.mil).toLocaleString("sv-SE")} mil/år ingår. Totalt ${kr(b.total)} på 36 månader.${s.v === "varde" && b.varde != null ? ` Du betalar ${Math.round(b.varde * 100)} % av nypriset.` : ""}</p>
               <div class="mblknappar"><a class="cta" href="${ut(b.url)}" target="_blank" rel="${rel(b.url)}">Till erbjudandet ↗</a>${fler ? `<a class="mblfler" href="${b.msida}">${fler} till inom budget${saljare > 1 ? ` hos ${saljare} säljare` : ""} →</a>` : ""}</div>${arAff(b.url) ? `<small class="annons">Annonslänk</small>` : ""}
             </div></li>`;
         }).join("") + "</ol>";
