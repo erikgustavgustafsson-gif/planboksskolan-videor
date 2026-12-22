@@ -2000,6 +2000,19 @@ for k in UTGANGNA:
         + (f"Senast vi hittade {hel} var {dat}, då från {kr(sist[1])}/mån i faktisk kostnad. Det priset gäller inte längre. " if sist else "") + "Dyker bilen upp igen visas erbjudandena här.</p>"
         + (f'<h2 class="ortrub">Liknande bilar som finns nu</h2>{grid(lika)}' if lika else "") + (f'<h2 class="ortrub">Andra modeller från {html.escape(mk)}</h2>{grid(samma)}' if samma else "")
         + '<p><a class="knapp" href="alla-bilar.html">Se alla bilar</a></p></main>', aktiv="marken.html", sida_typ="utgangen", ld=[brod_ld(("marken.html", "Märken"), (fil, f"{mk} {mn}"))])
+# Samma sak när ett helt märke försvinner: märkessidan får inte ligga kvar med gamla priser
+UTGANGNA_MARKEN = sorted({v[0] for v in _mnamn.values()} - {v[0]["marke"] for v in MOD.values()})
+for mk in UTGANGNA_MARKEN:
+    fil = MFIL(mk); hel = html.escape(mk)
+    if fil in sidor or fil[:-5] in _omdir: continue
+    egna = [k for k in UTGANGNA if _mnamn[k][0] == mk]
+    sidor[fil] = sida(fil, f"Privatleasing {mk} – inga erbjudanden just nu | Jämföra Privatleasing",
+        f"Just nu hittar vi ingen privatleasing på {mk} hos märket eller handlarna. Se andra märken och modeller.",
+        sidhuvud(f"Privatleasing {hel}", "Just nu finns inga erbjudanden på det här märket.", brod(("marken.html", "Märken"), (None, hel)))
+        + '\n  <main class="wrap jmfsida" style="padding: 0 16px;"><p class="direktsvar">Vi letar hos märket och handlarna varje dag. Dyker det upp ett erbjudande visas det här.</p>'
+        + ('<h2 class="ortrub">Modeller vi har haft med</h2><div class="katlankar radbryt">' + "".join(f'<a href="privatleasing-{k}.html">{html.escape(helnamn(mk, _mnamn[k][1]))}</a>' for k in egna) + "</div>" if egna else "")
+        + '<h2 class="ortrub">Andra märken</h2><div class="katlankar radbryt">' + "".join(f'<a href="{MFIL(m)}">{html.escape(m)}</a>' for m in sorted({v[0]["marke"] for v in MOD.values()}, key=str.lower)) + "</div>"
+        + '<p><a class="knapp" href="alla-bilar.html">Se alla bilar</a></p></main>', aktiv="marken.html", sida_typ="utgangen", ld=[brod_ld(("marken.html", "Märken"), (fil, mk))])
 # ---------- Infosidorna: samma topp, meny och sidfot som resten. Texten ligger i kalla/info/*.html (titel, beskrivning och rubrik överst) ----------
 INFOSIDOR = []
 for _f in sorted((HIT / "info").glob("*.html")):
@@ -2056,6 +2069,9 @@ print("Texträttningar utan träff:", [k[:50] for k, v in _traff.items() if not 
 (UT / "for-handlare.html").write_text('<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
     '<link rel="canonical" href="' + DOMAN + '"><meta http-equiv="refresh" content="0; url=index.html"><title>Jämföra Privatleasing</title></head>'
     '<body><p><a href="index.html">Till Jämföra Privatleasing</a></p></body></html>\n', encoding="utf-8")
+# En html-sida i site/ som bygget inte skriver ligger kvar med gamla priser
+_kvar = [f.name for f in UT.glob("*.html") if f.name not in sidor and f.name not in ("for-handlare.html", "basta-privatleasing.html") and not f.name.startswith("google") and f.name[:-5] not in _omdir]
+if _kvar: print("GAMLA SIDOR SOM INTE BYGGS LÄNGRE (rätta eller lägg 301):", ", ".join(_kvar))
 # stil.css utan kommentarer och indrag (mindre att hämta); källan i kalla/ är oförändrad
 _css = re.sub(r"/\*.*?\*/", "", (HIT / "stil.css").read_text(encoding="utf-8"), flags=re.S)
 (UT / "stil.css").write_text("\n".join(r.strip() for r in _css.splitlines() if r.strip()) + "\n", encoding="utf-8")
@@ -2066,7 +2082,7 @@ prio = {"min-basta-leasing.html": "0.7", "index.html": "1.0", "alla-bilar.html":
 rader = []
 for fil in [f for f in sidor if f not in ("mina-sidor.html", "leasinghjalp.html", "404.html")] + ovriga:
     loc = DOMAN + ("" if fil == "index.html" else fil)
-    if fil.startswith("privatleasing-") and fil[14:-5] in UTGANGNA: continue
+    if fil.startswith("privatleasing-") and (fil[14:-5] in UTGANGNA or fil in map(MFIL, UTGANGNA_MARKEN)): continue
     p = prio.get(fil, "0.8" if fil.startswith("privatleasing-") else "0.2")
     _h = HIST.get(fil[14:-5], []) if fil[14:-5] in MOD else []
     _lm = next((_h[n][0] for n in range(len(_h) - 1, 0, -1) if _h[n][1:] != _h[n - 1][1:]), _h[0][0]) if _h else DATUM
