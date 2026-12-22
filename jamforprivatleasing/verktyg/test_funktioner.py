@@ -74,6 +74,10 @@ def sokning(b):
                    ("7 sits", "alla-bilar.html?q=7+sits"), ("sju säten elbil", "alla-bilar.html?q=7+sits&driv=El"), ("volvo", "privatleasing-volvo.html"), ("vw", "privatleasing-volkswagen.html"), ("ex30", "privatleasing-volvo-ex30.html"),
                    ("id4", "privatleasing-volkswagen-id-4.html"), ("peugeot 2008", "privatleasing-peugeot-2008.html"), ("kia kombi", "alla-bilar.html?marke=Kia&kaross=Kombi"), ("laddhybrid 1500 mil", "alla-bilar.html?driv=Laddhybrid&mil=1500")]:
         koll("sökning: " + t, adr(t) == ska, adr(t))
+    for t, r in (("volksvagen golf", "q=golf&marke=Volkswagen"), ("skoda elrok", "q=elroq"), ("4000", "under-4000"), ("begagnad", "begagnad-privatleasing"), ("utan insats", "utan-insats"), ("elbil 24 månader", "korttidsleasing")):
+        x = pg.evaluate("t=>{const a=amne(t);return a?a.href:fragaAdress(tolkaFraga(t))}", t); koll("sökning: " + t, r in x, x)
+    koll("stavning: okända ord ändras inte", pg.evaluate("['porsche','svart','kyrkhult','xc40'].every(o=>rattaOrd(o)===o)"))
+    koll("inga träffar ger närmaste sökning", pg.evaluate("(narmaste('polestar 2')||{}).href") == "privatleasing-polestar.html")
     koll("ingen träff ger inga förslag", pg.evaluate("sokForslag('zzzz').length+sokForslag('<img src=x>').length") == 0)
     # antalet i förslaget = antalet i listan
     for t in ("suv under 4000", "elbil göteborg", "7 sits", "kia kombi", "laddhybrid 1500 mil"):

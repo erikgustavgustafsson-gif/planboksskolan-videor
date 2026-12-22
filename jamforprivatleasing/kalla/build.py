@@ -74,7 +74,7 @@ STEG = (STEG.replace("<h2><b>Beställ</b> steg för steg</h2>", "<h2><b>Så funk
   .replace("<li><span>2</span><div><b>Välj färg och tillval</b>Lägg till vinterhjul, dragkrok eller paket och se det nya priset direkt.</div></li>",
            "<li><span>2</span><div><b>Jämför säljarna</b>Samma bil kan kosta olika hos märket och hos olika handlare. Vi listar alla erbjudanden på modellen, billigast överst.</div></li>")
   .replace("<li><span>3</span><div><b>Skicka beställningen</b>Fyll i dina uppgifter, så skickar vi beställningen till handlaren åt dig.</div></li>",
-           "<li><span>3</span><div><b>Gå till erbjudandet</b>Klicka dig vidare till märket eller handlaren och se hela erbjudandet och välj färg och leverans där.</div></li>")
+           "<li><span>3</span><div><b>Gå till erbjudandet</b>Klicka dig vidare till märket eller handlaren. Där ser du hela erbjudandet och väljer färg och leverans.</div></li>")
   .replace("<li><span>4</span><div><b>Signera avtalet</b>Handlaren skickar avtalet till dig. Du godkänner det med BankID, och inget är bindande innan dess.</div></li>",
            "<li><span>4</span><div><b>Leasa hos säljaren</b>Avtalet tecknar du direkt med handlaren eller leasingbolaget. Inget är bindande förrän du har signerat.</div></li>"))
 assert "Gå till erbjudandet" in STEG and "Leasa hos säljaren" in STEG
@@ -547,7 +547,7 @@ GUIDE_CHECK = """
         <li><b>Välj rätt körsträcka från början.</b> Övermil betalas per mil när bilen lämnas tillbaka, och körsträckan går normalt inte att ändra under avtalet.</li>
         <li><b>Fråga om avgiften är fast eller rörlig.</b> Vid rörlig avgift kan månadskostnaden höjas när räntan stiger. Be om ett räkneexempel, och be leasingbolaget förklara hur en höjning har räknats fram.</li>
         <li><b>Be om alla kostnader skriftligt:</b> uppläggningsavgift, aviavgift, förhöjd första hyra, vinterhjul, försäkring och fordonsskatt.</li>
-        <li><b>Du kan normalt inte säga upp avtalet i förtid.</b> Går leasingbolaget med på det kan det bli dyrt. Fråga vad som gäller vid till exempel flytt, sjukdom eller separation.</li>
+        <li><b>Att avsluta avtalet i förtid kostar, och kan vara dyrt.</b> Villkoren skiljer sig mellan finansbolagen, se tabellen längre ned. Fråga vad som gäller vid till exempel flytt, sjukdom eller separation.</li>
         <li><b>Be om reglerna för normalt slitage</b> innan du signerar, inte när bilen ska lämnas tillbaka.</li>
       </ul>
       <h3>Under tiden</h3>
@@ -1168,7 +1168,7 @@ sidor["bilforsakring-privatleasing.html"] = sida(
       <li><b>Den gäller normalt i tre år</b> från bilens första registrering, inte från dagen då ditt avtal börjar. Är bilen redan registrerad, till exempel en demobil, kan garantin ta slut före leasingen. Då behöver du vagnskadeförsäkring för tiden som är kvar.</li>
       <li><b>Självrisken är högre</b> än i en vanlig vagnskadeförsäkring, och moms tillkommer på den.</li>
       <li><b>Anmäl skador direkt.</b> Tiden är ofta kort, ibland bara 30 dagar från skadan.</li>
-      <li><b>Den gäller bara i Sverige.</b> Ska du köra utomlands, fråga försäkringsbolaget vad som gäller där.</li>
+      <li><b>Den finns bara på bilar som säljs i Sverige.</b> Importerade bilar omfattas inte. Ska du köra utomlands, läs i villkoren vad som gäller där.</li>
     </ul>
     <h2>Frågor och svar</h2>
 """ + "".join(f"    <details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>\n" for q, a in FORS_FR) + f"""

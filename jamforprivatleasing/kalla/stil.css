@@ -2293,3 +2293,5 @@ html[data-tema] .jmffragor > summary::-webkit-details-marker { display: none; }
 html[data-tema] .jmffragor > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .7; }
 html[data-tema] .jmffragor[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
 html[data-tema="mork"] .faq details, html[data-tema="mork"] .modellfaq details { border-top-color: #22344A !important; }
+
+#minaval > [data-nollval] { margin: 0 14px 12px; min-height: 32px; }
