@@ -16,7 +16,7 @@ const ut = d.BILAR.map(x => {
   return { marke: x.marke, modell: x.modell, foto: x.foto, drivmedel: x.drivmedel, manad: x.manad, mil: x.mil, nypris: x.nypris,
     start: x.start || 0, adm: x.adm || 0, forhojd: x.forhojd || 0, forsakring: x.forsakring || 0, service: x.service, typ: x.typ,
     lan: x.lan || [], kaross: x.kaross || "", kalla: x.kalla, url: x.url, ort: x.orttext || x.ort || "", lokal: x.typ !== "Märket", milokand: !!x.milokand, milharledd: !!x.milharledd,
-    bilweb: !!x.bilweb, avgokand: !!x.avgokand, slutdatum: x.slutdatum || null, vinterhjul: x.vinterhjul || null, vinterpris: x.vinterpris || null, avgtyp: x.avgtyp || null, mer: x.mer || null, mnamn, mkey: slug(x.marke + " " + mnamn), rubrik: x.rubrik || "", niva: x.niva || "", motor: x.motor || "", vaxel: x.vaxel || "", awd: !!x.awd, sits: x.sits || 0, hk: x.hk || 0, mild: !!x.mild, m, total, eff: Math.round(total / 36) };
+    bilweb: !!x.bilweb, insatsokand: !!x.insatsokand, avgokand: !!x.avgokand, slutdatum: x.slutdatum || null, vinterhjul: x.vinterhjul || null, vinterpris: x.vinterpris || null, avgtyp: x.avgtyp || null, mer: x.mer || null, mnamn, mkey: slug(x.marke + " " + mnamn), rubrik: x.rubrik || "", niva: x.niva || "", motor: x.motor || "", vaxel: x.vaxel || "", awd: !!x.awd, sits: x.sits || 0, hk: x.hk || 0, mild: !!x.mild, m, total, eff: Math.round(total / 36) };
 });
 // Korttidsleasing och begagnat: samma namn-, drivmedels- och bildregler som för de nya bilarna. json-filerna ändras aldrig.
 const lista = fil => {
