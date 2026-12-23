@@ -1445,7 +1445,7 @@ for key, lst in sorted(MOD.items()):
     {utftab}
     <section class="bevaka" id="bevaka">
       <h2>Bevaka priset på {hel}</h2>
-      <p>Få ett mejl när det billigaste erbjudandet blir lägre än i dag. Gratis, och du avslutar med ett klick.</p>
+      <p>Få ett mejl när det billigaste erbjudandet blir lägre än i dag. Gratis, och du avslutar när du vill.</p>
       <form id="bevakaform" data-mkey="{key}" data-namn="{hel}" novalidate>
         <input type="text" name="webbplats" tabindex="-1" autocomplete="off" class="honung" aria-hidden="true" aria-label="Lämna tomt">
         <div class="bevrad"><input type="email" name="epost" required placeholder="din@epost.se" aria-label="Din e-postadress" autocomplete="email"><button type="submit" class="cta">Bevaka priset</button></div>
