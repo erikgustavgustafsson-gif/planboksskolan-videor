@@ -1365,7 +1365,7 @@ for key, lst in sorted(MOD.items()):
     if st["n"] == 1:
         svar += ' Det är det enda erbjudandet på modellen just nu.'
     else:
-        svar += (f' Vi jämför <b>{erb}</b> från {lista_ord(st["saljare"], "säljare", "säljare")}.' + (" Priset skiljer mellan utföranden – jämför samma utförande i tabellen." if utftab else ""))
+        svar += (f' Vi jämför <b>{erb}</b> från {lista_ord(st["saljare"], "säljare", "säljare")}.' + ("" if not utftab else " Priset skiljer mellan utföranden – jämför samma utförande i tabellen." if len({v[0]["eff"] for v in utf.values()}) > 1 else " Lägsta priset är detsamma för alla utföranden i tabellen."))
     svar += f' Kontrollerat {ai_tid()}.'
     rutor = (f'<div class="jmfstats"><div><small>Lägst</small><b>{kr(st["min"])}</b></div><div><small>Erbjudanden</small><b>{st["n"]}</b></div>'
              f'<div><small>Säljare</small><b>{st["saljare"]}</b></div></div>') if st["n"] > 1 else ""
