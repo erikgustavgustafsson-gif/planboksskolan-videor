@@ -5,6 +5,7 @@ preg_match("/NYCKEL\s*=\s*'([A-Za-z0-9]+)'/", (string)@file_get_contents(__DIR__
 define('NYCKEL', $_m[1] ?? '');
 ini_set('display_errors', '0');
 header('X-Robots-Tag: noindex');
+header('Referrer-Policy: no-referrer');   // nyckeln i adressen ska inte följa med till nästa sida
 header('Cache-Control: no-store');
 if (NYCKEL === '' || !hash_equals(NYCKEL, is_string($_GET['nyckel'] ?? null) ? $_GET['nyckel'] : '')) { http_response_code(404); exit('Sidan finns inte.'); }
 
