@@ -224,7 +224,7 @@ def veho():
         w = re.search(r"Privat ?Leasing erbjuds av [^|]*", y[2], re.I); w = w.group(0) if w else ""; v = villkor(w); v["insats"] = None
         h = re.search(r"(?s)<h1[^>]*>(.*?)</h1>", y[1]); namn = re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", " ", h.group(1)))).strip() if h else u.split("/")[-2]
         d = re.search(r"\| [^|]* \| ([^|]*) \| Privatleasing fr " + m.group(1), x[2]); d = d.group(1) if d and x[2].count("Privatleasing fr " + m.group(1)) == 1 else ""
-        ut.append(O("vehobil.se", "Mercedes-Benz", re.sub("(?i)nya |helelektriska |eldrivna |mercedes-benz ", "", namn), namn, m.group(1), u, "Veho Bil", "Stockholm/Uppsala/Karlstad/Örebro", slutdatum=datum((re.search(r"Erbjudandet gäller ordertecknat [^|]{0,40}", y[2]) or [""])[0]), drivmedel="El" if "Elbil" in d or re.search(r"-eq/|elektrisk", u) else "Laddhybrid" if "Laddhybrid" in d else None,
+        ut.append(O("vehobil.se", "Mercedes-Benz", re.sub("(?i)nya |helelektriska |eldrivna |mercedes-benz ", "", namn), namn, m.group(1), u, "Veho Bil", "Stockholm/Uppsala/Karlstad/Örebro", slutdatum=datum((re.search(r"Erbjudandet gäller ordertecknat [^|]{0,40}", y[2]) or [""])[0]), drivmedel="El" if "Elbil" in d or re.search(r"-eq/|elektrisk", u) else "Laddhybrid" if "Laddhybrid" in d and not re.search(r"Drivmedel \| (?:[^|]+ \| )*?Diesel \|", y[2]) else None,   # finns både diesel och laddhybrid står det inte vilken från-priset gäller
                     anm="Förhöjd första avgift kan krävas enligt villkoren" if "förhöjd första avgift" in w else None, **v))
     return ut
 

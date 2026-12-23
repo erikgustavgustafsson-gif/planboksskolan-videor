@@ -487,7 +487,7 @@ def granska(fil,texter):
         if k=='bilpunkten.se' and r['lagerbil'] and not (r['modell'].upper(),r['pris']) in {(q['modell'].upper(),q['pris']) for q in alla if q['kalla']==k and not q['lagerbil']}: bort.append((k,'sidan säger bara "Leasingpris"',r['modell'],r['url'])); continue
         r['insats'],oklar=insatsfor(hel if k=='bilmansson.se' else x,r['pris']); A=[]
         if oklar: A.append('Sidan anger flera insatser och det framgår inte vilken priset avser')
-        rent=re.sub(r'(?i)(?:kreditbelopp|avbetalningstid|kampanjpris gäller|kampanjpris\b|assistans|billån|smarta lån|delbetala|business.?lease|företagsleasing|kontantpriset|löptid)[^.]{0,220}','. ',x)
+        rent=re.sub(r'(?i)(?:kreditbelopp|avbetalningstid|kampanjpris gäller|kampanjpris\b|(?<!Säkerhetsbetyg )assistans(?!system)|billån|smarta lån|delbetala|business.?lease|företagsleasing|kontantpriset|löptid)[^.]{0,220}','. ',x)
         man={int(v) for v in re.findall(r'(?i)\b(12|24|36|48) ?(?:mån\b|månader|månaders)(?! räntefri)',rent)}
         mer={}   # säljarens pris för fler mil: "1 500 mil/år +349 kr/mån"
         for a,b in re.findall(r'(?i)(\d ?\d{3})\s*mil\s*(?:/|per )\s*[åa]r\s*:?\s*\+ ?(\d{2,4})\s*(?:kr|:-)',x): mer.setdefault(str(tal(a)),set()).add(int(b))
@@ -500,6 +500,7 @@ def granska(fil,texter):
             r['mil']=1000; r['insats']=0 if r['marke']=='Lynk & Co' else None
         elif k=='liljasbil.se':
             topp=x.split('En ny bil utan kontantinsats')[0]; a={tal(v) for v in re.findall(r'(?i)(\d ?\d{3})\s*mil\s*/\s*år',topp)}
+            if len(a)>1: a={tal(v) for v in re.findall(r'(?i)(\d ?\d{3})\s*mil\s*/\s*år(?!\s*:?\s*\+)',topp)}   # "1 500 mil/år: +500 kr/mån" är tillval
             if len(a)==1: r['mil']=a.pop()
         else:
             if r['manader'] is None and len(man)==1: r['manader']=man.pop()
@@ -527,6 +528,9 @@ def granska(fil,texter):
         if m and not re.search('inkluderar inte',x[max(0,m.start()-70):m.start()]):
             b=re.search(r'(\d{3}) kr/mån',m.group(0)); A.append('Obligatorisk försäkring'+(' hos Volvia' if 'Volvia' in m.group(0) else ' via Ayvens' if 'Ayvens' in m.group(0) else '')+' tillkommer'+(f', {b.group(1)} kr/mån' if b else ' (belopp anges inte)'))
         elif m: A.append('Obligatorisk försäkring ingår inte')
+        if r['uppl'] is None:   # "Avtalstid: 36 månader, max. 3 000 mil ... Uppläggn. avg. 995 kr och admin. avg. 59 kr/mån" (Santanders villkorsmening för privatleasing)
+            q={(int(a),int(b)) for a,b in re.findall(r'Avtalstid:? 36(?: mån\w*)?,? max\.? 3 ?000 mil[^|]{0,60}?Uppläggn\w*\.? ?(?:avg\.?)? (\d{3}) kr och admin\w*\.? ?(?:avg\.?)? (\d{2,3}) kr/mån',hel if k=='bilmansson.se' else x)}
+            if len(q)==1: r['uppl'],r['avi']=q.pop()
         r['anm']='. '.join(A) or None; ut.append(r)
     json.dump(ut,open(fil,'w'),ensure_ascii=False,indent=0); json.dump(bort,open('strukna.json','w'),ensure_ascii=False,indent=0)
     import collections; print('kvar',len(ut),'strukna',len(bort)); print(collections.Counter((b[0],b[1]) for b in bort))

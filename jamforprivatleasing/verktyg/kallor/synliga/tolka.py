@@ -57,6 +57,7 @@ def villkor(t,pris,idag=IDAG):
             else: bas.append(-n)      # lägre pris för andra mil: då är sidans pris inte grundpriset
             continue
         bas.append(n)
+    if not bas: bas=[int(tal(a)) for a in re.findall(r"(?i)årlig körsträcka: ?(?:från )?"+T+r" ?mil\b",t2)]   # Toveks: "Årlig körsträcka: från 1000 mil"
     par=ett(int(tal(a)) for a in re.findall(Q+KR+r" ?(?:(?:/|per) ?mån\w*)?,? (?:med|vid|ink\w*\.?) (?:upp till )?"+T+r" ?mil",t2,re.I)) if pris else None
     if r["manader"]==36:
         for x in re.finditer(r"(?i)total körsträcka på "+T+r" ?mil(?: = \+ ?"+T+")?",t):

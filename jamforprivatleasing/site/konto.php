@@ -13,6 +13,7 @@ ini_set('display_errors', '0');   // PHP-fel ska till serverns logg, aldrig ut t
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');   // inloggningskoden i adressen ska inte följa med till nästa sida
 const FRAN = 'kontakt@jamforprivatleasing.se';
 const SAJT = 'https://jamforprivatleasing.se/';
 const LANK_MINUTER = 20;
@@ -63,10 +64,13 @@ function mejl($till, $amne, $text, $franNamn = 'Jämföra Privatleasing', $svara
 function med_fil($fil, $fn, $tom = []) {      // läser JSON, låter $fn ändra och skriver tillbaka under lås
   $fp = @fopen($fil, 'c+'); if (!$fp) svar(['ok' => false, 'fel' => 'Det gick inte att spara just nu.'], 500);
   flock($fp, LOCK_EX);
-  $d = json_decode(stream_get_contents($fp) ?: '', true); if (!is_array($d)) $d = $tom;
+  $gammalt = (string)stream_get_contents($fp); $d = json_decode($gammalt, true); if (!is_array($d)) $d = $tom;
   $r = $fn($d);
   $ut = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
-  if ($ut !== false) { ftruncate($fp, 0); rewind($fp); fwrite($fp, $ut); fflush($fp); }   // går det inte att koda behålls den gamla filen
+  if ($ut !== false) {   // går det inte att koda eller skriva behålls den gamla filen
+    rewind($fp); $ok = fwrite($fp, $ut) === strlen($ut); if (!$ok) { rewind($fp); fwrite($fp, $gammalt); }
+    ftruncate($fp, strlen($ok ? $ut : $gammalt)); fflush($fp);
+  }
   flock($fp, LOCK_UN); fclose($fp);
   return $r;
 }
@@ -107,12 +111,14 @@ function stada() {   // rensar gamla länkar, sessioner och inaktiva konton (kö
   $nu = time();
   med_fil($GLOBALS['mapp'] . '/lankar.json', function (&$d) use ($nu) { foreach ($d as $k => $x) if (($x['ut'] ?? 0) < $nu) unset($d[$k]); });
   med_fil($GLOBALS['mapp'] . '/sessioner.json', function (&$d) use ($nu) { foreach ($d as $k => $x) if (($x['ut'] ?? 0) < $nu) unset($d[$k]); });
+  med_fil($GLOBALS['mapp'] . '/skickat.json', function (&$d) use ($nu) { $d = array_values(array_filter($d, fn($x) => $x['t'] > $nu - 86400)); });
   foreach (glob($GLOBALS['mapp'] . '/anv/*.json') ?: [] as $f) { $a = json_decode((string)@file_get_contents($f), true); if (is_array($a) && ($a['senast'] ?? 0) < $nu - 86400 * INAKTIV_DAGAR) @unlink($f); }
 }
 
 foreach ([&$_GET, &$_COOKIE] as &$_in) foreach ($_in as $_k => $_v) if (!is_string($_v)) unset($_in[$_k]);
 unset($_in);
 $a = $_GET['a'] ?? $_POST['a'] ?? '';
+if ((int)@filemtime($mapp . '/stadat') < time() - 86400 && @touch($mapp . '/stadat')) stada();   // en gång per dygn, oavsett hur folk loggar in
 $metod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $in = [];
 if ($metod === 'POST') {
@@ -245,11 +251,10 @@ if ($a === '' && $metod === 'GET' && isset($_GET['state'])) {
 if ($a === 'lank' && $metod === 'POST') {
   $epost = strtolower(ren($in['epost'] ?? '', 120));
   if (!filter_var($epost, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $epost)) svar(['ok' => false, 'fel' => 'Skriv en giltig e-postadress.'], 400);
-  if (mt_rand(1, 50) === 1) stada();
   $ip = ip_hash(); $nu = time();
   $tok = bin2hex(random_bytes(32));
   $ok = med_fil($mapp . '/lankar.json', function (&$d) use ($epost, $ip, $nu, $tok) {
-    $perAdress = 0; $perIp = 0; $alla = 0;
+    $perAdress = 0; $perIp = 0; $alla = 0; foreach ($d as $nr => $x) if ($x['skapad'] < $nu - 3600) unset($d[$nr]);
     foreach ($d as $x) { if ($x['skapad'] > $nu - 900 && $x['epost'] === $epost) $perAdress++; if ($x['skapad'] > $nu - 3600) { $alla++; if ($x['ip'] === $ip) $perIp++; } }
     if ($perAdress >= 3 || $perIp >= 10 || $alla >= 300) return false;
     $d[hash('sha256', $tok)] = ['epost' => $epost, 'ip' => $ip, 'skapad' => $nu, 'ut' => $nu + 60 * LANK_MINUTER];
@@ -257,9 +262,10 @@ if ($a === 'lank' && $metod === 'POST') {
   });
   if (!$ok) svar(['ok' => false, 'fel' => 'Du har bett om flera länkar på kort tid. Vänta en kvart och försök igen.'], 429);
   $lank = SAJT . 'konto.php?a=in&t=' . $tok;
-  mejl($epost, 'Logga in på Jämföra Privatleasing',
+  $gick = mejl($epost, 'Logga in på Jämföra Privatleasing',
     "Hej!\n\nTryck på länken för att logga in på Mina sidor:\n$lank\n\nLänken gäller i " . LANK_MINUTER . " minuter och kan bara användas en gång. "
     . "Finns det inget konto för den här adressen skapas ett när du loggar in.\n\nHar du inte bett om det här kan du strunta i mejlet – inget händer då.\n\nJämföra Privatleasing\n" . SAJT);
+  if (!$gick) svar(['ok' => false, 'fel' => 'Mejlet gick inte att skicka just nu. Försök igen om en stund.'], 500);
   svar(['ok' => true]);
 }
 
@@ -358,7 +364,9 @@ if ($a === 'ut') {
   satt_kaka('', 0); svar(['ok' => true]);
 }
 if ($a === 'radera') {          // raderar kontot och alla inloggningar direkt
+  $ep = strtolower(las_anv($s['id'])['epost'] ?? '');
   @unlink(anv_fil($s['id']));
+  if ($ep !== '') med_fil($mapp . '/lankar.json', function (&$d) use ($ep) { foreach ($d as $k => $x) if ($x['epost'] === $ep) unset($d[$k]); });   // även obrukade inloggningslänkar
   med_fil($mapp . '/sessioner.json', function (&$d) use ($s) { foreach ($d as $k => $x) if ($x['id'] === $s['id']) unset($d[$k]); });
   satt_kaka('', 0); svar(['ok' => true]);
 }
