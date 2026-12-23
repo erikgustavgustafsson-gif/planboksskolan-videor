@@ -44,7 +44,7 @@ STRUKNA, RATTAT = _las("strukna.json", []), _las("hedin_rattat.json", {})
 rader, sedda, stat = [], set(), {"struken": 0, "rättat pris": 0, "ok": 0, "ej36": 0, "premie": 0, "dubblett": 0, "driv": 0, "ejny": 0}
 for c in sorted(json.load(open(HJ)), key=lambda c: (c["car_brand"], c["car_model"], c["pl"]["monthly_cost"] or 0)):
     o = c["pl"]
-    if any(x in f"{c['car_id']}/{c['slug']}" for x in STRUKNA): stat["struken"] += 1; continue
+    if any(x in f"https://hedinautomotive.se/bilar/kop-bil/{c['car_id']}/{c['slug']}" for x in STRUKNA): stat["struken"] += 1; continue
     if c.get("car_condition") != "Ny": stat["ejny"] += 1; continue
     if o.get("months") != 36 or not o.get("monthly_cost") or not o.get("mileage"): stat["ej36"] += 1; continue
     mt = c.get("car_model_text") or ""
