@@ -108,7 +108,7 @@ for y in sorted(alla, key=lambda y: (norm(y["marke"]), y["modell"], y["pris"])):
     if dom not in godk and y["kalla"] not in godk: stat["ej godkänd källa"] += 1; continue
     if any(x in y["url"] for x in STRUKNA): stat["struken i slutkontroll"] += 1; continue
     if y.get("slutdatum") and y["slutdatum"] < IDAG.isoformat(): stat["utgången"] += 1; continue
-    marke = MARKE.get(norm(y["marke"]), y["marke"].strip()); rub = y.get("rubrik") or y["modell"]; mnamn = modell(marke, y["modell"], rub)
+    marke = MARKE.get(norm(y["marke"]), y["marke"].strip()); rub = y.get("rubrik") or y["modell"]; mnamn = modell(marke, y["modell"], rub + (" Cross Country" if "ex30-cross-country" in y["url"] else ""))   # Bilmånssons rubrik saknar versionen, adressen har den
     dm = DRIV.get(norm(y.get("drivmedel"))) or ("El" if marke + "|" + mnamn in BARAEL else None)
     if marke + "|" + mnamn in BARAEL: dm = "El"
     # Säljaren skriver ibland bara drivlinan i rubriken; dessa beteckningar är entydiga
