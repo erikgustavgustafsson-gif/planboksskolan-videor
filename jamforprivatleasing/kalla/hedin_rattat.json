@@ -23,5 +23,35 @@
   "fran": 5271,
   "till": 5571,
   "skal": "Annonstexten: 5271 kr/mån baseras på 10 000 kr första förhöjd hyra, +300 kr/mån vid 0 kr (kontrollerat 2026-12-23)"
+ },
+ "257426": {
+  "fran": 4495,
+  "till": 4795,
+  "skal": "Prisrutan 4495 kr/mån, säljarens text 4795 kr/mån: det högre visas (kontrollerat 2026-12-23)"
+ },
+ "246446": {
+  "fran": 5995,
+  "till": 6595,
+  "skal": "Prisrutan 5995 kr/mån, säljarens text 6595 kr/mån: det högre visas (kontrollerat 2026-12-23)"
+ },
+ "260149": {
+  "fran": 3695,
+  "till": 3795,
+  "skal": "Texten säger både 3695 och 3795 kr/mån för samma bil: det högre visas (kontrollerat 2026-12-23)"
+ },
+ "259539": {
+  "fran": 3695,
+  "till": 3795,
+  "skal": "Texten säger både 3695 och 3795 kr/mån för samma bil: det högre visas (kontrollerat 2026-12-23)"
+ },
+ "263747": {
+  "fran": 4495,
+  "till": 4795,
+  "skal": "Prisrutan 4495 kr/mån, lägsta EV3 Long Range i säljarens prislista 4795 kr/mån: det högre visas (kontrollerat 2026-12-23)"
+ },
+ "226727": {
+  "fran": 3495,
+  "till": 3895,
+  "skal": "Prisrutan 3495 kr/mån gäller grundversionen; bilen är en Plus, som enligt texten kostar 3795 (5-sits) eller 3895 kr/mån (4-sits): det högre visas (kontrollerat 2026-12-23)"
  }
 }
