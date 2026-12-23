@@ -487,7 +487,7 @@ def granska(fil,texter):
         if k=='bilpunkten.se' and r['lagerbil'] and not (r['modell'].upper(),r['pris']) in {(q['modell'].upper(),q['pris']) for q in alla if q['kalla']==k and not q['lagerbil']}: bort.append((k,'sidan säger bara "Leasingpris"',r['modell'],r['url'])); continue
         r['insats'],oklar=insatsfor(hel if k=='bilmansson.se' else x,r['pris']); A=[]
         if oklar: A.append('Sidan anger flera insatser och det framgår inte vilken priset avser')
-        rent=re.sub(r'(?i)(?:kreditbelopp|avbetalningstid|kampanjpris gäller|kampanjpris\b|assistans(?!system)|billån|smarta lån|delbetala|business.?lease|företagsleasing|kontantpriset|löptid)[^.]{0,220}','. ',x)
+        rent=re.sub(r'(?i)(?:kreditbelopp|avbetalningstid|kampanjpris gäller|kampanjpris\b|(?<!Säkerhetsbetyg )assistans(?!system)|billån|smarta lån|delbetala|business.?lease|företagsleasing|kontantpriset|löptid)[^.]{0,220}','. ',x)
         man={int(v) for v in re.findall(r'(?i)\b(12|24|36|48) ?(?:mån\b|månader|månaders)(?! räntefri)',rent)}
         mer={}   # säljarens pris för fler mil: "1 500 mil/år +349 kr/mån"
         for a,b in re.findall(r'(?i)(\d ?\d{3})\s*mil\s*(?:/|per )\s*[åa]r\s*:?\s*\+ ?(\d{2,4})\s*(?:kr|:-)',x): mer.setdefault(str(tal(a)),set()).add(int(b))
