@@ -4024,12 +4024,12 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     function uppdJmfKnapp(b) {
       const pa = JMF.har(b.dataset.jmf);
       b.classList.toggle("vald", pa); b.setAttribute("aria-pressed", pa);
-      b.textContent = pa ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen";
+      b.textContent = b.classList.contains("jmfliten") ? (pa ? "✓ Vald" : "＋ Jämför") : pa ? "✓ Tillagd i jämförelsen" : "＋ Lägg till i jämförelsen";
     }
     document.addEventListener("click", e => {
       const b = e.target.closest("button[data-jmf]"); if (!b) return;
-      if (!JMF.vaxla(b.dataset.jmf)) { b.textContent = "Högst 4 bilar – ta bort en först"; return; }
-      uppdJmfKnapp(b); jmfFalt();
+      if (!JMF.vaxla(b.dataset.jmf)) { b.textContent = b.classList.contains("jmfliten") ? "Högst 4 bilar" : "Högst 4 bilar – ta bort en först"; return; }
+      document.querySelectorAll("button[data-jmf]").forEach(uppdJmfKnapp); jmfFalt();
     });
     // Lägsta faktiska månadskostnad per modell (insats och avgifter utslagna på 36 mån, bara erbjudanden med känd körsträcka)
     function modellSammanfattning(k) {
@@ -4075,6 +4075,19 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
     document.addEventListener("click", e => { if (e.target.closest("[data-rensafilter]")) { rensaFilter(); tillResultat(); } });
     // Fokus till resultatraden, inte sökfältet: annars öppnas telefonens tangentbord över listan
     function tillResultat() { if (summary) { summary.tabIndex = -1; summary.focus({ preventScroll: true }); if (summary.getBoundingClientRect().top < 70) summary.scrollIntoView({ block: "start" }); } }
+    // Snabbvalen överst (SUV, Kombi, Elbil …) är vanliga länkar till egna sidor. Filtren som redan är valda följer med i adressen
+    // först när någon klickar, så att länkarna i sidan alltid är de rena. Snabbvalet ersätter filtret av samma sort.
+    const SNABBVAL = { suv: "kaross", kombi: "kaross", familjebil: "kaross", smabil: "kaross", elbil: "driv", laddhybrid: "driv", hybrid: "driv", bensin: "driv", "under-3000": "max", "under-4000": "max" };
+    function medFilter(e) {
+      const a = lista && e.target.closest(".katlankar a[href]"); if (!a) return;
+      const ren = a.dataset.ren || a.getAttribute("href"), sort = SNABBVAL[(ren.match(/^privatleasing-(.+)\.html$/) || [])[1]]; if (!sort) return;
+      a.dataset.ren = ren;
+      const p = new URLSearchParams(), nu = new URLSearchParams(location.search), bas = { driv: _bd.driv, max: _bd.tak, kaross: _bd.kaross, lan: _bd.lan };
+      ["q", "driv", "marke", "max", "mil", "rackvidd", "sort", "kaross", "lan"].forEach(n => { const v = nu.get(n) || bas[n]; if (v && v !== "0" && v !== "alla" && n !== sort) p.set(n, v); });
+      if (sort === "driv" && !/-elbil\./.test(ren)) p.delete("rackvidd");   // räckvidd gäller bara elbilar
+      const q = p.toString().replace(/%2C/g, ","); a.setAttribute("href", ren + (q ? "?" + q : ""));
+    }
+    document.addEventListener("click", medFilter, true); document.addEventListener("auxclick", medFilter, true);
     // Ta bort ett enskilt filter (brickorna ovanför listan och förslagen när listan är tom)
     function taBortFilter(id) {
       if (id === "q" && sok) sok.value = "";
@@ -4217,6 +4230,7 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
             <div class="brand">${visaRank ? `<span class="rank">#${i + 1}</span>` : ""}${b.marke}</div>
             <h3><a href="${b.msida}" style="color:inherit;text-decoration:none">${esc(helnamn(b.marke, b.mnamn))}</a></h3>
             <p class="kortvariant">${b.m == null ? "Annons" : "Billigast"}: ${esc(helnamn(b.marke, b.modell))}<br>hos ${handl}</p><p class="mantal">${b.antal} ${b.antal === 1 ? "erbjudande" : "erbjudanden"}${b.handlare > 1 ? `<span> från ${b.handlare} säljare</span>` : ""}</p>${b.lagre ? `<p class="lagrepris">Lägre annons: <b>${kr(b.lagre)}</b>, mil ej angivna</p>` : ""}
+            <button type="button" class="jmfliten ${JMF.har(b.mkey) ? "vald" : ""}" data-jmf="${b.mkey}" aria-pressed="${JMF.har(b.mkey)}" aria-label="Jämför ${esc(helnamn(b.marke, b.mnamn))}">${JMF.har(b.mkey) ? "✓ Vald" : "＋ Jämför"}</button>
           </div>
           <div class="price">
             ${b.m != null

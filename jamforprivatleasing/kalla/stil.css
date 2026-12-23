@@ -2329,3 +2329,28 @@ html[data-tema] .flerfilter .filterantal { margin: 0 auto 0 5px; }
 @media (max-width: 600px) { .mblform fieldset > legend { float: left; width: 100%; padding: 0; margin: 0 0 10px; box-sizing: border-box; background: none; } .mblform fieldset > legend + * { clear: both; } }
 /* Beskedet efter "Spara bilen" var ljusgrått på ljus botten */
 html[data-tema] .kontotips { color: var(--t-dampad); }
+/* Jämför direkt från listan i mobilen: liten knapp under modellnamnet (hela kortet är annars länk). Tryckytan är 44 px hög. */
+.jmfliten { display: none; }
+@media (max-width: 720px) {
+  html[data-tema] .car .jmfliten { display: inline-flex; align-items: center; position: relative; z-index: 1; margin: 7px 0 1px; padding: 0 11px; height: 30px; border: 1px solid var(--t-faltlinje); border-radius: 999px; background: var(--t-kort); color: var(--t-text); font: inherit; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
+  .car .jmfliten::after { content: ""; position: absolute; inset: -7px -8px; }
+  html[data-tema="ljus"] .car .jmfliten.vald { background: #E2F5EC; border-color: #11734B; color: #0E5E3D; }
+  html[data-tema="mork"] .car .jmfliten.vald { background: #123B31; border-color: #1E7A5C; color: #8FE3C0; }
+}
+/* Smala telefoner: antal och pris låg ovanpå varandra */
+@media (max-width: 385px) {
+  html[data-tema] .car { grid-template-columns: 70px minmax(0, 1fr) auto; }
+  html[data-tema] .car .pic { width: 70px; height: 56px; }
+  html[data-tema] .car .price { max-width: 112px; }
+  html[data-tema] .car .price .month { font-size: 17.5px; }
+}
+@media (max-width: 359px) {
+  html[data-tema] .car { grid-template-columns: 58px minmax(0, 1fr) auto; column-gap: 8px; }
+  html[data-tema] .car .pic { width: 58px; height: 48px; }
+  html[data-tema] .car .price { max-width: 104px; }
+  html[data-tema] .car .price .month { font-size: 16px; }
+  html[data-tema] .car h3 { font-size: 15px; }
+  html[data-tema] .car .mantal { font-size: 11.5px; }
+  html[data-tema] .jmffalt { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  html[data-tema] .jmffalt a.cta { padding: 10px; font-size: 13px; }
+}
