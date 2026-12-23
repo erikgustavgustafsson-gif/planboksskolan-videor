@@ -1,17 +1,17 @@
 {
  "BMW": {
-  "n": 41,
+  "n": 49,
   "min": 2495,
   "mod": "1-serie",
   "driv": [
+   "Hybrid",
    "Bensin",
    "El",
-   "Laddhybrid",
-   "Hybrid"
+   "Laddhybrid"
   ]
  },
  "Dacia": {
-  "n": 150,
+  "n": 152,
   "min": 1890,
   "mod": "Sandero",
   "driv": [
@@ -38,7 +38,7 @@
   ]
  },
  "Hyundai": {
-  "n": 292,
+  "n": 293,
   "min": 2395,
   "mod": "i20",
   "driv": [
@@ -49,7 +49,7 @@
   ]
  },
  "Kia": {
-  "n": 321,
+  "n": 322,
   "min": 2695,
   "mod": "Picanto",
   "driv": [
@@ -98,7 +98,7 @@
   ]
  },
  "Renault": {
-  "n": 193,
+  "n": 191,
   "min": 2990,
   "mod": "Clio",
   "driv": [
@@ -133,7 +133,7 @@
   ]
  },
  "Audi": {
-  "n": 167,
+  "n": 166,
   "min": 2595,
   "mod": "A3 Sportback",
   "driv": [
@@ -240,7 +240,7 @@
   ]
  },
  "Polestar": {
-  "n": 166,
+  "n": 165,
   "min": 5495,
   "mod": "2",
   "driv": [
@@ -256,7 +256,7 @@
   ]
  },
  "Skoda": {
-  "n": 102,
+  "n": 105,
   "min": 2395,
   "mod": "Kamiq",
   "driv": [
@@ -287,7 +287,7 @@
   ]
  },
  "Volkswagen": {
-  "n": 211,
+  "n": 215,
   "min": 1995,
   "mod": "Polo",
   "driv": [
@@ -297,7 +297,7 @@
   ]
  },
  "Volvo": {
-  "n": 143,
+  "n": 142,
   "min": 3690,
   "mod": "EX30",
   "driv": [
