@@ -441,8 +441,11 @@ def ai_bevaka_genvag(hel):
 def ai_skriv_filer():
     """llms.txt (sammanfattning för AI-tjänster) och manifest.json (app-ikon på hemskärmen, ingen service worker)."""
     kat = "".join(f"- [{h1}]({DOMAN}{f})\n" for f, h1, *_ in KATEGORIER if (UT / f).exists())
-    mod = "".join(f'- [{MOD[k][0]["marke"]} {MOD[k][0]["mnamn"]}]({DOMAN}privatleasing-{k}.html): från {kr(stats(MOD[k])["min"])}/mån, {len(MOD[k])} erbjudanden\n'
-                  for k in sorted(MOD, key=lambda k: (MOD[k][0]["marke"], MOD[k][0]["mnamn"])))
+    def rad(k):
+        st = stats(MOD[k]); b = st["bast"]
+        vill = ["körsträcka ej angiven" if b["milokand"] else milord(b).replace("\u00a0", " "), "insats ej angiven" if b.get("insatsokand") else insatsord(b).replace("\u00a0", " ")] + (["avgifter ej angivna"] if b.get("avgokand") else [])
+        return f'- [{helnamn(b["marke"], b["mnamn"])}]({DOMAN}privatleasing-{k}.html): från {kr(st["min"])}/mån hos {SALJARE(b)} ({", ".join(vill)}), {st["n"]} {"erbjudande" if st["n"] == 1 else "erbjudanden"}\n'
+    mod = "".join(rad(k) for k in sorted(MOD, key=lambda k: (MOD[k][0]["marke"], MOD[k][0]["mnamn"])))
     snabb = "".join(f"- Billigaste {n}: {billigast(u)}\n" for n, u in [
         ("elbilen", [b for b in BILAR if b["drivmedel"] == "El"]), ("laddhybriden", [b for b in BILAR if b["drivmedel"] == "Laddhybrid"]), ("SUV:en", [b for b in BILAR if b["kaross"] == "SUV"]),
         ("kombin", [b for b in BILAR if b["kaross"] == "Kombi"]), ("småbilen", [b for b in BILAR if b["kaross"] == "Småbil"]), ("bilen med sju säten (enligt annonsen)", [b for b in BILAR if b.get("sits") == 7])] if billigast(u))
@@ -510,11 +513,11 @@ KATEGORIER = [
     ("privatleasing-smabil.html", "Privatleasing småbil", "småbilar", {"kaross": "Småbil", "sort": "total"}, lambda b: b.get("kaross") == "Småbil",
      "Småbilar är ofta billigast att leasa och lätta att parkera. Här är alla småbilar du kan privatleasa just nu."),
     ("privatleasing-under-3000.html", "Privatleasing under 3 000 kr/mån", "bilar under 3 000 kr/mån", {"tak": 3000, "sort": "total"}, lambda b: not b["milokand"] and b["eff"] <= 3000,
-     "Här visar vi bara bilar där den faktiska kostnaden är högst 3 000 kr i månaden – med insats och avgifter utslagna på 36 månader. Annonspriser som bara ser billiga ut kommer inte med."),
+     "Här visar vi bara bilar där den faktiska kostnaden är högst 3 000 kr i månaden – med insats och angivna avgifter utslagna på 36 månader. Annonspriser som bara ser billiga ut kommer inte med."),
     ("privatleasing-under-4000.html", "Privatleasing under 4 000 kr/mån", "bilar under 4 000 kr/mån", {"tak": 4000, "sort": "total"}, lambda b: not b["milokand"] and b["eff"] <= 4000,
-     "Här visar vi bara bilar där den faktiska kostnaden är högst 4 000 kr i månaden – med insats och avgifter utslagna på 36 månader."),
+     "Här visar vi bara bilar där den faktiska kostnaden är högst 4 000 kr i månaden – med insats och angivna avgifter utslagna på 36 månader."),
     ("billigaste-privatleasing.html", "Billigaste privatleasingen just nu", "bilar", {"sort": "total"}, lambda b: True,
-     "Den bästa privatleasingen är den som kostar minst på riktigt. Här är alla bilar sorterade efter vad de faktiskt kostar på 36 månader – insats, uppläggningsavgift och aviavgift är inräknade, så att ett lågt annonspris inte kan gömma en dyr start."),
+     "Den bästa privatleasingen är den som kostar minst på riktigt. Här är alla bilar sorterade efter vad de faktiskt kostar på 36 månader – insats, uppläggningsavgift och aviavgift är inräknade när säljaren anger dem. Säger annonsen inget om avgifter står det ”fråga handlaren”."),
 ]
 _drivsist = sorted(KATEGORIER, key=lambda k: k[0] in ("privatleasing-elbil.html", "privatleasing-laddhybrid.html", "privatleasing-hybrid.html", "privatleasing-bensin.html"))   # karosser och pris först – drivmedlen finns också i filtret under
 KATLANKAR = '<div class="katlankar">' + "".join(
@@ -1261,6 +1264,12 @@ for par in FASTA_PAR:
     billig, dyr = (nb, na) if diff > 0 else (na, nb)
     slut = (f"{html.escape(na)} och {html.escape(nb)} kostar lika mycket per månad just nu." if diff == 0 else
             f"<b>{html.escape(billig)} är {kr(abs(diff))} billigare per månad</b> än {html.escape(dyr)} just nu – {kr(abs(diff) * 36)} på tre år.")
+    # Olika villkor ska sägas direkt vid prisskillnaden, annars jämförs äpplen med päron
+    obs = ""
+    if not A["milokand"] and not B["milokand"] and A["mil"] != B["mil"]:
+        obs += f" Tänk på att körsträckan skiljer: {html.escape(na)} har {milord(A)} och {html.escape(nb)} {milord(B)}."
+    oklar = [html.escape(n) for n, x in ((na, A), (nb, B)) if x.get("avgokand") or x.get("insatsokand")]
+    if oklar: obs += f" {'Annonserna' if len(oklar) > 1 else 'Annonsen'} för {' och '.join(oklar)} saknar uppgift om insats eller avgifter, så priset kan bli högre."
     def cell(x, y, f, lagre=True):
         vx, vy = f(x), f(y)
         return "".join(f'<td class="{"bast" if (v is not None and o is not None and v != o and ((v < o) == lagre)) else ""}">{t}</td>' for v, o, t in ((vx[0], vy[0], vx[1]), (vy[0], vx[0], vy[1])))
@@ -1286,12 +1295,12 @@ for par in FASTA_PAR:
     sidor[fil] = sida(
         fil,
         f"{na} eller {nb}? Privatleasing jämförd ({MANAD}) | Jämföra Privatleasing",
-        f"{na} från {kr(a['min'])}/mån eller {nb} från {kr(b['min'])}/mån? " + (f"{billig} är {kr(abs(diff))} billigare per månad just nu. " if diff else "De kostar lika mycket just nu. ") + f"Jämför avgifter och körsträcka. Kontrollerat {KONTROLL}.",
+        f"{na} från {kr(a['min'])}/mån eller {nb} från {kr(b['min'])}/mån? " + ("Körsträckan skiljer mellan erbjudandena. " if A["mil"] != B["mil"] else f"{billig} är {kr(abs(diff))} billigare per månad just nu. " if diff else "De kostar lika mycket just nu. ") + f"Jämför avgifter och körsträcka. Kontrollerat {KONTROLL}.",
         sidhuvud(f"{html.escape(na)} eller {html.escape(nb)}?", "Vilken är billigast att privatleasa just nu? Vi ställer det billigaste erbjudandet på varje bil bredvid varandra.",
                  brod(("jamfor-bilar.html", "Jämför bilar"), (None, f"{html.escape(A['mnamn'])} eller {html.escape(B['mnamn'])}")))
         + f'''
   <main class="wrap" style="padding: 0 16px;">
-    <p class="direktsvar">{slut} Vi jämför det billigaste erbjudandet med känd körsträcka på varje modell, med insats och angivna avgifter inräknade. Kontrollerat {KONTROLL}.</p>
+    <p class="direktsvar">{slut}{obs} Vi jämför det billigaste erbjudandet med känd körsträcka på varje modell, med insats och angivna avgifter inräknade. Kontrollerat {KONTROLL}.</p>
     <div class="svrull"><table class="svtab par"><thead><tr><td></td>{huvud}</tr></thead><tbody>
       {"".join(f'<tr><th scope="row">{r}</th>{c}</tr>' for r, c in rader)}
       <tr><th scope="row"></th><td><a class="cta" href="privatleasing-{par[0]}.html">Se erbjudanden</a></td><td><a class="cta" href="privatleasing-{par[1]}.html">Se erbjudanden</a></td></tr>
@@ -1485,6 +1494,13 @@ def _andringar(dagar):
         nu = stats(lst)["min"]
         if nu != f[1]: ut.append((nu - f[1], key, f[1], nu, f[0]))
     return ut
+def _kan_jamfora(dagar):
+    """Först när hela perioden ligger efter källbytet går det att räkna ändringar. Innan dess får det inte stå noll."""
+    return (datetime.date.fromisoformat(KDATUM) - datetime.timedelta(days=dagar)).isoformat() >= KALLBYTE
+def _forsta_jmf(dagar):
+    d = datetime.date.fromisoformat(KALLBYTE) + datetime.timedelta(days=dagar); return f"{d.day} {_MANNAMN[d.month - 1]} {d.year}"
+def _andsekt(rubrik, rader, dagar):
+    return f'<section class="topp10"><h2>{rubrik}</h2>{_andtab(rader)}</section>' if _kan_jamfora(dagar) else ""
 def _andtab(rader, n=15):
     if not rader: return "<p>Inga ändringar under perioden.</p>"
     r = "".join(f'<tr><td><a href="privatleasing-{k}.html">{html.escape(MOD[k][0]["marke"])} {html.escape(MOD[k][0]["mnamn"])}</a></td><td>{kr(fore)}</td><td>{kr(nu)}</td><td>{"+" if d > 0 else "−"}{kr(abs(d))}</td></tr>' for d, k, fore, nu, _ in rader[:n])
@@ -1564,17 +1580,18 @@ _pa_txt = (f'Största sänkningen senaste veckan: <a href="privatleasing-{_pa[1]
 sidor["prisandringar.html"] = sida(
     "prisandringar.html",
     f"Privatleasingindex och prisändringar – {MANAD}",
-    f"Privatleasingindex {_i1(_inu)} ({_dtext(_id0)} = 100). {len(_sank7)} modeller sänkta och {len(_hoj7)} höjda senaste veckan, räknat i faktisk kostnad. Kontrollerat {KONTROLL}.",
+    f"Privatleasingindex {_i1(_inu)} ({_dtext(_id0)} = 100). " + (f"{len(_sank7)} modeller sänkta och {len(_hoj7)} höjda senaste veckan, räknat i faktisk kostnad. " if _kan_jamfora(7) else f"Räknat i faktisk kostnad på {len(MOD)} modeller. ") + f"Kontrollerat {KONTROLL}.",
     sidhuvud("Privatleasingindex och prisändringar",
              f"Lägsta faktiska månadskostnad per modell, jämfört med för en vecka och en månad sedan. {_pa_txt}Kontrollerat {KONTROLL}.",
              brod(("alla-bilar.html", "Alla bilar"), (None, "Prisindex och prisändringar")))
     + '\n  <div class="wrap" style="padding:0 16px">'
-    + f'<p class="direktsvar">Senaste 7 dagarna: <b>{len(_sank7)} modeller billigare</b> och {len(_hoj7)} dyrare. Senaste 30 dagarna: {len(_sank30)} billigare och {len(_hoj30)} dyrare.</p>'
+    + '<p class="direktsvar">' + (f"Senaste 7 dagarna: <b>{len(_sank7)} modeller billigare</b> och {len(_hoj7)} dyrare. " if _kan_jamfora(7) else f"<b>Ändringar per vecka visas från {_forsta_jmf(7)}.</b> Den 22 december 2026 började vi hämta priserna direkt från handlarna, och priser från före och efter bytet går inte att jämföra modell för modell. ")
+    + (f"Senaste 30 dagarna: {len(_sank30)} billigare och {len(_hoj30)} dyrare." if _kan_jamfora(30) else f"Ändringar per månad visas från {_forsta_jmf(30)}.") + "</p>"
     + INDEXBLOCK
-    + f'<section class="topp10"><h2>Billigare senaste veckan</h2>{_andtab(_sank7)}</section>'
-    + f'<section class="topp10"><h2>Dyrare senaste veckan</h2>{_andtab(_hoj7)}</section>'
-    + f'<section class="topp10"><h2>Billigare senaste månaden</h2>{_andtab(_sank30)}</section>'
-    + f'<section class="topp10"><h2>Dyrare senaste månaden</h2>{_andtab(_hoj30)}</section>'
+    + _andsekt("Billigare senaste veckan", _sank7, 7)
+    + _andsekt("Dyrare senaste veckan", _hoj7, 7)
+    + _andsekt("Billigare senaste månaden", _sank30, 30)
+    + _andsekt("Dyrare senaste månaden", _hoj30, 30)
     + f'<section class="topp10"><h2>Störst skillnad mellan säljarna</h2><p>Samma modell kan kosta väldigt olika hos olika säljare. Här är modellerna med störst skillnad mellan billigaste och dyraste erbjudandet (minst tre säljare), i faktisk kostnad. Varianten och utrustningen kan skilja – jämför på modellsidan.</p><div class="svrull"><table class="topptab"><thead><tr><th>Bil</th><th>Säljare</th><th>Billigast</th><th>Dyrast</th><th>Skillnad/mån</th></tr></thead><tbody>{_sprrad}</tbody></table></div></section>'
     + '<section class="info alla"><h2>Så räknar vi</h2><p>Vi jämför det billigaste erbjudandet på varje modell i faktisk kostnad: hyra, avgifter och insats på 36 månader, delat på 36. Priset på en modell ändras när en säljare ändrar sitt pris, men också när ett erbjudande tillkommer eller försvinner. Klicka på bilen för att se alla erbjudanden och prishistoriken.</p><p>Den 22 december 2026 började vi hämta priserna direkt från handlarnas egna sidor. Ändringar räknas därför från den dagen, och indexet fortsätter från samma nivå.</p>'
     + '</section><section class="info alla" id="anvand-siffrorna"><h2>Använd siffrorna</h2><p>Siffrorna och diagrammet får användas fritt, även i tidningar och kommersiellt, om du anger källan ”Jämföra Privatleasing” och gärna länkar till jamforprivatleasing.se. Ange datumet, eftersom priserna ändras.</p>'
@@ -1845,7 +1862,7 @@ if _el:
         f"Billigaste elbilarna att privatleasa – {MANAD}: från {kr(_ev)}/mån",
         f"Månadens topplista: de 10 billigaste elbilarna att privatleasa i {MANAD}, räknat med insats och angivna avgifter. Bland {_t(sum(1 for b in BILAR if b['drivmedel'] == 'El'))} elbilserbjudanden är {_eb['marke']} {_eb['mnamn']} billigast, från {kr(_ev)}/mån. Kontrollerat {KONTROLL}.",
         f"Billigaste elbilarna att privatleasa – {MANAD}",
-        f"Varje månad går vi igenom alla privatleasingerbjudanden på nya elbilar i Sverige och rangordnar dem efter vad du faktiskt betalar. Insats, uppläggningsavgift och aviavgift är inräknade. I {MANAD} är {html.escape(_eb['marke'])} {html.escape(_eb['mnamn'])} billigast, från {kr(_ev)}/mån.",
+        f"Varje månad går vi igenom alla privatleasingerbjudanden på nya elbilar i Sverige och rangordnar dem efter vad du faktiskt betalar. Insats, uppläggningsavgift och aviavgift är inräknade när säljaren anger dem. I {MANAD} är {html.escape(_eb['marke'])} {html.escape(_eb['mnamn'])} billigast, från {kr(_ev)}/mån.",
         "Billigaste elbilarna",
         f'<p class="direktsvar">Billigaste elbilen att privatleasa i {MANAD}: <a href="privatleasing-{_eb["mkey"]}.html">{html.escape(_eb["marke"])} {html.escape(_eb["mnamn"])}</a> för <b>{kr(_ev)}/mån</b> i faktisk kostnad hos {html.escape(SALJARE(_eb))}. '
         f'Vi har jämfört {_t(sum(1 for b in BILAR if b["drivmedel"] == "El"))} erbjudanden på {len({b["mkey"] for b in BILAR if b["drivmedel"] == "El"})} elbilsmodeller. Kontrollerat {KONTROLL}.</p>'
