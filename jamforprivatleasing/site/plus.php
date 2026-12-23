@@ -4,7 +4,8 @@
 //  POST atgard=kop {epost, villkor} -> skapar en betalning hos Stripe och skickar kunden dit. Vi ser aldrig kortnummer.
 //  GET  ?klar=<session>         -> frågar Stripe om betalningen är klar och aktiverar (webhook gör samma sak om kunden stänger sidan)
 //  POST ?webhook=1              -> signerat meddelande från Stripe
-//  GET  ?n=<kod>                -> kundens sida: valfritt antal bevakningar, prishistorik, ångra köpet
+//  GET  ?n=<kod>                -> kundens sida: valfritt antal bevakningar, prishistorik, ångra köpet.
+//        Koden man får direkt efter betalningen visar bara det som lagts till via köpet. Koden i mejlet visar alla bevakningar för adressen.
 //  GET/POST ?installning=1&nyckel=… -> Eriks inställningar: Stripe-nycklar, firmans uppgifter och på/av
 // Allt sparas i data/plus.json och data/plus-inst.json (stängd mapp, aldrig i GitHub).
 ini_set('display_errors', '0'); ignore_user_abort(true);   // ett påbörjat köp sparas och mejlas även om kunden stänger sidan
@@ -92,6 +93,13 @@ function graf($h) {
     . '<text x="14" y="' . ($Y($h[0][1]) - 12) . '" font-size="22" font-weight="700" fill="#0F1B2D">' . kr($h[0][1]) . '</text><text x="588" y="' . ($Y(end($h)[1]) + 32) . '" font-size="22" font-weight="700" fill="#0F1B2D" text-anchor="end">' . kr(end($h)[1]) . '</text><text x="14" y="200" font-size="20" fill="#4E5B6E">' . dat($h[0][0]) . '</text><text x="588" y="200" font-size="20" fill="#4E5B6E" text-anchor="end">' . dat(end($h)[0]) . '</text></svg>';
 }
 function saljare_text($I) { return e($I['namn'] ?? '') . ', org.nr ' . e($I['orgnr'] ?? '') . ', ' . e($I['adress'] ?? '') . '. ' . (!empty($I['moms']) ? 'Momsnr ' . e($I['moms']) . '. ' : '') . '<a href="mailto:' . FRAN . '">' . FRAN . '</a>'; }
+function skicka_lank($k) {    // mejlet med kvittot. Länken har en egen kod (mkod) som bara finns i mejlet och bevisar att man äger adressen
+  global $I;
+  return mejl($k['epost'], 'Din prisbevakning är igång',
+    "Hej!\n\nTack för ditt köp. Här väljer du vilka bilar du vill bevaka och ser prishistoriken:\n" . SAJT . "plus.php?n=" . ($k['mkod'] ?? $k['kod']) . "\n\nSpara mejlet. Länken är din personliga nyckel, så dela den inte.\n\n"
+    . "Kvitto\nPrisbevakning Plus, " . kr(PRIS) . " inklusive eventuell moms\nKöpt: " . dat($k['t']) . "\nGäller till: " . dat($k['till']) . " (förlängs inte automatiskt)\nKöpnummer: " . substr($k['kod'], 0, 8) . "\n"
+    . "Säljare: {$I['namn']}, org.nr {$I['orgnr']}, {$I['adress']}\n\nÅngerrätt: du kan ångra köpet inom " . ANGER_DAGAR . " dagar och får då tillbaka hela beloppet. Tryck på Ångra köpet på sidan ovan eller svara på det här mejlet.\n\nJämföra Privatleasing");
+}
 function aktivera($s) {        // $s = betalningen från Stripe. Körs både när kunden kommer tillbaka och från webhooken – samma köp aktiveras bara en gång
   global $PF, $I;
   if (($s['payment_status'] ?? '') !== 'paid' || ($s['metadata']['produkt'] ?? '') !== 'bevakning-plus' || (int)($s['amount_total'] ?? 0) !== PRIS * 100 || strtolower($s['currency'] ?? '') !== 'sek') return null;
@@ -100,12 +108,9 @@ function aktivera($s) {        // $s = betalningen från Stripe. Körs både nä
     $nu = time();   // mejl_vantar = när mejlet började skickas (1 = misslyckades). Tas bort när mejlet är skickat; saknas på äldre köp.
     foreach ($d as $nr => $x) if ($x['kop'] === $id) { if (!empty($x['mejl_vantar']) && !$x['angrat'] && $nu - $x['mejl_vantar'] > 60) { $d[$nr]['mejl_vantar'] = $nu; $skicka = true; } return $d[$nr]; }
     $kod = bin2hex(random_bytes(24)); $till = (plus_aktiva($d)[$epost] ?? $nu) + DAGAR * 86400;   // köper kunden igen innan tiden gått ut läggs de nya 12 månaderna till
-    $d[$kod] = ['kod' => $kod, 'epost' => $epost, 'kop' => $id, 'betalning' => (string)($s['payment_intent'] ?? ''), 't' => $nu, 'till' => $till, 'angrat' => 0, 'mejl_vantar' => $nu]; $skicka = true; return $d[$kod];
+    $d[$kod] = ['kod' => $kod, 'mkod' => bin2hex(random_bytes(24)), 'epost' => $epost, 'kop' => $id, 'betalning' => (string)($s['payment_intent'] ?? ''), 't' => $nu, 'till' => $till, 'angrat' => 0, 'mejl_vantar' => $nu]; $skicka = true; return $d[$kod];
   });
-  if ($k && $skicka) { $gick = mejl($epost, 'Din prisbevakning är igång',
-    "Hej!\n\nTack för ditt köp. Här väljer du vilka bilar du vill bevaka och ser prishistoriken:\n" . SAJT . "plus.php?n={$k['kod']}\n\nSpara mejlet. Länken är din personliga nyckel, så dela den inte.\n\n"
-    . "Kvitto\nPrisbevakning Plus, " . kr(PRIS) . " inklusive eventuell moms\nKöpt: " . dat($k['t']) . "\nGäller till: " . dat($k['till']) . " (förlängs inte automatiskt)\nKöpnummer: " . substr($k['kod'], 0, 8) . "\n"
-    . "Säljare: {$I['namn']}, org.nr {$I['orgnr']}, {$I['adress']}\n\nÅngerrätt: du kan ångra köpet inom " . ANGER_DAGAR . " dagar och får då tillbaka hela beloppet. Tryck på Ångra köpet på sidan ovan eller svara på det här mejlet.\n\nJämföra Privatleasing");
+  if ($k && $skicka) { $gick = skicka_lank($k);
     $k['mejl_vantar'] = $gick ? 0 : 1; med($PF, function (&$d) use ($k) { if (isset($d[$k['kod']])) $d[$k['kod']]['mejl_vantar'] = $k['mejl_vantar']; return 1; });
     if (!$gick) error_log('plus.php: mejlet med länken gick inte att skicka, köp ' . substr($k['kod'], 0, 8)); }
   return $k;
@@ -119,6 +124,9 @@ if (isset($_GET['installning'])) {
   if ($_SERVER['REQUEST_METHOD'] === 'POST' && falt($_POST, 'atgard') === 'aterbetald') {
     $id = falt($_POST, 'kop'); $r = med($PF, function (&$d) use ($id) { if (empty($d[$id]['angrat'])) return 0; $d[$id]['aterbetald'] = time(); return 1; });
     $not .= $r ? '<div class="kort ok">Markerat som återbetalt.</div>' : '<div class="kort fel">Det gick inte att spara.</div>';
+  } elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && falt($_POST, 'atgard') === 'lank') {
+    $ep = strtolower(falt($_POST, 'epost', 120)); $traff = array_filter(las_json($PF) ?: [], fn($x) => $x['epost'] === $ep && !$x['angrat'] && $x['till'] >= time()); $gick = $traff && skicka_lank(end($traff));
+    $not .= $gick ? '<div class="kort ok">Länken är skickad till ' . e($ep) . '.</div>' : '<div class="kort fel">' . ($traff ? 'Mejlet gick inte att skicka.' : 'Inget köp som gäller hittades för den adressen.') . '</div>';
   } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach (['namn', 'orgnr', 'adress', 'moms'] as $f) $I[$f] = falt($_POST, $f);
     foreach (['sk' => '/^(sk|rk)_(test|live)_\w+$/', 'whsec' => '/^whsec_\w+$/'] as $f => $re) { $v = falt($_POST, $f, 300); if ($v !== '') { if (preg_match($re, $v)) $I[$f] = $v; else $not .= '<div class="kort fel">Nyckeln "' . ($f === 'sk' ? 'Hemlig nyckel' : 'Webhook') . '" ser fel ut och sparades inte.</div>'; } }
@@ -129,6 +137,7 @@ if (isset($_GET['installning'])) {
   $inp = fn($f, $namn, $t = 'text', $ph = '') => '<label>' . $namn . '<input type="' . $t . '" name="' . $f . '" autocomplete="off" value="' . ($t === 'password' ? '' : e($I[$f] ?? '')) . '" placeholder="' . $ph . '"></label>';
   sida('Prisbevakning Plus – inställningar', '<h1>Prisbevakning Plus</h1>' . $not . '<div class="kort"><b>' . (pa($I) ? 'Påslagen' : 'Avstängd') . '</b>' . (str_contains($I['sk'] ?? '', '_test_') ? ' (testläge, inga riktiga pengar)' : '') . '<br>Sålda: ' . count($akt) . ' · ' . kr(count($akt) * PRIS) . '</div>'
     . ($ang ? '<div class="kort fel"><h2>Att betala tillbaka i Stripe</h2>' . implode('', array_map(fn($x) => '<p>' . e($x['epost']) . '<br><span class="liten">' . e($x['betalning']) . ' · ångrat ' . dat($x['angrat']) . '</span></p><form method="post"><input type="hidden" name="nyckel" value="' . e($n) . '"><input type="hidden" name="atgard" value="aterbetald"><input type="hidden" name="kop" value="' . e($x['kod']) . '"><button class="ljus">Jag har betalat tillbaka i Stripe</button></form>', $ang)) . '</div>' : '')
+    . '<form method="post" class="kort"><input type="hidden" name="nyckel" value="' . e($n) . '"><input type="hidden" name="atgard" value="lank"><h2>Skicka kundens länk igen</h2><label>Adressen kunden köpte med<input type="email" name="epost" required></label><button class="ljus">Skicka länken</button></form>'
     . '<form method="post" class="kort"><input type="hidden" name="nyckel" value="' . e($n) . '"><h2>Firman (visas för kunden)</h2>' . $inp('namn', 'Namn') . $inp('orgnr', 'Organisationsnummer') . $inp('adress', 'Postadress') . $inp('moms', 'Momsnummer (om du har)')
     . '<h2>Stripe</h2>' . $inp('sk', 'Hemlig nyckel', 'password', !empty($I['sk']) ? 'Sparad – lämna tomt för att behålla' : 'sk_test_… eller rk_test_…') . $inp('whsec', 'Webhook-hemlighet', 'password', !empty($I['whsec']) ? 'Sparad – lämna tomt för att behålla' : 'whsec_…')
     . '<p class="liten">Webhook-adress att klistra in hos Stripe: ' . SAJT . 'plus.php?webhook=1<br>Händelser: checkout.session.completed och checkout.session.async_payment_succeeded</p><label class="kryss"><input type="checkbox" name="pa" value="1"' . (!empty($I['pa']) ? ' checked' : '') . '><span>Tjänsten är påslagen</span></label><button>Spara</button></form>');
@@ -154,7 +163,9 @@ if (isset($_GET['klar'])) {
 if (isset($_REQUEST['n'])) {
   $kod = preg_replace('/[^a-f0-9]/', '', falt($_REQUEST, 'n')); $P = las_json($PF);
   if ($P === null) sida('Försök igen', '<h1>Sidan kan inte visas just nu</h1><div class="kort fel">Felet är vårt och ditt köp gäller. Försök igen om en stund, eller skriv till <a href="mailto:' . FRAN . '">' . FRAN . '</a>.</div>', 500);
-  $k = strlen($kod) === 48 ? ($P[$kod] ?? null) : null;
+  $k = strlen($kod) === 48 ? ($P[$kod] ?? null) : null; $hela = $k && empty($k['mkod']);   // äldre köp har bara en kod, och den skickades i mejlet
+  if (!$k && strlen($kod) === 48) foreach ($P as $x) if (hash_equals($x['mkod'] ?? '', $kod)) { $k = $x; $hela = true; }
+  $min = fn($x) => $x['epost'] === ($k['epost'] ?? '') && ($hela || ($x['via'] ?? '') === $k['kod']);   // vilka bevakningar den här koden får se och ta bort
   if (!$k) sida('Länken fungerar inte', '<h1>Länken fungerar inte</h1><div class="kort">Använd länken i mejlet du fick när du köpte bevakningen. Hittar du inte mejlet? Skriv till <a href="mailto:' . FRAN . '">' . FRAN . '</a> från adressen du köpte med, så skickar vi länken igen.</div>', 404);
   if ($k['angrat']) sida('Köpet är ångrat', '<h1>Köpet är ångrat</h1><div class="kort">Vi har tagit emot din ånger ' . dat($k['angrat']) . ' och betalar tillbaka ' . kr(PRIS) . ' till samma betalsätt inom 14 dagar.</div>');
   if ($k['till'] < time()) sida('Bevakningen har gått ut', '<h1>Bevakningen har gått ut</h1><div class="kort">Den gällde till ' . dat($k['till']) . '. Inget dras automatiskt.</div>');
@@ -162,22 +173,22 @@ if (isset($_REQUEST['n'])) {
   $mk = preg_replace('/[^a-z0-9\-]/', '', falt($_REQUEST, 'bil'));
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($a === 'lagg' && isset($M[$mk])) { $h = historik($mk); $pris = $h ? (int)end($h)[1] : 0;
-      $r = $pris ? med($BF, function (&$d) use ($k, $mk, $M, $pris) { $d += ['bev' => [], 'timme' => [], 'kord' => '']; foreach ($d['bev'] as &$x) if ($x['epost'] === $k['epost'] && $x['mkey'] === $mk) { $x['ok'] = $x['ok'] ?: time(); return $x['pris']; }
-        $d['bev'][] = ['epost' => $k['epost'], 'mkey' => $mk, 'namn' => $M[$mk], 'pris' => $pris, 'kod' => bin2hex(random_bytes(16)), 'av' => bin2hex(random_bytes(16)), 't' => time(), 'ok' => time(), 'plus' => 1]; return $pris; }) : null;
+      $r = $pris ? med($BF, function (&$d) use ($k, $mk, $M, $pris, $min) { $d += ['bev' => [], 'timme' => [], 'kord' => '']; foreach ($d['bev'] as &$x) if ($min($x) && $x['mkey'] === $mk) { $x['ok'] = $x['ok'] ?: time(); return $x['pris']; }
+        $d['bev'][] = ['epost' => $k['epost'], 'mkey' => $mk, 'namn' => $M[$mk], 'pris' => $pris, 'kod' => bin2hex(random_bytes(16)), 'av' => bin2hex(random_bytes(16)), 't' => time(), 'ok' => time(), 'plus' => 1, 'via' => $k['kod']]; return $pris; }) : null;
       $not = $r ? '<div class="kort ok">Du bevakar nu <b>' . e($M[$mk]) . '</b>. Vi mejlar när det billigaste priset blir lägre än ' . kr($r) . '/mån.</div>' : '<div class="kort fel">Det gick inte att spara. Försök igen om en stund.</div>'; }
-    if ($a === 'bort') { $r = med($BF, function (&$d) use ($k, $mk) { $d['bev'] = array_values(array_filter($d['bev'] ?? [], fn($x) => !($x['epost'] === $k['epost'] && $x['mkey'] === $mk))); return 1; }); $not = $r ? '<div class="kort ok">Bevakningen är borttagen.</div>' : '<div class="kort fel">Det gick inte att ta bort bevakningen. Försök igen om en stund.</div>'; }
+    if ($a === 'bort') { $r = med($BF, function (&$d) use ($min, $mk) { $d['bev'] = array_values(array_filter($d['bev'] ?? [], fn($x) => !($min($x) && $x['mkey'] === $mk))); return 1; }); $not = $r ? '<div class="kort ok">Bevakningen är borttagen.</div>' : '<div class="kort fel">Det gick inte att ta bort bevakningen. Försök igen om en stund.</div>'; }
     if ($a === 'angra' && time() < $k['t'] + (ANGER_DAGAR + 1) * 86400) {
       if (empty($_POST['saker'])) sida('Ångra köpet', '<h1>Ångra köpet</h1><form method="post" class="kort"><p>Köp: Prisbevakning Plus, ' . kr(PRIS) . ', ' . dat($k['t']) . '<br>E-post: ' . e($k['epost']) . '</p><p>Du får tillbaka hela beloppet och dina bevakningar avslutas.</p><input type="hidden" name="n" value="' . e($kod) . '"><input type="hidden" name="atgard" value="angra"><input type="hidden" name="saker" value="1"><button>Bekräfta att jag ångrar köpet</button></form><p><a href="plus.php?n=' . e($kod) . '">Nej, gå tillbaka</a></p>');
-      $r = med($PF, function (&$d) use ($kod) { if ($d[$kod]['angrat']) return 2; $d[$kod]['angrat'] = time(); return isset(plus_aktiva($d)[$d[$kod]['epost']]) ? 3 : 1; });   // 2 = redan ångrat, 3 = kunden har ett annat köp som gäller
+      $r = med($PF, function (&$d) use ($k) { $kod = $k['kod']; if ($d[$kod]['angrat']) return 2; $d[$kod]['angrat'] = time(); return isset(plus_aktiva($d)[$d[$kod]['epost']]) ? 3 : 1; });   // 2 = redan ångrat, 3 = kunden har ett annat köp som gäller
       if (!$r) sida('Försök igen', '<h1>Det gick inte att spara</h1><div class="kort fel">Mejla ' . FRAN . ' och skriv att du ångrar köpet, så räknas det från i dag.</div>', 500);
       if ($r === 2) { header('Location: plus.php?n=' . $kod, true, 303); exit; }   // dubbelklick: inga dubbla mejl
       if ($r === 1) med($BF, function (&$d) use ($k) { $d['bev'] = array_values(array_filter($d['bev'] ?? [], fn($x) => !($x['epost'] === $k['epost'] && !empty($x['plus'])))); return 1; });
-      mejl($k['epost'], 'Vi har tagit emot din ånger', "Hej!\n\nDu ångrade köpet av Prisbevakning Plus " . dat(time()) . ' kl. ' . date('H:i') . ".\nKöpnummer: " . substr($kod, 0, 8) . "\n\nVi betalar tillbaka " . kr(PRIS) . " till samma betalsätt inom 14 dagar. " . ($r === 1 ? 'Dina bevakningar är avslutade.' : 'Dina bevakningar fortsätter, eftersom du har ett annat köp som gäller.') . "\n\nJämföra Privatleasing");
-      mejl(FRAN, 'Ångrat köp – betala tillbaka ' . kr(PRIS), "Betala tillbaka i Stripe: {$k['betalning']}\nKund: {$k['epost']}\nKöpnummer: " . substr($kod, 0, 8));
+      mejl($k['epost'], 'Vi har tagit emot din ånger', "Hej!\n\nDu ångrade köpet av Prisbevakning Plus " . dat(time()) . ' kl. ' . date('H:i') . ".\nKöpnummer: " . substr($k['kod'], 0, 8) . "\n\nVi betalar tillbaka " . kr(PRIS) . " till samma betalsätt inom 14 dagar. " . ($r === 1 ? 'Dina bevakningar är avslutade.' : 'Dina bevakningar fortsätter, eftersom du har ett annat köp som gäller.') . "\n\nJämföra Privatleasing");
+      mejl(FRAN, 'Ångrat köp – betala tillbaka ' . kr(PRIS), "Betala tillbaka i Stripe: {$k['betalning']}\nKund: {$k['epost']}\nKöpnummer: " . substr($k['kod'], 0, 8));
       header('Location: plus.php?n=' . $kod, true, 303); exit;
     }
   }
-  $B = las_json($BF) ?: []; $mina = array_values(array_filter($B['bev'] ?? [], fn($x) => $x['epost'] === $k['epost'] && $x['ok'])); $har = array_column($mina, 'mkey'); $dold = '<input type="hidden" name="n" value="' . e($kod) . '">';
+  $B = las_json($BF) ?: []; $mina = array_values(array_filter($B['bev'] ?? [], fn($x) => $min($x) && $x['ok'])); $mina = array_values(array_column($mina, null, 'mkey')); $har = array_column($mina, 'mkey'); $dold = '<input type="hidden" name="n" value="' . e($kod) . '">';
   $u = '<h1>Mina bevakningar</h1><p class="liten">Gäller till ' . dat($k['till']) . '. Förlängs inte automatiskt.</p>' . $not;
   if ($mk !== '' && isset($M[$mk])) { $h = historik($mk);
     $u .= '<div class="kort" id="historik"><h2>Prishistorik: ' . e($M[$mk]) . '</h2>' . graf($h);
@@ -186,7 +197,7 @@ if (isset($_REQUEST['n'])) {
     $u .= (in_array($mk, $har, true) ? '' : '<form method="post">' . $dold . '<input type="hidden" name="bil" value="' . e($mk) . '"><input type="hidden" name="atgard" value="lagg"><button>Bevaka ' . e($M[$mk]) . '</button></form>') . '<p><a href="privatleasing-' . e($mk) . '.html">Se alla erbjudanden</a></p></div>'; }
   $u .= '<form method="get" class="kort"><h2>Välj bil</h2>' . $dold . '<select name="bil" aria-label="Bil">' . implode('', array_map(fn($x, $namn) => '<option value="' . e($x) . '"' . ($x === $mk ? ' selected' : '') . '>' . e($namn) . '</option>', array_keys($M), $M)) . '</select><p></p><button>Visa prishistorik</button></form><div class="kort"><h2>' . count($mina) . ' bevakade bilar</h2>';
   foreach ($mina as $x) $u .= '<div class="rad"><div><a href="plus.php?n=' . e($kod) . '&bil=' . e($x['mkey']) . '#historik"><b>' . e($x['namn']) . '</b></a><br><span class="liten">Mejl under ' . kr($x['pris']) . '/mån</span></div><form method="post">' . $dold . '<input type="hidden" name="bil" value="' . e($x['mkey']) . '"><input type="hidden" name="atgard" value="bort"><button class="ljus">Ta bort</button></form></div>';
-  $u .= ($mina ? '' : '<p>Du bevakar ingen bil än. Välj en bil ovan. Du kan lägga till hur många du vill.</p>') . '</div>';
+  $u .= ($mina ? '' : '<p>Du bevakar ingen bil än. Välj en bil ovan. Du kan lägga till hur många du vill.</p>') . ($hela ? '' : '<p class="liten">Har du bevakat bilar tidigare med samma e-postadress? De visas när du öppnar länken i mejlet vi skickade.</p>') . '</div>';
   if (time() < $k['t'] + (ANGER_DAGAR + 1) * 86400) $u .= '<form method="post" class="kort"><h2>Ångra köpet</h2><p>Du kan ångra till och med ' . dat($k['t'] + ANGER_DAGAR * 86400) . ' och får tillbaka hela beloppet.</p>' . $dold . '<input type="hidden" name="atgard" value="angra"><button class="ljus">Ångra köpet här</button></form>';
   sida('Mina bevakningar', $u);
 }
