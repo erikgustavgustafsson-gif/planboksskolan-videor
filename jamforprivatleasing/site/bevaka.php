@@ -8,33 +8,46 @@ ini_set('display_errors', '0');   // PHP-fel ska till serverns logg, aldrig ut t
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD') exit;   // länkkontroller ska inte bekräfta eller avsluta något
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
+header('Referrer-Policy: no-referrer');   // koden i adressen ska inte följa med till nästa sida
 const FRAN = 'kontakt@jamforprivatleasing.se';
 const SAJT = 'https://jamforprivatleasing.se/';
 const MAX_PER_TIMME = 60;      // nya bevakningar per timme för hela sidan (skydd mot missbruk)
 const MAX_PER_ADRESS = 10;     // bevakningar per e-postadress
 
 $mapp = __DIR__ . '/data';
-$plus_pa = !empty((json_decode((string)@file_get_contents($mapp . '/plus-inst.json'), true) ?: [])['pa']);
+function las_json($fil) {        // läses under lås, så att vi aldrig får en halvskriven fil. null = filen finns men går inte att läsa
+  if (!is_file($fil)) return []; $fp = @fopen($fil, 'r'); if (!$fp) return null;
+  flock($fp, LOCK_SH); $s = (string)stream_get_contents($fp); flock($fp, LOCK_UN); fclose($fp);
+  if (trim($s) === '') return []; $d = json_decode($s, true); return is_array($d) ? $d : null;
+}
+function skriv_om($fp, $ut, $gammalt) {   // skriver hela filen; blir den inte komplett (t.ex. full disk) läggs det gamla innehållet tillbaka
+  rewind($fp); $ok = fwrite($fp, $ut) === strlen($ut) && fflush($fp);
+  if (!$ok) { rewind($fp); fwrite($fp, $gammalt); }
+  ftruncate($fp, strlen($ok ? $ut : $gammalt)); fflush($fp); return $ok;
+}
+function plus_aktiva($P) { $ut = []; foreach ($P as $x) if (empty($x['angrat']) && $x['till'] >= time()) $ut[$x['epost']] = max($ut[$x['epost']] ?? 0, $x['till']); return $ut; }   // e-post => gäller till
+$plus_pa = !empty((las_json($mapp . '/plus-inst.json') ?: [])['pa']);
 define('GRATIS', $plus_pa ? 1 : MAX_PER_ADRESS);   // när Prisbevakning Plus är påslagen är en ny bevakning gratis, gamla påverkas inte
 if (!is_dir($mapp)) { @mkdir($mapp, 0750, true); @file_put_contents($mapp . '/.htaccess', "Require all denied\nDeny from all\n"); }
 $fil = $mapp . '/bevakning.json';
 
 function mejl($till, $amne, $text) {
   $h = ['From: =?UTF-8?B?' . base64_encode('Jämföra Privatleasing') . '?= <' . FRAN . '>', 'Reply-To: ' . FRAN, 'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit', 'List-Unsubscribe: <' . SAJT . 'bevaka.php?a=' . ($GLOBALS['avkod'] ?? '') . '>'];
+        'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit', 'List-Unsubscribe: <' . SAJT . 'bevaka.php?a=' . ($GLOBALS['avkod'] ?? '') . '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click'];
   if (getenv('JP_TEST')) { file_put_contents(getenv('JP_TEST'), "TILL: $till\nÄMNE: $amne\n$text\n-----\n", FILE_APPEND); return true; }
   return @mail($till, '=?UTF-8?B?' . base64_encode($amne) . '?=', $text, implode("\r\n", $h), '-f' . FRAN);
 }
 function med_data($fil, $fn) {      // läser, låter $fn ändra och skriver tillbaka under lås
   $fp = @fopen($fil, 'c+'); if (!$fp) return null;
   flock($fp, LOCK_EX);
-  $d = json_decode(stream_get_contents($fp) ?: '{}', true) ?: [];
+  $gammalt = (string)stream_get_contents($fp); $d = trim($gammalt) === '' ? [] : json_decode($gammalt, true);
+  if (!is_array($d)) { error_log('bevaka.php: ' . basename($fil) . ' går inte att läsa och skrivs inte över'); flock($fp, LOCK_UN); fclose($fp); return null; }
   $d += ['bev' => [], 'timme' => [], 'kord' => ''];
   $svar = $fn($d);
   $ut = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
-  if ($ut !== false) { ftruncate($fp, 0); rewind($fp); fwrite($fp, $ut); fflush($fp); }   // går det inte att koda behålls den gamla filen
+  $ok = $ut !== false && skriv_om($fp, $ut, $gammalt);   // går det inte att spara behålls den gamla filen
   flock($fp, LOCK_UN); fclose($fp);
-  return $svar;
+  return $ok ? $svar : null;
 }
 function falt($kalla, $namn) { return is_string($kalla[$namn] ?? null) ? $kalla[$namn] : ''; }   // listor (?b[]=…) blir tom text i stället för ett fel
 function kr($n) { return number_format($n, 0, ',', ' ') . ' kr'; }
@@ -65,6 +78,9 @@ if (isset($_GET['b'])) {
 // ---------- Avsluta ----------
 if (isset($_GET['a'])) {
   $kod = preg_replace('/[^a-f0-9]/', '', falt($_GET, 'a'));
+  // E-postprogram öppnar ibland länkar själva för att kontrollera dem. Därför avslutas inget förrän man tryckt på knappen (eller på "Avsluta prenumeration" i e-postprogrammet, som skickar POST).
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') { $alla = isset($_GET['alla']);
+    sida($alla ? 'Avsluta alla bevakningar' : 'Avsluta bevakningen', ($alla ? 'Alla dina bevakningar tas bort och din e-postadress raderas ur bevakningen.' : 'Vi slutar mejla dig om den här bilen.') . '</p><form method="post" action="bevaka.php?a=' . $kod . ($alla ? '&amp;alla=1' : '') . '"><button style="font:inherit;font-weight:800;width:100%;padding:15px;border:0;border-radius:12px;background:#2EC4B6;color:#08202B;cursor:pointer">' . ($alla ? 'Avsluta alla' : 'Avsluta') . '</button></form><p>'); }
   $n = med_data($fil, function (&$d) use ($kod) {
     $epost = null; foreach ($d['bev'] as $x) if ($kod !== '' && hash_equals($x['av'], $kod)) $epost = $x['epost'];
     if ($epost === null) return 0;
@@ -72,17 +88,19 @@ if (isset($_GET['a'])) {
     $d['bev'] = array_values(array_filter($d['bev'], fn($x) => $alla ? $x['epost'] !== $epost : !hash_equals($x['av'], $kod)));
     return $fore - count($d['bev']);
   });
+  if ($n === null) sida('Försök igen', 'Det gick inte att avsluta just nu. Försök igen om en stund, eller mejla ' . FRAN . ' så gör vi det åt dig.');
   sida($n ? 'Bevakningen är avslutad' : 'Redan avslutad', $n ? 'Vi har tagit bort bevakningen och mejlar dig inte mer om den. Finns inga andra bevakningar kvar är din e-postadress raderad hos oss.' : 'Den här bevakningen finns inte kvar hos oss.');
 }
 // ---------- Daglig körning ----------
 if (isset($_GET['kor'])) {
-  header('Content-Type: application/json');
+  header('Content-Type: application/json'); ignore_user_abort(true); @set_time_limit(300);
+  $P = las_json($mapp . '/plus.json'); $aktiva = plus_aktiva($P ?: []); $kordes = false;
   $pris = priser(); foreach (NAMNBYTEN as $gammal => $ny) if (isset($pris[$ny])) $pris += [$gammal => $pris[$ny]]; $idag = date('Y-m-d'); $skicka = [];
-  med_data($fil, function (&$d) use ($pris, $idag, &$skicka) {
+  med_data($fil, function (&$d) use ($pris, $idag, &$skicka, $P, $aktiva, &$kordes) {
     if ($d['kord'] === $idag || !$pris) return;
-    $d['kord'] = $idag; $nu = time();
-    // städa: obekräftade efter 7 dagar, bekräftade efter 12 månader
-    $d['bev'] = array_values(array_filter($d['bev'], fn($x) => $x['ok'] ? $nu - $x['ok'] < 365 * 86400 : $nu - $x['t'] < 7 * 86400));
+    $d['kord'] = $idag; $nu = time(); $kordes = true;
+    // städa: obekräftade efter 7 dagar, bekräftade efter 12 månader. Har kunden Prisbevakning Plus gäller bevakningen så länge köpet gäller.
+    $d['bev'] = array_values(array_filter($d['bev'], fn($x) => !$x['ok'] ? $nu - $x['t'] < 7 * 86400 : (isset($aktiva[$x['epost']]) || (empty($x['plus']) ? $nu - $x['ok'] < 365 * 86400 : !$P))));
     foreach ($d['bev'] as &$x) {
       if (!$x['ok'] || !isset($pris[$x['mkey']])) continue;
       $p = $pris[$x['mkey']];
@@ -90,14 +108,21 @@ if (isset($_GET['kor'])) {
       // går priset upp behålls kundens nivå – vi mejlar bara när det blir lägre än senast meddelade pris
     }
   });
+  if (!$kordes) $skicka = [];
+  $ej = [];
   foreach ($skicka as [$x, $p]) {
     $GLOBALS['avkod'] = $x['av'];
-    mejl($x['epost'], 'Prissänkning: ' . $x['namn'] . ' nu från ' . kr($p) . '/mån',
+    $gick = mejl($x['epost'], 'Prissänkning: ' . $x['namn'] . ' nu från ' . kr($p) . '/mån',
       "Hej!\n\nDet billigaste erbjudandet på {$x['namn']} har blivit lägre: nu från " . kr($p) . "/mån i faktisk kostnad (förut " . kr($x['pris']) . "/mån), med insats och avgifter inräknade.\n\n"
       . "Se alla erbjudanden: " . SAJT . "privatleasing-{$x['mkey']}.html\n\nPriser ändras ofta – kontrollera alltid priset hos säljaren.\n\n"
       . "Avsluta den här bevakningen: " . SAJT . "bevaka.php?a={$x['av']}\nAvsluta alla dina bevakningar: " . SAJT . "bevaka.php?a={$x['av']}&alla=1\n\nJämföra Privatleasing");
+    if (!$gick) $ej[$x['av']] = $x['pris'];
   }
-  echo json_encode(['ok' => true, 'mejl' => count($skicka)]); exit;
+  // Gick ett mejl inte att skicka läggs kundens gamla nivå tillbaka, så att vi försöker igen i morgon
+  if ($ej) med_data($fil, function (&$d) use ($ej) { foreach ($d['bev'] as &$x) if (isset($ej[$x['av']])) $x['pris'] = $ej[$x['av']]; });
+  // Leasinghjälp: uppdrag och rapporter äldre än 12 månader raderas, även när ingen öppnar listan
+  if ($kordes) foreach (glob($mapp . '/leasinghjalp/u-*.json') ?: [] as $f) { $u = las_json($f); if ($u && time() - ($u['skapad'] ?? time()) > 365 * 86400) { if (!empty($u['rapport'])) @unlink($mapp . '/leasinghjalp/r-' . basename($u['rapport']) . '.json'); @unlink($f); } }
+  echo json_encode(['ok' => true, 'mejl' => count($skicka) - count($ej)]); exit;
 }
 // ---------- Ny bevakning ----------
 header('Content-Type: application/json; charset=utf-8');
@@ -110,25 +135,35 @@ if (!filter_var($epost, FILTER_VALIDATE_EMAIL) || strlen($epost) > 120 || preg_m
 if (($_POST['samtycke'] ?? '') !== '1') svar(false, 'Kryssa i att du vill ha mejl om prisändringar.');
 $pris = priser(); foreach (NAMNBYTEN as $gammal => $ny) if (isset($pris[$ny])) $pris += [$gammal => $pris[$ny]];
 if ($mkey === '' || !isset($pris[$mkey])) svar(false, 'Bilen hittades inte. Ladda om sidan och försök igen.');
-$namn = mb_substr(preg_replace('/[^\p{L}\p{N} \-\.\+]/u', '', falt($_POST, 'namn') ?: $mkey) ?? $mkey, 0, 60);
+$namn = '';   // namnet står i mejlet och hämtas därför härifrån servern, aldrig från besökarens formulär
+foreach ((json_decode((string)@file_get_contents(__DIR__ . '/erbjudanden.json'), true) ?: [])['rader'] ?? [] as $x) if (($x['k'] ?? '') === (NAMNBYTEN[$mkey] ?? $mkey)) { $namn = $x['mk'] . ' ' . $x['mn']; break; }
+if ($namn === '') $namn = ucwords(str_replace('-', ' ', $mkey));
+$har_plus = isset(plus_aktiva(las_json($mapp . '/plus.json') ?: [])[$epost]);
 $ny = ['epost' => $epost, 'mkey' => $mkey, 'namn' => $namn, 'pris' => $pris[$mkey], 'kod' => bin2hex(random_bytes(16)), 'av' => bin2hex(random_bytes(16)), 't' => time(), 'ok' => 0];
-$res = med_data($fil, function (&$d) use ($ny) {
+$res = med_data($fil, function (&$d) use (&$ny, $har_plus) {
   $h = date('Y-m-d H'); $d['timme'] = [$h => ($d['timme'][$h] ?? 0) + 1];
   if ($d['timme'][$h] > MAX_PER_TIMME) return 'full';
   $egna = array_filter($d['bev'], fn($x) => $x['epost'] === $ny['epost']);
-  foreach ($egna as $x) if ($x['mkey'] === $ny['mkey']) return $x['ok'] ? 'finns' : 'vantar';
-  if (count($egna) >= GRATIS) return 'max';
+  foreach ($egna as $i => $x) if ($x['mkey'] === $ny['mkey']) {
+    if ($x['ok'] || time() - ($x['sant'] ?? $x['t']) < 600 || ($x['antal'] ?? 1) >= 3) return $x['ok'] ? 'finns' : 'vantar';
+    $d['bev'][$i]['sant'] = time(); $d['bev'][$i]['antal'] = ($x['antal'] ?? 1) + 1; $ny = $d['bev'][$i]; return 'igen';   // mejlet kom inte fram: skicka samma länk igen, högst tre gånger
+  }
+  if (count($egna) >= GRATIS) { if (!$har_plus) return 'max'; $ny['plus'] = 1; }   // den som betalat får bevaka hur många som helst
   $d['bev'][] = $ny; return 'ny';
 });
 if ($res === null) svar(false, 'Det gick inte att spara bevakningen just nu. Försök igen om en stund.');
 if ($res === 'full') svar(false, 'Många bevakar just nu. Försök igen om en stund.');
 if ($res === 'max' && $plus_pa) svar(false, 'En bevakning per e-postadress är gratis. Vill du bevaka fler bilar och se prishistoriken? Det kostar 49 kr för 12 månader: jamforprivatleasing.se/plus.php');
 if ($res === 'max') svar(false, 'Du har redan ' . MAX_PER_ADRESS . ' bevakningar. Avsluta någon via länken i ett av våra mejl.');
-if ($res === 'ny') {
+if ($res === 'ny' || $res === 'igen') {
   $GLOBALS['avkod'] = $ny['av'];
-  mejl($epost, 'Bekräfta din prisbevakning av ' . $namn,
+  $gick = mejl($epost, 'Bekräfta din prisbevakning av ' . $namn,
     "Hej!\n\nNågon – förhoppningsvis du – vill bevaka priset på $namn hos Jämföra Privatleasing. Just nu kostar det billigaste erbjudandet " . kr($ny['pris']) . "/mån i faktisk kostnad.\n\n"
     . "Bekräfta bevakningen här:\n" . SAJT . "bevaka.php?b={$ny['kod']}\n\nVar det inte du? Då behöver du inte göra något – adressen raderas automatiskt inom 7 dagar.\n\nJämföra Privatleasing");
+  if (!$gick) {
+    if ($res === 'ny') med_data($fil, function (&$d) use ($ny) { $d['bev'] = array_values(array_filter($d['bev'], fn($x) => $x['kod'] !== $ny['kod'])); });
+    svar(false, 'Mejlet med bekräftelsen gick inte att skicka just nu. Försök igen om en stund.');
+  }
 }
 // Samma svar oavsett om adressen redan fanns, så att ingen kan ta reda på vem som bevakar vad
 svar(true, 'Nästan klart! Vi har skickat ett mejl till dig – tryck på länken i det för att starta bevakningen. Hittar du inte mejlet? Titta i skräpposten.');

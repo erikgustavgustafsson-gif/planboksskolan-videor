@@ -18,6 +18,7 @@ foreach ([&$_GET, &$_POST, &$_REQUEST] as &$_in) foreach ($_in as $_k => $_v) if
 unset($_in);
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
+header('Referrer-Policy: no-referrer');   // hemliga adresser (rapport, radera, nyckel) ska inte följa med till nästa sida
 
 function mejl($till, $amne, $text) {
   $h = ['From: =?UTF-8?B?' . base64_encode('Jämföra Privatleasing') . '?= <' . FRAN . '>', 'Reply-To: ' . FRAN, 'MIME-Version: 1.0',
@@ -44,7 +45,7 @@ function alla($mapp) {
   $ut = [];
   foreach (glob($mapp . '/u-*.json') ?: [] as $f) {
     $d = las($f); if (!$d) continue;
-    if (time() - ($d['skapad'] ?? 0) > 365 * 86400) { @unlink($f); continue; }   // raderas efter 12 månader
+    if (time() - ($d['skapad'] ?? 0) > 365 * 86400) { if (!empty($d['rapport'])) @unlink($mapp . '/r-' . basename($d['rapport']) . '.json'); @unlink($f); continue; }   // raderas efter 12 månader
     $ut[] = $d;
   }
   usort($ut, fn($a, $b) => ($b['skapad'] ?? 0) <=> ($a['skapad'] ?? 0));
@@ -84,6 +85,7 @@ if (isset($_GET['radera'])) {
   foreach (glob($MAPP . '/u-*.json') ?: [] as $f) {
     $d = las($f);
     if ($d && $t !== '' && hash_equals($d['radtoken'], $t)) {
+      if ($_SERVER['REQUEST_METHOD'] !== 'POST') sida('Radera ditt uppdrag', '<h1>Radera ditt uppdrag?</h1><p>Vi tar bort ditt uppdrag, rapporten och allt du skrev i formuläret. Det går inte att ångra.</p><form method="post" action="leasinghjalp.php?radera=' . e($t) . '"><button class="knapp">Radera mina uppgifter</button></form>');   // e-postprogram som öppnar länkar själva ska inte radera något
       if (!empty($d['rapport'])) @unlink($MAPP . '/r-' . $d['rapport'] . '.json');
       @unlink($f);
       sida('Raderat', '<h1>Dina uppgifter är raderade</h1><p>Vi har tagit bort ditt uppdrag och allt du skrev i formuläret.</p>');
@@ -156,13 +158,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['atgard'])) {
   mejl(FRAN, 'Leasinghjälp: nytt uppdrag (' . ($u['paket'] === 'premium' ? 'Premium' : 'Bas') . ') från ' . $u['namn'],
        "Nytt uppdrag $u[id]" . ($ko ? ' – piloten är full, står i kö' : '') . "\n\n$txt\nKund: $u[namn], $u[epost]" . ($u['telefon'] ? ", $u[telefon]" : '')
        . "\n\nÖppna arbetsverktyget: " . SAJT . "leasinghjalp.php?u=$u[id]&nyckel=DIN_NYCKEL (samma nyckel som statistiken)\n");
-  $fornamn = explode(' ', $u['namn'])[0];
-  mejl($u['epost'], 'Vi har fått din förfrågan – Leasinghjälp',
-       "Hej $fornamn!\n\nTack! Vi har fått dina behov och börjar leta.\n\n$txt\n"
+  // Kundens fria text skickas inte tillbaka: adressen är inte bekräftad, och annars kunde formuläret användas för att mejla egen text till andra
+  $fornamn = mb_substr(preg_replace('/[^\p{L}\-]/u', '', explode(' ', $u['namn'])[0]) ?? '', 0, 20);
+  $lan = ['Blekinge', 'Dalarna', 'Gotland', 'Gävleborg', 'Halland', 'Jämtland', 'Jönköping', 'Kalmar', 'Kronoberg', 'Norrbotten', 'Skåne', 'Stockholm', 'Södermanland', 'Uppsala', 'Värmland', 'Västerbotten', 'Västernorrland', 'Västmanland', 'Västra Götaland', 'Örebro', 'Östergötland'];
+  $ktxt = ''; foreach (behov_text(['bil' => '', 'ort' => '', 'ovrigt' => '', 'lan' => in_array($u['lan'], $lan, true) ? $u['lan'] : 'Ditt län'] + $u) as $k => $v) if ($v !== '–') $ktxt .= $k . ': ' . $v . "\n";
+  $gick = mejl($u['epost'], 'Vi har fått din förfrågan – Leasinghjälp',
+       "Hej $fornamn!\n\nTack! Vi har fått dina behov och börjar leta.\n\n$ktxt\n"
        . ($ko ? "Piloten är full just nu, så du står i kö. Vi hör av oss så fort det är din tur.\n\n"
               : ($u['paket'] === 'premium' ? "Du får rapporten med tre alternativ inom 48 timmar (vardagar). Vi kan ringa dig för en kort genomgång om du vill.\n\n" : "Du får rapporten med tre alternativ inom 72 timmar (vardagar).\n\n"))
        . "Vi lämnar aldrig ut ditt namn eller dina kontaktuppgifter till en handlare utan att fråga dig först.\n\n"
        . "Vill du ångra dig? Radera ditt uppdrag och dina uppgifter här:\n" . SAJT . "leasinghjalp.php?radera=$u[radtoken]\n\nVänliga hälsningar\nJämföra Privatleasing\n" . SAJT);
+  if (!$gick) svar(true, 'Tack! Vi har fått din förfrågan, men bekräftelsen gick inte att mejla. Kontrollera att adressen ' . $u['epost'] . ' stämmer. Är den fel, skriv till ' . FRAN . '.');
   svar(true, $ko ? 'Tack! Piloten är full just nu, så du står i kö – vi har skickat en bekräftelse till din e-post.' : 'Tack! Vi har skickat en bekräftelse till din e-post och börjar leta efter dina tre alternativ.');
 }
 
@@ -182,11 +188,13 @@ if (($_POST['atgard'] ?? '') === 'rapport') {           // skicka rapporten till
   $token = $u['rapport'] ?: bin2hex(random_bytes(16));
   skriv($MAPP . '/r-' . $token . '.json', ['fornamn' => explode(' ', $u['namn'])[0], 'datum' => date('j') . ' ' . ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'][date('n') - 1] . ' ' . date('Y'), 'alt' => $alt,
         'hej' => mb_substr((string)($_POST['hej'] ?? ''), 0, 2000), 'tillagg' => mb_substr((string)($_POST['tillagg'] ?? ''), 0, 2000)]);
-  $u['rapport'] = $token; $u['status'] = 'skickad'; $u['skickad'] = time(); skriv($MAPP . '/u-' . $id . '.json', $u);
+  $u['rapport'] = $token; if (!skriv($MAPP . '/u-' . $id . '.json', $u)) svar(false, 'Det gick inte att spara. Inget är skickat till kunden.');
   $lank = SAJT . 'leasinghjalp.php?r=' . $token;
   if (($_POST['skicka'] ?? '') === '1') {
-    mejl($u['epost'], 'Dina tre alternativ – Leasinghjälp', 'Hej ' . explode(' ', $u['namn'])[0] . "!\n\nNu är din rapport klar. Där ser du tre alternativ som passar dina behov, med hela kostnaden på 36 månader:\n\n$lank\n\n"
+    $gick = mejl($u['epost'], 'Dina tre alternativ – Leasinghjälp', 'Hej ' . explode(' ', $u['namn'])[0] . "!\n\nNu är din rapport klar. Där ser du tre alternativ som passar dina behov, med hela kostnaden på 36 månader:\n\n$lank\n\n"
          . "Har du frågor, eller vill du att vi tar kontakt med någon av säljarna åt dig? Svara bara på det här mejlet.\n\nVänliga hälsningar\nJämföra Privatleasing");
+    if (!$gick) svar(false, 'Rapporten är sparad, men mejlet till kunden gick inte att skicka. Försök igen om en stund.');
+    $u['status'] = 'skickad'; $u['skickad'] = time(); skriv($MAPP . '/u-' . $id . '.json', $u);
     svar(true, 'Rapporten är skickad till kunden. Länk: ' . $lank);
   }
   svar(true, 'Rapporten är sparad (inte skickad). Förhandsgranska: ' . $lank);

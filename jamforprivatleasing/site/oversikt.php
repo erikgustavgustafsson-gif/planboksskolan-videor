@@ -4,6 +4,7 @@
 const NYCKEL_SHA256 = '25ddbd2af0c08ffac804e2956e18934d17fd91364f07f43e7e3f8e396fde84fe';
 ini_set('display_errors', '0');
 header('X-Robots-Tag: noindex');
+header('Referrer-Policy: no-referrer');   // nyckeln i adressen ska inte följa med till nästa sida
 header('Cache-Control: no-store');
 $nyckel = is_string($_GET['nyckel'] ?? null) ? $_GET['nyckel'] : '';
 // Samma nyckel som statistik.php fungerar också (den läses från statistik.php på servern, som inte finns i repot).
