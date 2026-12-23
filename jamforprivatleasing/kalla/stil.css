@@ -2298,3 +2298,9 @@ html[data-tema="mork"] .faq details, html[data-tema="mork"] .modellfaq details {
 
 /* Rubriken "nära dig" på startsidan: luft ovanför så att den inte klistras mot kategorierna */
 .block .wrap > .katlankar + h2.ortrub { margin-top: 36px !important; }
+
+/* ---------- Modellsidor: svaret överst och pris per utförande (23 dec 2026) ---------- */
+html[data-tema] header.sidhuvud.modell .mhsvar { font-size: 14px; line-height: 1.45; margin-top: 10px; max-width: none; }
+.utftab { margin-top: 22px; }
+html[data-tema] .utftab .topptab td { vertical-align: top; }
+html[data-tema] .utftab .topptab small { color: var(--t-dampad); font-weight: 400; }
