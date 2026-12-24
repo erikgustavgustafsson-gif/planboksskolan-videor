@@ -53,5 +53,15 @@
   "fran": 3495,
   "till": 3895,
   "skal": "Prisrutan 3495 kr/mån gäller grundversionen; bilen är en Plus, som enligt texten kostar 3795 (5-sits) eller 3895 kr/mån (4-sits): det högre visas (kontrollerat 2026-12-23)"
+ },
+ "245842": {
+  "fran": 2190,
+  "till": 2500,
+  "skal": "Prisrutan säger 2190 kr/mån men säljarens text lägst 2500 kr/mån: det högre visas (kontrollerat 2026-12-24)"
+ },
+ "228624": {
+  "fran": 4390,
+  "till": 4490,
+  "skal": "Prisrutan säger 4390 kr/mån men säljarens text lägst 4490 kr/mån: det högre visas (kontrollerat 2026-12-24)"
  }
 }
