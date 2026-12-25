@@ -125,7 +125,10 @@ if (isset($_GET['kor'])) {
   if ($ej) med_data($fil, function (&$d) use ($ej) { foreach ($d['bev'] as &$x) if (isset($ej[$x['av']])) $x['pris'] = $ej[$x['av']]; });
   // Leasinghjälp: uppdrag och rapporter äldre än 12 månader raderas, även när ingen öppnar listan
   if ($kordes) foreach (glob($mapp . '/leasinghjalp/u-*.json') ?: [] as $f) { $u = las_json($f); if ($u && time() - ($u['skapad'] ?? time()) > 365 * 86400) { if (!empty($u['rapport'])) @unlink($mapp . '/leasinghjalp/r-' . basename($u['rapport']) . '.json'); @unlink($f); } }
-  echo json_encode(['ok' => true, 'mejl' => array_sum($sant)]); exit;
+  echo json_encode(['ok' => true, 'mejl' => array_sum($sant)]);
+  if (function_exists('fastcgi_finish_request')) @fastcgi_finish_request();
+  if (is_file(__DIR__ . '/hamta.php')) { ob_start(); require __DIR__ . '/hamta.php'; hamta_ny_version(); ob_end_clean(); }   // finns en ny version av sidan hämtas den
+  exit;
 }
 // ---------- Ny bevakning ----------
 header('Content-Type: application/json; charset=utf-8');
