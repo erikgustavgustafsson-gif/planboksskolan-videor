@@ -1,10 +1,10 @@
 # Jämföra Privatleasing
 
-> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 588 erbjudanden på 189 modeller från märken och handlare, kontrollerade varje natt (senast 27 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
+> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 586 erbjudanden på 189 modeller från märken och handlare, kontrollerade varje natt (senast 28 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
 
 Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten drivs av en enskild firma i Sverige och tar inte emot beställningar – besökaren går vidare till märkets eller handlarens erbjudande. Det är alltid säljarens avtal som gäller.
 
-## Snabba svar (27 dec 2026, faktisk kostnad på 36 månader)
+## Snabba svar (28 dec 2026, faktisk kostnad på 36 månader)
 - Billigaste privatleasingen: Dacia Sandero för 1 977 kr/mån hos RN Automotive Mölndal
 - Billigaste elbilen: Skoda Epiq för 2 795 kr/mån hos Engströms Bil Linköping (annonsen anger inga avgifter)
 - Billigaste laddhybriden: BYD ATTO 2 för 3 490 kr/mån hos Bendt Bil Halmstad (annonsen anger inga avgifter)
@@ -87,7 +87,7 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Privatleasing Volvo](https://jamforprivatleasing.se/privatleasing-volvo.html)
 - [Privatleasing XPENG](https://jamforprivatleasing.se/privatleasing-xpeng.html)
 
-## Modeller (lägsta faktiska kostnad, 27 dec 2026)
+## Modeller (lägsta faktiska kostnad, 28 dec 2026)
 - [Alpine A290](https://jamforprivatleasing.se/privatleasing-alpine-a290.html): från 4 687 kr/mån hos Hedin Automotive (1 000 mil/år, ingen insats), 2 erbjudanden
 - [Audi A2 e-tron](https://jamforprivatleasing.se/privatleasing-audi-a2-e-tron.html): från 4 695 kr/mån hos Möller Bil (1 000 mil/år, insats ej angiven, avgifter ej angivna), 10 erbjudanden
 - [Audi A3 Sedan](https://jamforprivatleasing.se/privatleasing-audi-a3-sedan.html): från 2 709 kr/mån hos Din Bil (1 000 mil/år, insats ej angiven), 20 erbjudanden
@@ -123,7 +123,7 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Cupra Leon](https://jamforprivatleasing.se/privatleasing-cupra-leon.html): från 3 773 kr/mån hos Frontbilar (1 000 mil/år, insats 10 000 kr, avgifter ej angivna), 6 erbjudanden
 - [Cupra Leon Sportstourer](https://jamforprivatleasing.se/privatleasing-cupra-leon-sportstourer.html): från 3 873 kr/mån hos Toveks Bil (1 000 mil/år, insats 10 000 kr, avgifter ej angivna), 9 erbjudanden
 - [Cupra Raval](https://jamforprivatleasing.se/privatleasing-cupra-raval.html): från 3 349 kr/mån hos Toveks Bil Stora Höga (1 000 mil/år, insats 10 000 kr, avgifter ej angivna), 19 erbjudanden
-- [Cupra Tavascan](https://jamforprivatleasing.se/privatleasing-cupra-tavascan.html): från 4 496 kr/mån hos Toveks Bil Stora Höga (1 000 mil/år, insats 15 000 kr, avgifter ej angivna), 16 erbjudanden
+- [Cupra Tavascan](https://jamforprivatleasing.se/privatleasing-cupra-tavascan.html): från 4 496 kr/mån hos Toveks Bil Stora Höga (1 000 mil/år, insats 15 000 kr, avgifter ej angivna), 15 erbjudanden
 - [Cupra Terramar](https://jamforprivatleasing.se/privatleasing-cupra-terramar.html): från 3 087 kr/mån hos Toveks Bil Skövde (1 000 mil/år, insats 15 000 kr, avgifter ej angivna), 22 erbjudanden
 - [DS 7](https://jamforprivatleasing.se/privatleasing-ds-7.html): från 2 799 kr/mån hos Bråviken Bil (1 000 mil/år, insats ej angiven, avgifter ej angivna), 3 erbjudanden
 - [Dacia Bigster](https://jamforprivatleasing.se/privatleasing-dacia-bigster.html): från 5 477 kr/mån hos Hedin Automotive Kista (1 000 mil/år, ingen insats), 18 erbjudanden
@@ -146,7 +146,7 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Hyundai IONIQ 9](https://jamforprivatleasing.se/privatleasing-hyundai-ioniq-9.html): från 6 883 kr/mån hos RA Motor (1 000 mil/år, ingen insats), 32 erbjudanden
 - [Hyundai Kona](https://jamforprivatleasing.se/privatleasing-hyundai-kona.html): från 3 383 kr/mån hos RA Motor (1 000 mil/år, ingen insats), 16 erbjudanden
 - [Hyundai Santa Fe](https://jamforprivatleasing.se/privatleasing-hyundai-santa-fe.html): från 5 883 kr/mån hos RA Motor (1 000 mil/år, ingen insats), 34 erbjudanden
-- [Hyundai Tucson](https://jamforprivatleasing.se/privatleasing-hyundai-tucson.html): från 3 067 kr/mån hos RA Motor (1 000 mil/år, ingen insats), 69 erbjudanden
+- [Hyundai Tucson](https://jamforprivatleasing.se/privatleasing-hyundai-tucson.html): från 3 067 kr/mån hos RA Motor (1 000 mil/år, ingen insats), 67 erbjudanden
 - [Hyundai i20](https://jamforprivatleasing.se/privatleasing-hyundai-i20.html): från 2 483 kr/mån hos Hedin Automotive Segeltorp (1 000 mil/år, ingen insats), 22 erbjudanden
 - [Kia EV2](https://jamforprivatleasing.se/privatleasing-kia-ev2.html): från 3 495 kr/mån hos Upplands Bilforum (1 000 mil/år, insats ej angiven, avgifter ej angivna), 73 erbjudanden
 - [Kia EV3](https://jamforprivatleasing.se/privatleasing-kia-ev3.html): från 4 495 kr/mån hos Småländska Bil Kalmar (1 000 mil/år, insats ej angiven, avgifter ej angivna), 54 erbjudanden
@@ -270,7 +270,7 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Volkswagen Tiguan](https://jamforprivatleasing.se/privatleasing-volkswagen-tiguan.html): från 2 712 kr/mån hos Toveks Bil (1 000 mil/år, insats 15 000 kr, avgifter ej angivna), 19 erbjudanden
 - [Volvo EC40](https://jamforprivatleasing.se/privatleasing-volvo-ec40.html): från 5 295 kr/mån hos Bilmånsson (1 000 mil/år, ingen insats, avgifter ej angivna), 11 erbjudanden
 - [Volvo EX30](https://jamforprivatleasing.se/privatleasing-volvo-ex30.html): från 3 690 kr/mån hos Bilbolaget (1 000 mil/år, ingen insats, avgifter ej angivna), 54 erbjudanden
-- [Volvo EX30 Cross Country](https://jamforprivatleasing.se/privatleasing-volvo-ex30-cross-country.html): från 3 990 kr/mån hos Volvo Car Kista (1 000 mil/år, ingen insats, avgifter ej angivna), 10 erbjudanden
+- [Volvo EX30 Cross Country](https://jamforprivatleasing.se/privatleasing-volvo-ex30-cross-country.html): från 3 990 kr/mån hos Volvo Car Kista (1 000 mil/år, ingen insats, avgifter ej angivna), 11 erbjudanden
 - [Volvo EX40](https://jamforprivatleasing.se/privatleasing-volvo-ex40.html): från 4 790 kr/mån hos Volvo Car Kungsängen (1 000 mil/år, ingen insats, avgifter ej angivna), 52 erbjudanden
 - [Volvo V60](https://jamforprivatleasing.se/privatleasing-volvo-v60.html): från 7 595 kr/mån hos Volvo Car Hisings Backa (1 000 mil/år, ingen insats, avgifter ej angivna), 2 erbjudanden
 - [Volvo XC60](https://jamforprivatleasing.se/privatleasing-volvo-xc60.html): från 8 290 kr/mån hos Volvo Car Vallentuna (1 000 mil/år, ingen insats, avgifter ej angivna), 9 erbjudanden
