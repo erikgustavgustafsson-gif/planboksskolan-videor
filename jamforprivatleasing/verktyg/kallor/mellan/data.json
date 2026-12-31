@@ -816,8 +816,8 @@
  {
   "marke": "Volkswagen",
   "modell": "Polo",
-  "rubrik": "Volkswagen Polo TSI 115hk DSG *1:a Advent 1.995kr/mån Kampanj",
-  "pris": 1995,
+  "rubrik": "Volkswagen Polo TSI 115hk DSG *Kampanj",
+  "pris": 2995,
   "manader": null,
   "mil": null,
   "insats": null,
@@ -833,7 +833,7 @@
   "begagnad": false,
   "lagerbil": true,
   "slutdatum": null,
-  "anm": "Serviceavtal ingår inte"
+  "anm": null
  },
  {
   "marke": "Volkswagen",
@@ -966,28 +966,6 @@
   "lagerbil": true,
   "slutdatum": null,
   "anm": null
- },
- {
-  "marke": "Volkswagen",
-  "modell": "Polo",
-  "rubrik": "Volkswagen Polo TSI 115hk DSG *Leasing kampanj 1.995kr/mån",
-  "pris": 1995,
-  "manader": null,
-  "mil": null,
-  "insats": null,
-  "uppl": null,
-  "avi": null,
-  "mer": null,
-  "drivmedel": "Bensin",
-  "arsmodell": 2027,
-  "saljare": "Atteviks Växjö",
-  "ort": "Växjö",
-  "url": "https://www.atteviks.se/bil/Volkswagen%20Polo&id=01a0cd7d-4031-7949-aa26-2c67b6ac7a49",
-  "kalla": "atteviks.se",
-  "begagnad": false,
-  "lagerbil": true,
-  "slutdatum": null,
-  "anm": "Serviceavtal ingår inte"
  },
  {
   "marke": "Volkswagen",
