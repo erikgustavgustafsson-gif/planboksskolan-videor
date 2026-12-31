@@ -998,7 +998,6 @@ if (typeof KONFIG === "undefined") var KONFIG = {};
       HD("MG", "4 EV Urban", "4 EV Urban MG4 EV URBAN PREMIUM 54KWH (BLACK) - BLACK PEARL", null, "El", 4390, 1000, 0, 0, "Jönköping", [57.78, 14.16], "262901/pc-nc-mg-4-ev-urban-2026", 1, "", 1),
       HD("MG", "4 EV Urban", "4 EV Urban MG4 EV URBAN PREMIUM 54KWH (BLACK) - CAMDEN GREY", null, "El", 4466, 1000, 0, 0, "Hisings Kärra", null, "265060/pc-nc-mg-4-ev-urban-2026", 0, "", 1),
       HD("MG", "4 EV Urban", "4 EV Urban MG4 EV URBAN PREMIUM 54KWH (BLACK) - COSMIC SILVER", null, "El", 4466, 1000, 0, 0, "Hisings Kärra", null, "266022/pc-nc-mg-4-ev-urban-2026", 0, "", 1),
-      HD("MG", "4 EV Urban", "4 EV Urban 54kWh", null, "El", 4466, 1000, 0, 0, "Varberg", [57.11, 12.25], "260323/pc-nc-mg-4-ev-urban-2026", 0, "", 1),
       HD("MG", "4 EV Urban", "4 EV Urban PREMIUM 54KWH", null, "El", 4466, 1000, 0, 0, "Kristianstad", [56.03, 14.16], "258177/pc-nc-mg-4-ev-urban-2026", 1, "", 1),
       HD("MG", "4 EV Urban Värmepump", "4 EV Urban Värmepump", null, "El", 2995, 1000, 0, 0, "Hisings Kärra", null, "240886/pc-nc-mg-4-ev-urban-varmepump-2026", 0, "", 1),
       HD("MG", "S5", "S5 Comfort 49 kWh 340km Range", null, "El", 4295, 1000, 995, 59, "Eskilstuna", [59.37, 16.51], "249617/pc-nc-mg-s5-2026", 1, "", 1),

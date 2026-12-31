@@ -1,6 +1,6 @@
 # Jämföra Privatleasing
 
-> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 553 erbjudanden på 189 modeller från märken och handlare, kontrollerade varje natt (senast 31 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
+> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 552 erbjudanden på 189 modeller från märken och handlare, kontrollerade varje natt (senast 31 dec 2026). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
 
 Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten drivs av en enskild firma i Sverige och tar inte emot beställningar – besökaren går vidare till märkets eller handlarens erbjudande. Det är alltid säljarens avtal som gäller.
 
@@ -168,7 +168,7 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Lynk & Co 01](https://jamforprivatleasing.se/privatleasing-lynk-co-01.html): från 4 195 kr/mån hos Liljas Bil Kalmar (1 500 mil/år, insats ej angiven, avgifter ej angivna), 2 erbjudanden
 - [Lynk & Co 02](https://jamforprivatleasing.se/privatleasing-lynk-co-02.html): från 3 895 kr/mån hos Borås Bil (1 000 mil/år, ingen insats, avgifter ej angivna), 2 erbjudanden
 - [Lynk & Co 08](https://jamforprivatleasing.se/privatleasing-lynk-co-08.html): från 5 995 kr/mån hos Liljas Bil Kalmar (1 500 mil/år, insats ej angiven, avgifter ej angivna), 3 erbjudanden
-- [MG4](https://jamforprivatleasing.se/privatleasing-mg-mg4.html): från 2 995 kr/mån hos Hedin Automotive Trollhättan (1 000 mil/år, ingen insats), 27 erbjudanden
+- [MG4](https://jamforprivatleasing.se/privatleasing-mg-mg4.html): från 2 995 kr/mån hos Hedin Automotive Trollhättan (1 000 mil/år, ingen insats), 26 erbjudanden
 - [MG S5](https://jamforprivatleasing.se/privatleasing-mg-s5.html): från 4 295 kr/mån hos MG (1 000 mil/år, insats ej angiven, avgifter ej angivna), 10 erbjudanden
 - [MG S6](https://jamforprivatleasing.se/privatleasing-mg-s6.html): från 6 995 kr/mån hos Hedin Automotive Uddevalla (1 000 mil/år, ingen insats), 11 erbjudanden
 - [MINI Aceman](https://jamforprivatleasing.se/privatleasing-mini-aceman.html): från 4 767 kr/mån hos Hedin Automotive (1 000 mil/år, insats ej angiven), 3 erbjudanden
