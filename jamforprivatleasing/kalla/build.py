@@ -723,7 +723,7 @@ sidor["index.html"] = sida(
       {ORTBLOCK.replace('class="katlankar"', 'class="katlankar radbryt"')}
     </div>
   </section>
-  {STEG}
+  <div class="wrap"><details class="stegfall" id="sa-funkar-det"><summary>Så funkar det och så räknar vi</summary>{STEG.replace(' id="sa-funkar-det"', '')}</details></div>
   <div class="wrap" style="padding:0 16px">{VILLKOR}</div>""",
     aktiv="index.html", sida_typ="start", ld=ORG_LD,
     ogtitel="Jämför privatleasing – alla märken, hela kostnaden")
