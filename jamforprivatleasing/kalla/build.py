@@ -194,7 +194,7 @@ def insatsord(b):
 def modellhuvud(hel, marke, namn, mfil, st, bb):
     """Modellsidans topp: bild, rubrik, lägsta pris och vad priset innehåller – så att erbjudandena syns direkt."""
     foto = bb["foto"] or next((b["foto"] for b in MOD[bb["mkey"]] if b["foto"]), "")
-    bild = f'<img src="bilder/{foto}-480.webp" srcset="bilder/{foto}-480.webp 480w, bilder/{foto}-960.webp 960w" sizes="(max-width: 899px) 40vw, 420px" alt="{hel}" width="480" height="360" fetchpriority="high">' if foto else ""
+    bild = f'<img src="bilder/{foto}-480.webp" srcset="bilder/{foto}-480.webp 480w, bilder/{foto}-960.webp 960w" sizes="(max-width: 899px) 100vw, 560px" alt="{hel}" width="480" height="360" fetchpriority="high">' if foto else ""
     okant = [x for x, ok in (("körsträcka", bb["milokand"]), ("insats", bb.get("insatsokand")), ("avgifter", bb.get("avgokand"))) if ok]
     vad = f"hos <b>{html.escape(SALJARE(bb))}</b>. " + ("" if bb.get("avgokand") else "Avgifter inräknade. ") + (
         f'{(", ".join(okant[:-1]) + " och " + okant[-1] if len(okant) > 1 else okant[0]).capitalize()}: fråga handlaren.' if okant else "")
@@ -662,6 +662,24 @@ def heropanel_html():
     li = "".join(f'<li><a href="privatleasing-{b["mkey"]}.html"><span class="hnr">{i + 1}</span><span class="hnamn"><b>{html.escape(b["marke"])} {html.escape(b["mnamn"])}</b><small>{html.escape(SALJARE(b))}</small></span><span class="hpris">{kr(b["eff"])[:-3]}<small>kr/mån</small></span></a></li>' for i, b in enumerate(rader))
     return (f'<aside class="heropanel tavla" aria-label="Billigast just nu"><h2>Billigast just nu</h2><p>Per månad i 36 månader, med alla avgifter kända och inräknade</p>'
             + f'<ol>{li}</ol><a class="tavlamer" href="billigaste-privatleasing.html">Hela listan</a></aside>')
+# Bilar som fyller hela bilden i sidled: visa fronten i mobilen, annars syns bara en dörr
+BILDFOKUS = {"sandero": ' style="object-position:100% 60%"'}
+def bildspel_html():
+    """Startsidans topp: de sex billigaste modellerna (samma urval som prislistan) med stor bild och pris, billigast först."""
+    bast = {}
+    for b in sorted((b for b in BILAR if not b["milokand"] and not b.get("avgokand") and not b.get("insatsokand") and b.get("eff")), key=lambda b: b["eff"]):
+        bast.setdefault(b["mkey"], b)
+    ut = []
+    for i, b in enumerate(list(bast.values())[:8]):
+        foto = b["foto"] or next((x["foto"] for x in MOD[b["mkey"]] if x["foto"]), "")
+        if not foto: continue
+        namn = html.escape(helnamn(b["marke"], b["mnamn"]))
+        ut.append(f'<a class="bhbild" href="privatleasing-{b["mkey"]}.html"><img src="bilder/{foto}-960.webp" alt="{namn}" width="960" height="720"{BILDFOKUS.get(foto, "")}{" fetchpriority=\"high\"" if not ut else " loading=\"lazy\""}>'
+                  f'<span class="bhtext"><small>{"Billigast just nu" if i == 0 else f"Plats {i + 1} bland de billigaste"}</small><b>{namn}</b><strong>{kr(b["eff"])[:-3]}<small>kr/mån</small></strong>'
+                  f'<span>{html.escape(SALJARE(b))}, 36 månader, {milord(b)}. Alla avgifter inräknade.</span><em>Visa erbjudandet</em></span></a>')
+    ut = ut[:6]
+    return (f'<div class="bhspel" id="bhspel" tabindex="0" role="group" aria-label="De billigaste bilarna just nu">{"".join(ut)}</div>'
+            f'<div class="bhprick" id="bhprick"><button type="button" data-steg="-1" aria-label="Föregående bil">‹</button>{"".join("<i class=nu></i>" if k == 0 else "<i></i>" for k in range(len(ut)))}<button type="button" data-steg="1" aria-label="Nästa bil">›</button></div>')
 def avtalsexempel_html():
     """Två verkliga erbjudanden där det lägre annonspriset blir dyrare när insatsen räknas in. Tomt om datan inte har något sådant par."""
     k = [b for b in BILAR if not b["milokand"] and not b.get("avgokand") and not b.get("insatsokand") and b["mil"] == 1000]
@@ -675,33 +693,18 @@ def avtalsexempel_html():
                 f'<div class="svrull"><table class="topptab utannr"><thead><tr><th>Bil</th><th>Annonspris</th><th>Insats och avgifter</th><th>Faktiskt per månad</th></tr></thead><tbody>{rad(a)}{rad(c)}</tbody></table></div>')
     return ""
 _trust = f'<span>{heltal(len(BILAR))} erbjudanden på {len(MOD)} modeller</span><span>Kontrollerat {KONTROLL}</span><span>Bara riktig privatleasing</span><span>Inga betalda placeringar</span>'
+_sok = re.search(r'<form class="startsok".*?</form>', HERO, re.S).group(0)
+_gen = re.search(r'<nav class="herogenvagar".*?</nav>', HERO, re.S).group(0)
+_hero = (f'<header class="bildhero"><div class="bhtopp"><h1>Jämför privatleasing med hela kostnaden</h1>{_sok}</div>{bildspel_html()}</header>',
+         f'<section class="bhunder"><div class="wrap">{_gen}<div class="trust" id="trust">{_trust}</div></div></section>')
 sidor["index.html"] = sida(
     "index.html",
     f"Jämför privatleasing – {kr(len(BILAR))[:-3]} erbjudanden från {kr(ALLT['min'])}/mån ({MANAD})",
     f"Jämför {antal_bilar} privatleasingerbjudanden från märken och handlare på {len({b['mkey'] for b in BILAR})} nya bilmodeller. Insats och angivna avgifter inräknade, billigast överst, kontrollerat varje dag.",
     f"""
-  {HERO.replace('<div class="trust" id="trust"></div>', '<div class="trust" id="trust">' + _trust + '</div>').replace('</header>', heropanel_html() + '</header>')}
+  {_hero[0]}
+  {_hero[1]}
   {TOPP.replace('</small>', '</small><p class="toppmer"><a class="knapp" href="kampanjer.html">Mest bil för pengarna</a></p>', 1).replace('<div class="topplista" id="topp"></div>', '<div class="topplista" id="topp">' + topp_html() + '</div>')}
-  <section class="block" id="jamfor-leasingavtal">
-    <div class="wrap">
-      <h2>Så jämför du leasingavtal</h2>
-      <p>Lägg ihop månadshyran i 36 månader med insats, uppläggningsavgift och aviavgift, och dela med 36. Då får du den faktiska kostnaden, och avtalen går att jämföra rakt av. Se till att avtalen har samma avtalstid och lika många mil per år.</p>
-      {avtalsexempel_html()}
-      <p><a href="guide.html">Så funkar privatleasing och vad som ingår</a> · <a href="forsta-forhojd-hyra.html">Första förhöjd hyra</a></p>
-    </div>
-  </section>
-  <section class="block lita">
-    <div class="wrap">
-      <h2>Därför kan du lita på jämförelsen</h2>
-      <ul class="litalista">
-        <li><b>Hela kostnaden räknas in.</b> Insats, uppläggningsavgift och aviavgift – ett lågt annonspris kan inte gömma en dyr start.</li>
-        <li><b>Bara riktig privatleasing.</b> Inga billån och ingen företagsleasing. Begagnade bilar har en <a href="begagnad-privatleasing.html">egen lista</a> och blandas aldrig in.</li>
-        <li><b>Vi gissar aldrig.</b> Saknas en uppgift hos säljaren står det "fråga handlaren".</li>
-        <li><b>Ingen köper sig en plats.</b> Ordningen bestäms av priset, och annonslänkar är alltid märkta.</li>
-      </ul>
-      <p class="litamer"><a href="sa-jamfor-vi.html">Läs hur vi jämför</a></p>
-    </div>
-  </section>
   <section class="block verktyg">
     <div class="wrap">
       <h2>Verktyg som hjälper dig välja</h2>
@@ -723,7 +726,19 @@ sidor["index.html"] = sida(
       {ORTBLOCK.replace('class="katlankar"', 'class="katlankar radbryt"')}
     </div>
   </section>
-  <div class="wrap"><details class="stegfall" id="sa-funkar-det"><summary>Så funkar det och så räknar vi</summary>{STEG.replace(' id="sa-funkar-det"', '')}</details></div>
+  <div class="wrap fallrad"><details class="stegfall" id="jamfor-leasingavtal"><summary><h2>Så jämför du leasingavtal</h2></summary><div class="fallin"><p>Lägg ihop månadshyran i 36 månader med insats, uppläggningsavgift och aviavgift, och dela med 36. Då får du den faktiska kostnaden, och avtalen går att jämföra rakt av. Se till att avtalen har samma avtalstid och lika många mil per år.</p>
+      {avtalsexempel_html()}
+      <p><a href="guide.html">Så funkar privatleasing och vad som ingår</a> · <a href="forsta-forhojd-hyra.html">Första förhöjd hyra</a></p>
+</div></details>
+  <details class="stegfall lita"><summary><h2>Därför kan du lita på jämförelsen</h2></summary><div class="fallin"><ul class="litalista">
+        <li><b>Hela kostnaden räknas in.</b> Insats, uppläggningsavgift och aviavgift – ett lågt annonspris kan inte gömma en dyr start.</li>
+        <li><b>Bara riktig privatleasing.</b> Inga billån och ingen företagsleasing. Begagnade bilar har en <a href="begagnad-privatleasing.html">egen lista</a> och blandas aldrig in.</li>
+        <li><b>Vi gissar aldrig.</b> Saknas en uppgift hos säljaren står det "fråga handlaren".</li>
+        <li><b>Ingen köper sig en plats.</b> Ordningen bestäms av priset, och annonslänkar är alltid märkta.</li>
+      </ul>
+      <p class="litamer"><a href="sa-jamfor-vi.html">Läs hur vi jämför</a></p>
+</div></details>
+  <details class="stegfall" id="sa-funkar-det"><summary><h2>Så funkar det och så räknar vi</h2></summary>{STEG.replace(' id="sa-funkar-det"', '')}</details></div>
   <div class="wrap" style="padding:0 16px">{VILLKOR}</div>""",
     aktiv="index.html", sida_typ="start", ld=ORG_LD,
     ogtitel="Jämför privatleasing – alla märken, hela kostnaden")

@@ -2207,3 +2207,140 @@ html[data-tema] body .tavlamer { display: block; text-align: left !important; pa
 html[data-tema] body .sidhuvud.modell { border-bottom: 0; }
 html[data-tema] body .svrull .topptab { border: 0; }
 html[data-tema] body .bkort, html[data-tema] body .begkort { background: transparent; border: 0; border-bottom: 1px solid var(--t-linje); border-radius: 0; padding-left: 0; padding-right: 0; }
+.bildhero { position: relative; background: #0A111C; color: #fff; display: flex; flex-direction: column; height: min(calc(100svh - 24px), 780px); min-height: 600px; }
+.bildhero .bhtopp { position: absolute; z-index: 3; left: 16px; right: 16px; top: 72px; }
+html[data-tema] body .bildhero h1 { color: #fff; font-size: 22px; line-height: 1.15; letter-spacing: -.02em; font-weight: 650; margin: 0 0 12px; max-width: none; }
+html[data-tema] body .bildhero .startsok { border: 0; background: #fff; border-radius: 16px; padding: 5px; margin: 0; max-width: none; }
+html[data-tema] body .bildhero .startsok input { color: #0F1B2D; min-height: 48px; }
+html[data-tema] body .bildhero .startsok input::placeholder { color: #5A6677; }
+html[data-tema] body .bildhero .startsok button { background: #0F1B2D; color: #fff; border-radius: 12px; }
+.bhspel { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bhspel::-webkit-scrollbar { display: none; }
+.bhbild { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; color: #fff !important; text-decoration: none; }
+.bhbild img { position: absolute; top: 0; left: 0; width: 100%; height: 76%; object-fit: cover; object-position: 50% 60%; display: block; }
+.bhbild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,17,28,.78) 0, rgba(10,17,28,.5) 20%, rgba(10,17,28,0) 36%, rgba(10,17,28,0) 46%, rgba(10,17,28,.82) 66%, #0A111C 76%); }
+.bhtext { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 10px; display: block; }
+.bhtext > small { display: block; font-size: 14px; color: #F5C431; font-weight: 600; }
+.bhtext > b { display: block; font: 700 30px/1.05 "Bricolage", sans-serif; letter-spacing: -.02em; margin-top: 4px; }
+.bhtext > strong { display: block; font: 780 72px/.95 "Bricolage", sans-serif; letter-spacing: -.04em; margin: 4px 0 6px; white-space: nowrap; }
+.bhtext > strong small { font-size: 19px; font-weight: 500; letter-spacing: 0; margin-left: 6px; }
+.bhtext > span { display: block; font-size: 14px; line-height: 1.4; color: #D3DAE4; }
+.bhtext > em { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 14px; border-radius: 16px; background: #F5C431; color: #0F1B2D; font-style: normal; font-weight: 700; font-size: 16px; }
+.bhprick { display: flex; gap: 6px; padding: 8px 16px 18px; align-items: center; }
+.bhprick i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.28); } .bhprick i.nu { background: #fff; }
+.bhprick button { display: none; }
+html[data-tema] body .bhunder { padding: 18px 0 0; background: var(--t-bg); }
+html[data-tema] body .bhunder .wrap { padding: 0 16px; }
+html[data-tema] body .bhunder .herogenvagar { margin: 0; }
+html[data-tema] body .bhunder .trust { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
+html[data-tema] body .bhunder .trust span { color: var(--t-dampad) !important; font-size: 13px; }
+@supports selector(:has(a)) {
+body:has(.bildhero) .topnav { position: absolute !important; left: 0; right: 0; }
+html[data-tema] body:has(.bildhero) .topnav { background: transparent !important; border: 0 !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-tema] body:has(.bildhero) .topnav .logo b, html[data-tema] body:has(.bildhero) .topnav .logo i, html[data-tema] body:has(.bildhero) .topnav .logo span, html[data-tema] body:has(.bildhero) .menyknapp, html[data-tema] body:has(.bildhero) .temaknapp { color: #fff; }
+html[data-tema] body:has(.bildhero) .topnav .logomark { --lm-bg: #fff; --lm-fg: #0F1B2D; }
+@media (max-width: 899px) {
+html[data-tema] body.menyoppen:has(.bildhero) .topnav { background: #0A111C !important; }
+html[data-tema] body.menyoppen:has(.bildhero) .navlankar { background: #0A111C; border-color: #223048; }
+html[data-tema] body:has(.bildhero) .navlankar a { color: #E3E9F1; }
+body:has(.sidhuvud.modell:not(.utanbild)) .topnav { position: absolute !important; left: 0; right: 0; }
+html[data-tema] body:has(.sidhuvud.modell:not(.utanbild)):not(.menyoppen) .topnav { background: linear-gradient(rgba(10,17,28,.72), rgba(10,17,28,0)) !important; border: 0 !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-tema] body:has(.sidhuvud.modell:not(.utanbild)):not(.menyoppen) .topnav :is(.logo b, .logo i, .logo span, .menyknapp, .temaknapp) { color: #fff; }
+html[data-tema] body:has(.sidhuvud.modell:not(.utanbild)):not(.menyoppen) .topnav .logomark { --lm-bg: #fff; --lm-fg: #0F1B2D; }
+}
+}
+@media (min-width: 900px) {
+.bildhero { height: 620px; }
+.bildhero .bhtopp { left: max(20px, calc(50vw - 588px)); right: auto; width: min(430px, 36vw); top: 150px; }
+html[data-tema] body .bildhero h1 { font-size: clamp(38px, 4vw, 52px); line-height: 1; font-weight: 750; letter-spacing: -.035em; margin-bottom: 26px; }
+.bhspel, .bhprick { margin-left: 44%; }
+.bhbild img { height: 100%; }
+.bhbild::after { background: linear-gradient(90deg, #0A111C 0, rgba(10,17,28,0) 22%), linear-gradient(180deg, rgba(10,17,28,.6) 0, rgba(10,17,28,0) 20%, rgba(10,17,28,0) 42%, rgba(10,17,28,.9) 88%); }
+.bhtext { left: 40px; right: 40px; bottom: 26px; }
+.bhtext > em { display: inline-flex; padding: 0 28px; }
+.bhprick { position: absolute; right: 32px; bottom: 26px; margin: 0; padding: 0; z-index: 3; }
+.bhprick i { display: none; }
+.bhprick button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; color: #0F1B2D; font-size: 24px; line-height: 1; cursor: pointer; }
+html[data-tema] body:has(.bildhero) .navlankar a { color: #D3DAE4; } html[data-tema] body:has(.bildhero) .navlankar a:is(.aktiv, :hover) { color: #fff; }
+}
+html[data-tema] body .fallrad { padding-top: 24px; }
+html[data-tema] body .fallrad .stegfall { margin: 0 16px; border-bottom: 0; } html[data-tema] body .fallrad .stegfall:last-child { border-bottom: 1px solid var(--t-linje); margin-bottom: 28px; }
+html[data-tema] body .stegfall summary h2 { font-size: 18px; margin: 0; line-height: 1.2; }
+html[data-tema] body .stegfall .fallin { padding: 0 0 22px; }
+@media (max-width: 899px) {
+html[data-tema] body .sidhuvud.modell:not(.utanbild) { position: relative; padding: 300px 0 0; margin: 0; }
+html[data-tema] body .sidhuvud.modell:not(.utanbild) .mhrad img { position: absolute; top: 0; left: 0; width: 100%; height: 330px; object-fit: cover; object-position: 50% 62%; border-radius: 0; }
+html[data-tema] body .sidhuvud.modell:not(.utanbild) > .wrap { position: relative; z-index: 1; padding: 20px 16px 6px; }
+html[data-tema] body .sidhuvud.modell:not(.utanbild) > .wrap { position: static; }
+html[data-tema] body .sidhuvud.modell:not(.utanbild) > .wrap::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 300px; height: 60px; background: var(--t-bg); border-radius: 26px 26px 0 0; }
+html[data-tema] body .sidhuvud.modell:not(.utanbild) :is(.brodsmula, .mhrad > div, .mhfakta, .mhlagre) { position: relative; z-index: 2; }
+html[data-tema] body .sidhuvud.modell .mhrad { display: block; }
+html[data-tema] body .sidhuvud.modell h1 { font-size: 34px; }
+html[data-tema] body .sidhuvud.modell h1 small { display: none; }
+}
+@media (min-width: 900px) { html[data-tema] body .sidhuvud.modell .mhrad img { width: 520px; height: 350px; object-fit: cover; object-position: 50% 62%; border-radius: 20px; } }
+html[data-tema] body .jmfida .minaval, html[data-tema] body .jmfsida .minaval { border: 0; margin: 0; }
+html[data-tema] body .jmfsida .minaval > summary b { display: none; }
+html[data-tema] body .jmfsida .minaval > summary { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+html[data-tema] body .vsteg { display: none; } html[data-tema] body .vfler .vsteg { display: block; }
+html[data-tema] body .vniva { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; }
+html[data-tema] body .vniva .vsal { display: none; }
+html[data-tema] body .vniva b { font-size: 14px; } html[data-tema] body .vniva .vpris { font-size: 13px; }
+html[data-tema] body .jmfversion.ny .vfler, html[data-tema] body .jmffler { border: 0; margin: 0; padding: 0; }
+html[data-tema] body .jmfversion.ny .vfler > summary, html[data-tema] body .jmffler > summary { min-height: 44px; display: flex; align-items: center; border: 0; padding: 0; font-weight: 500; font-size: 15px; }
+html[data-tema] body .jmfgaller { font-size: 14px; color: var(--t-dampad); margin: 8px 0 10px; }
+html[data-tema] body .jmfkort, html[data-tema] body .jmfkort.bast { display: block; padding: 0; }
+html[data-tema] body .jk-rad { border: 0; margin: 0; padding: 0; background: transparent; }
+html[data-tema] body .jk-rad > summary { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 10px 26px 10px 0; position: relative; cursor: pointer; list-style: none; border: 0; }
+html[data-tema] body .jk-rad > summary::-webkit-details-marker { display: none; }
+html[data-tema] body .jk-rad > summary::before { content: none; }
+html[data-tema] body .jk-rad > summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 8px; height: 8px; margin: -6px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .55; }
+html[data-tema] body .jk-rad[open] > summary::after { transform: rotate(225deg); margin-top: -2px; }
+html[data-tema] body .jk-rad > summary .jk-vem { flex: 1; min-width: 0; display: block; }
+html[data-tema] body .jk-rad > summary .jmfhandlare { display: block; font-weight: 650; font-size: 16px; color: inherit; margin: 0; line-height: 1.25; }
+html[data-tema] body .jk-rad > summary h3 { font: 400 14px/1.35 "Inter", sans-serif; letter-spacing: 0; color: var(--t-dampad); margin: 2px 0 0; }
+html[data-tema] body .jk-rad > summary .jk-avvik { display: block; font-size: 13px; line-height: 1.35; color: var(--t-dampad); }
+html[data-tema] body .jk-rad > summary .jk-pris { display: flex; align-items: baseline; gap: 4px; text-align: right; white-space: nowrap; min-width: 0; width: auto; }
+html[data-tema] body .jk-rad > summary .jk-pris b { font-size: 25px; line-height: 1; } html[data-tema] body .jk-rad > summary .jk-pris .jmfsaknas { font-size: 15px; }
+html[data-tema] body .jk-rad > summary .jk-pris small { font-size: 13px; font-weight: 400; color: var(--t-dampad); margin: 0; }
+html[data-tema] body .jmfkort.bast { border-bottom: 0; }
+html[data-tema] body .jmfkort.bast .jk-rad > summary { background: #F5C431; color: #0F1B2D; border-radius: 16px; padding: 10px 34px 10px 14px; margin: 0 0 4px; }
+html[data-tema] body .jmfkort.bast .jk-rad > summary::after { right: 14px; }
+html[data-tema] body .jmfkort.bast .jk-rad > summary :is(h3, .jk-avvik, small, b) { color: #0F1B2D; }
+html[data-tema] body .jk-inne { padding: 4px 0 8px; }
+html[data-tema] body .jk-inne .jk-plats { margin: 0; font-size: 14px; color: var(--t-dampad); }
+html[data-tema] body .jmfkort .jk-inne .jk-fakta { margin: 4px 0 0; }
+html[data-tema] body .jmfkort .jk-inne .jmfchips { margin: 8px 0 0; }
+html[data-tema] body .jmfkort .jk-inne a.cta, html[data-tema] body .jmfkort:not(.bast) .jk-inne a.cta { background: var(--t-knapp); border-color: var(--t-knapp); color: var(--t-knapptext) !important; }
+html[data-tema] body .jk-direkt { display: none; }
+@media (min-width: 900px) {
+html[data-tema] body .jmfkort, html[data-tema] body .jmfkort.bast { display: grid; grid-template-columns: minmax(0, 1fr) 150px; column-gap: 18px; align-items: start; }
+html[data-tema] body .jmfkort > .jk-rad { grid-column: 1; }
+html[data-tema] body .jk-direkt { display: block; grid-column: 2; grid-row: 1; padding-top: 13px; }
+html[data-tema] body .jk-direkt .cta { margin: 0; min-height: 46px; display: flex; align-items: center; justify-content: center; width: 100%; }
+html[data-tema] body .jk-inne { max-width: 640px; padding: 8px 14px 16px; }
+html[data-tema] body .jmfkort:not(.bast) .jk-rad > summary { padding-left: 14px; padding-right: 34px; } html[data-tema] body .jk-rad > summary::after { right: 14px; }
+html[data-tema] body .jmfkort .jk-inne .jk-fakta, html[data-tema] body .jmfkort .jk-inne .jmfchips, html[data-tema] body .jmfkort .jk-inne .jk-insats { margin-left: 0; }
+html[data-tema] body .jk-inne .jk-mer { padding-left: 0; }
+}
+@media (max-width: 899px) { html[data-tema] body .car .pic, html[data-tema] body .car .piclink img { border-radius: 14px; } }
+html[data-tema] body header.bildhero { padding: 0; margin: 0; max-width: none; text-align: left; }
+html[data-tema] body .bhunder .herogenvagar { padding-left: 0; }
+html[data-tema] body .jmfkort.bast .jk-inne a.cta { background: var(--t-knapp); border-color: var(--t-knapp); color: var(--t-knapptext) !important; }
+html[data-tema] body .jmfkort.bast .jk-direkt a.cta { color: #0F1B2D !important; }
+@media (min-width: 900px) {
+html[data-tema] body .bhunder { padding-left: 16px; padding-right: 16px; }
+html[data-tema] body .fallrad .stegfall { margin-left: 16px; margin-right: 16px; } html[data-tema] body .fallrad { padding-left: 16px; padding-right: 16px; }
+html[data-tema] body .sidhuvud.modell:not(.utanbild) .mhrad { display: grid; grid-template-columns: 520px 1fr; gap: 40px; align-items: center; }
+html[data-tema] body .sidhuvud.modell h1 { font-size: 52px; }
+html[data-tema] body .jk-inne .jmfknappar a.cta { display: none; }
+html[data-tema] body .jk-inne .jmfknappar .annons { display: none; }
+html[data-tema] body .jk-inne .jmfknappar { min-width: 0; justify-content: flex-start; }
+}
+html[data-tema] body .bildhero .startsok input { background: #fff !important; color: #0F1B2D !important; }
+@media (min-width: 900px) { html[data-tema] body .bhunder .wrap { padding-left: 32px; padding-right: 32px; } html[data-tema] body .bhunder { padding-left: 0; padding-right: 0; }
+.bhbild::after { background: linear-gradient(90deg, #0A111C 0, rgba(10,17,28,0) 22%), linear-gradient(180deg, rgba(10,17,28,.72) 0, rgba(10,17,28,0) 22%, rgba(10,17,28,0) 36%, rgba(10,17,28,.92) 80%); } }
+@media (max-width: 899px) {
+.bhbild img { top: 84px; height: 440px; max-height: 58%; }
+.bhbild::after { background: linear-gradient(180deg, #0A111C 84px, rgba(10,17,28,.55) 170px, rgba(10,17,28,0) 240px, rgba(10,17,28,0) 46%, rgba(10,17,28,.85) 62%, #0A111C 68%); }
+}
