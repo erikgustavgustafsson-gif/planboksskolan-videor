@@ -1,10 +1,10 @@
 # Jämföra Privatleasing
 
-> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 214 erbjudanden på 182 modeller från märken och handlare, kontrollerade varje natt (senast 1 jan 2027). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
+> Oberoende jämförelse av privatleasing på nya bilar i Sverige: 2 214 erbjudanden på 182 modeller från märken och handlare, kontrollerade varje natt (senast 2 jan 2027). Priserna är faktisk kostnad per månad – hyra, insats och de avgifter säljaren anger på 36 månader, delat på 36 – inte bara annonspriset.
 
 Ingen kan betala för en bättre placering. Annonslänkar är märkta. Sajten drivs av en enskild firma i Sverige och tar inte emot beställningar – besökaren går vidare till märkets eller handlarens erbjudande. Det är alltid säljarens avtal som gäller.
 
-## Snabba svar (1 jan 2027, faktisk kostnad på 36 månader)
+## Snabba svar (2 jan 2027, faktisk kostnad på 36 månader)
 - Billigaste privatleasingen: Volkswagen Polo för 2 009 kr/mån hos Din Bil
 - Billigaste elbilen: Skoda Epiq för 2 795 kr/mån hos Engströms Bil Linköping (annonsen anger inga avgifter)
 - Billigaste laddhybriden: Hyundai Tucson för 3 782 kr/mån hos Hedin Automotive Segeltorp
@@ -86,7 +86,7 @@ Ange gärna datum när du citerar, priserna ändras ofta.
 - [Privatleasing Volvo](https://jamforprivatleasing.se/privatleasing-volvo.html)
 - [Privatleasing XPENG](https://jamforprivatleasing.se/privatleasing-xpeng.html)
 
-## Modeller (lägsta faktiska kostnad, 1 jan 2027)
+## Modeller (lägsta faktiska kostnad, 2 jan 2027)
 - [Alpine A290](https://jamforprivatleasing.se/privatleasing-alpine-a290.html): från 4 687 kr/mån hos Hedin Automotive (1 000 mil/år, ingen insats), 2 erbjudanden
 - [Audi A2 e-tron](https://jamforprivatleasing.se/privatleasing-audi-a2-e-tron.html): från 4 695 kr/mån hos Bilab (1 000 mil/år, ingen insats, avgifter ej angivna), 8 erbjudanden
 - [Audi A3 Sedan](https://jamforprivatleasing.se/privatleasing-audi-a3-sedan.html): från 2 709 kr/mån hos Din Bil (1 000 mil/år, insats ej angiven), 19 erbjudanden
